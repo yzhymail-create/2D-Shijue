@@ -1,0 +1,71 @@
+{
+ "tile_id": "T_r01_c04",
+ "bbox_drawing": [
+  26910.0,
+  654.0,
+  27310.0,
+  954.0
+ ],
+ "elapsed_s": 452.4,
+ "ink_ratio_overview": 0.18995,
+ "nonformboard_frac": 0.0,
+ "tables_masked": 5,
+ "risk_rects": 0,
+ "objects_by_category": {
+  "cavity_table": 5,
+  "connector_outline": 14,
+  "symbol_cluster": 28,
+  "path_like": 27,
+  "connector_internal": 73,
+  "small_fragment": 2,
+  "port_candidate": 7
+ },
+ "corridor_px": 6222022,
+ "anchors_total": 20,
+ "anchors_by_kind": {
+  "N": 8,
+  "TERM": 7,
+  "IPS": 5
+ },
+ "ocr_base_items": 738,
+ "ocr_merged_items": 1150,
+ "formal": {
+  "nodes": 16,
+  "segments": 14,
+  "connectors": 4,
+  "ports": 4,
+  "length_candidate_bound": 4,
+  "length_conflict_segs": 7,
+  "length_lowconf_segs": 0,
+  "texts_rejected": 11,
+  "pending_total": 9,
+  "checks_pass": {
+   "R4_two_ends": true,
+   "R5_branch_degree": true,
+   "R6_no_self_loop": true,
+   "R7_length_source": true,
+   "R8_label_unique": true
+  }
+ },
+ "candidate": {
+  "nodes": 18,
+  "segments": 14,
+  "connectors": 4,
+  "ports": 4,
+  "length_candidate_bound": 6,
+  "length_conflict_segs": 5,
+  "length_lowconf_segs": 0,
+  "texts_rejected": 14,
+  "pending_total": 7,
+  "checks_pass": {
+   "R4_two_ends": true,
+   "R5_branch_degree": false,
+   "R6_no_self_loop": true,
+   "R7_length_source": true,
+   "R8_label_unique": true
+  }
+ },
+ "params": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c04/params.json",
+ "compare_overlay_formal": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c04/compare_overlay_formal.png",
+ "compare_overlay_candidate": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c04/compare_overlay_candidate.png"
+}

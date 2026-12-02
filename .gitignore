@@ -7,3 +7,7 @@ input/unpacked/*
 !input/unpacked/.gitkeep
 output/*.dxf
 qa/*.png
+
+qa/tiles/**/*.png
+qa/tiles_render.log
+qa/tiles_recognize.log
