@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+input/*.rar
+input/*.zip
+input/*.7z
+input/unpacked/*
+!input/unpacked/.gitkeep
+output/*.dxf
+qa/*.png
