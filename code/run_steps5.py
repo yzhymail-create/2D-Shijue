@@ -1,8 +1,19 @@
 # -*- coding: utf-8 -*-
-"""第五轮分步主入口：按需求v4门控整改后重跑（S1~S7+S4a，每步三层状态）。
+"""分步主入口（第五轮建，第六轮阶段3改对象先行走廊追踪）：
+S1~S7+S4a，每步三层状态。
 
 用法：PYTHONPATH=/home/hatch/workspace/.pylibs python3 run_steps5.py tileA
       PYTHONPATH=/home/hatch/workspace/.pylibs python3 run_steps5.py val
+
+第六轮阶段3（GPT第五轮复审P0-5，对象先行受约束追踪）：
+- S2后加S2b对象隔离（objects.py）：连接器外形/孔位小表/卡扣符号/
+  ⊙端口候选先隔离，对象内部像素不进路径追踪；走廊=排板区-对象
+  内部-表区。S3骨架、S4a锚点、S4追踪全在走廊内（trace4.
+  trace_corridor），骨架阈值一字未改（GPT警告不许调阈值碰运气）。
+- S4a锚点改在走廊前景上检（objects单一来源），对象内部假洞不再
+  进锚点候选；一对一评价口径不变（R43）。
+- 输入已变：S1为阶段1新渲染（真实虚线线型）、S2遮罩来自layout
+  分区（阶段2），与第五轮数字对照须注明输入变化，只报变化量。
 
 v4整改（对照《工程技术需求》v4与GPT第四轮审查）：
 - R43：S4a锚点评价改一对一分类指标（anchors.anchor_metrics_one_to_one），
@@ -35,6 +46,7 @@ import bind2
 import check
 import config
 import eval5
+import objects as objects_mod
 import ocr_tile
 import render3
 import run_pilot2
@@ -206,8 +218,49 @@ def main():
     if not s2_ok:
         return finish(tile, T, ts, steps, None)
 
-    # ---------- S3 骨架 ----------
-    fg = trace_tile.binarize(gg, mask=mask)
+    # ---------- S2b 对象隔离（第六轮阶段3，GPT P0-5）----------
+    # 先隔离对象（连接器外形/孔位小表/卡扣符号/⊙端口候选），
+    # 对象内部像素不进路径追踪；走廊=排板区-对象内部-表区。
+    obj_list, corridor_mask, anchor_list, obj_stats = objects_mod.detect_objects(
+        gg, mask, lay, T["bbox"], ppu, scale=1.0)
+    objects_json = config.WORK_DIR / ("objects6_%s.json" % ts)
+    objects_json.write_text(json.dumps(
+        {"tile": tile, "bbox_drawing": list(T["bbox"]), "px_per_unit": ppu,
+         "source_layout": str(layout_path), "objects": obj_list,
+         "stats": obj_stats}, ensure_ascii=False, indent=1), encoding="utf-8")
+    obj_full_png = config.QA_DIR / ("%s_objects_overlay6_full_%s.png" % (T["prefix"], ts))
+    obj_zoom_png = config.QA_DIR / ("%s_objects_overlay6_zoom_%s_%s.png" % (
+        T["prefix"], T["zoom_name"], ts))
+    objects_mod.draw_objects_overlay(gg, obj_list, obj_full_png)
+    objects_mod.draw_objects_overlay(gg, obj_list, obj_zoom_png,
+                                     crop_px=(cx1, cy1, cx2, cy2))
+    # 安全审计（只读真值）：真值关键节点落点不得被走廊遮罩遮住，
+    # 遮住=对象隔离误伤路径（阶段2同款核对；只报数不改真值不调参）
+    truth_nodes = json.loads((config.CODE_DIR / T["truth"]).read_text(encoding="utf-8"))["nodes"]
+    masked_truth = []
+    for tn in truth_nodes:
+        px = int(round((tn["x"] - x1) * ppu))
+        py = int(round((y2 - tn["y"]) * ppu))
+        if 0 <= py < corridor_mask.shape[0] and 0 <= px < corridor_mask.shape[1] \
+                and corridor_mask[py, px] > 0:
+            masked_truth.append(tn["label"])
+    oc = obj_stats["objects_by_category"]
+    s2b_ok = len(obj_list) > 0 and obj_stats["corridor_px"] > 0
+    steps.append(step_record("S2b", s2b_ok,
+                             "objects=%d (连接器%d 内部件%d 孔位表%d 符号%d 端口候选%d 路径类%d 小碎片%d) "
+                             "走廊px=%d 对象遮罩px=%d 非排板px=%d 真值节点被遮=%s overlay=%s" % (
+                                 len(obj_list), oc.get("connector_outline", 0),
+                                 oc.get("connector_internal", 0), oc.get("cavity_table", 0),
+                                 oc.get("symbol_cluster", 0), oc.get("port_candidate", 0),
+                                 oc.get("path_like", 0), oc.get("small_fragment", 0),
+                                 obj_stats["corridor_px"], obj_stats["object_mask_dilated_px"],
+                                 obj_stats["nonformboard_mask_px"],
+                                 ",".join(masked_truth) or "无", obj_full_png.name)))
+    if not s2b_ok:
+        return finish(tile, T, ts, steps, None)
+
+    # ---------- S3 骨架（走廊内，第六轮阶段3）----------
+    fg = trace_tile.binarize(gg, mask=corridor_mask)
     fg, n_removed = trace_tile.remove_small(fg, config.MIN_COMPONENT_PX)
     skel = skeletonize(fg > 0).astype(np.uint8) * 255
     deg = trace_tile.neighbor_degree(skel)
@@ -226,7 +279,9 @@ def main():
         return finish(tile, T, ts, steps, None)
 
     # ---------- S4a 候选锚点检测+一对一分类评价（R43，只报数不设达标线）----------
-    anchor_list, anchor_stats = anchors_mod.detect_anchors(gg, mask=mask, scale=1.0)
+    # 第六轮阶段3：锚点在走廊前景上检（S2b objects单一来源），
+    # 连接器内部假洞不再进候选；评价口径不变。
+    anchor_stats = obj_stats["anchor_stats_on_corridor"]
     anchor_metrics = anchors_mod.anchor_metrics_one_to_one(
         anchor_list, config.CODE_DIR / T["truth"], T["bbox"], ppu)
     anchor_png = config.QA_DIR / ("%s_anchor_overlay5_%s.png" % (T["prefix"], ts))
@@ -253,8 +308,8 @@ def main():
     if not s4a_ok:
         return finish(tile, T, ts, steps, None)
 
-    # ---------- S4 正式拓扑 + 候选拓扑（R41分开）----------
-    tr_raw = trace3.trace3(gg, mask=mask, scale=1.0)
+    # ---------- S4 正式拓扑 + 候选拓扑（R41分开；走廊内追踪，阶段3）----------
+    tr_raw = trace4.trace_corridor(gg, corridor_mask, scale=1.0)
     tr_formal, formal_stats = trace4.build_formal_topology(tr_raw)
     tr_cand, fstats = trace4.filter_by_anchors(tr_raw, anchor_list, gg.shape, scale=1.0)
 
@@ -341,18 +396,24 @@ def main():
     run_pilot2.draw_overlay2(gf, entities_c, full_c_png)
     run_pilot2.draw_overlay2(gf, entities_c, zoom_c_png, crop_px=(cx1, cy1, cx2, cy2))
     payload = {
-        "generated_at": datetime.now().isoformat(), "round": 5, "tile": tile,
+        "generated_at": datetime.now().isoformat(), "round": 6, "stage": 3, "tile": tile,
         "provenance": {"render": meta,
                        "ocr": "S5新全图新跑 %s" % ocr_path.name,
-                       "mask": "S2无字图新检 rects=%d risk=%d（风险区人工未确认）" % (len(rects), len(risk_rects)),
+                       "mask": "S2 layout分区 rects=%d risk=%d（风险区人工未确认）；S2b对象隔离走廊遮罩" % (len(rects), len(risk_rects)),
+                       "layout": str(layout_path),
+                       "objects": str(objects_json),
                        "config": {k: str(v) for k, v in vars(config).items() if k.isupper()},
-                       "config_change_vs_round4": "新增ANCHOR_MATCH_TOL_UNITS/ANCHOR_TIE_DIFF_UNITS（一对一评价）；ANCHOR_COVERAGE_MIN停用",
-                       "algorithm": "run_steps5 S1~S7+S4a（v4门控：正式/候选双拓扑、长度双状态、三层状态）",
+                       "config_change_vs_round5": "新增OBJ_*一组（对象分类）；骨架/锚点/绑定阈值一字未改；输入变：阶段1新渲染（真实虚线）+阶段2 layout遮罩+阶段3走廊",
+                       "algorithm": "run_steps5 S1~S7+S4a（v4门控：正式/候选双拓扑、长度双状态、三层状态；阶段3对象先行走廊追踪）",
                        "ocr_engine": "rapidocr_onnxruntime (visual_tracer/ocr.py)",
                        "truth": "code/%s（冻结未改）" % T["truth"],
                        "requirements_locked": "Pillow==13.0.0 matplotlib==3.11.2 onnxruntime==1.31.0 scikit-image==0.26.0（R39）"},
         "steps": steps,
         "tables_masked": rects, "risk_rects": risk_rects,
+        "objects": obj_list, "object_stats": obj_stats,
+        "truth_nodes_masked_by_corridor": masked_truth,
+        "objects_overlay_full": str(obj_full_png),
+        "objects_overlay_zoom": str(obj_zoom_png),
         "s3_stats": s3_stats,
         "anchor_stats": anchor_stats, "anchor_metrics_one_to_one": anchor_metrics,
         "anchors": anchor_list, "anchor_overlay": str(anchor_png),
@@ -377,9 +438,9 @@ def main():
             "metrics_spec_caliber": metrics_spec_c,
             "overlay_full": str(full_c_png), "overlay_zoom": str(zoom_c_png)},
     }
-    out_json = config.OUT_DIR / ("%s_params5_%s.json" % (T["prefix"], ts))
+    out_json = config.OUT_DIR / ("%s_params6_%s.json" % (T["prefix"], ts))
     out_json.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    out_xlsx = config.OUT_DIR / ("%s_params5_%s.xlsx" % (T["prefix"], ts))
+    out_xlsx = config.OUT_DIR / ("%s_params6_%s.xlsx" % (T["prefix"], ts))
     write_excel5(entities_f, entities_c, checks_f, metrics_spec_f, out_xlsx)
     steps.append(step_record("S7", True,
                              "正式 spec: nodeP=%.3f edgeTP=%d FP=%d | 候选 spec: nodeP=%.3f edgeTP=%d FP=%d | %s %s" % (
@@ -443,16 +504,36 @@ def _metrics_lines(tag, mo, ms, n_nodes, n_segs):
 
 
 def append_report(tile, T, ts, payload):
-    """追加第五轮（代码整改）章节：tileA进试点报告，val进验证报告。"""
+    """追加第六轮阶段3（对象先行走廊追踪）章节：tileA进试点报告，val进验证报告。"""
     am = payload["anchor_metrics_one_to_one"]
     ft, ct = payload["formal_topology"], payload["candidate_topology"]
-    L = ["", "## 第五轮：代码整改（需求v4门控，分步S1~S7+S4a，%s，运行时间戳 %s）" % (
+    L = ["", "## 第六轮阶段3：对象先行受约束追踪（GPT第五轮复审P0-5，分步S1~S7+S4a，%s，运行时间戳 %s）" % (
         datetime.now().strftime("%Y-%m-%d %H:%M"), ts), ""]
-    L.append("真值未改。本轮按需求v4整改代码后重跑，口径与第四轮不同，**不可直接比**："
-             "第四轮指标是锚点参与拓扑的候选拓扑观察（一对多覆盖率旧口径）；本轮正式拓扑"
-             "不用锚点、候选拓扑单独报，锚点改一对一分类指标，长度只出候选绑定。"
-             "整改项：R43一对一锚点评价、R41正式/候选双拓扑、R42长度双状态、"
-             "R33 Connector/Port/Edge三层字段、R44三层状态、R39依赖锁死。")
+    L.append("真值未改。新增 objects.py 先隔离对象（连接器外形/孔位小表/卡扣符号/"
+             "⊙端口候选），骨架只在走廊（排板区-对象内部-表区）内算，锚点在走廊"
+             "前景上检；骨架/锚点/绑定阈值一字未改。**输入已变**：S1为阶段1新渲染"
+             "（真实虚线线型）、S2遮罩来自阶段2 layout分区，与第五轮对照只报变化量。"
+             "v4门控不变：正式拓扑不用锚点、候选拓扑单独报，长度只出候选绑定。")
+    L.append("")
+    L.append("### S2b对象隔离与走廊")
+    L.append("")
+    os_ = payload["object_stats"]
+    oc = os_["objects_by_category"]
+    L.append("- 对象%d个：连接器外形%d、连接器内部件%d、孔位小表%d（layout）、"
+             "卡扣符号/符号团%d、⊙端口候选%d、路径类%d、小碎片%d；被遮对象%d个。" % (
+                 len(payload["objects"]), oc.get("connector_outline", 0),
+                 oc.get("connector_internal", 0), oc.get("cavity_table", 0),
+                 oc.get("symbol_cluster", 0), oc.get("port_candidate", 0),
+                 oc.get("path_like", 0), oc.get("small_fragment", 0),
+                 os_["objects_masked"]))
+    L.append("- 走廊像素账：表区遮罩%dpx + 对象遮罩（外扩后）%dpx + 非排板区%dpx "
+             "→ 走廊%dpx。真值节点被走廊遮住：%s（只读核对，0为预期）。" % (
+                 os_["table_mask_px"], os_["object_mask_dilated_px"],
+                 os_["nonformboard_mask_px"], os_["corridor_px"],
+                 "、".join(payload["truth_nodes_masked_by_corridor"]) or "无"))
+    L.append("- 对象叠加图：%s、%s；对象表：qa/work_%s/objects6_%s.json" % (
+        Path(payload["objects_overlay_full"]).name,
+        Path(payload["objects_overlay_zoom"]).name, T["prefix"], ts))
     L.append("")
     L.append("### 分步三层状态")
     L.append("")
@@ -513,8 +594,8 @@ def append_report(tile, T, ts, payload):
     L.append("- 叠加图：正式 %s、%s；候选 %s、%s" % (
         Path(ft["overlay_full"]).name, Path(ft["overlay_zoom"]).name,
         Path(ct["overlay_full"]).name, Path(ct["overlay_zoom"]).name))
-    L.append("- 参数表：output/%s_params5_%s.json/.xlsx（正式+候选双拓扑）" % (T["prefix"], ts))
-    L.append("- 纯视觉审计：仅render3.py碰DXF且只输出PNG+render.json；zone/anchors/trace3/trace4/ocr_tile/bind2/check/eval5不import ezdxf。")
+    L.append("- 参数表：output/%s_params6_%s.json/.xlsx（正式+候选双拓扑）" % (T["prefix"], ts))
+    L.append("- 纯视觉审计：仅render3.py碰DXF且只输出PNG+render.json；layout/zone/objects/anchors/trace3/trace4/ocr_tile/bind2/check/eval5不import ezdxf。")
     target = config.ROOT / "docs" / ("试点报告_tileA.md" if tile == "tileA" else "验证报告_独立区.md")
     with open(target, "a", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")

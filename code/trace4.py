@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""锚点过滤 S4（第四轮建、第五轮按v4改门控）：骨架弧只认连接锚点的线。
+"""走廊追踪+锚点过滤 S4（第四轮建、第五轮按v4改门控、第六轮阶段3
+加走廊约束）：骨架只在走廊（排板区-对象内部-表区，objects.py
+给出）内算，骨架弧只认连接锚点的线。
 
 v4门控（需求R41，GPT第四轮P0-1）：Q5/Q6/Q7语义未确认前，候选锚点
 不得参与正式拓扑的吸附、切段、确定边生成。本模块分两条路：
@@ -24,6 +26,23 @@ import copy
 import math
 
 import config
+import trace3
+
+
+def trace_corridor(gray_notext, corridor_mask, scale=1.0):
+    """走廊约束追踪（第六轮阶段3，GPT第五轮复审P0-5）：骨架只在走廊内算。
+
+    走廊遮罩由objects.detect_objects给出（全图 - 表区 - 对象内部
+    像素 - 非排板区）。本函数把走廊遮罩交给trace3（无字图骨架
+    收束，参数一字未改），对象内部线团在二值化阶段即被清零，
+    不进骨架、不产生假端点/假分支。返回trace3结果，stats里
+    补走廊像素账。正式/候选双拓扑仍由build_formal_topology /
+    filter_by_anchors在此结果上分开生成（需求R41门控不变）。"""
+    tr = trace3.trace3(gray_notext, mask=corridor_mask, scale=scale)
+    tr["stats"]["corridor_mask_px"] = int((corridor_mask > 0).sum())
+    tr["stats"]["corridor_px"] = int((corridor_mask == 0).sum())
+    tr["stats"]["trace_scope"] = "走廊（排板区-对象内部-表区，objects.py）"
+    return tr
 
 
 def _degrees(logical, arcs):
