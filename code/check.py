@@ -55,8 +55,10 @@ def check_entities(entities):
     comps = {}
     for nid in parent:
         comps.setdefault(find(nid), []).append(nid)
-    # R20 无符号分支（待确认交叉清单）
-    r20 = [n["machine_id"] for n in nodes if n["key"].startswith("('J'") and n["drawing_label"] == "未识别"]
+    # R20 无符号分支（待确认交叉清单）；第二轮节点带kind字段，首跑靠key前缀
+    r20 = [n["machine_id"] for n in nodes
+           if (n.get("kind") == "J" or n["key"].startswith("('J'"))
+           and n["drawing_label"] == "未识别"]
     return {
         "R4_two_ends": {"pass": len(r4_bad) == 0, "bad": r4_bad},
         "R5_branch_degree": {"pass": len(r5_bad) == 0, "bad": r5_bad},

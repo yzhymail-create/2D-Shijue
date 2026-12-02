@@ -41,3 +41,16 @@ CANDIDATE_CLOSE_RATIO = 1.5     # 两候选距离比小于此视为相近→待�
 
 # ---- 真值匹配（truth）----
 MATCH_TOL_UNITS = 25.0          # 节点匹配容差（图纸单位）
+
+# ---- 第二轮改进（trace2/bind2，像素值均为8px/单位基准，其他分辨率按比例缩放）----
+TEXT_ERASE_EXPAND = 1.15        # OCR文字框擦除时绕中心放大倍数
+TEXT_ERASE_PAD_PX = 3           # 擦除掩膜膨胀像素
+TEXT_BREAK_NEAR_PX = 16         # 端点距擦除区<=此值记文字擦除断口待确认
+MIN_SKEL_COMP_PX = 120          # 骨架连通域小于此视为符号碎片/小圈剔除
+BLOB_FILL_MAX = 0.03            # 骨架连通域填充率(骨架px/包围盒面积)高于此且分支/端点多->符号团
+BLOB_JPX_MIN = 30               # 符号团判定：分支像素数下限
+BLOB_EP_MIN = 4                 # 符号团判定：端点数下限
+BLOB_JDENSITY_MAX = 0.22        # 分支像素密度高于此->符号团
+SHORT_ARC_CONTRACT_PX = 64      # 两分支簇间弧长<=此值收缩为一个逻辑节点（符号团收束）
+CLUSTER_CONTRACT_DIST_PX = 56   # 分支簇中心距<=此值并为一个复杂分支区（N圈上下分叉合并，实测56/72/88结果相同取最小）
+PATH_SAMPLE_STEP = 5            # 段走向点列抽稀步长
