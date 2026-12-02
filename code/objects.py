@@ -460,6 +460,135 @@ def classify_isolated_components(fg, skel, scale=1.0):
     return out, main_id, lab  # lab一并返回（审查G-3：调用方不再重算标注）
 
 
+CAT_CLIP_NODE = "clip_eyelet_node"  # 卡扣中心小圆（眼圈）节点候选
+CAT_CN.update({CAT_CLIP_NODE: "卡扣中心小圆节点候选"})
+CAT_COLOR.update({CAT_CLIP_NODE: (255, 0, 0)})
+
+
+def _ring_kernel(r, half):
+    """圆环核：距中心 [r-half, r+half] 的像素为1。"""
+    R = int(np.ceil(r + half)) + 1
+    yy, xx = np.mgrid[-R:R + 1, -R:R + 1]
+    d = np.hypot(xx, yy)
+    return ((d >= r - half) & (d <= r + half)).astype(np.float32)
+
+
+def _eyelet_touch_components(fgf, cx, cy, r, scale):
+    """环外触碰检验：圆心 (cx,cy) 半径 r 的环带 [r+a, r+b] 内前景
+    连通域数（面积>=下限）。路径线穿眼圈时环带内有进/出线笔画；
+    孤立 C1 圈环带内无笔画（与 anchors 触碰判据同理）。"""
+    a = config.CLIP_EYELET_TOUCH_ANNULUS_PX[0] * scale
+    b = config.CLIP_EYELET_TOUCH_ANNULUS_PX[1] * scale
+    R = int(np.ceil(r + b)) + 1
+    y0, y1 = max(cy - R, 0), min(cy + R + 1, fgf.shape[0])
+    x0, x1 = max(cx - R, 0), min(cx + R + 1, fgf.shape[1])
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    d = np.hypot(xx - cx, yy - cy)
+    ann = ((fgf[y0:y1, x0:x1] > 0) & (d >= r + a) & (d <= r + b)).astype(np.uint8)
+    n, _lab, stats, _c = cv2.connectedComponentsWithStats(ann, connectivity=8)
+    min_area = config.CLIP_EYELET_TOUCH_MIN_AREA_PX * scale * scale
+    return sum(1 for i in range(1, n)
+               if stats[i, cv2.CC_STAT_AREA] >= min_area)
+
+
+def detect_clip_eyelet_nodes(fg, zones, tile_bbox, px_per_unit, scale=1.0):
+    """卡扣中心小圆（眼圈）节点候选（单图练习2，用户2026-12-02定：
+    有定位的卡扣，中心小圆就是节点，要提取出来；边界线全挖不描）。
+
+    判法：路径线从眼圈圆心穿过，圆内背景洞被线劈成两半，anchors
+    的洞判法失效；改用圆环核相关匹配环笔画——对每个半径r建环核与
+    走廊前景相关，覆盖率（环上前景像素占比）峰值即圆心。只在卡扣
+    详图区 bbox 外扩 CLIP_EYELET_SEARCH_MARGIN_PX 内找峰值（眼圈可
+    位于区边缘外）。每半径取多个峰值（抑制后），按覆盖率降序逐个
+    验环外触碰（线穿眼圈的证据，防邻近 C1 圈抢峰）；覆盖率 >=
+    CLIP_EYELET_COV_MIN 且触碰域数 >= CLIP_EYELET_TOUCH_MIN_COMP
+    才产出候选，每区至多一个（一个卡扣详图一个眼圈）。
+
+    输入：fg=走廊前景（detect_clip_detail_zones 返回的同口径 fg，
+    挖区之前）、zones=卡扣详图区清单、tile 图纸 bbox、分辨率。
+    输出：(nodes, best_by_zone)。nodes=[{node_id, zone_id, cx, cy
+    （像素）, x, y（图纸坐标）, r_px, coverage, touch_components,
+    status='候选', evidence}]；best_by_zone={zone_id: 该区搜索范围
+    内环覆盖率最大值}，无候选区也回写（如 CZ07=0.25），供产物
+    JSON 核阈值论证（审查 Y-1）。
+    语义门控（Q9未定）：只进候选，不进正式拓扑（R41/R34）。
+    只吃像素，不读真值。参数全在 config.py（CLIP_EYELET_*）。"""
+    tx1, ty1, tx2, ty2 = tile_bbox
+    fgf = (fg > 0).astype(np.float32)
+    H, W = fgf.shape
+    r_lo = max(3, int(round(config.CLIP_EYELET_R_MIN_PX * scale)))
+    r_hi = max(r_lo, int(round(config.CLIP_EYELET_R_MAX_PX * scale)))
+    half = config.CLIP_EYELET_RING_HALF_PX * scale
+    margin = int(round(config.CLIP_EYELET_SEARCH_MARGIN_PX * scale))
+    pad = int(round(config.CLIP_EYELET_CROP_PAD_PX * scale))
+    kernels = [(r, _ring_kernel(r, half)) for r in range(r_lo, r_hi + 1)]
+    nodes = []
+    best_by_zone = {}
+    for z in zones:
+        bx, by, bw, bh = z["bbox_px"]
+        x0, y0 = max(bx - pad, 0), max(by - pad, 0)
+        x1, y1 = min(bx + bw + pad, W), min(by + bh + pad, H)
+        crop = fgf[y0:y1, x0:x1]
+        # 峰值搜索范围：区 bbox 外扩 margin（裁剪坐标）
+        sx0, sy0 = max(bx - margin - x0, 0), max(by - margin - y0, 0)
+        sx1 = min(bx + bw + margin - x0, crop.shape[1])
+        sy1 = min(by + bh + margin - y0, crop.shape[0])
+        peaks = []  # (coverage, r, cx, cy) 全图坐标
+        zone_best = 0.0  # 该区最高环覆盖率（无候选也回写，审查Y-1）
+        for r, k in kernels:
+            cov = cv2.filter2D(crop, -1, k) / max(float(k.sum()), 1.0)
+            sub = cov[sy0:sy1, sx0:sx1].copy()
+            if sub.size == 0:  # 区bbox完全落在裁剪外，防argmax空数组抛错
+                continue
+            zone_best = max(zone_best, float(sub.max()))
+            for _ in range(config.CLIP_EYELET_PEAKS_PER_R):
+                idx = int(np.argmax(sub))
+                py, px = np.unravel_index(idx, sub.shape)
+                c = float(sub[py, px])
+                if c < config.CLIP_EYELET_COV_MIN:
+                    break
+                peaks.append((c, r, int(px + sx0 + x0), int(py + sy0 + y0)))
+                # 抑制该峰值邻域（半径 r 圆盘），取下一个峰值
+                yy, xx = np.mgrid[0:sub.shape[0], 0:sub.shape[1]]
+                sub[np.hypot(xx - px, yy - py) <= r] = 0.0
+        best_by_zone[z["zone_id"]] = round(zone_best, 3)
+        peaks.sort(key=lambda p: -p[0])
+        chosen = None
+        for c, r, cx, cy in peaks:
+            touch = _eyelet_touch_components(fgf, cx, cy, r, scale)
+            if touch >= config.CLIP_EYELET_TOUCH_MIN_COMP:
+                chosen = (c, r, cx, cy, touch)
+                break
+        if chosen is None:
+            continue
+        cov_best, r_best, cx, cy, touch = chosen
+        nodes.append({
+            "node_id": "CLN%02d" % (len(nodes) + 1),
+            "category": CAT_CLIP_NODE, "category_cn": CAT_CN[CAT_CLIP_NODE],
+            "zone_id": z["zone_id"],
+            "cx": cx, "cy": cy,
+            "x": round(tx1 + cx / px_per_unit, 1),
+            "y": round(ty2 - cy / px_per_unit, 1),
+            "r_px": int(r_best), "coverage": round(cov_best, 3),
+            "touch_components": int(touch),
+            "status": "候选",
+            "evidence": "环核相关覆盖率%.2f（r=%dpx）+环外触碰%d域，区%s" % (
+                cov_best, r_best, touch, z["zone_id"])})
+    # 去重：两候选圆心过近视为同一圆，留覆盖率高者（防相邻区重复检）
+    dedupe = config.CLIP_EYELET_DEDUPE_PX * scale
+    nodes.sort(key=lambda nd: -nd["coverage"])
+    kept = []
+    for nd in nodes:
+        if any(np.hypot(nd["cx"] - k["cx"], nd["cy"] - k["cy"]) <= dedupe
+               for k in kept):
+            continue
+        kept.append(nd)
+    kept.sort(key=lambda nd: (nd["cy"], nd["cx"]))
+    for i, nd in enumerate(kept):
+        nd["node_id"] = "CLN%02d" % (i + 1)
+    return kept, best_by_zone
+
+
 def draw_objects_overlay(gray, objects, out_png, crop_px=None):
     """对象叠加图：原图灰 + 对象bbox（类别色）+ 对象号/类别码。
 

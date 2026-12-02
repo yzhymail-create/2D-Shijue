@@ -1,0 +1,1334 @@
+{
+ "tile": "tileA",
+ "ts": "20261202_140519",
+ "scope": "单图练习2：练习1全链（卡扣成区+标记擦除+骨架）+卡扣中心小圆节点候选，无OCR/命名/长度/拓扑",
+ "baseline_milestone1": {
+  "endpoints_deg1": 47,
+  "junction_px_deg3": 1246,
+  "skeleton_px": 21524,
+  "foreground_px": 27239
+ },
+ "practice1": {
+  "endpoints_deg1": 22,
+  "junction_px_deg3": 235,
+  "skeleton_px": 13085,
+  "foreground_px": 17502
+ },
+ "s2_s3_objects": {
+  "objects": 207,
+  "objects_by_category": {
+   "cavity_table": 9,
+   "symbol_cluster": 21,
+   "connector_outline": 8,
+   "connector_internal": 120,
+   "path_like": 35,
+   "small_fragment": 3,
+   "port_candidate": 11
+  }
+ },
+ "marks_anchors": {
+  "stats": {
+   "anchors_total": 30,
+   "n_circle": 16,
+   "term": 11,
+   "ips": 3,
+   "c1_ignored": 20,
+   "holes_examined": 93
+  },
+  "note": "N/TERM/IPS只登记不擦（压线标记，R41）"
+ },
+ "s3_clip_zones": [
+  {
+   "zone_id": "CZ01",
+   "category": "clip_detail_zone",
+   "category_cn": "卡扣详图区",
+   "bbox_px": [
+    1059,
+    536,
+    89,
+    135
+   ],
+   "area_px": 9440,
+   "fg_px": 999,
+   "junction_px": 168,
+   "endpoint_px": 0,
+   "max_je": 102.0,
+   "entry_exit_px": [
+    [
+     1054.0,
+     587.0
+    ],
+    [
+     1153.5,
+     587.0
+    ],
+    [
+     1056.5,
+     596.5
+    ],
+    [
+     1148.5,
+     597.5
+    ],
+    [
+     1052.0,
+     645.0
+    ],
+    [
+     1154.5,
+     645.0
+    ]
+   ],
+   "status": "候选",
+   "evidence": "局部(j+e)密度>=35（窗61px），详图笔画成团"
+  },
+  {
+   "zone_id": "CZ02",
+   "category": "clip_detail_zone",
+   "category_cn": "卡扣详图区",
+   "bbox_px": [
+    1631,
+    536,
+    90,
+    135
+   ],
+   "area_px": 9547,
+   "fg_px": 1056,
+   "junction_px": 170,
+   "endpoint_px": 0,
+   "max_je": 105.0,
+   "entry_exit_px": [
+    [
+     1626.0,
+     587.0
+    ],
+    [
+     1725.0,
+     587.0
+    ],
+    [
+     1628.5,
+     595.5
+    ],
+    [
+     1721.5,
+     597.5
+    ],
+    [
+     1624.0,
+     645.0
+    ],
+    [
+     1727.5,
+     644.0
+    ]
+   ],
+   "status": "候选",
+   "evidence": "局部(j+e)密度>=35（窗61px），详图笔画成团"
+  },
+  {
+   "zone_id": "CZ03",
+   "category": "clip_detail_zone",
+   "category_cn": "卡扣详图区",
+   "bbox_px": [
+    778,
+    927,
+    93,
+    72
+   ],
+   "area_px": 4273,
+   "fg_px": 552,
+   "junction_px": 72,
+   "endpoint_px": 0,
+   "max_je": 72.0,
+   "entry_exit_px": [
+    [
+     849.0,
+     928.5
+    ],
+    [
+     859.7,
+     932.0
+    ],
+    [
+     789.5,
+     935.5
+    ],
+    [
+     793.0,
+     935.0
+    ],
+    [
+     879.0,
+     938.3
+    ],
+    [
+     879.4,
+     963.5
+    ],
+    [
+     768.5,
+     962.5
+    ],
+    [
+     862.0,
+     986.0
+    ],
+    [
+     875.5,
+     984.5
+    ],
+    [
+     791.3,
+     990.5
+    ],
+    [
+     849.0,
+     991.0
+    ]
+   ],
+   "status": "候选",
+   "evidence": "局部(j+e)密度>=35（窗61px），详图笔画成团"
+  },
+  {
+   "zone_id": "CZ04",
+   "category": "clip_detail_zone",
+   "category_cn": "卡扣详图区",
+   "bbox_px": [
+    1077,
+    929,
+    86,
+    62
+   ],
+   "area_px": 3355,
+   "fg_px": 416,
+   "junction_px": 56,
+   "endpoint_px": 0,
+   "max_je": 64.0,
+   "entry_exit_px": [
+    [
+     1132.0,
+     920.0
+    ],
+    [
+     1136.3,
+     920.0
+    ],
+    [
+     1142.0,
+     923.0
+    ],
+    [
+     1146.5,
+     928.5
+    ],
+    [
+     1089.9,
+     935.9
+    ],
+    [
+     1069.3,
+     941.5
+    ],
+    [
+     1076.0,
+     938.0
+    ],
+    [
+     1170.0,
+     936.7
+    ],
+    [
+     1167.8,
+     952.2
+    ],
+    [
+     1147.3,
+     973.9
+    ],
+    [
+     1067.0,
+     964.0
+    ],
+    [
+     1069.8,
+     987.5
+    ],
+    [
+     1076.0,
+     991.0
+    ],
+    [
+     1090.3,
+     992.5
+    ],
+    [
+     1132.0,
+     993.0
+    ]
+   ],
+   "status": "候选",
+   "evidence": "局部(j+e)密度>=35（窗61px），详图笔画成团"
+  },
+  {
+   "zone_id": "CZ05",
+   "category": "clip_detail_zone",
+   "category_cn": "卡扣详图区",
+   "bbox_px": [
+    3000,
+    1574,
+    148,
+    96
+   ],
+   "area_px": 12308,
+   "fg_px": 1095,
+   "junction_px": 237,
+   "endpoint_px": 10,
+   "max_je": 143.0,
+   "entry_exit_px": [
+    [
+     3025.0,
+     1571.0
+    ],
+    [
+     3025.0,
+     1674.0
+    ]
+   ],
+   "status": "候选",
+   "evidence": "局部(j+e)密度>=35（窗61px），详图笔画成团"
+  },
+  {
+   "zone_id": "CZ06",
+   "category": "clip_detail_zone",
+   "category_cn": "卡扣详图区",
+   "bbox_px": [
+    874,
+    1767,
+    147,
+    97
+   ],
+   "area_px": 11702,
+   "fg_px": 1069,
+   "junction_px": 224,
+   "endpoint_px": 10,
+   "max_je": 142.0,
+   "entry_exit_px": [
+    [
+     900.0,
+     1764.0
+    ],
+    [
+     899.0,
+     1863.0
+    ]
+   ],
+   "status": "候选",
+   "evidence": "局部(j+e)密度>=35（窗61px），详图笔画成团"
+  },
+  {
+   "zone_id": "CZ07",
+   "category": "clip_detail_zone",
+   "category_cn": "卡扣详图区",
+   "bbox_px": [
+    3033,
+    2374,
+    58,
+    26
+   ],
+   "area_px": 1430,
+   "fg_px": 105,
+   "junction_px": 10,
+   "endpoint_px": 2,
+   "max_je": 44.0,
+   "entry_exit_px": [
+    [
+     3077.0,
+     2365.0
+    ],
+    [
+     3081.3,
+     2365.0
+    ],
+    [
+     3025.0,
+     2369.0
+    ],
+    [
+     3100.6,
+     2394.8
+    ]
+   ],
+   "status": "候选",
+   "evidence": "局部(j+e)密度>=35（窗61px），详图笔画成团"
+  }
+ ],
+ "counts_before": {
+  "foreground_px": 27239,
+  "skeleton_px": 21524,
+  "junction_px_deg3": 1246,
+  "endpoints_deg1": 47
+ },
+ "clip_eyelet_nodes": [
+  {
+   "node_id": "CLN01",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ01",
+   "cx": 1103,
+   "cy": 645,
+   "x": 26537.9,
+   "y": 769.4,
+   "r_px": 17,
+   "coverage": 0.519,
+   "touch_components": 3,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.52（r=17px）+环外触碰3域，区CZ01",
+   "dist_to_skeleton_px": 0.0,
+   "dist_to_skeleton_units": 0.0,
+   "dist_to_orig_skeleton_px": 0.0,
+   "on_path_line_orig": true,
+   "in_zone_mask": true
+  },
+  {
+   "node_id": "CLN02",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ02",
+   "cx": 1674,
+   "cy": 645,
+   "x": 26609.2,
+   "y": 769.4,
+   "r_px": 17,
+   "coverage": 0.481,
+   "touch_components": 3,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.48（r=17px）+环外触碰3域，区CZ02",
+   "dist_to_skeleton_px": 0.0,
+   "dist_to_skeleton_units": 0.0,
+   "dist_to_orig_skeleton_px": 0.0,
+   "on_path_line_orig": true,
+   "in_zone_mask": true
+  },
+  {
+   "node_id": "CLN03",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ03",
+   "cx": 896,
+   "cy": 963,
+   "x": 26512.0,
+   "y": 729.6,
+   "r_px": 17,
+   "coverage": 0.436,
+   "touch_components": 2,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.44（r=17px）+环外触碰2域，区CZ03",
+   "dist_to_skeleton_px": 16.0,
+   "dist_to_skeleton_units": 2.0,
+   "dist_to_orig_skeleton_px": 16.0,
+   "on_path_line_orig": false,
+   "in_zone_mask": false
+  },
+  {
+   "node_id": "CLN04",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ04",
+   "cx": 1179,
+   "cy": 965,
+   "x": 26547.4,
+   "y": 729.4,
+   "r_px": 17,
+   "coverage": 0.595,
+   "touch_components": 2,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.59（r=17px）+环外触碰2域，区CZ04",
+   "dist_to_skeleton_px": 16.2,
+   "dist_to_skeleton_units": 2.02,
+   "dist_to_orig_skeleton_px": 16.2,
+   "on_path_line_orig": false,
+   "in_zone_mask": false
+  },
+  {
+   "node_id": "CLN05",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ05",
+   "cx": 3024,
+   "cy": 1622,
+   "x": 26778.0,
+   "y": 647.2,
+   "r_px": 17,
+   "coverage": 0.485,
+   "touch_components": 3,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.48（r=17px）+环外触碰3域，区CZ05",
+   "dist_to_skeleton_px": 50.2,
+   "dist_to_skeleton_units": 6.27,
+   "dist_to_orig_skeleton_px": 1.0,
+   "on_path_line_orig": true,
+   "in_zone_mask": true
+  },
+  {
+   "node_id": "CLN06",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ06",
+   "cx": 899,
+   "cy": 1813,
+   "x": 26512.4,
+   "y": 623.4,
+   "r_px": 17,
+   "coverage": 0.492,
+   "touch_components": 4,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.49（r=17px）+环外触碰4域，区CZ06",
+   "dist_to_skeleton_px": 0.0,
+   "dist_to_skeleton_units": 0.0,
+   "dist_to_orig_skeleton_px": 0.0,
+   "on_path_line_orig": true,
+   "in_zone_mask": true
+  }
+ ],
+ "clip_zones_without_node": [
+  {
+   "zone_id": "CZ07",
+   "best_coverage": 0.25
+  }
+ ],
+ "s4_isolated": [
+  {
+   "comp_id": 2,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    332,
+    180,
+    18,
+    18
+   ],
+   "area_px": 57,
+   "skeleton_px": 48,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 3,
+   "category": "standalone_detail",
+   "category_cn": "独立符号团/详图候选",
+   "bbox_px": [
+    2668,
+    380,
+    142,
+    225
+   ],
+   "area_px": 443,
+   "skeleton_px": 233,
+   "junction_px": 5,
+   "endpoint_px": 4,
+   "maxdist": 5.0,
+   "aspect": 1.58,
+   "erase": true,
+   "evidence": "实心部maxdist=5.0、长宽比1.6（独立符号团/详图）",
+   "status": "候选"
+  },
+  {
+   "comp_id": 4,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    255,
+    404,
+    34,
+    33
+   ],
+   "area_px": 109,
+   "skeleton_px": 92,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 5,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    3017,
+    428,
+    18,
+    18
+   ],
+   "area_px": 55,
+   "skeleton_px": 46,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 6,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    2951,
+    539,
+    33,
+    33
+   ],
+   "area_px": 104,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 7,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    3120,
+    680,
+    33,
+    33
+   ],
+   "area_px": 105,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 8,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    1213,
+    686,
+    33,
+    34
+   ],
+   "area_px": 111,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 9,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    470,
+    688,
+    33,
+    34
+   ],
+   "area_px": 110,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 10,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    743,
+    688,
+    33,
+    34
+   ],
+   "area_px": 110,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 11,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    1377,
+    688,
+    33,
+    34
+   ],
+   "area_px": 114,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 12,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    53,
+    691,
+    34,
+    33
+   ],
+   "area_px": 111,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 13,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    2336,
+    692,
+    34,
+    33
+   ],
+   "area_px": 111,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 14,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    984,
+    694,
+    34,
+    34
+   ],
+   "area_px": 106,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 15,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    1550,
+    694,
+    33,
+    34
+   ],
+   "area_px": 107,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 16,
+   "category": "mark_arrow",
+   "category_cn": "引线箭头",
+   "bbox_px": [
+    1126,
+    705,
+    63,
+    10
+   ],
+   "area_px": 197,
+   "skeleton_px": 63,
+   "junction_px": 0,
+   "endpoint_px": 2,
+   "maxdist": 4.39,
+   "aspect": 6.3,
+   "erase": true,
+   "evidence": "实心头maxdist=4.4+长宽比6.3（引线+箭头）",
+   "status": "候选"
+  },
+  {
+   "comp_id": 17,
+   "category": "mark_arrow",
+   "category_cn": "引线箭头",
+   "bbox_px": [
+    1679,
+    704,
+    63,
+    10
+   ],
+   "area_px": 196,
+   "skeleton_px": 64,
+   "junction_px": 2,
+   "endpoint_px": 2,
+   "maxdist": 5.0,
+   "aspect": 6.3,
+   "erase": true,
+   "evidence": "实心头maxdist=5.0+长宽比6.3（引线+箭头）",
+   "status": "候选"
+  },
+  {
+   "comp_id": 18,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    823,
+    724,
+    33,
+    34
+   ],
+   "area_px": 110,
+   "skeleton_px": 90,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 19,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    822,
+    870,
+    34,
+    34
+   ],
+   "area_px": 111,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 20,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    859,
+    873,
+    34,
+    34
+   ],
+   "area_px": 103,
+   "skeleton_px": 92,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 21,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    62,
+    988,
+    33,
+    34
+   ],
+   "area_px": 107,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 22,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    1060,
+    1037,
+    33,
+    33
+   ],
+   "area_px": 106,
+   "skeleton_px": 92,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 23,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    1099,
+    1037,
+    34,
+    34
+   ],
+   "area_px": 112,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 24,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    2939,
+    1039,
+    34,
+    33
+   ],
+   "area_px": 110,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 25,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    1244,
+    1040,
+    18,
+    19
+   ],
+   "area_px": 58,
+   "skeleton_px": 47,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.06,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 26,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    849,
+    1048,
+    34,
+    34
+   ],
+   "area_px": 109,
+   "skeleton_px": 92,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 27,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    849,
+    1087,
+    34,
+    33
+   ],
+   "area_px": 112,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 28,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    887,
+    1206,
+    18,
+    18
+   ],
+   "area_px": 55,
+   "skeleton_px": 48,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 29,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    1950,
+    1527,
+    33,
+    33
+   ],
+   "area_px": 107,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 30,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    2947,
+    1534,
+    33,
+    34
+   ],
+   "area_px": 107,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 31,
+   "category": "mark_leader",
+   "category_cn": "引线候选",
+   "bbox_px": [
+    2641,
+    1591,
+    91,
+    43
+   ],
+   "area_px": 106,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 2,
+   "maxdist": 1.0,
+   "aspect": 2.12,
+   "erase": true,
+   "evidence": "细直孤立段（e=2/j=0/骨架91px），引线候选",
+   "status": "候选"
+  },
+  {
+   "comp_id": 32,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    830,
+    1634,
+    34,
+    34
+   ],
+   "area_px": 118,
+   "skeleton_px": 90,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 33,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    1099,
+    1646,
+    34,
+    33
+   ],
+   "area_px": 109,
+   "skeleton_px": 92,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.03,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 34,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    332,
+    1648,
+    18,
+    18
+   ],
+   "area_px": 55,
+   "skeleton_px": 47,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 35,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    1389,
+    1753,
+    18,
+    18
+   ],
+   "area_px": 56,
+   "skeleton_px": 47,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 36,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    2945,
+    2011,
+    34,
+    34
+   ],
+   "area_px": 110,
+   "skeleton_px": 91,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 37,
+   "category": "mark_ring",
+   "category_cn": "圆圈标记",
+   "bbox_px": [
+    830,
+    2156,
+    34,
+    34
+   ],
+   "area_px": 114,
+   "skeleton_px": 92,
+   "junction_px": 0,
+   "endpoint_px": 0,
+   "maxdist": 1.0,
+   "aspect": 1.0,
+   "erase": true,
+   "evidence": "闭合圆环（j=0/e=0），不触线",
+   "status": "候选"
+  },
+  {
+   "comp_id": 38,
+   "category": "mark_leader",
+   "category_cn": "引线候选",
+   "bbox_px": [
+    2665,
+    2275,
+    110,
+    57
+   ],
+   "area_px": 130,
+   "skeleton_px": 110,
+   "junction_px": 0,
+   "endpoint_px": 2,
+   "maxdist": 1.0,
+   "aspect": 1.93,
+   "erase": true,
+   "evidence": "细直孤立段（e=2/j=0/骨架110px），引线候选",
+   "status": "候选"
+  },
+  {
+   "comp_id": 39,
+   "category": "unclassified_isolated",
+   "category_cn": "未分类孤立域",
+   "bbox_px": [
+    3093,
+    2390,
+    15,
+    10
+   ],
+   "area_px": 40,
+   "skeleton_px": 33,
+   "junction_px": 8,
+   "endpoint_px": 4,
+   "maxdist": 1.0,
+   "aspect": 1.5,
+   "erase": false,
+   "evidence": "未命中判据，只登记不擦",
+   "status": "候选"
+  }
+ ],
+ "s5_channels": [
+  {
+   "zone_id": "CZ01",
+   "raw_crossings": 6,
+   "channel_points": 2,
+   "drawn": 1,
+   "leftover_points": 0
+  },
+  {
+   "zone_id": "CZ02",
+   "raw_crossings": 6,
+   "channel_points": 2,
+   "drawn": 1,
+   "leftover_points": 0
+  },
+  {
+   "zone_id": "CZ03",
+   "raw_crossings": 11,
+   "channel_points": 0,
+   "drawn": 0,
+   "leftover_points": 0
+  },
+  {
+   "zone_id": "CZ04",
+   "raw_crossings": 15,
+   "channel_points": 0,
+   "drawn": 0,
+   "leftover_points": 0
+  },
+  {
+   "zone_id": "CZ05",
+   "raw_crossings": 2,
+   "channel_points": 1,
+   "drawn": 0,
+   "leftover_points": 1
+  },
+  {
+   "zone_id": "CZ06",
+   "raw_crossings": 2,
+   "channel_points": 2,
+   "drawn": 1,
+   "leftover_points": 0
+  },
+  {
+   "zone_id": "CZ07",
+   "raw_crossings": 4,
+   "channel_points": 1,
+   "drawn": 0,
+   "leftover_points": 1
+  }
+ ],
+ "counts_after": {
+  "foreground_px": 17502,
+  "skeleton_px": 13085,
+  "junction_px_deg3": 235,
+  "endpoints_deg1": 22,
+  "removed_small": 23
+ },
+ "delta_vs_baseline": {
+  "endpoints_deg1": -25,
+  "junction_px_deg3": -1011,
+  "skeleton_px": -8439,
+  "foreground_px": -9737
+ },
+ "delta_vs_practice1": {
+  "endpoints_deg1": 0,
+  "junction_px_deg3": 0,
+  "skeleton_px": 0,
+  "foreground_px": 0
+ },
+ "overlay": "tileA_practice2_geometry_overlay_20261202_140519.png",
+ "overlay_zoom": "tileA_practice2_geometry_overlay_zoom_N6_20261202_140519.png"
+}
