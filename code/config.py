@@ -93,6 +93,34 @@ ANCHOR_BORDER_PX = 4
 # 不设达标线，只报数（门槛数值待工程师冻结，指标规范8.3）。
 ANCHOR_COVERAGE_MIN = 0.75
 
+# ---- 第六轮渲染可靠性（GPT第五轮复审P0-2字体映射）----
+# 字体一律运行时按family名探测（matplotlib字体库扫描系统字体目录，
+# Windows/Linux通用），不写死任何字体文件路径。
+# CJK回退候选（按顺序探测，第一个找到的作回退字体）：
+FONT_CJK_FALLBACK_FAMILIES = (
+    "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK TC",
+    "Noto Sans CJK", "Microsoft YaHei", "SimSun", "NSimSun", "SimHei",
+    "FangSong", "KaiTi", "Songti SC", "PingFang SC",
+    "WenQuanYi Micro Hei", "WenQuanYi Zen Hei", "Droid Sans Fallback",
+)
+# 样式名/原字体名关键词 -> 候选family（按顺序探测；覆盖检查不过再回退CJK）。
+# SHX样式（字体名.shx/.shp结尾或带bigfont）与无规则命中的样式直接走CJK回退候选。
+STYLE_FONT_RULES = (
+    (("仿宋", "fangsong", "simfang"), ("FangSong", "STFangsong")),
+    (("宋体", "simsun", "nsimsun", "新宋体", "songti"), ("SimSun", "NSimSun", "Songti SC")),
+    (("雅黑", "yahei"), ("Microsoft YaHei",)),
+    (("黑体", "simhei"), ("SimHei",)),
+    (("楷体", "kaiti", "simkai"), ("KaiTi",)),
+    (("arial",), ("Arial", "Liberation Sans", "DejaVu Sans")),
+    (("times",), ("Times New Roman", "Liberation Serif", "DejaVu Serif")),
+    (("calibri",), ("Calibri", "Carlito", "DejaVu Sans")),
+)
+# MTEXT内嵌字体名同义词：注册指向CJK回退字体文件（内嵌\fSimSun等解析不到时兜底）
+INLINE_FONT_SYNONYMS = (
+    "simsun.ttf", "simsun", "nsimsun.ttf", "nsimsun", "fangsong.ttf",
+    "simfang.ttf", "simhei.ttf", "msyh.ttf", "kaiti.ttf", "simkai.ttf",
+)
+
 # ---- 第五轮v4整改（锚点一对一评价，需求R43/指标规范2.4）----
 # 锚点与真值对应对象的一对一匹配容差（图纸单位）：与节点匹配容差同口径
 # （指标规范2.4：容差25单位，与2.1一致）。

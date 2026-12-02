@@ -454,3 +454,49 @@ IP83：**找回**。⊙锚点A019检出（距真值点13.6单位），吸附骨�
 - 叠加图：正式 tileA_overlay5_formal_full_20261202_054436.png、tileA_overlay5_formal_zoom_N6_20261202_054436.png；候选 tileA_overlay5_candidate_full_20261202_054436.png、tileA_overlay5_candidate_zoom_N6_20261202_054436.png
 - 参数表：output/tileA_params5_20261202_054436.json/.xlsx（正式+候选双拓扑）
 - 纯视觉审计：仅render3.py碰DXF且只输出PNG+render.json；zone/anchors/trace3/trace4/ocr_tile/bind2/check/eval5不import ezdxf。
+
+## 第六轮阶段1：渲染可靠性（GPT第五轮复审P0-1/P0-2/P0-3，2026-12-02 06:47 CST，验收运行时间戳 20261202_063211）
+
+只改渲染（render3.py 重写 + config.py 字体规则 + run_render6.py 验收脚本），下游识别 S2~S7 本轮未跑；两块（tileA+val）已按新渲染重出三图与 render.json。
+
+### P0-1 包围盒预过滤（旧：按插入点；新：按实体真实包围盒）
+
+- 做法：全部实体用 ezdxf.bbox 真实包围盒与 tile bbox（含 margin 20）相交测试；算不出包围盒的保守保留并计数（两块各 6 个，render.json `prefilter.no_extents_kept`）。
+- 与不裁剪整图同区域像素对照：tileA 差异 **0 像素**；val 差异 405 像素且最大差 1 灰阶（栅格化噪声，无实体丢失——丢实体不可能只有 1 灰阶差）。
+- 新旧决策对比：旧逻辑会误丢、新逻辑救回 tileA 42 个（MTEXT 26/TEXT 7/LWPOLYLINE 9）、val 35 个（MTEXT 29/TEXT 2/LWPOLYLINE 4），多为插入点在框外、文字体跨界的文字（如 MTEXT 插入点 x=26367.6 在 tileA 左界外，包围盒右端 26380.8 已进 margin 区）；新逻辑丢弃而旧逻辑保留的 tileA 3155/val 3895 个经包围盒核查全部在框外（`lost_but_visible=0`），系旧逻辑 else 分支全图保留的 SPLINE/ELLIPSE/HATCH 等。
+- 边界带新旧对照图（亲眼验，无可见差异）：qa/tileA_render6_boundary_20261202_063211.png、qa/val_render6_boundary_20261202_063211.png。
+
+### P0-2 中文字体（旧：强制 DejaVu 全方框；新：样式映射+覆盖检查）
+
+- 做法：运行时探测可用字体（不写死路径），按 STYLE 名/原字体名规则选字体，逐样式做 glyph coverage 检查，选首个全覆盖字体，无全覆盖时取缺字最少并记录；ezdxf 回退字体与 MTEXT 内嵌字体名同义词同步指向 CJK 回退字体。render.json `fonts` 节输出探测数、回退字体、79 个样式映射与逐样式缺字数。
+- 结果：两块 `total_missing_glyphs=0`，回退字体 NotoSansCJK-Regular.ttc。
+- 字体检查图（左旧 DejaVu 方框、右新字体，亲眼验中文全对）：qa/fontcheck6_titleblock_20261202_063211.png（标题栏：仪表线束/设计/校对/审核/工艺/T1Q 车型名）、qa/fontcheck6_funcname_20261202_063211.png（功能名：组合仪表/出线方向/电子助力转向 B）、qa/fontcheck6_technotes_20261202_063211.png（参考资料/更改记录：无线充电分支卡扣后移30mm）。
+
+### P0-3 RGB 辅助通道
+
+- 新增 `<prefix>_rgb_8px.png`（ColorPolicy.COLOR_SWAP_BW：彩色保留、ACI7 白底互换为黑），与全图/无字图同 bbox/分辨率/坐标；只作辅助特征，不写死图层语义。
+- 渲染改源文档直渲（draw_entities）：旧 tmp 文档路线缺图层表曾致 RGB 全白，已弃用。副作用：BLACK 两图现按真实线型画虚线（约 240 个自定义线型实体），比旧版更忠实；下游未重跑，影响待下一轮识别时观察。
+- 对齐验收：三图尺寸一致；RGB 墨迹与全图墨迹 IoU tileA 0.717/val 0.702（阈值不对称+彩色抗锯齿边所致，放大对照图亲眼验几何严丝合缝）：qa/tileA_render6_rgb_compare_20261202_063211.png、qa/val_render6_rgb_compare_20261202_063211.png。观察（不写死）：青=5contour 几何、绿=4dashed 表格、黑=1filament 文字，颜色种数 tileA 743/val 1106。
+
+### OCR 认字率复测（新全图 vs 第五轮 ocr_5，同口径多重集）
+
+| 块 | 编号认出率 | 长度认出率 | OCR 条数 | 含中文条数 |
+|---|---|---|---|---|
+| tileA 新 | 21/22 = 0.955 | 16/27 = 0.593 | 516 | 14 |
+| tileA 旧 | 21/22 = 0.955 | 16/27 = 0.593 | 503 | 2 |
+| val 新 | 30/35 = 0.857 | 15/32 = 0.469 | 467 | 31 |
+| val 旧 | 30/35 = 0.857 | 15/32 = 0.469 | 450 | 4 |
+
+编号/长度认出率不变（字体修复不改变数字与拉丁编号的渲染）；含中文条数 tileA 2→14、val 4→31——旧图中文是方框，OCR 基本认不出，新图中文可读（功能名/标题栏类文字后续版面分区与语义绑定可用）。OCR 明细：qa/work_tileA/ocr_6_20261202_063211.json、qa/work_val/ocr_6_20261202_063211.json；汇总 qa/render6_summary_20261202_063211.json。
+
+### 三层状态（R44）
+
+- 程序层：三项验收数字如上，render.json 字段齐（prefilter/fonts/output_rgb_png）。
+- 人工层：助手已亲眼验字体检查图、边界带图、RGB 对照图；用户未看。
+- 项目层：本轮只修渲染输入，算法可行性仍未证明；正式拓扑仍被 Q5~Q11 语义门控（可用率 0 不变）。
+
+### 残留与下一步
+
+- 阶段2：版面分区 layout.py（GPT P0-4），再对象先行受约束追踪（P0-5）。
+- Q5~Q11 语义确认单仍等用户逐项拍板；Windows 干净环境未实测（字体探测按 Windows 系统字体族名设计，未在真 Windows 验证）。
+- 本轮本地提交，未推送。
