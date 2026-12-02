@@ -121,6 +121,54 @@ INLINE_FONT_SYNONYMS = (
     "simfang.ttf", "simhei.ttf", "msyh.ttf", "kaiti.ttf", "simkai.ttf",
 )
 
+# ---- 第六轮阶段2版面分区（layout，GPT第五轮复审P0-4；像素值在概览
+# 1px/单位尺度下，tile局部参数在8px/单位尺度下，均注明）----
+# 整图概览渲染范围（图纸坐标，extents 25559~30669/-50~1139外扩取整）
+OVERVIEW_BBOX = (25550.0, -60.0, 30680.0, 1150.0)
+OVERVIEW_PX_PER_UNIT = 1.0      # 概览尺度（GPT P1-4全图概览0.5~1px/单位）
+LAYOUT_CELL_PX = 64             # 概览分格边长（px=图纸单位）
+LAYOUT_GRID_KERNEL_PX = 60      # 概览横/竖长线检测核长（px）
+LAYOUT_GRID_DENSITY_MIN = 0.06  # 格内网格线密度（横竖合计）上限：说明格排除用
+# 表格格判定（2026-12-02概览实测：大表/孔位小表 h≈0.16~0.22、v≈0.016~0.07、
+# 横线行数10~14；排板路径/主干/保险盒 v≈0；三项同达标才判表格格）
+LAYOUT_H_DENSITY_MIN = 0.08     # 格内长横线密度下限
+LAYOUT_V_DENSITY_MIN = 0.006    # 格内长竖线密度下限（路径区实测为0，是关键区分项）
+LAYOUT_HROWS_MIN = 4            # 格内横线行数（run数）下限
+LAYOUT_TEXT_DENSITY_MIN = 0.01  # 格内文字笔画密度（全图-无字图差）>=此值判文字格
+LAYOUT_NOTES_GEOM_MAX = 0.05    # 文字格的几何密度上限（说明区几何稀疏）
+LAYOUT_EMPTY_DENSITY_MAX = 0.002  # 几何+文字密度都低于此值判空格
+LAYOUT_CLOSE_CELLS = 1          # 同类格闭运算半径（格），连通相邻同类区（表格格用0，防桥接吞图）
+LAYOUT_BIG_TABLE_MIN_UNITS2 = 8000  # 大表区最小面积（图纸单位²）
+LAYOUT_NOTES_MIN_UNITS2 = 4000  # 技术要求区最小面积（图纸单位²）
+LAYOUT_FORMBOARD_MIN_UNITS2 = 4000  # 排板区最小面积（图纸单位²）
+LAYOUT_SPLIT_GAP_PX = 10        # 表格连通块按投影空列/空行切分的最小空隙（px）
+LAYOUT_CAVITY_RING_FORM_FRAC = 0.5  # 表格块外围一格环内排板格占比>=此值判孔位小表（被排板区包围）
+LAYOUT_TITLE_KERNEL_PX = 24     # 标题栏短核网格检测核长（px；标题栏线短，长核检不出）
+LAYOUT_TITLE_SEARCH_H_FRAC = 0.15   # 标题栏搜索带：内容下界向上图高*此比例
+LAYOUT_TITLE_SEARCH_W_FRAC = 0.25   # 标题栏搜索带：内容右界向左图宽*此比例
+LAYOUT_TITLE_MIN_AREA_PX = 3000     # 标题栏候选最小面积（概览px²）
+# 标题栏判定（特征规则，非写死位置）：大表块中底边贴内容下界、右边贴
+# 内容右界、高<=图高比例、宽<=图宽比例者记标题栏候选
+LAYOUT_TITLE_BOTTOM_BAND = 0.06   # 底边距内容下界<=图高*此比例
+LAYOUT_TITLE_RIGHT_BAND = 0.06    # 右边距内容右界<=图宽*此比例
+LAYOUT_TITLE_MAX_H_FRAC = 0.16    # 高<=图高*此比例
+LAYOUT_TITLE_MAX_W_FRAC = 0.55    # 宽<=图宽*此比例
+# 排板区内孔位小表（tile 8px/单位尺度）
+LAYOUT_CAVITY_HLINE_PX = 48       # 横线检测核长（px，=6单位）
+LAYOUT_CAVITY_CLOSE_PX = 9        # 网格闭运算核（px；25会把斜邻两表与连接器外形连成一片，
+# 2026-12-02 tileA IP51/IP23实测；表格线在交叉点自连通，小核足够成块）
+LAYOUT_CAVITY_MIN_AREA_PX = 6000  # 最小面积（px，≈94单位²）
+LAYOUT_CAVITY_MIN_ROWS = 3        # 矩形内横线连通域下限
+LAYOUT_CAVITY_FULLROW_FRAC = 0.8  # 整行横线须跨矩形宽度的比例
+LAYOUT_CAVITY_MIN_FULLROWS = 3    # 整行横线条数下限（区别连接器外形）
+LAYOUT_CAVITY_TEXT_DENSITY_MIN = 0.012  # 矩形内文字笔画密度下限（孔位表满是数字；
+# 2026-12-02实测：真孔位表0.018~0.119，连接器外形误检0.0045~0.0084，取0.012分开）
+LAYOUT_CAVITY_MAX_UNITS2 = 80000  # 概览级孔位小表面积上限（图纸单位²；超过判大表，
+# 防环测把5张大表/底部长表误判成孔位小表，2026-12-02实测大表589824/底部长表147456）
+# 风险区（tile 8px/单位尺度，需求R23）
+LAYOUT_RISK_BAND_PX = 40          # 表区外扩风险带宽（px，=5单位）
+LAYOUT_RISK_PATH_MIN_PX = 60      # 风险带/表区内疑似路径像素下限（触发风险记录）
+
 # ---- 第五轮v4整改（锚点一对一评价，需求R43/指标规范2.4）----
 # 锚点与真值对应对象的一对一匹配容差（图纸单位）：与节点匹配容差同口径
 # （指标规范2.4：容差25单位，与2.1一致）。

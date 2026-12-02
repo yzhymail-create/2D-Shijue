@@ -172,20 +172,23 @@ def main():
     if not s1_ok:
         return finish(tile, T, ts, steps, None)
 
-    # ---------- S2 遮表（无字图上检）----------
-    rects = zone.detect_tables(gg)
+    # ---------- S2 遮表（吃 layout 分区结果，第六轮P0-4）----------
+    # 表格矩形与风险区一律来自 layout.json（run_layout6.py 产出），
+    # 本步不再自己猜表；layout 缺失则本步程序层失败并停（不回退旧猜表）。
+    layout_path = config.QA_DIR / "work_overview" / "layout.json"
+    if not layout_path.exists():
+        steps.append(step_record(
+            "S2", False, "layout.json不存在（先跑 run_layout6.py），不回退猜表"))
+        return finish(tile, T, ts, steps, None)
+    lay = zone.load_layout(layout_path)
+    rects, rect_zone_ids = zone.tables_from_layout(lay, T["bbox"], ppu, gg.shape)
     mask = zone.make_mask(gg.shape, rects)
-    fg_geom_bin = (gg < 128).astype(np.uint8)
-    risk_rects = []
-    for (x, y, w, h) in rects:
-        x0, y0 = max(x - 40, 0), max(y - 40, 0)
-        x3, y3 = min(x + w + 40, gg.shape[1]), min(y + h + 40, gg.shape[0])
-        near_fg = int(fg_geom_bin[y0:y3, x0:x3].sum()) - int(fg_geom_bin[y:y + h, x:x + w].sum())
-        if near_fg > 0:
-            risk_rects.append({"rect_px": [int(x), int(y), int(w), int(h)],
-                               "near_fg_px": near_fg, "human_status": "未确认"})
+    risk_rects = [{"risk_id": r["risk_id"], "rect_px": r["bbox_px"],
+                   "reason": r["reason"], "human_status": r["status"]}
+                  for r in zone.risks_from_layout(lay, T["bbox"], ppu, gg.shape)]
     mask_png = config.QA_DIR / ("%s_mask_overlay5_%s.png" % (T["prefix"], ts))
-    zone.save_mask_overlay(gg, mask, rects, mask_png)
+    zone.save_mask_overlay(gg, mask, rects, mask_png,
+                           risks=zone.risks_from_layout(lay, T["bbox"], ppu, gg.shape))
     regress = ""
     if tile == "tileA":
         truth = json.loads((config.CODE_DIR / T["truth"]).read_text(encoding="utf-8"))
