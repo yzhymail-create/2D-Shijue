@@ -19,6 +19,10 @@ PX_PER_UNIT = 8.0       # 主跑分辨率
 PX_PER_UNIT_ALT = 4.0   # 稳定性对比分辨率（R22）
 OFF_LAYERS = ()         # 本图无背景装饰层需关；图层开关只许在此声明
 RENDER_MARGIN = 20.0    # 预过滤边距（图纸单位）
+# 第三轮（render3双图）：无字图在渲染时跳过的文字实体类型。
+# 禁止整层关1filament（该层含LINE/CIRCLE几何，整层关会丢几何，
+# 2026-12-02实测）；按实体类型跳过对tileA与验证区同理，非单块调参。
+SKIP_TEXT_TYPES = ("TEXT", "MTEXT", "ATTRIB")
 
 # ---- 遮表（zone）----
 TABLE_MIN_AREA_PX = 20000       # 表格矩形最小面积（8px/单位下）

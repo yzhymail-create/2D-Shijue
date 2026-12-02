@@ -212,3 +212,77 @@
 - 叠加图：tileA_overlay2_full_20261202_025745.png、tileA_overlay2_zoom_N6_20261202_025745.png；骨架/擦除掩膜：qa/work_tileA/skeleton2_8px.png、erase_mask_8px.png
 - 参数表：output/tileA_params2_20261202_025745.json/.xlsx
 - 纯视觉审计：仅render_tile.py经visual_tracer/render.py碰DXF且只输出PNG+render.json；zone/trace2/ocr_tile/bind2/check/truth_eval不import ezdxf、不读DXF实体。
+
+## 第三轮：隐藏文字渲染（分步S1~S7，2026-12-02 03:13，运行时间戳 20261202_031101）
+
+真值未改。唯一变量：追踪输入改为渲染时跳过TEXT/MTEXT/ATTRIB的无字图，取消第二轮OCR框擦除；S2遮表在无字图新检，S5 OCR在新全图新跑；参数除config新增SKIP_TEXT_TYPES外未改。S6长度绑定沿用bind2（距离+字向候选+冲突拒识），逻辑说明7.2多特征评分未在本轮改，差异在此注明。
+
+### 分步验收
+
+| 步 | 结果 | 证据 |
+|---|---|---|
+| S1 | 过 | shape=(2400, 3200) fg_full=395514 fg_geom=198365 skipped_text=18610 compare=tileA_s1_dual_compare_20261202_031101.png |
+| S2 | 过 | rects=12 risk_rects=7 overlay=tileA_mask_overlay3_20261202_031101.png IP76_in_mask=False IP80_in_mask=True |
+| S3 | 过 | {'foreground_px': 66928, 'removed_small': 13, 'skeleton_px': 52060, 'junction_px': 6870, 'endpoints': 435} overlay=tileA_skeleton_overlay3_20261202_031101.png |
+| S4 | 过 | logical_junctions=29 arcs=33 blobs_dropped=80 overlay=tileA_nodes_overlay3_20261202_031101.png mid=logical3_20261202_031101.json |
+| S5 | 过 | ocr_items=503 file=ocr_3_20261202_031101.json |
+| S6 | 过 | nodes=27 segs=23 labels_bound=14 length_bound=0 length_conflicts=7 pending=11 |
+| S7 | 过 | old: nodeP=0.444 edgeTP=8 FP=15 | spec: nodeP=0.423 edgeTP=5 FP=18 refusal_node=0.385（走向判法修正后重算，见下） | tileA_params3_20261202_031101.json tileA_overlay3_full_20261202_031101.png |
+
+### 五项指标（旧口径，与前两轮可比）
+
+- 节点精确率 0.444 / 召回率 0.923（TP=12 FP=15 FN=1，机器节点27）
+- 边精确率 0.348 / 召回率 1.000（TP=8 误连FP=15 FN=0，可比边=8，机器边=23，段23）
+- 长度认出率 0.593（16/27）；编号认出率 0.955（21/22）；拒识率(旧口径) 0.840
+
+### 五项指标（指标规范口径）
+
+- 节点完整TP=11（位置匹配12，编号未识别0，类型不符1）P=0.423 R=0.846
+- 边TP=5 FP=18 FN=3（端点对+走向；走错路3处：SEG006穿N58、SEG008穿N7、SEG009穿IP65）P=0.217 R=0.625
+- 注：走向判法首算把段上点C01与边界点B_E_TRUNK也算“穿过其他真值节点”，属判法过严（段上点本就在路径上），已修正为只查branch/terminal关键节点并由保存实体重算（管线未重跑，参数表JSON已更新并注明）；修正前边TP=4/FP=19。
+- 长度认出16/27，绑对0（可绑真值边8）；编号认出21/22，绑对18
+- 拒识率(真值分母)：节点0.385 边1.000 长度1.000 编号0.182；机器侧待确认比例0.840
+- 双门槛量：自动通过边0条其中误连0（率None），自动通过覆盖率0.000（门槛数值未冻结，只报量）
+
+### 错误清单（旧口径）
+- 漏检真值节点：IP83
+- 多检机器节点数：15；误连边数：15；漏检可比边：无
+- 长度未认出：140、20、205、30、55、72、82、95；编号未认出：C01
+
+### 校验与产物
+- R4_two_ends：{"pass": true, "bad": []}
+- R5_branch_degree：{"pass": false, "bad": ["ND012(N58,deg=2)", "ND016(N7,deg=2)"]}
+- R6_no_self_loop：{"pass": true, "bad": []}
+- R7_length_source：{"pass": true, "bad": []}
+- R8_label_unique：{"pass": true, "duplicates": []}
+- R19_dangling_ends：{"count": 12, "nodes": ["ND001", "ND002", "ND003", "ND004", "ND009", "ND013", "ND018", "ND020", "ND021", "ND022", "ND026", "ND027"]}
+- R19_duplicate_edges：{"count": 0, "segs": []}
+- R19_components：{"count": 4, "sizes": [21, 2, 2, 2]}
+- R20_unlabeled_junctions：{"count": 3, "nodes": ["ND003", "ND010", "ND021"]}
+- 叠加图：tileA_overlay3_full_20261202_031101.png、tileA_overlay3_zoom_N6_20261202_031101.png；参数表：output/tileA_params3_20261202_031101.json/.xlsx
+- 纯视觉审计：仅render3.py碰DXF且只输出PNG+render.json；zone/trace3/ocr_tile/bind2/check/eval3不import ezdxf。
+
+### 三轮对比（旧口径，同真值）
+
+| 指标 | 首跑 | 第二轮 | 第三轮 |
+|---|---|---|---|
+| 节点数/段数 | 489/560 | 39/31 | 27/23 |
+| 节点精确率/召回率 | 0.027/1.000 | 0.308/0.923 | 0.444/0.923 |
+| 节点TP/FP/FN | 13/476/0 | 12/27/1 | 12/15/1 |
+| 边精确率/召回率 | 0.000/0.000 | 0.194/0.750 | 0.348/1.000 |
+| 边TP/误连FP/FN | 0/404/9 | 6/25/2 | 8/15/0 |
+| 长度认出率 | 0.593 | 0.593 | 0.593 |
+| 编号认出率 | 0.955 | 0.955 | 0.955 |
+| 拒识率(旧口径) | 0.980 | 0.886 | 0.840 |
+| 编号绑上 | 1/13 | 13个 | 14个 |
+| 长度绑上 | 22段 | 0段 | 0段 |
+
+### 第三轮残错与说明（如实写）
+
+- IP83仍漏检：标签绑到C04卡扣处节点（ND017），C04→测量点⊙的斜线未被骨架跟住（叠加图上无橙点），⊙未成节点。原因不再是文字擦除（无字图无擦除），是该斜线与连接器外形团相连被符号团/小连通域规则吞掉，待下一轮针对连接器团内出线处理。
+- 规范口径边TP=5（旧口径8）：3条端点对对但走向穿其他关键节点（SEG006穿N58、SEG008穿N7、SEG009穿IP65），链合并把相邻两段像素并进同一段所致，旧口径不查走向故记TP。
+- 长度绑上仍0段：旋转数字8个未认出不变（OCR同图同引擎）；一段多字冲突7处拒识。长度业务口径Q11未确认前不自动选。
+- 自动通过边0条：段状态须长度绑上才自动通过，本轮无段满足，双门槛安全量无样本（率记None），不冒充达标。
+- S2回归：IP76真值点不在遮罩内，IP80真值点在遮罩内（外形仍被判表格，与第二轮同，测量点处节点ND011仍绑上IP80，主干未断靠叠加图核）。
+- FP节点15个：接地符号团、擦除已取消故无断口端点，余为符号/箭头类（见叠加图）。
+- R5仍报N58/N7度数2口径冲突（真值本身度数2），非识别错误。
