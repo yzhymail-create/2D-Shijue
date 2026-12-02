@@ -315,6 +315,151 @@ def detect_objects(gray_notext, table_mask, layout, tile_bbox, px_per_unit,
     return objects, corridor_mask, anchor_list, stats
 
 
+# ---- 单图练习1（2026-12-02 对象定义与方法重整新链第3/4步）----
+CAT_CLIP_DETAIL = "clip_detail_zone"     # 卡扣详图区（压线，成区挖内部）
+CAT_MARK_RING = "mark_ring"              # 圆圈标记（C1圈/小圈，不触线）
+CAT_MARK_ARROW = "mark_arrow"            # 引线箭头（不触线）
+CAT_MARK_LEADER = "mark_leader"          # 引线候选（不触线）
+CAT_STANDALONE = "standalone_detail"     # 独立符号团/详图候选（不触线）
+CAT_CN.update({CAT_CLIP_DETAIL: "卡扣详图区", CAT_MARK_RING: "圆圈标记",
+               CAT_MARK_ARROW: "引线箭头", CAT_MARK_LEADER: "引线候选",
+               CAT_STANDALONE: "独立符号团/详图候选"})
+CAT_COLOR.update({CAT_CLIP_DETAIL: (0, 140, 255), CAT_MARK_RING: (255, 128, 0),
+                  CAT_MARK_ARROW: (0, 200, 200), CAT_MARK_LEADER: (200, 200, 0),
+                  CAT_STANDALONE: (128, 0, 255)})
+
+
+def detect_clip_detail_zones(gray_notext, corridor_mask, scale=1.0):
+    """卡扣详图成区（新链第3步，对象定义表第5行）：
+
+    压在线上的卡扣详图与路径网同属一个连通域，objects原判法
+    （连通域填充率）分不开。本函数在走廊前景上算骨架局部
+    分支+端点密度：详图笔画密、分支/端点成团（实测61px窗内
+    >=64），路径线/分支点/N圈/IPS方块都低（IPS maxS=25）。
+    密度>=CLIP_ZONE_JE_MIN的像素闭运算成区、最小面积过滤。
+
+    返回 (zones, zone_mask, fg, skel)：
+    - zones: [{zone_id, bbox_px, area_px, fg_px, junction_px,
+      endpoint_px, max_je, entry_exit_px:[[x,y]...]}]
+      entry_exit为原骨架穿过区边界的位置（穿线进出点登记，
+      供骨架接续画通道，不整框挖断）。
+    - zone_mask: uint8，255=区内（已按CLIP_ZONE_DILATE_PX外扩）。
+    - fg/skel: 走廊前景与原骨架（与里程碑实验同口径，供对照）。
+    只吃像素，不读真值。参数全在config.py（CLIP_ZONE_*）。"""
+    fg = trace_tile.binarize(gray_notext, mask=corridor_mask)
+    fg, _ = trace_tile.remove_small(
+        fg, max(3, int(round(config.MIN_COMPONENT_PX * scale))))
+    skel = skeletonize(fg > 0).astype(np.uint8) * 255
+    deg = trace_tile.neighbor_degree(skel)
+    jpx = ((deg >= 3) & (skel > 0)).astype(np.float32)
+    epx = ((deg == 1) & (skel > 0)).astype(np.float32)
+    W = max(3, int(round(config.CLIP_ZONE_WINDOW_PX * scale)))
+    S = cv2.boxFilter(jpx + epx, -1, (W, W), normalize=False)
+    zone_raw = (S >= config.CLIP_ZONE_JE_MIN * scale).astype(np.uint8)
+    ck = max(1, int(round(config.CLIP_ZONE_CLOSE_PX * scale)))
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ck, ck))
+    zone_raw = cv2.morphologyEx(zone_raw, cv2.MORPH_CLOSE, kernel)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(zone_raw, connectivity=8)
+    dil = max(1, int(round(config.CLIP_ZONE_DILATE_PX * scale)))
+    dkernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * dil + 1, 2 * dil + 1))
+    min_area = config.CLIP_ZONE_MIN_AREA_PX * scale * scale
+    zones = []
+    zone_mask = np.zeros(fg.shape, dtype=np.uint8)
+    for i in range(1, n):
+        sel = lab == i
+        area = int(sel.sum())
+        if area < min_area:
+            continue
+        x, y, w, h = (int(stats[i, cv2.CC_STAT_LEFT]), int(stats[i, cv2.CC_STAT_TOP]),
+                      int(stats[i, cv2.CC_STAT_WIDTH]), int(stats[i, cv2.CC_STAT_HEIGHT]))
+        zone_dil = cv2.dilate(sel.astype(np.uint8), dkernel)
+        zone_mask[zone_dil > 0] = 255
+        # 穿线进出点：原骨架在区外扩边界带（外扩3px环）内的像素簇质心
+        band = cv2.dilate(zone_dil, cv2.getStructuringElement(
+            cv2.MORPH_ELLIPSE, (config.CLIP_ZONE_CROSS_KERNEL_PX,
+                                config.CLIP_ZONE_CROSS_KERNEL_PX))) & ~zone_dil
+        cross = ((skel > 0) & (band > 0)).astype(np.uint8)
+        nc, clab, cstats, ccents = cv2.connectedComponentsWithStats(
+            cross, connectivity=8)
+        pts = [[round(float(ccents[c][0]), 1), round(float(ccents[c][1]), 1)]
+               for c in range(1, nc)
+               if cstats[c, cv2.CC_STAT_AREA] >= config.CLIP_ZONE_CROSS_MIN_AREA_PX]
+        zones.append({
+            "zone_id": "CZ%02d" % (len(zones) + 1),
+            "category": CAT_CLIP_DETAIL, "category_cn": CAT_CN[CAT_CLIP_DETAIL],
+            "bbox_px": [x, y, w, h], "area_px": area,
+            "fg_px": int((sel & (fg > 0)).sum()),
+            "junction_px": int((sel & (jpx > 0)).sum()),
+            "endpoint_px": int((sel & (epx > 0)).sum()),
+            "max_je": round(float(S[sel].max()), 1),
+            "entry_exit_px": pts, "status": "候选",
+            "evidence": "局部(j+e)密度>=%d（窗%dpx），详图笔画成团" % (
+                config.CLIP_ZONE_JE_MIN, config.CLIP_ZONE_WINDOW_PX)})
+    return zones, zone_mask, fg, skel
+
+
+def classify_isolated_components(fg, skel, scale=1.0):
+    """孤立连通域标记分类（新链第4步登记）：走廊前景中主网之外的
+    连通域逐个分类，返回 [{comp_id, category, bbox_px, area_px,
+    skeleton_px, junction_px, endpoint_px, maxdist, aspect,
+    erase: bool, evidence}]。
+
+    判序（参数config MARK_*，tileA实测签名）：
+    - 闭合圆环（j=0/e=0/maxdist<=1.5/bbox<=40）-> 圆圈标记
+      （C1圈/小圈），不触线，擦；
+    - 实心头（maxdist>=3.5）且长宽比>=2.5 -> 引线箭头，擦；
+    - 实心头且长宽比<2.5 -> 独立符号团/详图候选，擦（视图类，
+      笔画不进骨架）；
+    - 细直孤立段（e=2/j=0/maxdist<=1.5/骨架<=150px）-> 引线
+      候选，擦（定义表第17行：引线笔画不进骨架）；
+    - 其余 -> 未分类孤立域，只登记不擦（防误擦路径桩）。
+    主网（最大连通域）不进本表。压线标记（N/IPS/⊙）在主网内，
+    不在此列，只登记不擦（R41）。"""
+    deg = trace_tile.neighbor_degree(skel)
+    dist = cv2.distanceTransform((fg > 0).astype(np.uint8), cv2.DIST_L2, 5)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(
+        (fg > 0).astype(np.uint8), connectivity=8)
+    areas = [int(stats[i, cv2.CC_STAT_AREA]) for i in range(n)]
+    main_id = int(np.argmax(areas[1:])) + 1 if n > 1 else -1
+    out = []
+    for i in range(1, n):
+        if i == main_id:
+            continue
+        x, y, w, h = (int(stats[i, cv2.CC_STAT_LEFT]), int(stats[i, cv2.CC_STAT_TOP]),
+                      int(stats[i, cv2.CC_STAT_WIDTH]), int(stats[i, cv2.CC_STAT_HEIGHT]))
+        sel = lab == i
+        sk = sel & (skel > 0)
+        jpx = int((sk & (deg >= 3)).sum())
+        epx = int((sk & (deg == 1)).sum())
+        skpx = int(sk.sum())
+        maxdist = round(float(dist[sel].max()), 2)
+        aspect = round(max(w, h) / max(min(w, h), 1), 2)
+        cat, erase, why = "unclassified_isolated", False, "未命中判据，只登记不擦"
+        if (jpx == 0 and epx == 0 and maxdist <= config.MARK_THIN_MAXDIST_MAX * scale
+                and max(w, h) <= config.MARK_RING_MAX_BBOX_PX * scale):
+            cat, erase = CAT_MARK_RING, True
+            why = "闭合圆环（j=0/e=0），不触线"
+        elif maxdist >= config.MARK_SOLID_MAXDIST_MIN * scale:
+            if aspect >= config.MARK_ARROW_ASPECT_MIN:
+                cat, erase = CAT_MARK_ARROW, True
+                why = "实心头maxdist=%.1f+长宽比%.1f（引线+箭头）" % (maxdist, aspect)
+            else:
+                cat, erase = CAT_STANDALONE, True
+                why = "实心部maxdist=%.1f、长宽比%.1f（独立符号团/详图）" % (maxdist, aspect)
+        elif (epx == 2 and jpx == 0 and maxdist <= config.MARK_THIN_MAXDIST_MAX * scale
+                and skpx <= config.MARK_LEADER_SKEL_MAX_PX * scale):
+            cat, erase = CAT_MARK_LEADER, True
+            why = "细直孤立段（e=2/j=0/骨架%dpx），引线候选" % skpx
+        out.append({"comp_id": i, "category": cat,
+                    "category_cn": CAT_CN.get(cat, "未分类孤立域"),
+                    "bbox_px": [x, y, w, h], "area_px": areas[i],
+                    "skeleton_px": skpx, "junction_px": jpx,
+                    "endpoint_px": epx, "maxdist": maxdist,
+                    "aspect": aspect, "erase": bool(erase),
+                    "evidence": why, "status": "候选"})
+    return out, main_id, lab  # lab一并返回（审查G-3：调用方不再重算标注）
+
+
 def draw_objects_overlay(gray, objects, out_png, crop_px=None):
     """对象叠加图：原图灰 + 对象bbox（类别色）+ 对象号/类别码。
 
