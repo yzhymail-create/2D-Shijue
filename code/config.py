@@ -58,3 +58,35 @@ BLOB_JDENSITY_MAX = 0.22        # 分支像素密度高于此->符号团
 SHORT_ARC_CONTRACT_PX = 64      # 两分支簇间弧长<=此值收缩为一个逻辑节点（符号团收束）
 CLUSTER_CONTRACT_DIST_PX = 56   # 分支簇中心距<=此值并为一个复杂分支区（N圈上下分叉合并，实测56/72/88结果相同取最小）
 PATH_SAMPLE_STEP = 5            # 段走向点列抽稀步长
+
+# ---- 第四轮锚点（S4a，像素值均为8px/单位基准；2026-12-02两块实测签名）----
+# N小圆：背景洞面积700~920、圆度>=0.85、洞内前景<=5px、环外骨架触碰>=1
+# （触碰=0的是C1覆盖圈，忽略计数；实测N洞A≈845、r≈16.4、触碰2~5）
+ANCHOR_N_HOLE_AREA = (700, 920)
+ANCHOR_N_CIRC_MIN = 0.85
+ANCHOR_N_INNER_FG_MAX = 5
+# 连接器出线点⊙：外环洞面积520~680、洞内有内圈前景>=35px、圆度>=0.55
+# （实测A≈590、内圈前景54~60）；或内圈小洞面积170~230、圆度>=0.9（外环洞被线打破时）
+ANCHOR_TERM_HOLE_AREA = (520, 680)
+ANCHOR_TERM_INNER_FG_MIN = 35
+ANCHOR_TERM_CIRC_MIN = 0.55
+ANCHOR_TERM_INNER_HOLE_AREA = (170, 230)
+ANCHOR_TERM_INNER_CIRC_MIN = 0.9
+# IPS黑方块：距离变换实心核（dist>=6.5）面积100~200、extent>=0.9、边长8~20
+# （实测两块共9个核全为12x12/A144/extent1.0/maxd12.0，线宽2px的核dist仅~1）
+ANCHOR_IPS_CORE_DIST = 6.5
+ANCHOR_IPS_CORE_AREA = (100, 200)
+ANCHOR_IPS_EXTENT_MIN = 0.9
+ANCHOR_IPS_SIDE = (8, 20)
+# 锚点吸附逻辑节点半径（px，=25图纸单位，与真值匹配容差同量级；
+# IP83的⊙距骨架端点163px，取200覆盖，吸附距离逐个记录可复查）
+ANCHOR_SNAP_PX = 200
+# 未吸附⊙落在已保留弧上（距弧像素<=此值）则切弧建端头节点
+ANCHOR_ON_ARC_PX = 24
+# 弱端头兜底：度数<=2逻辑节点经长弧连向锚点/分支/边界且弧长>=此值时保留
+# （⊙漏检时防误删真端头，如tileA IP23端头带57px短桩故度数2；短桩<200px仍按锚点规则丢弃）
+ANCHOR_WEAK_MIN_ARC_PX = 200
+# 边界端点：距图像边缘<=此值视为出框端（主干出框）
+ANCHOR_BORDER_PX = 4
+# S4a验收门槛：真值关键节点（branch/terminal）25单位内有锚点的覆盖率下限
+ANCHOR_COVERAGE_MIN = 0.75
