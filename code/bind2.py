@@ -8,6 +8,14 @@
 - IPS/C仍只记段上位置不切段（Q8/Q9未确认）；
 - 长度绑定方向改用段两端连线方向（像素链无序，端点方向更稳），
   冲突不自动选，无字记未识别不写0（GPT问45）。
+
+第五轮v4整改：
+- R42长度双状态：OCR识别状态与长度绑定状态分开；Q11未确认前绑定最高
+  只到候选绑定，禁止写确定段长、禁止标自动通过；候选记录含文字框/
+  原文/置信度/候选边/距离/方向评分（投影点局部切线夹角）/竞争情况。
+- R33三层模型：输出Connector/Port/Edge字段与唯一ID，连接器侧端点
+  引用port_id；Port位置未确认（Q6）时关联边不标确定。
+- R41：topology_kind=候选拓扑时全部节点/边状态封顶待确认。
 """
 import math
 
@@ -74,8 +82,12 @@ def _in_rects(cx, cy, rects):
     return any(x <= cx <= x + w and y <= cy <= y + h for (x, y, w, h) in rects)
 
 
-def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None):
-    """建参数化实体（第二轮）。返回与首跑同形的 dict + bind_stats。"""
+def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
+                    topology_kind="正式拓扑"):
+    """建参数化实体（第二轮，第五轮按v4整改）。返回 dict + bind_stats。
+
+    topology_kind："正式拓扑" 或 "候选拓扑（未确认语义）"（需求R41）。
+    候选拓扑下全部节点/边状态封顶待确认，不生成确定边。"""
     scale = px_per_unit / 8.0
     logical = trace_res["logical_nodes"]
     arcs_all = trace_res["arcs"]
@@ -141,9 +153,11 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None):
         if lab and lab[1] == "N":
             ntype, status = "分支点", "自动通过"
         elif lab and lab[1] == "IP":
-            ntype, status = "连接器端头", "待确认"  # 接入点定义未确认Q6
+            ntype, status = "连接器端口", "待确认"  # 接入点定义未确认Q6
         else:
             ntype, status = "待确认", "待确认"
+        if topology_kind != "正式拓扑":
+            status = "待确认"  # R41：候选拓扑不生成确定状态
         nodes.append({
             "machine_id": mid[k], "key": str(k), "kind": n["kind"],
             "drawing_label": lab[0] if lab else "未识别",
@@ -154,6 +168,12 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None):
             "name": "未识别",
             "junction_px_merged": n["n_junction_px"],
             "zone_diameter_px": n["diameter_px"],
+            # 候选锚点溯源（R41）：正式拓扑恒None/False；候选拓扑记吸附/切弧来源
+            "anchor_id": n.get("anchor_id"),
+            "anchor_kind": n.get("anchor_kind"),
+            "anchor_snapped": bool(n.get("anchor_snapped")),
+            "anchor_cut": bool(n.get("anchor_cut")),
+            "topology_kind": topology_kind,
         })
     # ---- IPS/C段上记录（绑最终段，不切段）----
     on_segment = []
@@ -171,64 +191,176 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None):
                                "arc_index": best_arc, "dist_px": round(best_d, 1),
                                "cx": it["cx"], "cy": it["cy"], "status": "待确认",
                                "note": note})
-    # ---- 段表+长度绑定（表格区内数字不作长度候选，GPT问37）----
-    int_items = [it for it in classified if it["category"] == "INT" and not it["low_conf"]
+    # ---- 段表+长度绑定（R42双状态：OCR识别状态与绑定状态分开）----
+    # 表格区内数字不作长度候选（GPT问37）；低置信数字进候选但绑定只到待确认。
+    int_items = [it for it in classified if it["category"] == "INT"
                  and not _in_rects(it["cx"], it["cy"], table_rects)]
     for it in classified:
         if it["category"] == "INT" and it["low_conf"]:
             pending.append({"kind": "ocr_low_conf_int", "text": it["normalized"],
                             "confidence": it["confidence"]})
     band = config.LENGTH_BAND_PX * scale
+    # 先逐段收集候选（距离+投影点局部切线方向评分），再反算竞争情况
+    seg_cands = []  # 每段 [(item, dist_px, angle_diff_deg)]
+    for a in arcs:
+        cands = []
+        for it in int_items:
+            d, idx = bind1.point_to_arc_dist(it["cx"], it["cy"], a["pixels"])
+            if d <= band:
+                ad = bind1.angle_diff(it["angle_deg"],
+                                      bind1.arc_direction_deg(a["pixels"], idx))
+                if ad <= config.LENGTH_ANGLE_MAX_DEG:
+                    cands.append((it, round(d, 1), round(ad, 1)))
+        seg_cands.append(cands)
+    text_to_segs = {}  # id(item) -> [seg_id,...]（同一文字落多边=竞争）
+    for ai, cands in enumerate(seg_cands):
+        for it, _, _ in cands:
+            text_to_segs.setdefault(id(it), []).append("SEG%03d" % (ai + 1))
     segments = []
     for ai, a in enumerate(arcs):
         keys = [k for k in a["keys"] if k in mid]
-        length, lsrc, lstat, length_ocr = None, "未识别", "未识别", None
-        if len(keys) == 2:
-            n1, n2 = by_key[keys[0]], by_key[keys[1]]
-            seg_ang = math.degrees(math.atan2(n2["y"] - n1["y"], n2["x"] - n1["x"]))
-            while seg_ang > 90:
-                seg_ang -= 180
-            while seg_ang <= -90:
-                seg_ang += 180
-            cands = []
-            for it in int_items:
-                d, _ = bind1.point_to_arc_dist(it["cx"], it["cy"], a["pixels"])
-                if d <= band:
-                    ad = bind1.angle_diff(it["angle_deg"], seg_ang)
-                    if ad <= config.LENGTH_ANGLE_MAX_DEG:
-                        cands.append((it, round(d, 1), round(ad, 1)))
-            if len(cands) == 1:
-                length, lsrc, lstat = int(cands[0][0]["normalized"]), "标注", "自动通过"
-                length_ocr = {"text": cands[0][0]["normalized"], "dist_px": cands[0][1],
-                              "angle_diff_deg": cands[0][2],
-                              "confidence": cands[0][0]["confidence"]}
-            elif len(cands) > 1:
-                lstat = "待确认"
-                length_ocr = {"conflict": [c[0]["normalized"] for c in cands]}
-                pending.append({"kind": "length_conflict", "arc_index": ai,
-                                "values": [c[0]["normalized"] for c in cands]})
+        seg_id = "SEG%03d" % (ai + 1)
+        # R42：Q11未确认前禁止确定段长/自动通过。length恒None（确定值），
+        # 候选值单独存length_candidate_value，状态最高候选绑定。
+        length, lsrc, lstat = None, "未识别", "未识别"
+        length_candidate_value, length_label_text = None, None
+        length_ocr_status, length_candidates = "未认出", []
+        cands = seg_cands[ai] if len(keys) == 2 else []
+        for it, d, ad in cands:
+            length_candidates.append({
+                "text_box": it["box4"], "raw_text": it["text"],
+                "normalized": it["normalized"], "confidence": it["confidence"],
+                "ocr_status": "低置信待确认" if it["low_conf"] else "认出",
+                "candidate_seg_id": seg_id, "dist_px": d,
+                "direction_score_deg": ad,
+                "competing_seg_ids": [s for s in text_to_segs.get(id(it), [])
+                                      if s != seg_id],
+            })
+        if len(cands) == 1 and not cands[0][0]["low_conf"]:
+            length_candidate_value = int(cands[0][0]["normalized"])
+            length_label_text = cands[0][0]["text"]
+            lsrc, lstat, length_ocr_status = "标注", "候选绑定", "认出"
+        elif len(cands) == 1:
+            lstat, length_ocr_status = "待确认", "低置信待确认"
+            length_label_text = cands[0][0]["text"]
+        elif len(cands) > 1:
+            lstat = "待确认"
+            length_ocr_status = ("认出" if any(not c[0]["low_conf"] for c in cands)
+                                 else "低置信待确认")
+            pending.append({"kind": "length_conflict", "arc_index": ai,
+                            "values": [c[0]["normalized"] for c in cands]})
+        length_ocr = ({"text": length_label_text,
+                       "dist_px": length_candidates[0]["dist_px"],
+                       "angle_diff_deg": length_candidates[0]["direction_score_deg"],
+                       "confidence": length_candidates[0]["confidence"]}
+                      if len(length_candidates) == 1 else
+                      ({"conflict": [c["normalized"] for c in length_candidates]}
+                       if length_candidates else None))
         pts = a["pixels"][::config.PATH_SAMPLE_STEP]
         if a["pixels"] and a["pixels"][-1] not in pts:
             pts = pts + [a["pixels"][-1]]
         segments.append({
-            "seg_id": "SEG%03d" % (ai + 1),
+            "seg_id": seg_id,
             "end_nodes": [mid[k] for k in keys],
             "end_keys": [str(k) for k in keys],
             "n_end_nodes": len(keys),
-            "length": length, "length_source": lsrc, "length_status": lstat,
+            # R42：length为确定段长，Q11未确认前恒None；候选值另存
+            "length": length, "length_candidate_value": length_candidate_value,
+            "length_label_text": length_label_text,
+            "length_source": lsrc, "length_status": lstat,
+            "length_ocr_status": length_ocr_status,
+            "length_candidates": length_candidates,
             "length_unit": "未确认",
             "length_ocr": length_ocr,
             "pixel_chain_len": len(a["pixels"]),
             "path_px": [[int(x), int(y)] for y, x in pts],
-            "status": "自动通过" if (len(keys) == 2 and lstat == "自动通过") else "待确认",
+            # v4：长度未确认+语义未确认，边不标确定/自动通过
+            "status": "待确认",
+            "topology_kind": topology_kind,
         })
         if len(keys) != 2:
             pending.append({"kind": "segment_end_count", "seg_id": segments[-1]["seg_id"],
                             "n_end_nodes": len(keys)})
+    # ---- R33三层模型：Connector -> Port -> Edge ----
+    # 每个绑到IP标签的节点建一个Connector+一个Port（位置依据Q6未确认，
+    # 按候选拓扑的⊙锚点或逻辑节点位置暂记并标待确认）；同编号多处出现
+    # 逐处建实体不合并、报冲突（R8）。Port关联边不标确定（R33/R41）。
+    connectors, ports = [], []
+    port_of_node = {}
+    ip_label_nodes = {}
+    for k in node_keys:
+        lab = label_of.get(k)
+        if lab and lab[1] == "IP":
+            ip_label_nodes.setdefault(lab[0], []).append(k)
+    for lab_text, ks in ip_label_nodes.items():
+        if len(ks) > 1:
+            pending.append({"kind": "connector_label_multi_place", "label": lab_text,
+                            "nodes": [mid[k] for k in ks],
+                            "note": "同编号多处出现，逐处建Connector不合并（R33/R8）"})
+    seg_ids_by_node = {}
+    for s in segments:
+        for nid in s["end_nodes"]:
+            seg_ids_by_node.setdefault(nid, []).append(s["seg_id"])
+    ci = 0
+    for k in node_keys:
+        lab = label_of.get(k)
+        if not (lab and lab[1] == "IP"):
+            continue
+        ci += 1
+        n = by_key[k]
+        nid = mid[k]
+        dx, dy = bind1.px_to_drawing(n["x"], n["y"], px_per_unit)
+        diam = float(n.get("diameter_px") or 0.0)
+        half = diam / 2.0
+        bbox_px = [round(float(n["x"]) - half, 1), round(float(n["y"]) - half, 1),
+                   round(float(n["x"]) + half, 1), round(float(n["y"]) + half, 1)]
+        bx1, by1 = bind1.px_to_drawing(bbox_px[0], bbox_px[3], px_per_unit)
+        bx2, by2 = bind1.px_to_drawing(bbox_px[2], bbox_px[1], px_per_unit)
+        conn_id = "CON%03d" % ci
+        port_id = "PORT%03d" % ci
+        basis = ("暂按测量点⊙（候选锚点%s，Q6未确认）" % n["anchor_id"]
+                 if n.get("anchor_kind") == "TERM" else
+                 "逻辑节点位置（骨架端头团中心，Q6未确认）")
+        # 接入方向：关联段在该端处的局部切线（有像素证据时填）
+        direction = None
+        for s in segments:
+            if nid in s["end_nodes"] and len(s["path_px"]) >= 2:
+                p0 = s["path_px"][0] if s["end_nodes"][0] == nid else s["path_px"][-1]
+                p1 = s["path_px"][1] if s["end_nodes"][0] == nid else s["path_px"][-2]
+                direction = round(math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0])), 1)
+                break
+        connectors.append({
+            "connector_id": conn_id, "drawing_label": lab[0],
+            "function_name": "未识别",
+            "bbox_px": bbox_px,
+            "bbox_drawing": [round(bx1, 1), round(by1, 1), round(bx2, 1), round(by2, 1)],
+            "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
+            "port_ids": [port_id], "status": "待确认",
+            "node_id": nid,
+        })
+        ports.append({
+            "port_id": port_id, "connector_id": conn_id,
+            "px": [round(float(n["x"]), 1), round(float(n["y"]), 1)],
+            "drawing_xy": [round(dx, 1), round(dy, 1)],
+            "position_basis": basis, "direction_deg": direction,
+            "edge_ids": seg_ids_by_node.get(nid, []),
+            "status": "待确认", "confirm_record": None,
+            "node_id": nid,
+        })
+        port_of_node[nid] = port_id
+    # Edge连接器侧端点引用port_id（R33），end_nodes保留兼容旧评价
+    for s in segments:
+        s["end_refs"] = [{"node_id": nid, "port_id": port_of_node.get(nid)}
+                         for nid in s["end_nodes"]]
     return {"nodes": nodes, "segments": segments, "on_segment": on_segment,
+            "connectors": connectors, "ports": ports,
             "pending": pending, "ocr_classified": classified,
             "mid": {str(k): v for k, v in mid.items()},
+            "topology_kind": topology_kind,
             "bind_stats": {"degree2_merged": n_merged,
                            "labels_bound": len(label_of),
                            "arcs_before_merge": len([a for a in arcs_all if not a["spur"]]),
-                           "arcs_after_merge": len(arcs)}}
+                           "arcs_after_merge": len(arcs),
+                           "connectors": len(connectors), "ports": len(ports),
+                           "length_candidate_bound": sum(
+                               1 for s in segments if s["length_status"] == "候选绑定")}}

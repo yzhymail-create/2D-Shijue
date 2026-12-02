@@ -138,6 +138,10 @@ def detect_anchors(gray_notext, mask=None, scale=1.0):
     anchors.sort(key=lambda a: (a["cy"], a["cx"]))
     for i, a in enumerate(anchors):
         a["anchor_id"] = "A%03d" % (i + 1)
+        # v4（需求R41）：检测结果一律是候选锚点，不是工程节点；
+        # 转工程确认节点只许人工触发并记确认人/日期/依据，算法不自动转换。
+        a["status"] = "候选"
+        a["candidate_no"] = a["anchor_id"]
     stats = {"anchors_total": len(anchors),
              "n_circle": sum(1 for a in anchors if a["kind"] == "N"),
              "term": sum(1 for a in anchors if a["kind"] == "TERM"),
@@ -147,9 +151,11 @@ def detect_anchors(gray_notext, mask=None, scale=1.0):
 
 
 def anchor_truth_coverage(anchors, truth_path, bbox, px_per_unit):
-    """S4a验收：真值关键节点（branch/terminal）25单位内有无锚点。
+    """【v4已停用】旧一对多覆盖率：每个真值节点独立找最近锚点。
 
-    只做验收统计，不改真值。返回 (coverage, missed_labels, per_node)。"""
+    一对多会高估覆盖率（GPT第四轮P0-2），v4起改用
+    anchor_metrics_one_to_one()。本函数只供第四轮历史入口run_steps4.py
+    复现旧数字，新跑次不许用。返回 (coverage, missed_labels, per_node)。"""
     import json
     truth = json.loads(open(truth_path, encoding="utf-8").read())
     x1, y1, x2, y2 = bbox
@@ -171,6 +177,141 @@ def anchor_truth_coverage(anchors, truth_path, bbox, px_per_unit):
             missed.append(tn["label"])
     cov = (len(key) - len(missed)) / max(len(key), 1)
     return round(cov, 3), missed, per_node
+
+
+def _truth_anchor_objects(truth):
+    """真值锚点对应对象（指标规范2.4）：N↔branch(Nxx)、TERM↔terminal(IPxx)、
+    IPS↔on_segment_pending中IPSxx。Cxx卡扣无锚点类别，不进锚点评价。"""
+    objs = []
+    for n in truth["nodes"]:
+        if n["type"] == "branch":
+            objs.append({"label": n["label"], "cls": "N", "x": n["x"], "y": n["y"]})
+        elif n["type"] == "terminal":
+            objs.append({"label": n["label"], "cls": "TERM", "x": n["x"], "y": n["y"]})
+        elif n["type"] == "on_segment_pending" and n["label"].startswith("IPS"):
+            objs.append({"label": n["label"], "cls": "IPS", "x": n["x"], "y": n["y"]})
+    return objs
+
+
+def anchor_metrics_one_to_one(anchors, truth_path, bbox, px_per_unit,
+                              confirmed_anchor_ids=()):
+    """锚点一对一分类评价（需求R43/指标规范2.4，v4新增）。
+
+    - 同类一对一贪心配对（容差ANCHOR_MATCH_TOL_UNITS）；同一真值对象两个
+      候选距离差<ANCHOR_TIE_DIFF_UNITS，或同一锚点两个真值对象距离差<此值，
+      记待确认冲突、都不配，不任意挑选。
+    - 按N/TERM/IPS分类报TP/FP/FN/精确率/召回率；类别判错（位置对类别错）
+      记FP+FN各一并单列；误检/重复检测独立清单。
+    - 检测覆盖率=一对一配上真值数/真值锚点总数（即一对一召回率）；
+      拓扑可用率=已转工程确认的候选数/候选总数（R41，未确认时为0属正常）。
+    只做评价统计，不改真值、不改锚点。错误吸附/错误切段清单在候选拓扑
+    评价（eval5）里出，不在本函数。
+    """
+    import json
+    truth = json.loads(open(truth_path, encoding="utf-8").read())
+    x1, y1, x2, y2 = bbox
+    tol = config.ANCHOR_MATCH_TOL_UNITS
+    tie = config.ANCHOR_TIE_DIFF_UNITS
+    tobjs = _truth_anchor_objects(truth)
+    for o in tobjs:
+        o["px"] = (o["x"] - x1) * px_per_unit
+        o["py"] = (y2 - o["y"]) * px_per_unit
+    # 同类候选对（距离，图纸单位）
+    pairs = []  # (dist, anchor_id, truth_label, cls)
+    by_truth, by_anchor = {}, {}
+    for o in tobjs:
+        for a in anchors:
+            if a["kind"] != o["cls"]:
+                continue
+            d = math.hypot(a["cx"] - o["px"], a["cy"] - o["py"]) / px_per_unit
+            if d <= tol:
+                pairs.append((d, a["anchor_id"], o["label"], o["cls"]))
+                by_truth.setdefault(o["label"], []).append((d, a["anchor_id"]))
+                by_anchor.setdefault(a["anchor_id"], []).append((d, o["label"]))
+    # 并列冲突：真值侧或锚点侧前两名距离差<tie -> 相关对象都不配
+    conflict_truth, conflict_anchor, conflicts = set(), set(), []
+    for lab, lst in by_truth.items():
+        lst.sort()
+        if len(lst) >= 2 and lst[1][0] - lst[0][0] < tie:
+            conflict_truth.add(lab)
+            conflict_anchor.update(a for _, a in lst[:2])
+            conflicts.append({"truth_label": lab, "side": "truth",
+                              "candidates": [{"anchor_id": a, "dist_units": round(d, 1)}
+                                             for d, a in lst[:2]]})
+    for aid, lst in by_anchor.items():
+        lst.sort()
+        if len(lst) >= 2 and lst[1][0] - lst[0][0] < tie:
+            conflict_anchor.add(aid)
+            conflict_truth.update(l for _, l in lst[:2])
+            conflicts.append({"anchor_id": aid, "side": "anchor",
+                              "candidates": [{"truth_label": l, "dist_units": round(d, 1)}
+                                             for d, l in lst[:2]]})
+    # 贪心一对一（冲突对象除外）
+    pairs.sort(key=lambda p: p[0])
+    matched_a, matched_t, match_list = set(), set(), []
+    for d, aid, lab, cls in pairs:
+        if aid in matched_a or lab in matched_t:
+            continue
+        if aid in conflict_anchor or lab in conflict_truth:
+            continue
+        matched_a.add(aid)
+        matched_t.add(lab)
+        match_list.append({"anchor_id": aid, "truth_label": lab, "cls": cls,
+                           "dist_units": round(d, 1)})
+    per_class = {}
+    for cls in ("N", "TERM", "IPS"):
+        t_cls = [o for o in tobjs if o["cls"] == cls]
+        a_cls = [a for a in anchors if a["kind"] == cls]
+        tp = sum(1 for m in match_list if m["cls"] == cls)
+        fp = len(a_cls) - tp
+        fn = len(t_cls) - tp
+        per_class[cls] = {
+            "tp": tp, "fp": fp, "fn": fn,
+            "precision": round(tp / (tp + fp), 3) if (tp + fp) else None,
+            "recall": round(tp / (tp + fn), 3) if (tp + fn) else None,
+            "truth_total": len(t_cls), "anchor_total": len(a_cls),
+            "missed_truth": sorted(o["label"] for o in t_cls if o["label"] not in matched_t),
+            "false_positive_anchors": sorted(a["anchor_id"] for a in a_cls
+                                             if a["anchor_id"] not in matched_a),
+        }
+    # 重复检测：同一真值对象容差内有>=2个同类候选（配上之外的都算重复）
+    duplicates = []
+    for lab, lst in by_truth.items():
+        if len(lst) >= 2:
+            duplicates.append({"truth_label": lab,
+                               "anchors": [{"anchor_id": a, "dist_units": round(d, 1)}
+                                           for d, a in sorted(lst)]})
+    # 类别判错：未配锚点在容差内有异类真值对象（位置对、类别错）
+    category_errors = []
+    for a in anchors:
+        if a["anchor_id"] in matched_a:
+            continue
+        near = [(math.hypot(a["cx"] - o["px"], a["cy"] - o["py"]) / px_per_unit, o)
+                for o in tobjs if o["cls"] != a["kind"]]
+        near = [(d, o) for d, o in near if d <= tol]
+        if near:
+            d, o = min(near, key=lambda t: t[0])
+            category_errors.append({"anchor_id": a["anchor_id"], "anchor_kind": a["kind"],
+                                    "truth_label": o["label"], "truth_cls": o["cls"],
+                                    "dist_units": round(d, 1)})
+    n_truth, n_anchor = len(tobjs), len(anchors)
+    return {
+        "caliber": "指标规范v2 2.4（一对一、分类、冲突不配）",
+        "tol_units": tol, "tie_diff_units": tie,
+        "per_class": per_class,
+        "matches": match_list,
+        "detection_coverage": round(len(matched_t) / n_truth, 3) if n_truth else None,
+        "truth_anchor_total": n_truth, "anchor_total": n_anchor,
+        "topology_usable_rate": (round(len(set(confirmed_anchor_ids) & {a["anchor_id"] for a in anchors}) / n_anchor, 3)
+                                 if n_anchor else None),
+        "confirmed_anchor_count": len(set(confirmed_anchor_ids)),
+        "false_positives": sorted(a["anchor_id"] for a in anchors
+                                  if a["anchor_id"] not in matched_a),
+        "duplicates": duplicates,
+        "category_errors": category_errors,
+        "conflicts_pending": conflicts,
+        "missed_truth": sorted(o["label"] for o in tobjs if o["label"] not in matched_t),
+    }
 
 
 def draw_anchor_overlay(gray, anchors, out_png, truth_path=None, bbox=None, px_per_unit=8.0):

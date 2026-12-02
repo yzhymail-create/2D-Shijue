@@ -1,7 +1,14 @@
 # -*- coding: utf-8 -*-
-"""锚点过滤 S4（第四轮）：骨架弧只认连接锚点的线。
+"""锚点过滤 S4（第四轮建、第五轮按v4改门控）：骨架弧只认连接锚点的线。
 
-在 trace3（无字图骨架收束）结果上做：
+v4门控（需求R41，GPT第四轮P0-1）：Q5/Q6/Q7语义未确认前，候选锚点
+不得参与正式拓扑的吸附、切段、确定边生成。本模块分两条路：
+- build_formal_topology()：正式拓扑，只保留无锚点依赖的部分（trace3
+  逻辑图原样，不吸附、不切段、不用锚点过滤），并注明语义未确认。
+- filter_by_anchors()：候选拓扑观察（第四轮做法），吸附/切段/过滤结果
+  一律标候选状态另存，不生成确定边，指标单独报，不覆盖正式拓扑。
+
+候选拓扑在 trace3（无字图骨架收束）结果上做：
 1. 锚点吸附：N/TERM锚点吸附半径内最近逻辑节点，节点位置改到锚点中心
    （⊙中心比骨架端点准，如IP83的⊙距端点163px）；IPS锚点不吸附不切段
    （语义未确认，只记段上位置，与bind2的IPS处理一致）。
@@ -32,8 +39,30 @@ def _arc_len(a):
     return a["n_px"]
 
 
+def build_formal_topology(trace_res):
+    """正式拓扑（需求R41）：无锚点依赖部分原样保留。
+
+    Q5/Q6/Q7未确认前正式拓扑不许用候选锚点吸附/切段/过滤，故本函数
+    只深拷贝trace3逻辑图并标注门控状态；边状态在绑定层一律待确认，
+    不生成确定边。返回 (trace_res副本, stats)。输入不改动。"""
+    tr = copy.deepcopy(trace_res)
+    stats = {
+        "topology_kind": "正式拓扑",
+        "anchor_used": False,
+        "gate_note": "Q5/Q6/Q7语义未确认：正式拓扑不使用候选锚点（不吸附/不切段/不过滤），"
+                     "只保留无锚点依赖的骨架逻辑图；边不得标确定（R41）。",
+        "arcs_total": len([a for a in tr["arcs"] if not a["spur"]]),
+        "logical_nodes_total": len(tr["logical_nodes"]),
+    }
+    tr["formal_topology_stats"] = stats
+    return tr, stats
+
+
 def filter_by_anchors(trace_res, anchors, shape, scale=1.0):
-    """返回 (过滤后trace_res, filter_stats)。输入trace_res不改动（深拷贝）。"""
+    """候选拓扑观察（需求R41）：锚点吸附/切段/过滤，全部标候选状态。
+
+    返回 (过滤后trace_res, filter_stats)。输入trace_res不改动（深拷贝）。
+    本结果不得覆盖正式拓扑、不得生成确定边，指标单独报。"""
     tr = copy.deepcopy(trace_res)
     logical = tr["logical_nodes"]
     arcs = [a for a in tr["arcs"] if not a["spur"]]
@@ -70,6 +99,9 @@ def filter_by_anchors(trace_res, anchors, shape, scale=1.0):
         n["x"], n["y"] = float(a["cx"]), float(a["cy"])  # 位置改到锚点中心
         n["anchor_id"] = a["anchor_id"]
         n["anchor_kind"] = a["kind"]
+        # v4：吸附只发生在候选拓扑，节点标候选依赖，不得进正式拓扑
+        n["anchor_snapped"] = True
+        n["topology_kind"] = "候选拓扑（未确认语义）"
 
     # ---- 2. 保留集 ----
     deg = _degrees(logical, arcs)
@@ -132,7 +164,9 @@ def filter_by_anchors(trace_res, anchors, shape, scale=1.0):
         next_l += 1
         new_node = {"key": new_key, "kind": "J", "y": float(a["cy"]), "x": float(a["cx"]),
                     "n_junction_px": 0, "diameter_px": 0.0, "member_clusters": [],
-                    "anchor_id": a["anchor_id"], "anchor_kind": "TERM"}
+                    "anchor_id": a["anchor_id"], "anchor_kind": "TERM",
+                    "anchor_cut": True,  # v4：切弧建点只属候选拓扑
+                    "topology_kind": "候选拓扑（未确认语义）"}
         logical.append(new_node)
         by_key[new_key] = new_node
         keep.add(new_key)
@@ -166,6 +200,9 @@ def filter_by_anchors(trace_res, anchors, shape, scale=1.0):
     tr["logical_nodes"] = logical
     deg2 = _degrees(logical, kept_arcs)
     stats = {
+        "topology_kind": "候选拓扑（未确认语义）",
+        "gate_note": "Q5/Q6/Q7未确认：本拓扑的吸附/切段/过滤均为候选观察，"
+                     "不生成确定边，不得覆盖正式拓扑（R41）。",
         "anchors_snapped": snapped,
         "anchors_snapped_count": len(snapped),
         "anchors_unsnapped": [a["anchor_id"] for a in anchors
