@@ -1,0 +1,1034 @@
+{
+ "name": "桩级冻结标注真值集（路径弧/卡扣笔画弧/无法判定）",
+ "version": "v1",
+ "frozen_date": "2026-12-03",
+ "freeze_rule": "冻结后不改；改须新建版本文件并记录差异",
+ "annotation_method": "三块 channel overlay 全图目视 + val CZ09/T_r04_c01 CZ03/tileA CZ04 三处放大核对；标不准的标无法判定不硬标",
+ "coverage_note": "实图 55 桩（tileA 24/val 25/T_r04_c01 6）+ 合成特征 4 例（长笔画/短路径/低分辨率/临界带）。未覆盖：线宽变化实图、局部遮挡、粘连——现有三块没有，合成只到特征级",
+ "stubs": [
+  {
+   "tile": "tileA",
+   "stub_id": "CZ01-X01",
+   "zone_id": "CZ01",
+   "x": 1053,
+   "y": 645,
+   "drawing": [
+    26531.6,
+    769.4
+   ],
+   "arc_len_px": 139,
+   "arc_end_dist_to_zone_px": 139.4,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ01-X02",
+   "zone_id": "CZ01",
+   "x": 1153,
+   "y": 645,
+   "drawing": [
+    26544.1,
+    769.4
+   ],
+   "arc_len_px": 139,
+   "arc_end_dist_to_zone_px": 138.4,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ02-X01",
+   "zone_id": "CZ02",
+   "x": 1726,
+   "y": 644,
+   "drawing": [
+    26615.8,
+    769.5
+   ],
+   "arc_len_px": 1280,
+   "arc_end_dist_to_zone_px": 1280.2,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ02-X02",
+   "zone_id": "CZ02",
+   "x": 1625,
+   "y": 645,
+   "drawing": [
+    26603.1,
+    769.4
+   ],
+   "arc_len_px": 137,
+   "arc_end_dist_to_zone_px": 137.4,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ03-X01",
+   "zone_id": "CZ03",
+   "x": 849,
+   "y": 912,
+   "drawing": [
+    26506.1,
+    736.0
+   ],
+   "arc_len_px": 1,
+   "arc_end_dist_to_zone_px": 11.2,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ03-X02",
+   "zone_id": "CZ03",
+   "x": 849,
+   "y": 931,
+   "drawing": [
+    26506.1,
+    733.6
+   ],
+   "arc_len_px": 16,
+   "arc_end_dist_to_zone_px": 9.8,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ03-X03",
+   "zone_id": "CZ03",
+   "x": 860,
+   "y": 933,
+   "drawing": [
+    26507.5,
+    733.4
+   ],
+   "arc_len_px": 19,
+   "arc_end_dist_to_zone_px": 11.2,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ03-X04",
+   "zone_id": "CZ03",
+   "x": 878,
+   "y": 939,
+   "drawing": [
+    26509.8,
+    732.6
+   ],
+   "arc_len_px": 17,
+   "arc_end_dist_to_zone_px": 18.6,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ03-X05",
+   "zone_id": "CZ03",
+   "x": 875,
+   "y": 984,
+   "drawing": [
+    26509.4,
+    727.0
+   ],
+   "arc_len_px": 20,
+   "arc_end_dist_to_zone_px": 21.2,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ03-X06",
+   "zone_id": "CZ03",
+   "x": 863,
+   "y": 985,
+   "drawing": [
+    26507.9,
+    726.9
+   ],
+   "arc_len_px": 47,
+   "arc_end_dist_to_zone_px": 1.0,
+   "arc_end_type": "endpoint",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ03-X07",
+   "zone_id": "CZ03",
+   "x": 849,
+   "y": 990,
+   "drawing": [
+    26506.1,
+    726.2
+   ],
+   "arc_len_px": 47,
+   "arc_end_dist_to_zone_px": 1.0,
+   "arc_end_type": "endpoint",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ04-X01",
+   "zone_id": "CZ04",
+   "x": 1132,
+   "y": 921,
+   "drawing": [
+    26541.5,
+    734.9
+   ],
+   "arc_len_px": 4,
+   "arc_end_dist_to_zone_px": 5.0,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ04-X02",
+   "zone_id": "CZ04",
+   "x": 1137,
+   "y": 921,
+   "drawing": [
+    26542.1,
+    734.9
+   ],
+   "arc_len_px": 2,
+   "arc_end_dist_to_zone_px": 3.0,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ04-X03",
+   "zone_id": "CZ04",
+   "x": 1146,
+   "y": 928,
+   "drawing": [
+    26543.2,
+    734.0
+   ],
+   "arc_len_px": 10,
+   "arc_end_dist_to_zone_px": 4.0,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ04-X04",
+   "zone_id": "CZ04",
+   "x": 1169,
+   "y": 937,
+   "drawing": [
+    26546.1,
+    732.9
+   ],
+   "arc_len_px": 69,
+   "arc_end_dist_to_zone_px": 45.6,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ04-X05",
+   "zone_id": "CZ04",
+   "x": 1076,
+   "y": 939,
+   "drawing": [
+    26534.5,
+    732.6
+   ],
+   "arc_len_px": 65,
+   "arc_end_dist_to_zone_px": 1.0,
+   "arc_end_type": "endpoint",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ04-X06",
+   "zone_id": "CZ04",
+   "x": 1149,
+   "y": 958,
+   "drawing": [
+    26543.6,
+    730.2
+   ],
+   "arc_len_px": 13,
+   "arc_end_dist_to_zone_px": 2.0,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ04-X07",
+   "zone_id": "CZ04",
+   "x": 1076,
+   "y": 990,
+   "drawing": [
+    26534.5,
+    726.2
+   ],
+   "arc_len_px": 65,
+   "arc_end_dist_to_zone_px": 1.0,
+   "arc_end_type": "endpoint",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ04-X08",
+   "zone_id": "CZ04",
+   "x": 1132,
+   "y": 992,
+   "drawing": [
+    26541.5,
+    726.0
+   ],
+   "arc_len_px": 61,
+   "arc_end_dist_to_zone_px": 2.0,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ05-X01",
+   "zone_id": "CZ05",
+   "x": 3025,
+   "y": 1572,
+   "drawing": [
+    26778.1,
+    653.5
+   ],
+   "arc_len_px": 91,
+   "arc_end_dist_to_zone_px": 91.6,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ05-X02",
+   "zone_id": "CZ05",
+   "x": 3025,
+   "y": 1673,
+   "drawing": [
+    26778.1,
+    640.9
+   ],
+   "arc_len_px": 698,
+   "arc_end_dist_to_zone_px": 698.4,
+   "arc_end_type": "endpoint",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ06-X01",
+   "zone_id": "CZ06",
+   "x": 900,
+   "y": 1765,
+   "drawing": [
+    26512.5,
+    629.4
+   ],
+   "arc_len_px": 265,
+   "arc_end_dist_to_zone_px": 264.4,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ06-X02",
+   "zone_id": "CZ06",
+   "x": 899,
+   "y": 1861,
+   "drawing": [
+    26512.4,
+    617.4
+   ],
+   "arc_len_px": 538,
+   "arc_end_dist_to_zone_px": 535.0,
+   "arc_end_type": "endpoint",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "tileA",
+   "stub_id": "CZ07-X01",
+   "zone_id": "CZ07",
+   "x": 3025,
+   "y": 2371,
+   "drawing": [
+    26778.1,
+    553.6
+   ],
+   "arc_len_px": 698,
+   "arc_end_dist_to_zone_px": 694.6,
+   "arc_end_type": "endpoint",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014830",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ01-X01",
+   "zone_id": "CZ01",
+   "x": 349,
+   "y": 643,
+   "drawing": [
+    26843.6,
+    769.6
+   ],
+   "arc_len_px": 269,
+   "arc_end_dist_to_zone_px": 268.4,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ01-X02",
+   "zone_id": "CZ01",
+   "x": 452,
+   "y": 643,
+   "drawing": [
+    26856.5,
+    769.6
+   ],
+   "arc_len_px": 96,
+   "arc_end_dist_to_zone_px": 96.2,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ02-X01",
+   "zone_id": "CZ02",
+   "x": 2550,
+   "y": 644,
+   "drawing": [
+    27118.8,
+    769.5
+   ],
+   "arc_len_px": 90,
+   "arc_end_dist_to_zone_px": 88.0,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ02-X02",
+   "zone_id": "CZ02",
+   "x": 2649,
+   "y": 644,
+   "drawing": [
+    27131.1,
+    769.5
+   ],
+   "arc_len_px": 158,
+   "arc_end_dist_to_zone_px": 158.2,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ03-X01",
+   "zone_id": "CZ03",
+   "x": 2197,
+   "y": 795,
+   "drawing": [
+    27074.6,
+    750.6
+   ],
+   "arc_len_px": 229,
+   "arc_end_dist_to_zone_px": 267.9,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ03-X02",
+   "zone_id": "CZ03",
+   "x": 1974,
+   "y": 932,
+   "drawing": [
+    27046.8,
+    733.5
+   ],
+   "arc_len_px": 174,
+   "arc_end_dist_to_zone_px": 193.9,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ04-X01",
+   "zone_id": "CZ04",
+   "x": 1503,
+   "y": 821,
+   "drawing": [
+    26987.9,
+    747.4
+   ],
+   "arc_len_px": 747,
+   "arc_end_dist_to_zone_px": 780.0,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ04-X02",
+   "zone_id": "CZ04",
+   "x": 1397,
+   "y": 845,
+   "drawing": [
+    26974.6,
+    744.4
+   ],
+   "arc_len_px": 253,
+   "arc_end_dist_to_zone_px": 185.5,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ05-X01",
+   "zone_id": "CZ05",
+   "x": 2443,
+   "y": 906,
+   "drawing": [
+    27105.4,
+    736.8
+   ],
+   "arc_len_px": 244,
+   "arc_end_dist_to_zone_px": 245.0,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ05-X02",
+   "zone_id": "CZ05",
+   "x": 2443,
+   "y": 1010,
+   "drawing": [
+    27105.4,
+    723.8
+   ],
+   "arc_len_px": 165,
+   "arc_end_dist_to_zone_px": 166.0,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ06-X01",
+   "zone_id": "CZ06",
+   "x": 1149,
+   "y": 949,
+   "drawing": [
+    26943.6,
+    731.4
+   ],
+   "arc_len_px": 24,
+   "arc_end_dist_to_zone_px": 19.0,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ06-X02",
+   "zone_id": "CZ06",
+   "x": 1109,
+   "y": 959,
+   "drawing": [
+    26938.6,
+    730.1
+   ],
+   "arc_len_px": 28,
+   "arc_end_dist_to_zone_px": 20.0,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ06-X03",
+   "zone_id": "CZ06",
+   "x": 1166,
+   "y": 1002,
+   "drawing": [
+    26945.8,
+    724.8
+   ],
+   "arc_len_px": 43,
+   "arc_end_dist_to_zone_px": 1.0,
+   "arc_end_type": "endpoint",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ06-X04",
+   "zone_id": "CZ06",
+   "x": 1138,
+   "y": 1029,
+   "drawing": [
+    26942.2,
+    721.4
+   ],
+   "arc_len_px": 43,
+   "arc_end_dist_to_zone_px": 1.0,
+   "arc_end_type": "endpoint",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ07-X01",
+   "zone_id": "CZ07",
+   "x": 2490,
+   "y": 1154,
+   "drawing": [
+    27111.2,
+    705.8
+   ],
+   "arc_len_px": 1,
+   "arc_end_dist_to_zone_px": 8.4,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ07-X02",
+   "zone_id": "CZ07",
+   "x": 2490,
+   "y": 1169,
+   "drawing": [
+    27111.2,
+    703.9
+   ],
+   "arc_len_px": 12,
+   "arc_end_dist_to_zone_px": 7.0,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ07-X03",
+   "zone_id": "CZ07",
+   "x": 2479,
+   "y": 1174,
+   "drawing": [
+    27109.9,
+    703.2
+   ],
+   "arc_len_px": 18,
+   "arc_end_dist_to_zone_px": 8.4,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ07-X04",
+   "zone_id": "CZ07",
+   "x": 2462,
+   "y": 1182,
+   "drawing": [
+    27107.8,
+    702.2
+   ],
+   "arc_len_px": 18,
+   "arc_end_dist_to_zone_px": 19.4,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ07-X05",
+   "zone_id": "CZ07",
+   "x": 2466,
+   "y": 1223,
+   "drawing": [
+    27108.2,
+    697.1
+   ],
+   "arc_len_px": 22,
+   "arc_end_dist_to_zone_px": 23.8,
+   "arc_end_type": "junction",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ07-X06",
+   "zone_id": "CZ07",
+   "x": 2475,
+   "y": 1224,
+   "drawing": [
+    27109.4,
+    697.0
+   ],
+   "arc_len_px": 46,
+   "arc_end_dist_to_zone_px": 1.0,
+   "arc_end_type": "endpoint",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ07-X07",
+   "zone_id": "CZ07",
+   "x": 2490,
+   "y": 1238,
+   "drawing": [
+    27111.2,
+    695.2
+   ],
+   "arc_len_px": 46,
+   "arc_end_dist_to_zone_px": 1.0,
+   "arc_end_type": "endpoint",
+   "label": "卡扣笔画弧",
+   "basis": "叠加图目视：桩在卡扣齿纹/详图笔画上，弧短、终点在详图内",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ08-X01",
+   "zone_id": "CZ08",
+   "x": 3033,
+   "y": 1298,
+   "drawing": [
+    27179.1,
+    687.8
+   ],
+   "arc_len_px": 635,
+   "arc_end_dist_to_zone_px": 620.6,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ08-X02",
+   "zone_id": "CZ08",
+   "x": 3033,
+   "y": 1366,
+   "drawing": [
+    27179.1,
+    679.2
+   ],
+   "arc_len_px": 160,
+   "arc_end_dist_to_zone_px": 147.0,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ09-X01",
+   "zone_id": "CZ09",
+   "x": 3033,
+   "y": 1756,
+   "drawing": [
+    27179.1,
+    630.5
+   ],
+   "arc_len_px": 51,
+   "arc_end_dist_to_zone_px": 51.6,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "放大目视：竖线上下连节点圆，桩在线上；弧短因上方IPS方块造分支点",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "val",
+   "stub_id": "CZ09-X02",
+   "zone_id": "CZ09",
+   "x": 3033,
+   "y": 2014,
+   "drawing": [
+    27179.1,
+    598.2
+   ],
+   "arc_len_px": 174,
+   "arc_end_dist_to_zone_px": 174.8,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014850",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "T_r04_c01",
+   "stub_id": "CZ01-X01",
+   "zone_id": "CZ01",
+   "x": 1921,
+   "y": 39,
+   "drawing": [
+    26130.1,
+    229.1
+   ],
+   "arc_len_px": 82,
+   "arc_end_dist_to_zone_px": 82.4,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014908",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "T_r04_c01",
+   "stub_id": "CZ01-X02",
+   "zone_id": "CZ01",
+   "x": 2021,
+   "y": 39,
+   "drawing": [
+    26142.6,
+    229.1
+   ],
+   "arc_len_px": 276,
+   "arc_end_dist_to_zone_px": 270.8,
+   "arc_end_type": "endpoint",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014908",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "T_r04_c01",
+   "stub_id": "CZ02-X01",
+   "zone_id": "CZ02",
+   "x": 2297,
+   "y": 39,
+   "drawing": [
+    26177.1,
+    229.1
+   ],
+   "arc_len_px": 276,
+   "arc_end_dist_to_zone_px": 277.0,
+   "arc_end_type": "endpoint",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014908",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "T_r04_c01",
+   "stub_id": "CZ02-X02",
+   "zone_id": "CZ02",
+   "x": 2398,
+   "y": 39,
+   "drawing": [
+    26189.8,
+    229.1
+   ],
+   "arc_len_px": 102,
+   "arc_end_dist_to_zone_px": 103.0,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014908",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "T_r04_c01",
+   "stub_id": "CZ03-X01",
+   "zone_id": "CZ03",
+   "x": 3065,
+   "y": 39,
+   "drawing": [
+    26273.1,
+    229.1
+   ],
+   "arc_len_px": 228,
+   "arc_end_dist_to_zone_px": 229.0,
+   "arc_end_type": "junction",
+   "label": "路径弧",
+   "basis": "叠加图目视：桩在伸出区外的线束路径线上，区外弧连到路径网",
+   "source_run": "channel_fix_20261203_014908",
+   "source": "实图目视标注"
+  },
+  {
+   "tile": "T_r04_c01",
+   "stub_id": "CZ03-X02",
+   "zone_id": "CZ03",
+   "x": 3157,
+   "y": 39,
+   "drawing": [
+    26284.6,
+    229.1
+   ],
+   "arc_len_px": 42,
+   "arc_end_dist_to_zone_px": 37.6,
+   "arc_end_type": "endpoint",
+   "label": "无法判定",
+   "basis": "放大目视：眼圈右侧短段，弧终点为端点，无法确认路径出图边还是笔画",
+   "source_run": "channel_fix_20261203_014908",
+   "source": "实图目视标注"
+  }
+ ],
+ "synthetic": [
+  {
+   "stub_id": "SYN-01",
+   "arc_len_px": 200,
+   "arc_end_dist_to_zone_px": 20.0,
+   "label": "卡扣笔画弧",
+   "basis": "合成特征：沿卡扣本体的长笔画，终点在详图内",
+   "source": "合成特征用例"
+  },
+  {
+   "stub_id": "SYN-02",
+   "arc_len_px": 40,
+   "arc_end_dist_to_zone_px": 35.0,
+   "label": "路径弧",
+   "basis": "合成特征：路径被近旁搭接点切短（val CZ09-X01 同型）",
+   "source": "合成特征用例"
+  },
+  {
+   "stub_id": "SYN-03",
+   "arc_len_px": 60,
+   "arc_end_dist_to_zone_px": 45.0,
+   "label": "路径弧",
+   "basis": "合成特征：4px/单位低分辨率下路径桩特征等比缩小",
+   "source": "合成特征用例"
+  },
+  {
+   "stub_id": "SYN-04",
+   "arc_len_px": 90,
+   "arc_end_dist_to_zone_px": 50.0,
+   "label": "无法判定",
+   "basis": "合成特征：临界带内，期望输出 pending",
+   "source": "合成特征用例"
+  }
+ ]
+}

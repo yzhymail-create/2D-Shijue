@@ -190,5 +190,126 @@ check("branch_in_zone_same_path",
       "ids=%s/%s" % (stub_dict_c((5, 12))["orig_arc_id"],
                      stub_dict_c((5, 18))["orig_arc_id"]))
 
+# 12. P0-1 find_path_via_zone 返回有序路径+弧证据（唯一解直通）
+fp = skel_utils.find_path_via_zone(skel0, amap0, zone,
+                                   stub_dict((3, 12)),
+                                   stub_dict((3, 18)), pad=4)
+check("find_path_unique_ordered",
+      fp["ok"] and fp["path"][0] == (3, 12) and fp["path"][-1] == (3, 18)
+      and adjacent_ok(fp["path"]) and len(fp["path_arc_ids"]) >= 1
+      and not fp["alt_route"],
+      "pathlen=%d arcs=%s" % (len(fp["path"]), fp["path_arc_ids"]))
+
+# 13. P0-1 无解：平行双线跨线 find_path 不连通、路径为空
+fp = skel_utils.find_path_via_zone(skel0, amap0, zone,
+                                   stub_dict((3, 12)),
+                                   stub_dict((8, 18)), pad=4)
+check("find_path_no_solution",
+      not fp["ok"] and fp["path"] == [] and not fp["alt_route"],
+      "reason=%s" % fp["reason"])
+
+# 14. P0-1 窗口外特殊点链不得借道：横线 y=5 上 x=10/11/12 三个
+#     deg3 特殊点成链（各带下行小tick），中间特殊点 (5,11) 不与
+#     两目标弧邻接、又不在区内 → 新规则拒（旧整窗放开会连通）。
+pix4 = [(5, x) for x in range(30)] + [(6, 10), (6, 11), (6, 12)]
+skel0d, deg0d = make((12, 34), pix4)
+amap0d, _ = skel_utils.build_arc_table(skel0d, deg0d)
+zone_d = np.zeros((12, 34), dtype=bool)
+zone_d[:, 20:25] = True
+
+
+def stub_dict_d(p):
+    return {"x": p[1], "y": p[0], "orig_arc_id": int(amap0d[p])}
+
+
+fp = skel_utils.find_path_via_zone(skel0d, amap0d, zone_d,
+                                   stub_dict_d((5, 8)),
+                                   stub_dict_d((5, 14)), pad=16)
+check("special_chain_outside_zone_refused",
+      int(amap0d[5, 11]) == 0 and not fp["ok"],
+      "reason=%s" % fp["reason"])
+
+# 15. P0-1 多路线：区内两条等直平行股（y=3/y=7，中段无直行）→
+#     alt_route 真、ok 假（多解待确认，不自动选一条）
+pix5 = [(5, x) for x in range(30) if not (14 <= x <= 16)] + \
+    [(y, 13) for y in range(3, 8)] + [(y, 17) for y in range(3, 8)] + \
+    [(3, x) for x in range(13, 18)] + [(7, x) for x in range(13, 18)]
+skel0e, deg0e = make((12, 34), pix5)
+amap0e, _ = skel_utils.build_arc_table(skel0e, deg0e)
+zone_e = np.zeros((12, 34), dtype=bool)
+zone_e[:, 12:19] = True
+
+
+def stub_dict_e(p):
+    return {"x": p[1], "y": p[0], "orig_arc_id": int(amap0e[p])}
+
+
+fp = skel_utils.find_path_via_zone(skel0e, amap0e, zone_e,
+                                   stub_dict_e((5, 11)),
+                                   stub_dict_e((5, 19)), pad=4)
+check("alt_route_double_strand_pending",
+      fp["alt_route"] and not fp["ok"] and len(fp["path"]) > 0,
+      "reason=%s alt_dev=%s alt_chord=%s main_chord=%s"
+      % (fp["reason"], fp["alt_max_dev_px"], fp["alt_chord_dev_px"],
+         fp["main_chord_dev_px"]))
+
+# 15b. 详图笔画式鼓包绕行（直行+上方绕行）不算竞争路线：备选路
+#      对弦垂距远大于主路径 → alt_route 假、ok 真（实测 tileA
+#      CZ01 备选路偏离 5-11px、主路径垂距 1.0px 同型）
+pix5b = [(8, x) for x in range(30)] + \
+    [(y, 13) for y in range(1, 8)] + [(1, x) for x in range(13, 18)] + \
+    [(y, 17) for y in range(1, 8)]
+skel0f, deg0f = make((16, 34), pix5b)
+amap0f, _ = skel_utils.build_arc_table(skel0f, deg0f)
+zone_f = np.zeros((16, 34), dtype=bool)
+zone_f[:, 12:19] = True
+
+
+def stub_dict_f(p):
+    return {"x": p[1], "y": p[0], "orig_arc_id": int(amap0f[p])}
+
+
+fp = skel_utils.find_path_via_zone(skel0f, amap0f, zone_f,
+                                   stub_dict_f((8, 11)),
+                                   stub_dict_f((8, 19)), pad=4)
+check("bulge_detour_not_competing",
+      fp["ok"] and not fp["alt_route"] and fp["alt_max_dev_px"] > 3.0,
+      "alt_dev=%s alt_chord=%s main_chord=%s"
+      % (fp["alt_max_dev_px"], fp["alt_chord_dev_px"],
+         fp["main_chord_dev_px"]))
+
+# 16. P0-1 配对唯一性：唯一解 chosen、多解 ambiguous、无解空
+chosen, amb = skel_utils.select_unique_pairs([(0, 1, 0.9)], 0.15)
+check("pairing_unique", chosen == [(0, 1, 0.9)] and not amb)
+chosen, amb = skel_utils.select_unique_pairs(
+    [(0, 1, 0.9), (0, 2, 0.85)], 0.15)
+check("pairing_multi_ambiguous", not chosen and amb == {0, 1},
+      "chosen=%s amb=%s" % (chosen, amb))
+chosen, amb = skel_utils.select_unique_pairs([], 0.15)
+check("pairing_no_solution", not chosen and not amb)
+chosen, amb = skel_utils.select_unique_pairs(
+    [(0, 1, 0.95), (0, 2, 0.5), (2, 3, 0.9)], 0.15)
+check("pairing_two_unique", chosen == [(0, 1, 0.95), (2, 3, 0.9)]
+      and not amb, "chosen=%s" % chosen)
+
+# 17. P0-2 弦线垂距：直通=0、弧线/折线超阈值、分支附近直通小
+check("chord_dev_straight",
+      skel_utils.path_chord_deviation([(5, x) for x in range(20)]) == 0.0)
+arc_path = [(int(round(10 - 8 * np.sin(np.pi * i / 19))), i)
+            for i in range(20)]
+check("chord_dev_arc_large",
+      skel_utils.path_chord_deviation(arc_path) > 3.0,
+      "dev=%.1f" % skel_utils.path_chord_deviation(arc_path))
+bend_path = [(5, x) for x in range(10)] + [(y, 9) for y in range(6, 15)]
+check("chord_dev_bend_large",
+      skel_utils.path_chord_deviation(bend_path) > 3.0,
+      "dev=%.1f" % skel_utils.path_chord_deviation(bend_path))
+# 分支附近：主线直通带一支线（支线不入路径），垂距仍为 0
+fp = skel_utils.find_path_via_zone(skel0c, amap0c, zone,
+                                   stub_dict_c((5, 12)),
+                                   stub_dict_c((5, 18)), pad=4)
+check("chord_dev_branch_near_straight",
+      fp["ok"] and skel_utils.path_chord_deviation(fp["path"]) == 0.0)
+
 print("\n%s（%d 项失败）" % ("全部通过" if not FAIL else "有失败", len(FAIL)))
 sys.exit(1 if FAIL else 0)

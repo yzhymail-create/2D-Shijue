@@ -1,0 +1,53 @@
+{
+ "tile": "T_r04_c11",
+ "ts": "20261203_023649",
+ "run_id": "channel_fix_20261203_023649",
+ "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑（第三轮：有序路径证据/沿路径补线/桩三分类）",
+ "code_version": "d86f608",
+ "config_snapshot": {
+  "CHANNEL_ALT_ROUTE_DEV_PX": 3.0,
+  "CHANNEL_ALT_TIE_DEV_PX": 1.0,
+  "CHANNEL_ALT_TIE_LEN_PX": 2,
+  "CHANNEL_CHORD_MAX_DEV_PX": 3.0,
+  "CHANNEL_CROSS_SEARCH_PX": 6,
+  "CHANNEL_LINK_TOL_PX": 6,
+  "CHANNEL_PAIR_ANGLE_MAX_DEG": 30.0,
+  "CHANNEL_PAIR_MARGIN": 0.15,
+  "CHANNEL_PAIR_PERP_MAX_PX": 24,
+  "CHANNEL_STUB_END_FAR_PX": 60,
+  "CHANNEL_STUB_STROKE_ARC_MAX_PX": 75,
+  "CHANNEL_STUB_STROKE_DIST_MAX_PX": 55,
+  "CHANNEL_TANGENT_PX": 10,
+  "CHANNEL_VERIFY_PAD_PX": 80,
+  "CHANNEL_WALK_CAP_PX": 4000,
+  "CLIP_CHANNEL_ARC_CAP_PX": 400,
+  "CLIP_CHANNEL_MIN_ARC_PX": 120,
+  "CLIP_CHANNEL_NEAR_PX": 12,
+  "CLIP_CHANNEL_WIDTH_PX": 2,
+  "CLIP_CHANNEL_ZONE_SEARCH_PX": 14
+ },
+ "practice1": null,
+ "clip_zones_without_node": [],
+ "counts_before_channels": {
+  "foreground_px": 0,
+  "skeleton_px": 0,
+  "junction_px_deg3": 0,
+  "endpoints_deg1": 0
+ },
+ "channels": [],
+ "counts_after": {
+  "foreground_px": 0,
+  "skeleton_px": 0,
+  "junction_px_deg3": 0,
+  "endpoints_deg1": 0,
+  "removed_small": 0
+ },
+ "delta_vs_practice1": null,
+ "clip_eyelet_nodes": [],
+ "overlays": {
+  "mask": "T_r04_c11_channel_fix_mask_overlay_20261203_023649.png",
+  "channel": "T_r04_c11_channel_fix_channel_overlay_20261203_023649.png",
+  "channel_zoom_CZ34": "T_r04_c11_channel_fix_channel_overlay_zoom_CZ34_20261203_023649.png",
+  "node": "T_r04_c11_channel_fix_node_overlay_20261203_023649.png"
+ }
+}

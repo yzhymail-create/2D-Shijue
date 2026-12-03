@@ -327,6 +327,28 @@ CHANNEL_WALK_CAP_PX = 4000      # walk_arc 区外弧长计算上限（px）
 CHANNEL_CROSS_SEARCH_PX = 6     # 穿界点附近找原骨架像素的搜索半径上限（px）
 CHANNEL_LINK_TOL_PX = 6         # 穿界点与断口桩位置关联容差（px）
 
+# ---- GPT 第三轮整改（2026-12-03）----
+# P0-3 桩分类三分类：path 判据不变（弧长>=CLIP_CHANNEL_MIN_ARC_PX
+# 或终点距区>=CHANNEL_STUB_END_FAR_PX）；clip_stroke 须弧长与距区
+# 同时低于下限（实测三块笔画桩弧长<=69、距区<=51.6，取75/55留
+# 余量）；两者之间为临界带，输出 pending 不强制二分（真值集见
+# code/truth_stubs.json，混淆矩阵见 code/eval_stubs.py）。
+CHANNEL_STUB_STROKE_ARC_MAX_PX = 75   # 笔画桩弧长上限（px）
+CHANNEL_STUB_STROKE_DIST_MAX_PX = 55  # 笔画桩终点距区上限（px）
+# P0-2 补线：沿真实有序路径画；弦线只许在真实路径对弦最大垂距
+# <=此值时作简化（实测 tileA 4 对垂距 1.0-1.7px，取 3.0）。
+CHANNEL_CHORD_MAX_DEV_PX = 3.0  # 弦线简化允许的最大垂距（px）
+# P0-1 多路径唯一性：通道定义为最短骨架路径；备选路只有与主
+# 路径并列（长度不超主路径+ALT_TIE_LEN、弦垂距不超主路径+
+# ALT_TIE_DEV，且偏离主路径>ALT_ROUTE_DEV）才算真多解→待确认。
+# 更长或更弯的绕行（实测详图笔画贴线绕行偏离5-25px、长+0~7px、
+# 弦垂距4.4-17.5 vs 主路径1.0-1.7）只记证据不阻断。
+# 注：实测为 tileA/val/T_r04_c01 三块样本量级，未跨图验证；
+# 判据冻结不动，新样本只记余量不调参（自家审查 Y-2，2026-12-03）。
+CHANNEL_ALT_ROUTE_DEV_PX = 3.0  # 备选路线偏离主路径的判定阈值（px）
+CHANNEL_ALT_TIE_LEN_PX = 2      # 备选路长度并列容差（px）
+CHANNEL_ALT_TIE_DEV_PX = 1.0    # 备选路弦垂距并列容差（px）
+
 # ---- 第五轮v4整改（锚点一对一评价，需求R43/指标规范2.4）----
 # 锚点与真值对应对象的一对一匹配容差（图纸单位）：与节点匹配容差同口径
 # （指标规范2.4：容差25单位，与2.1一致）。

@@ -1,0 +1,30 @@
+{
+ "tile": "T_r00_c06",
+ "ts": "20261203_014335",
+ "run_id": "channel_fix_20261203_014335",
+ "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑",
+ "practice1": null,
+ "clip_zones_without_node": [],
+ "counts_before_channels": {
+  "foreground_px": 1219,
+  "skeleton_px": 1216,
+  "junction_px_deg3": 0,
+  "endpoints_deg1": 2
+ },
+ "channels": [],
+ "counts_after": {
+  "foreground_px": 1219,
+  "skeleton_px": 1216,
+  "junction_px_deg3": 0,
+  "endpoints_deg1": 2,
+  "removed_small": 0
+ },
+ "delta_vs_practice1": null,
+ "clip_eyelet_nodes": [],
+ "overlays": {
+  "mask": "T_r00_c06_channel_fix_mask_overlay_20261203_014335.png",
+  "channel": "T_r00_c06_channel_fix_channel_overlay_20261203_014335.png",
+  "channel_zoom_CZ34": "T_r00_c06_channel_fix_channel_overlay_zoom_CZ34_20261203_014335.png",
+  "node": "T_r00_c06_channel_fix_node_overlay_20261203_014335.png"
+ }
+}

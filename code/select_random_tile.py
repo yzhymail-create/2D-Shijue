@@ -7,9 +7,14 @@ GPT v2 整改 §5 随机块 T_r04_c01 的选法此前只写在报告里、无脚
 - 池：qa/tiles/manifest.json 中 status=="rendered" 的块（53 块，
   manifest 顺序）；
 - 洗牌：random.seed(20261203) + random.shuffle；
-- 规则：按洗牌顺序逐抽试跑 run_channel_fix.py，卡扣区数>0 的
+- 规则：按洗牌顺序逐抽查已有 channel_fix JSON，卡扣区数>0 的
   第一块采用；无卡扣区/空块跳过（跳过理由以各块已生成的
   channel_fix JSON 为据：channels 数与 counts_after）。
+
+职责边界（GPT 第三轮 P1-1，2026-12-03）：本脚本是**候选选择
+器**，只读已有结果复现抽取顺序，不调用 run_channel_fix.py 真
+跑，不能证明"随机抽样后自动运行"。真端到端运行器（调用生产
+入口、存退出码/日志/输入哈希/代码版本）另立，不与本脚本混称。
 
 运行后写 docs/随机块选法记录_20261203.json（含完整抽取序与前
 三抽的处置）。被跳过块的探针产物即其 channel_fix JSON

@@ -20,6 +20,12 @@ CZ05/CZ07 单侧未接（核验见 docs/GPT综合审核_核验与答复草案_20
 
 不跑 OCR/命名/长度/拓扑（语义门控未开，只报观察+计数）。
 参数全在 config.py。真值不许改，本入口不读真值。
+
+2026-12-03 GPT 第三轮整改：同路判定改 find_path_via_zone（返回
+有序路径+弧证据，特殊点收紧，多路线待确认）；候选配对显式枚举
++唯一性筛选；补线沿真实路径画（弦线只许实测垂距达标时简化）；
+桩分类三分类（path/clip_stroke/pending，临界带不强制二分）；
+运行 JSON 带 code_version 与 config_snapshot。
 用法：PYTHONPATH=/home/hatch/workspace/.pylibs python3 run_channel_fix.py
 """
 import argparse
@@ -98,11 +104,19 @@ def tangent_of(path):
 
 
 def classify_stub(arc_len, end_dist):
-    """路径桩/卡扣笔画桩分类（双判据，config CHANNEL_*）。"""
+    """路径桩/卡扣笔画桩分类（三分类，GPT 第三轮 P0-3）。
+
+    path：弧长或终点距区达标（原双判据）；clip_stroke：弧长与
+    距区同时低于笔画上限；两者之间为临界带 → pending，不强制
+    二分（不配对、也不作笔画排除弧）。阈值在 config CHANNEL_*，
+    真值集见 code/truth_stubs.json。"""
     if arc_len >= config.CLIP_CHANNEL_MIN_ARC_PX or \
             end_dist >= config.CHANNEL_STUB_END_FAR_PX:
         return "path"
-    return "clip_stroke"
+    if arc_len < config.CHANNEL_STUB_STROKE_ARC_MAX_PX and \
+            end_dist < config.CHANNEL_STUB_STROKE_DIST_MAX_PX:
+        return "clip_stroke"
+    return "pending"
 
 
 def pair_score(a, b):
@@ -161,8 +175,25 @@ def main():
     gg = cv2.imread(str(geom_path), cv2.IMREAD_GRAYSCALE)
     assert gg is not None, "缺 %s，先跑渲染" % geom_path
     H_img, W_img = gg.shape
+    # 运行记录带代码版本与参数快照（GPT 第三轮 P0-3/P1-2：阈值、
+    # 配置、代码版本随每次运行保存）
+    import subprocess
+    try:
+        code_version = subprocess.run(
+            ["git", "-C", str(Path(__file__).resolve().parent.parent),
+             "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True, timeout=10).stdout.strip() \
+            or "unknown"
+    except Exception:
+        code_version = "unknown"
+    config_snapshot = {
+        k: v for k, v in sorted(vars(config).items())
+        if k.startswith(("CHANNEL_", "CLIP_CHANNEL"))
+        and isinstance(v, (int, float, str))}
     out = {"tile": tile_name, "ts": ts, "run_id": "channel_fix_%s" % ts,
-           "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑",
+           "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑（第三轮：有序路径证据/沿路径补线/桩三分类）",
+           "code_version": code_version,
+           "config_snapshot": config_snapshot,
            "practice1": PRACTICE1 if tile_name == "tileA" else None}
 
     # ---- 练习2 全链（分区/对象/卡扣成区/眼圈/标记擦除/挖区骨架）----
@@ -234,7 +265,7 @@ def main():
         return [round(x1 + px / ppu, 1), round(y2 - py / ppu, 1)]
 
     channels = []
-    drawn_lines = []  # (x1,y1,x2,y2) 像素，供叠加图
+    drawn_lines = []  # 补线折线点列 [(x,y)...]，供叠加图
     zone_results = {}
     for z in zones:
         bx, by, bw, bh = z["bbox_px"]
@@ -335,9 +366,13 @@ def main():
                 "linked_cut_endpoint": link})
 
         path_stubs = [it for it in inventory if it["class"] == "path"]
-        clip_stubs = [it for it in inventory if it["class"] != "path"]
+        clip_stubs = [it for it in inventory
+                      if it["class"] == "clip_stroke"]
+        pending_stubs = [it for it in inventory
+                         if it["class"] == "pending"]
         pairs = []
         pending = []
+        zone_candidates = []
         status = None
         # 已连通的路径桩对（窗口内同分量才算区外已连通，与
         # continuity_check 同口径；全图分量会绕主干远路假连通）
@@ -406,61 +441,87 @@ def main():
                             "单侧路径桩，区内/图内无对应桩"})
             status = "阻断待确认（单侧路径桩）"
         else:
-            # 方向+共线配对，唯一最优才补线
+            # 候选配对显式枚举（GPT 第三轮 P0-1/P0-2）：全部桩对
+            # 逐对算同路有序路径+方向/共线分，唯一解才补线，多解
+            # 待确认；补线沿真实有序路径画，弦线只许实测垂距达标
+            # 时简化。区内排除已分类卡扣笔画桩的弧（自家审查 Y-2：
+            # 防一笔笔画在区内触两条平行线借桥误配）。
+            clip_arc_ids = {
+                it["orig_arc_id"] for it in clip_stubs
+                if it.get("orig_arc_id") is not None}
             pool = list(remaining)
-            while len(pool) >= 2:
-                scored = []
-                for i in range(len(pool)):
-                    for j in range(i + 1, len(pool)):
-                        # 硬约束（GPT v2 P0-1）：两桩须在原骨架上
-                        # 经区内骨架连通（同路证明），几何分只作
-                        # 辅助；不连通/弧 ID 缺失不配（防平行线误配）。
-                        # 区内排除已分类卡扣笔画桩的弧（自家审查
-                        # Y-2：防一笔笔画在区内触两条平行线借桥误配）
-                        clip_arc_ids = {
-                            it["orig_arc_id"] for it in clip_stubs
-                            if it.get("orig_arc_id") is not None}
-                        if not skel_utils.same_path_via_zone(
-                                skel0, arc_map0, zmask, pool[i],
-                                pool[j],
-                                pad=config.CHANNEL_VERIFY_PAD_PX,
-                                exclude_arc_ids=clip_arc_ids):
-                            continue
+            cand_tuples = []
+            cand_by_pair = {}
+            for i in range(len(pool)):
+                for j in range(i + 1, len(pool)):
+                    fp = skel_utils.find_path_via_zone(
+                        skel0, arc_map0, zmask, pool[i], pool[j],
+                        pad=config.CHANNEL_VERIFY_PAD_PX,
+                        exclude_arc_ids=clip_arc_ids,
+                        alt_dev_tol_px=config.CHANNEL_ALT_ROUTE_DEV_PX,
+                        alt_tie_len_px=config.CHANNEL_ALT_TIE_LEN_PX,
+                        alt_tie_dev_px=config.CHANNEL_ALT_TIE_DEV_PX)
+                    rec = {"from": pool[i]["id"], "to": pool[j]["id"],
+                           "same_path_ok": fp["ok"],
+                           "alt_route": fp["alt_route"],
+                           "alt_max_dev_px": fp["alt_max_dev_px"],
+                           "alt_len_px": fp["alt_len_px"],
+                           "alt_chord_dev_px": fp["alt_chord_dev_px"],
+                           "main_chord_dev_px": fp["main_chord_dev_px"],
+                           "path_len_px": len(fp["path"]),
+                           "path_arc_ids": fp["path_arc_ids"],
+                           "reason": fp["reason"]}
+                    if fp["ok"] and fp["path"]:
                         s = pair_score(pool[i], pool[j])
                         if s:
-                            scored.append((s["score"], i, j, s))
-                if not scored:
-                    for it in pool:
-                        pending.append({"id": it["id"], "reason":
-                                        "无同弧且方向/共线达标的配对"
-                                        "（弧ID硬约束）"})
-                    pool = []
-                    break
-                scored.sort(key=lambda t: -t[0])
-                best_score, bi, bj, bs = scored[0]
-                second = 0.0
-                for sc, i, j, _s in scored[1:]:
-                    if i in (bi, bj) or j in (bi, bj):
-                        second = max(second, sc)
-                if best_score - second < config.CHANNEL_PAIR_MARGIN:
-                    for k in (bi, bj):
-                        pending.append({"id": pool[k]["id"], "reason":
-                                        "配对不唯一（多候选），不补线"})
-                    pool = [p for k, p in enumerate(pool)
-                            if k not in (bi, bj)]
-                    continue
-                a, b = pool[bi], pool[bj]
-                cv2.line(fg2, (a["x"], a["y"]), (b["x"], b["y"]), 255,
-                         config.CLIP_CHANNEL_WIDTH_PX)
-                drawn_lines.append((a["x"], a["y"], b["x"], b["y"]))
+                            rec.update(s)
+                            rec["max_dev_px"] = round(
+                                skel_utils.path_chord_deviation(
+                                    fp["path"]), 2)
+                            cand_tuples.append((i, j, s["score"]))
+                            cand_by_pair[(i, j)] = (fp, s, rec)
+                    zone_candidates.append(rec)
+            chosen, ambiguous = skel_utils.select_unique_pairs(
+                cand_tuples, config.CHANNEL_PAIR_MARGIN)
+            chosen_idx = set()
+            for (i, j, _sc) in chosen:
+                fp, s, rec = cand_by_pair[(i, j)]
+                a, b = pool[i], pool[j]
+                dev = rec["max_dev_px"]
+                pts_xy = [(x, y) for (y, x) in fp["path"]]
+                if dev <= config.CHANNEL_CHORD_MAX_DEV_PX:
+                    cv2.line(fg2, (a["x"], a["y"]), (b["x"], b["y"]),
+                             255, config.CLIP_CHANNEL_WIDTH_PX)
+                    draw_mode = "chord"
+                    drawn_lines.append([(a["x"], a["y"]),
+                                        (b["x"], b["y"])])
+                else:
+                    cv2.polylines(
+                        fg2, [np.array(pts_xy, dtype=np.int32)], False,
+                        255, config.CLIP_CHANNEL_WIDTH_PX)
+                    draw_mode = "path"
+                    drawn_lines.append(pts_xy)
                 pairs.append({"from": a["id"], "to": b["id"],
                               "status": "已接续",
                               "orig_arc_id": a.get("orig_arc_id"),
                               "orig_arc_id_b": b.get("orig_arc_id"),
-                              **bs})
-                pool = [p for k, p in enumerate(pool) if k not in (bi, bj)]
-            for it in pool:
-                pending.append({"id": it["id"], "reason": "配对后剩余单桩"})
+                              "path_len_px": len(fp["path"]),
+                              "path_arc_ids": fp["path_arc_ids"],
+                              "max_dev_px": dev,
+                              "draw_mode": draw_mode, **s})
+                chosen_idx.add(i)
+                chosen_idx.add(j)
+            for k in sorted(ambiguous):
+                pending.append({"id": pool[k]["id"], "reason":
+                                "配对不唯一（多候选），不补线"})
+            for k, it in enumerate(pool):
+                if k not in chosen_idx and k not in ambiguous:
+                    has_cand = any(k in (i, j) for (i, j, _s)
+                                   in cand_tuples)
+                    pending.append({"id": it["id"], "reason":
+                                    "配对后剩余单桩" if has_cand else
+                                    "无同路且方向/共线达标的配对"
+                                    "（弧ID硬约束）"})
             if pairs and not pending:
                 status = "已接续"
             elif pairs:
@@ -468,11 +529,20 @@ def main():
             else:
                 status = "阻断待确认（配对未达标）"
 
+        # 分类待定桩：不配对、不作笔画排除，逐个登记待确认
+        for it in pending_stubs:
+            pending.append({"id": it["id"], "reason":
+                            "桩分类待定（临界带），不配对、不排除"})
+        if pending_stubs and status == "已接续":
+            status = "部分接续（余待确认）"
+
         zr = {"zone_id": z["zone_id"], "bbox_px": z["bbox_px"],
               "inventory_cut_endpoints": inventory,
               "inventory_entry_exit": crossings,
               "path_stubs": [it["id"] for it in path_stubs],
               "clip_stroke_stubs": [it["id"] for it in clip_stubs],
+              "pending_stubs": [it["id"] for it in pending_stubs],
+              "pair_candidates": zone_candidates,
               "already_connected_pairs": connected_pairs,
               "pairs_drawn": pairs, "pending": pending,
               "status": status,
@@ -535,11 +605,14 @@ def main():
     mask_png = config.QA_DIR / ("%s_channel_fix_mask_overlay_%s.png" % (tile_name, ts))
     cv2.imwrite(str(mask_png), vis_m)
 
-    # 2) 通道图：最终骨架红 + 补线绿粗 + 交点清单标记
+    # 2) 通道图：补线前骨架蓝 + 最终骨架红 + 补线绿粗（沿实际
+    #    路径折线）+ 交点清单标记（GPT 第三轮 P0-2 验收证据）
     vis_c = cv2.cvtColor(gg, cv2.COLOR_GRAY2BGR)
+    vis_c[skel_cut > 0] = (255, 0, 0)
     vis_c[skel2 > 0] = (0, 0, 255)
-    for (ax, ay, bx2, by2) in drawn_lines:
-        cv2.line(vis_c, (ax, ay), (bx2, by2), (0, 180, 0), 5)
+    for pts in drawn_lines:
+        cv2.polylines(vis_c, [np.array(pts, dtype=np.int32)], False,
+                      (0, 180, 0), 5)
     for zr in channels:
         for it in zr["inventory_cut_endpoints"]:
             if it["class"] == "path":
