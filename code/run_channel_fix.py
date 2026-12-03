@@ -666,27 +666,44 @@ def main():
     #    补线仍参与内部连通计算（fg2/skel2），图上与普通骨架
     #    同为红线。卡扣节点候选（CLN）在中心小圆圆心画红圈标
     #    记（用户2026-12-03定：卡扣处是节点就用圆圈表示，不画
-    #    绿线）；圆圈最后画，不被品红断口圈/编号遮挡。
+    #    绿线）。再改（用户2026-12-03 19:37定）：去掉卡扣两侧
+    #    品红断口小圈+编号（CZxx-X01/X02）；连接线段直接连到
+    #    卡扣节点圆心、两段在圆心相接（把卡扣位置当原图卡扣
+    #    视图上的节点）；圆圈只作标记，细线空心先画、线段后
+    #    画压上，不遮挡线段相接处。数据侧不变：连接关系记
+    #    JSON（pairs_drawn/connection_pairs），节点坐标为圆心
+    #    （entity_center），线段端点即圆心。
     vis_c = cv2.cvtColor(gg, cv2.COLOR_GRAY2BGR)
     vis_c[skel_cut > 0] = (255, 0, 0)
     vis_c[skel2 > 0] = (0, 0, 255)
     for zr in channels:
         for it in zr["inventory_cut_endpoints"]:
-            if it["class"] == "path":
-                cv2.circle(vis_c, (it["x"], it["y"]), 12, (255, 0, 255), 3)
-                cv2.putText(vis_c, it["id"], (it["x"] + 14, it["y"] - 8),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 255), 2)
-            else:
+            if it["class"] != "path":
                 cv2.circle(vis_c, (it["x"], it["y"]), 7, (0, 140, 255), 2)
         for pd_ in zr["pending"]:
             it = next(i for i in zr["inventory_cut_endpoints"]
                       if i["id"] == pd_["id"])
             cv2.drawMarker(vis_c, (it["x"], it["y"]), (0, 220, 220),
                            cv2.MARKER_TILTED_CROSS, 26, 3)
+    # 节点圆圈先画（细线空心，只作标记），线段后画直达圆心
     for nd in clip_nodes:
         ec = nd["entity_center"]
         cv2.circle(vis_c, (ec["cx"], ec["cy"]), int(ec["r_px"]),
-                   (0, 0, 255), 3)
+                   (0, 0, 255), 2)
+    node_by_zone = {nd["zone_id"]: nd for nd in clip_nodes}
+    for zr in channels:
+        nd = node_by_zone.get(zr["zone_id"])
+        if nd is None:
+            continue
+        ec = nd["entity_center"]
+        stub_by_id = {it["id"]: it
+                      for it in zr["inventory_cut_endpoints"]}
+        for pr in zr["pairs_drawn"]:
+            for key in ("from", "to"):
+                it = stub_by_id.get(pr[key])
+                if it is not None:
+                    cv2.line(vis_c, (it["x"], it["y"]),
+                             (ec["cx"], ec["cy"]), (0, 0, 255), 2)
     chan_png = config.QA_DIR / ("%s_channel_fix_channel_overlay_%s.png" % (tile_name, ts))
     cv2.imwrite(str(chan_png), vis_c)
     zx1, zy1, zx2, zy2 = ZOOM_CZ34_PX
