@@ -1,0 +1,246 @@
+{
+ "tile": "T_r02_c05",
+ "ts": "20261203_125455",
+ "run_id": "channel_fix_20261203_125455",
+ "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑（第三轮：有序路径证据/沿路径补线/桩三分类）",
+ "code_version": "ebd8c1b63ca9c402ed12db45777c71d79437dfc9",
+ "config_snapshot": {
+  "CHANNEL_ALT_ROUTE_DEV_PX": 3.0,
+  "CHANNEL_ALT_TIE_DEV_PX": 1.0,
+  "CHANNEL_ALT_TIE_LEN_PX": 2,
+  "CHANNEL_CHORD_MAX_BACKTRACK_PX": 2.0,
+  "CHANNEL_CHORD_MAX_DEV_PX": 3.0,
+  "CHANNEL_CHORD_MAX_LEN_RATIO": 1.15,
+  "CHANNEL_CHORD_MIN_LEN_PX": 8.0,
+  "CHANNEL_CROSS_SEARCH_PX": 6,
+  "CHANNEL_LINK_TOL_PX": 6,
+  "CHANNEL_PAIR_ANGLE_MAX_DEG": 30.0,
+  "CHANNEL_PAIR_MARGIN": 0.15,
+  "CHANNEL_PAIR_PERP_MAX_PX": 24,
+  "CHANNEL_STUB_END_FAR_PX": 60,
+  "CHANNEL_STUB_STROKE_ARC_MAX_PX": 75,
+  "CHANNEL_STUB_STROKE_DIST_MAX_PX": 55,
+  "CHANNEL_TANGENT_PX": 10,
+  "CHANNEL_VERIFY_PAD_PX": 80,
+  "CHANNEL_WALK_CAP_PX": 4000,
+  "CLIP_CHANNEL_ARC_CAP_PX": 400,
+  "CLIP_CHANNEL_MIN_ARC_PX": 120,
+  "CLIP_CHANNEL_NEAR_PX": 12,
+  "CLIP_CHANNEL_WIDTH_PX": 2,
+  "CLIP_CHANNEL_ZONE_SEARCH_PX": 14
+ },
+ "provenance": {
+  "code_version_full_sha": "ebd8c1b63ca9c402ed12db45777c71d79437dfc9",
+  "code_version_note": "本地 git 完整 SHA；远程提交映射见 docs/提交映射表_本地远程.md",
+  "input_geom_path": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c05/T_r02_c05_geom_8px.png",
+  "input_geom_sha256": "079891d6eeabca185f36c99e4a9c8b2009071df27b0a67a5154cb4ab2a194e14",
+  "config_py_sha256": "6f3dd657d306a0b53ba1756b90c9c0d95ed10f3eb28daa6da788843d6b486b3b",
+  "config_snapshot_sha256": "29ee9cf7c95fd8ae9de273f5dfa5a12ffcff729c0f8b18fbff032f23b756fb3d",
+  "command": "python3 code/run_channel_fix.py --tile T_r02_c05",
+  "python_version": "3.12.3",
+  "deps": {
+   "cv2": "5.0.0",
+   "numpy": "2.5.4",
+   "skimage": "0.26.0"
+  },
+  "started_at": "2026-12-03T12:54:55",
+  "finished_at": "2026-12-03T12:55:05",
+  "exit_code": 0,
+  "outputs": [
+   {
+    "path": "qa/T_r02_c05_channel_fix_mask_overlay_20261203_125455.png",
+    "sha256": "e809c2e91451f6ffa54c0efbeb7964ebf8b84690602c2007a9010889da37a21e"
+   },
+   {
+    "path": "qa/T_r02_c05_channel_fix_channel_overlay_20261203_125455.png",
+    "sha256": "a160682ca56246457c30f88cd5066f8aec1ea976fd0217d9166695a9c3241674"
+   },
+   {
+    "path": "qa/T_r02_c05_channel_fix_channel_overlay_zoom_CZ34_20261203_125455.png",
+    "sha256": "89c97619a60c0061f0a1495d711e3cda6b8ae0121bcce8c038a0f3c811e53a3d"
+   },
+   {
+    "path": "qa/T_r02_c05_channel_fix_node_overlay_20261203_125455.png",
+    "sha256": "a160682ca56246457c30f88cd5066f8aec1ea976fd0217d9166695a9c3241674"
+   }
+  ]
+ },
+ "practice1": null,
+ "clip_zones_without_node": [
+  {
+   "zone_id": "CZ01",
+   "best_coverage": 0.356
+  },
+  {
+   "zone_id": "CZ02",
+   "best_coverage": 0.343
+  },
+  {
+   "zone_id": "CZ03",
+   "best_coverage": 0.409
+  },
+  {
+   "zone_id": "CZ04",
+   "best_coverage": 0.266
+  }
+ ],
+ "counts_before_channels": {
+  "foreground_px": 3913,
+  "skeleton_px": 3642,
+  "junction_px_deg3": 20,
+  "endpoints_deg1": 8
+ },
+ "channels": [
+  {
+   "zone_id": "CZ01",
+   "bbox_px": [
+    3120,
+    327,
+    80,
+    94
+   ],
+   "inventory_cut_endpoints": [],
+   "inventory_entry_exit": [],
+   "path_stubs": [],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [],
+   "already_connected_pairs": [],
+   "pairs_drawn": [],
+   "pending": [],
+   "status": "阻断待确认（无路径桩且连通性未证）",
+   "window_before": {
+    "components": 0,
+    "endpoints": 0
+   },
+   "window": [
+    3040,
+    247,
+    3200,
+    501
+   ],
+   "continuity_check": null,
+   "window_after": {
+    "components": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "zone_id": "CZ02",
+   "bbox_px": [
+    3137,
+    506,
+    63,
+    89
+   ],
+   "inventory_cut_endpoints": [],
+   "inventory_entry_exit": [],
+   "path_stubs": [],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [],
+   "already_connected_pairs": [],
+   "pairs_drawn": [],
+   "pending": [],
+   "status": "阻断待确认（无路径桩且连通性未证）",
+   "window_before": {
+    "components": 0,
+    "endpoints": 0
+   },
+   "window": [
+    3057,
+    426,
+    3200,
+    675
+   ],
+   "continuity_check": null,
+   "window_after": {
+    "components": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "zone_id": "CZ03",
+   "bbox_px": [
+    1011,
+    2110,
+    132,
+    102
+   ],
+   "inventory_cut_endpoints": [],
+   "inventory_entry_exit": [],
+   "path_stubs": [],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [],
+   "already_connected_pairs": [],
+   "pairs_drawn": [],
+   "pending": [],
+   "status": "阻断待确认（无路径桩且连通性未证）",
+   "window_before": {
+    "components": 1,
+    "endpoints": 0
+   },
+   "window": [
+    931,
+    2030,
+    1223,
+    2292
+   ],
+   "continuity_check": null,
+   "window_after": {
+    "components": 1,
+    "endpoints": 0
+   }
+  },
+  {
+   "zone_id": "CZ04",
+   "bbox_px": [
+    0,
+    2187,
+    95,
+    99
+   ],
+   "inventory_cut_endpoints": [],
+   "inventory_entry_exit": [],
+   "path_stubs": [],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [],
+   "already_connected_pairs": [],
+   "pairs_drawn": [],
+   "pending": [],
+   "status": "阻断待确认（无路径桩且连通性未证）",
+   "window_before": {
+    "components": 1,
+    "endpoints": 0
+   },
+   "window": [
+    0,
+    2107,
+    175,
+    2366
+   ],
+   "continuity_check": null,
+   "window_after": {
+    "components": 1,
+    "endpoints": 0
+   }
+  }
+ ],
+ "counts_after": {
+  "foreground_px": 3913,
+  "skeleton_px": 3642,
+  "junction_px_deg3": 20,
+  "endpoints_deg1": 8,
+  "removed_small": 6
+ },
+ "delta_vs_practice1": null,
+ "clip_eyelet_nodes": [],
+ "overlays": {
+  "mask": "T_r02_c05_channel_fix_mask_overlay_20261203_125455.png",
+  "channel": "T_r02_c05_channel_fix_channel_overlay_20261203_125455.png",
+  "channel_zoom_CZ34": "T_r02_c05_channel_fix_channel_overlay_zoom_CZ34_20261203_125455.png",
+  "node": "T_r02_c05_channel_fix_node_overlay_20261203_125455.png"
+ }
+}
