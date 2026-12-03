@@ -193,6 +193,9 @@ OBJ_LINE_RESCUE_ARC1_MIN_PX = 350   # 长线救援：最长弧绝对下限px（�
 OBJ_LINE_RESCUE_SPAN_RATIO = 0.75   # 长线救援：单弧贯通比（最长弧/max(w,h)，实测comp27=0.82）
 OBJ_LINE_RESCUE_TOP2_RATIO = 0.6    # 长线救援：两弧共线接续比（前二弧和/max(w,h)，实测comp99=0.83）
 OBJ_LINE_RESCUE_COLLINEAR_PX = 12   # 长线救援：第二弧端点到第一弧弦线的距离上限px（平行双边相距~70不共线）
+TABLE_INK_COMPLETE_RATIO = 0.5  # 表格墨迹补全：原始前景连通域像素落在表区矩形内的占比>=此值，
+# 整域并入表区遮罩。layout表区矩形可能比表格墨迹小一圈（实测T_r03_c05 Z009底边差40px、
+# 左边差7px），露在矩形外的边框/底行残存成低填充连通域被误判路径类进骨架（2026-12-03）
 OBJ_MASK_DILATE_PX = 3          # 对象像素外扩遮罩（px，去抗锯齿残边；=0.375单位，不吃邻近路径）
 OBJ_PORT_PROTECT_PAD_PX = 8     # ⊙端口保护盘外扩（px）：表区前景上检出的TERM锚点，
 # 其圆盘（半径r+此值）与路径类像素相交（真端口有路径线接入）时，

@@ -243,7 +243,32 @@ def detect_objects(gray_notext, table_mask, layout, tile_bbox, px_per_unit,
     - stats: 各类计数与走廊像素账
     """
     shape = gray_notext.shape
-    fg = trace_tile.binarize(gray_notext, mask=table_mask)
+    # 表格墨迹补全（2026-12-03 T_r03_c05 表格边框误描修复）：layout
+    # 表区矩形可能比表格墨迹小一圈（实测 Z009 底边差 40px、左边
+    # 差 7px），露在矩形外的边框/底行格线残存成一个低填充连通
+    # 域，被误判路径类（细线网）进走廊描红。原始前景连通域若多
+    # 数像素落在表区矩形内，整域并入表区遮罩（表格格线本是一
+    # 个连通域；路径线不穿表区，不会被整域并入）。
+    fg_raw = trace_tile.binarize(gray_notext)
+    fg_raw, _ = trace_tile.remove_small(
+        fg_raw, max(3, int(round(config.MIN_COMPONENT_PX * scale))))
+    table_mask = table_mask.copy()
+    n_tab_complete = 0
+    n_tab_complete_px = 0
+    if (table_mask > 0).any():
+        nlab, lab_raw = cv2.connectedComponents(
+            (fg_raw > 0).astype(np.uint8), connectivity=8)
+        in_tab = table_mask > 0
+        for i in range(1, nlab):
+            sel = lab_raw == i
+            tot = int(sel.sum())
+            inside = int((sel & in_tab).sum())
+            if inside > 0 and inside / tot >= config.TABLE_INK_COMPLETE_RATIO:
+                n_tab_complete_px += int((sel & ~in_tab).sum())
+                table_mask[sel] = 255
+                n_tab_complete += 1
+    fg = fg_raw.copy()
+    fg[table_mask > 0] = 0
     fg, n_removed = trace_tile.remove_small(
         fg, max(3, int(round(config.MIN_COMPONENT_PX * scale))))
     labels, feats = _component_features(fg, scale)
@@ -378,6 +403,8 @@ def detect_objects(gray_notext, table_mask, layout, tile_bbox, px_per_unit,
         "objects_by_category": counts,
         "objects_masked": sum(1 for o in objects if o["masked"]),
         "table_mask_px": int((table_mask > 0).sum()),
+        "table_ink_completed_components": int(n_tab_complete),
+        "table_ink_completed_px": int(n_tab_complete_px),
         "object_mask_px": int((obj_mask > 0).sum()),
         "object_mask_dilated_px": int((obj_mask_dil > 0).sum()),
         "path_px_protected_from_dilation": n_protected,
@@ -395,7 +422,8 @@ def detect_objects(gray_notext, table_mask, layout, tile_bbox, px_per_unit,
             "OBJ_LINE_RESCUE_FILL_MAX", "OBJ_LINE_RESCUE_ASPECT_MIN",
             "OBJ_LINE_RESCUE_ARC1_MIN_PX", "OBJ_LINE_RESCUE_SPAN_RATIO",
             "OBJ_LINE_RESCUE_TOP2_RATIO", "OBJ_LINE_RESCUE_COLLINEAR_PX",
-            "OBJ_MASK_DILATE_PX", "OBJ_PORT_PROTECT_PAD_PX")},
+            "OBJ_MASK_DILATE_PX", "OBJ_PORT_PROTECT_PAD_PX",
+            "TABLE_INK_COMPLETE_RATIO")},
     }
     return objects, corridor_mask, anchor_list, stats
 

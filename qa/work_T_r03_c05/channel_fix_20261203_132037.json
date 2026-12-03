@@ -1,0 +1,170 @@
+{
+ "tile": "T_r03_c05",
+ "ts": "20261203_132037",
+ "run_id": "channel_fix_20261203_132037",
+ "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑（第三轮：有序路径证据/沿路径补线/桩三分类）",
+ "code_version": "712382dbceab1cde75a21c619897f7714b201d08",
+ "config_snapshot": {
+  "CHANNEL_ALT_ROUTE_DEV_PX": 3.0,
+  "CHANNEL_ALT_TIE_DEV_PX": 1.0,
+  "CHANNEL_ALT_TIE_LEN_PX": 2,
+  "CHANNEL_CHORD_MAX_BACKTRACK_PX": 2.0,
+  "CHANNEL_CHORD_MAX_DEV_PX": 3.0,
+  "CHANNEL_CHORD_MAX_LEN_RATIO": 1.15,
+  "CHANNEL_CHORD_MIN_LEN_PX": 8.0,
+  "CHANNEL_CROSS_SEARCH_PX": 6,
+  "CHANNEL_LINK_TOL_PX": 6,
+  "CHANNEL_PAIR_ANGLE_MAX_DEG": 30.0,
+  "CHANNEL_PAIR_MARGIN": 0.15,
+  "CHANNEL_PAIR_PERP_MAX_PX": 24,
+  "CHANNEL_STUB_END_FAR_PX": 60,
+  "CHANNEL_STUB_STROKE_ARC_MAX_PX": 75,
+  "CHANNEL_STUB_STROKE_DIST_MAX_PX": 55,
+  "CHANNEL_TANGENT_PX": 10,
+  "CHANNEL_VERIFY_PAD_PX": 80,
+  "CHANNEL_WALK_CAP_PX": 4000,
+  "CLIP_CHANNEL_ARC_CAP_PX": 400,
+  "CLIP_CHANNEL_MIN_ARC_PX": 120,
+  "CLIP_CHANNEL_NEAR_PX": 12,
+  "CLIP_CHANNEL_WIDTH_PX": 2,
+  "CLIP_CHANNEL_ZONE_SEARCH_PX": 14
+ },
+ "provenance": {
+  "code_version_full_sha": "712382dbceab1cde75a21c619897f7714b201d08",
+  "code_version_note": "本地 git 完整 SHA；远程提交映射见 docs/提交映射表_本地远程.md",
+  "input_geom_path": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c05/T_r03_c05_geom_8px.png",
+  "input_geom_sha256": "b63b33cf26858dca35e5c34f5865f761241eadcd00bfcd14b2732af896e1be59",
+  "config_py_sha256": "76509f78c2f97a7917653f41bdfb684269b30d7555c441562afab859bb96cc62",
+  "config_snapshot_sha256": "29ee9cf7c95fd8ae9de273f5dfa5a12ffcff729c0f8b18fbff032f23b756fb3d",
+  "command": "python3 run_channel_fix.py --tile T_r03_c05",
+  "python_version": "3.12.3",
+  "deps": {
+   "cv2": "5.0.0",
+   "numpy": "2.5.4",
+   "skimage": "0.26.0"
+  },
+  "started_at": "2026-12-03T13:20:37",
+  "finished_at": "2026-12-03T13:20:43",
+  "exit_code": 0,
+  "outputs": [
+   {
+    "path": "qa/T_r03_c05_channel_fix_mask_overlay_20261203_132037.png",
+    "sha256": "049be765d02d78fab912b1d20e46bebfe18a229d131d340cbc2938a1aaff75bf"
+   },
+   {
+    "path": "qa/T_r03_c05_channel_fix_channel_overlay_20261203_132037.png",
+    "sha256": "a4ac7ffc2f32feb669da42feac24acac1b4126c5fc84751c33e8677250421ac1"
+   },
+   {
+    "path": "qa/T_r03_c05_channel_fix_channel_overlay_zoom_CZ34_20261203_132037.png",
+    "sha256": "8f36ed516d5f840e1e63b5680d54595b421fe228285aaa2152c0f39db71db477"
+   },
+   {
+    "path": "qa/T_r03_c05_channel_fix_node_overlay_20261203_132037.png",
+    "sha256": "a4ac7ffc2f32feb669da42feac24acac1b4126c5fc84751c33e8677250421ac1"
+   }
+  ]
+ },
+ "practice1": null,
+ "clip_zones_without_node": [
+  {
+   "zone_id": "CZ01",
+   "best_coverage": 0.409
+  },
+  {
+   "zone_id": "CZ02",
+   "best_coverage": 0.266
+  }
+ ],
+ "counts_before_channels": {
+  "foreground_px": 1195,
+  "skeleton_px": 1170,
+  "junction_px_deg3": 8,
+  "endpoints_deg1": 2
+ },
+ "channels": [
+  {
+   "zone_id": "CZ01",
+   "bbox_px": [
+    1011,
+    190,
+    132,
+    102
+   ],
+   "inventory_cut_endpoints": [],
+   "inventory_entry_exit": [],
+   "path_stubs": [],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [],
+   "already_connected_pairs": [],
+   "pairs_drawn": [],
+   "pending": [],
+   "status": "阻断待确认（无路径桩且连通性未证）",
+   "window_before": {
+    "components": 1,
+    "endpoints": 0
+   },
+   "window": [
+    931,
+    110,
+    1223,
+    372
+   ],
+   "continuity_check": null,
+   "window_after": {
+    "components": 1,
+    "endpoints": 0
+   }
+  },
+  {
+   "zone_id": "CZ02",
+   "bbox_px": [
+    0,
+    267,
+    95,
+    99
+   ],
+   "inventory_cut_endpoints": [],
+   "inventory_entry_exit": [],
+   "path_stubs": [],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [],
+   "already_connected_pairs": [],
+   "pairs_drawn": [],
+   "pending": [],
+   "status": "阻断待确认（无路径桩且连通性未证）",
+   "window_before": {
+    "components": 1,
+    "endpoints": 0
+   },
+   "window": [
+    0,
+    187,
+    175,
+    446
+   ],
+   "continuity_check": null,
+   "window_after": {
+    "components": 1,
+    "endpoints": 0
+   }
+  }
+ ],
+ "counts_after": {
+  "foreground_px": 1195,
+  "skeleton_px": 1170,
+  "junction_px_deg3": 8,
+  "endpoints_deg1": 2,
+  "removed_small": 0
+ },
+ "delta_vs_practice1": null,
+ "clip_eyelet_nodes": [],
+ "overlays": {
+  "mask": "T_r03_c05_channel_fix_mask_overlay_20261203_132037.png",
+  "channel": "T_r03_c05_channel_fix_channel_overlay_20261203_132037.png",
+  "channel_zoom_CZ34": "T_r03_c05_channel_fix_channel_overlay_zoom_CZ34_20261203_132037.png",
+  "node": "T_r03_c05_channel_fix_node_overlay_20261203_132037.png"
+ }
+}
