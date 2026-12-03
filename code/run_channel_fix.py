@@ -664,7 +664,9 @@ def main():
     #    （GPT 第三轮 P0-2 验收证据）。补线绿粗已去掉：绿线是
     #    合成补画、图上无用，连接只记 JSON（用户2026-12-03定）；
     #    补线仍参与内部连通计算（fg2/skel2），图上与普通骨架
-    #    同为红线。
+    #    同为红线。卡扣节点候选（CLN）在中心小圆圆心画红圈标
+    #    记（用户2026-12-03定：卡扣处是节点就用圆圈表示，不画
+    #    绿线）；圆圈最后画，不被品红断口圈/编号遮挡。
     vis_c = cv2.cvtColor(gg, cv2.COLOR_GRAY2BGR)
     vis_c[skel_cut > 0] = (255, 0, 0)
     vis_c[skel2 > 0] = (0, 0, 255)
@@ -681,6 +683,10 @@ def main():
                       if i["id"] == pd_["id"])
             cv2.drawMarker(vis_c, (it["x"], it["y"]), (0, 220, 220),
                            cv2.MARKER_TILTED_CROSS, 26, 3)
+    for nd in clip_nodes:
+        ec = nd["entity_center"]
+        cv2.circle(vis_c, (ec["cx"], ec["cy"]), int(ec["r_px"]),
+                   (0, 0, 255), 3)
     chan_png = config.QA_DIR / ("%s_channel_fix_channel_overlay_%s.png" % (tile_name, ts))
     cv2.imwrite(str(chan_png), vis_c)
     zx1, zy1, zx2, zy2 = ZOOM_CZ34_PX
