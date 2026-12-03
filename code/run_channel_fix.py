@@ -22,6 +22,7 @@ CZ05/CZ07 单侧未接（核验见 docs/GPT综合审核_核验与答复草案_20
 参数全在 config.py。真值不许改，本入口不读真值。
 用法：PYTHONPATH=/home/hatch/workspace/.pylibs python3 run_channel_fix.py
 """
+import argparse
 import json
 import math
 import sys
@@ -46,6 +47,29 @@ BBOX = config.BBOX  # tileA（与 config 同值，只在 config 定义）
 PRACTICE1 = {"endpoints_deg1": 22, "junction_px_deg3": 235,
              "skeleton_px": 13085, "foreground_px": 17502}
 ZOOM_CZ34_PX = (700, 850, 1300, 1100)  # CZ03/CZ04 放大区（像素 x1,y1,x2,y2）
+
+# 块规格（2026-12-03 GPT v2 整改第5项泛化：入口参数化，默认 tileA
+# 与旧口径逐字一致；val 与分块 T_rXX_cXX 同链零调参）
+TILE_SPECS = {
+    "tileA": {"bbox": (26400.0, 550.0, 26800.0, 850.0),
+              "work": "work_tileA", "geom": "tileA_geom_8px.png"},
+    "val": {"bbox": (26800.0, 550.0, 27200.0, 850.0),
+            "work": "work_val", "geom": "val_geom_8px.png"},
+}
+
+
+def tile_spec(name):
+    if name in TILE_SPECS:
+        return TILE_SPECS[name]
+    man = json.loads((config.QA_DIR / "tiles" / "manifest.json")
+                     .read_text(encoding="utf-8"))
+    for t in man["tiles"]:
+        if t["tile_id"] == name:
+            return {"bbox": tuple(t["bbox_drawing"]),
+                    "work": "work_%s" % name,
+                    "geom": Path(t["images"]["geom"]).name,
+                    "geom_path": t["images"]["geom"]}
+    raise SystemExit("未知块: %s" % name)
 
 
 def skel_counts(fg):
@@ -119,31 +143,38 @@ def window_stats(skel, deg, win):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tile", default="tileA")
+    args = ap.parse_args()
+    spec = tile_spec(args.tile)
+    tile_name = args.tile
+    bbox = spec["bbox"]
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    config.BBOX = BBOX
-    config.WORK_DIR = config.QA_DIR / "work_tileA"
+    config.BBOX = bbox
+    config.WORK_DIR = config.QA_DIR / spec["work"]
+    config.WORK_DIR.mkdir(parents=True, exist_ok=True)
     ppu = config.PX_PER_UNIT
-    x1, y1, x2, y2 = BBOX
+    x1, y1, x2, y2 = bbox
     H_img = None
 
-    gg = cv2.imread(str(config.WORK_DIR / "tileA_geom_8px.png"),
-                    cv2.IMREAD_GRAYSCALE)
-    assert gg is not None, "缺 tileA_geom_8px.png，先跑渲染"
+    geom_path = spec.get("geom_path") or str(config.WORK_DIR / spec["geom"])
+    gg = cv2.imread(str(geom_path), cv2.IMREAD_GRAYSCALE)
+    assert gg is not None, "缺 %s，先跑渲染" % geom_path
     H_img, W_img = gg.shape
-    out = {"tile": "tileA", "ts": ts, "run_id": "channel_fix_%s" % ts,
+    out = {"tile": tile_name, "ts": ts, "run_id": "channel_fix_%s" % ts,
            "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑",
-           "practice1": PRACTICE1}
+           "practice1": PRACTICE1 if tile_name == "tileA" else None}
 
     # ---- 练习2 全链（分区/对象/卡扣成区/眼圈/标记擦除/挖区骨架）----
     lay = zone.load_layout(config.QA_DIR / "work_overview" / "layout.json")
-    rects, _ = zone.tables_from_layout(lay, BBOX, ppu, gg.shape)
+    rects, _ = zone.tables_from_layout(lay, bbox, ppu, gg.shape)
     table_mask = zone.make_mask(gg.shape, rects)
     obj_list, corridor_mask, anchor_list, obj_stats = \
-        objects_mod.detect_objects(gg, table_mask, lay, BBOX, ppu, scale=1.0)
+        objects_mod.detect_objects(gg, table_mask, lay, bbox, ppu, scale=1.0)
     zones, zone_mask, fg, skel0 = objects_mod.detect_clip_detail_zones(
         gg, corridor_mask, scale=1.0)
     clip_nodes, best_by_zone = objects_mod.detect_clip_eyelet_nodes(
-        fg, zones, BBOX, ppu, scale=1.0)
+        fg, zones, bbox, ppu, scale=1.0)
     zones_with_node = {nd["zone_id"] for nd in clip_nodes}
     out["clip_zones_without_node"] = [
         {"zone_id": z["zone_id"],
@@ -162,6 +193,28 @@ def main():
     skel_cut = skeletonize(fg2 > 0).astype(np.uint8) * 255
     deg_cut = trace_tile.neighbor_degree(skel_cut)
     deg0 = trace_tile.neighbor_degree(skel0)
+    # 原骨架弧段表（GPT v2 P0-1）：断口桩绑定原始弧 ID，配对硬约束
+    arc_map0, arcs0 = skel_utils.build_arc_table(skel0, deg0)
+
+    def stub_arc_id(yy, xx):
+        aid = int(arc_map0[yy, xx])
+        if aid >= 1:
+            return aid
+        # 桩落在特殊点时看 3x3 邻接弧：多候选弧时返回 None
+        # （拒配方向安全，自家审查 G-3；旧版取栅格序首个可能绑错）
+        cands = set()
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                qy, qx = yy + dy, xx + dx
+                if 0 <= qy < arc_map0.shape[0] and \
+                        0 <= qx < arc_map0.shape[1] and \
+                        int(arc_map0[qy, qx]) >= 1:
+                    cands.add(int(arc_map0[qy, qx]))
+        return cands.pop() if len(cands) == 1 else None
+
+    # 同路硬约束已抽到 skel_utils.same_path_via_zone（自家审查
+    # Y-1：生产函数须可导入、被测试直测；Y-2：区内排除卡扣
+    # 笔画弧防借笔画过桥）。
     out["counts_before_channels"] = {
         "foreground_px": int((fg2 > 0).sum()),
         "skeleton_px": int((skel_cut > 0).sum()),
@@ -209,10 +262,22 @@ def main():
             x0, x1w = max(xx - sr, 0), min(xx + sr + 1, W_img)
             if not zmask[y0:y1w, x0:x1w].any():
                 continue
-            n, et, end, path = skel_utils.walk_arc(
+            tr = skel_utils.trace_arc_ordered(
                 skel_cut, deg_cut, (yy, xx),
                 cap=config.CHANNEL_WALK_CAP_PX)
+            side = max(tr["sides"], key=lambda s: s["length"])
+            n, et, end, path = side["length"], side["end_type"], \
+                side["end"], side["path"]
             end_dist = float(dist_z[end[0], end[1]])
+            aid = stub_arc_id(yy, xx)
+            arc_other = None
+            if aid is not None and aid in arcs0:
+                a0 = arcs0[aid]
+                arc_other = {"end_a": list(a0["end_a"][::-1])
+                             if a0["end_a"] else None,
+                             "end_b": list(a0["end_b"][::-1])
+                             if a0["end_b"] else None,
+                             "orig_arc_len_px": a0["length"]}
             inventory.append({
                 "id": "%s-X%02d" % (z["zone_id"], len(inventory) + 1),
                 "kind": "cut_endpoint",
@@ -223,6 +288,8 @@ def main():
                 "arc_end_type": et,
                 "arc_end_px": [int(end[1]), int(end[0])],
                 "arc_end_dist_to_zone_px": round(end_dist, 1),
+                "orig_arc_id": aid,
+                "orig_arc": arc_other,
                 "component": int(comp_lab[yy, xx]),
                 "window_component": int(wlab_win[yy - wy0w, xx - wx0w])
                 if (wy0w <= yy < wy1w and wx0w <= xx < wx1w) else -1,
@@ -245,9 +312,14 @@ def main():
                 crossings.append({"x": px_, "y": py_,
                                   "class": "no_skeleton_nearby"})
                 continue
-            n, et, end, path = skel_utils.walk_arc(
+            tr = skel_utils.trace_arc_ordered(
                 skel0, deg0, best, cap=config.CHANNEL_WALK_CAP_PX,
                 blocked=zmask)
+            _side = max(tr["sides"], key=lambda s: s["length"])
+            # 区外一侧弧长（与清单 A 同口径；自家审查 G-4：旧版用
+            # total_length 双侧合计，穿界点在沿界线上时弧长虚增）
+            n, et, end, path = _side["length"], _side["end_type"], \
+                _side["end"], _side["path"]
             end_dist = float(dist_z[end[0], end[1]])
             link = None
             for it in inventory:
@@ -340,13 +412,28 @@ def main():
                 scored = []
                 for i in range(len(pool)):
                     for j in range(i + 1, len(pool)):
+                        # 硬约束（GPT v2 P0-1）：两桩须在原骨架上
+                        # 经区内骨架连通（同路证明），几何分只作
+                        # 辅助；不连通/弧 ID 缺失不配（防平行线误配）。
+                        # 区内排除已分类卡扣笔画桩的弧（自家审查
+                        # Y-2：防一笔笔画在区内触两条平行线借桥误配）
+                        clip_arc_ids = {
+                            it["orig_arc_id"] for it in clip_stubs
+                            if it.get("orig_arc_id") is not None}
+                        if not skel_utils.same_path_via_zone(
+                                skel0, arc_map0, zmask, pool[i],
+                                pool[j],
+                                pad=config.CHANNEL_VERIFY_PAD_PX,
+                                exclude_arc_ids=clip_arc_ids):
+                            continue
                         s = pair_score(pool[i], pool[j])
                         if s:
                             scored.append((s["score"], i, j, s))
                 if not scored:
                     for it in pool:
                         pending.append({"id": it["id"], "reason":
-                                        "无方向/共线达标的配对"})
+                                        "无同弧且方向/共线达标的配对"
+                                        "（弧ID硬约束）"})
                     pool = []
                     break
                 scored.sort(key=lambda t: -t[0])
@@ -367,7 +454,10 @@ def main():
                          config.CLIP_CHANNEL_WIDTH_PX)
                 drawn_lines.append((a["x"], a["y"], b["x"], b["y"]))
                 pairs.append({"from": a["id"], "to": b["id"],
-                              "status": "已接续", **bs})
+                              "status": "已接续",
+                              "orig_arc_id": a.get("orig_arc_id"),
+                              "orig_arc_id_b": b.get("orig_arc_id"),
+                              **bs})
                 pool = [p for k, p in enumerate(pool) if k not in (bi, bj)]
             for it in pool:
                 pending.append({"id": it["id"], "reason": "配对后剩余单桩"})
@@ -403,7 +493,7 @@ def main():
     out["delta_vs_practice1"] = {
         k: counts2[k] - PRACTICE1[k] for k in
         ("endpoints_deg1", "junction_px_deg3", "skeleton_px",
-         "foreground_px")}
+         "foreground_px")} if tile_name == "tileA" else None
 
     # ---- 节点双存：实体中心 vs 线穿过处/配对关系 ----
     dist_skel = cv2.distanceTransform(
@@ -442,7 +532,7 @@ def main():
         bx, by, bw, bh = z["bbox_px"]
         cv2.putText(vis_m, z["zone_id"], (bx, max(by - 8, 20)),
                     cv2.FONT_HERSHEY_SIMPLEX, 1.0, (200, 0, 0), 2)
-    mask_png = config.QA_DIR / ("tileA_channel_fix_mask_overlay_%s.png" % ts)
+    mask_png = config.QA_DIR / ("%s_channel_fix_mask_overlay_%s.png" % (tile_name, ts))
     cv2.imwrite(str(mask_png), vis_m)
 
     # 2) 通道图：最终骨架红 + 补线绿粗 + 交点清单标记
@@ -463,11 +553,11 @@ def main():
                       if i["id"] == pd_["id"])
             cv2.drawMarker(vis_c, (it["x"], it["y"]), (0, 220, 220),
                            cv2.MARKER_TILTED_CROSS, 26, 3)
-    chan_png = config.QA_DIR / ("tileA_channel_fix_channel_overlay_%s.png" % ts)
+    chan_png = config.QA_DIR / ("%s_channel_fix_channel_overlay_%s.png" % (tile_name, ts))
     cv2.imwrite(str(chan_png), vis_c)
     zx1, zy1, zx2, zy2 = ZOOM_CZ34_PX
     chan_zoom_png = config.QA_DIR / (
-        "tileA_channel_fix_channel_overlay_zoom_CZ34_%s.png" % ts)
+        "%s_channel_fix_channel_overlay_zoom_CZ34_%s.png" % (tile_name, ts))
     cv2.imwrite(str(chan_zoom_png), vis_c[zy1:zy2, zx1:zx2])
 
     # 3) 节点图：最终骨架红 + 节点候选蓝 + 穿越点品红
@@ -483,7 +573,7 @@ def main():
                     cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255, 0, 0), 2)
         for (px_, py_) in nd["path_crossing_points_px"]:
             cv2.circle(vis_n, (px_, py_), 10, (255, 0, 255), 3)
-    node_png = config.QA_DIR / ("tileA_channel_fix_node_overlay_%s.png" % ts)
+    node_png = config.QA_DIR / ("%s_channel_fix_node_overlay_%s.png" % (tile_name, ts))
     cv2.imwrite(str(node_png), vis_n)
     out["overlays"] = {"mask": mask_png.name, "channel": chan_png.name,
                        "channel_zoom_CZ34": chan_zoom_png.name,
@@ -492,7 +582,7 @@ def main():
     out_path = config.WORK_DIR / ("channel_fix_%s.json" % ts)
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1,
                                    default=str), encoding="utf-8")
-    print("== tileA 通道恢复整改 ts=%s ==" % ts)
+    print("== %s 通道恢复整改 ts=%s ==" % (tile_name, ts))
     for zr in channels:
         print("%s 交点(断口桩)%d 路径桩%d 卡扣桩%d 穿界点%d | 接上%d对 "
               "待确认%d | %s | 窗口分量 %d->%d 端点 %d->%d" % (
