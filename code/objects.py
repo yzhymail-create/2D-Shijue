@@ -41,6 +41,7 @@ from skimage.morphology import skeletonize
 import anchors as anchors_mod
 import config
 import layout as layout_mod
+import skel_utils
 import trace_tile
 
 # 对象类别（英文码用于叠加图/JSON，中文名用于报告）
@@ -91,6 +92,27 @@ def _component_features(fg, scale):
         x, y, w, h = (int(stats[i, cv2.CC_STAT_LEFT]), int(stats[i, cv2.CC_STAT_TOP]),
                       int(stats[i, cv2.CC_STAT_WIDTH]), int(stats[i, cv2.CC_STAT_HEIGHT]))
         sel = labels == i
+        # 弧段统计（长线救援判据，2026-12-03）：本连通域骨架按
+        # 特殊点分弧，记最长弧/前二弧和/前二弧是否共线。在 bbox
+        # 裁剪内算（pad=2 防度数在裁边失真；连通域骨架邻居都在
+        # 本域内，裁剪不改弧长）。
+        arc1 = arc2sum = 0
+        collinear = False
+        sub_sel = sel & (skel > 0)
+        if sub_sel.any():
+            pad = 2
+            cx0, cy0 = max(x - pad, 0), max(y - pad, 0)
+            cx1 = min(x + w + pad, skel.shape[1])
+            cy1 = min(y + h + pad, skel.shape[0])
+            sub = (sub_sel[cy0:cy1, cx0:cx1]).astype(np.uint8) * 255
+            dsub = trace_tile.neighbor_degree(sub)
+            _am, arcs = skel_utils.build_arc_table(sub, dsub)
+            ranked = sorted(arcs.values(), key=lambda a: -a["length"])
+            if ranked:
+                arc1 = int(ranked[0]["length"])
+                arc2sum = int(sum(a["length"] for a in ranked[:2]))
+                if len(ranked) >= 2:
+                    collinear = _arcs_collinear(ranked[0], ranked[1], scale)
         feats[i] = {
             "comp_id": i, "area_px": area, "bbox_px": [x, y, w, h],
             "fill": round(area / max(w * h, 1), 4),
@@ -98,20 +120,77 @@ def _component_features(fg, scale):
             "skeleton_endpoints": int((sel & emask).sum()),
             "maxdist": round(float(dist[sel].max()) if area else 0.0, 2),
             "skeleton_px": int((sel & (skel > 0)).sum()),
+            "longest_arc_px": arc1,
+            "top2_arc_px": arc2sum,
+            "top2_collinear": bool(collinear),
         }
     return labels, feats
 
 
+def _arcs_collinear(a1, a2, scale):
+    """两弧是否共线接续：a2 两端点到 a1 弦线（首末像素连线）的
+    距离都 <= OBJ_LINE_RESCUE_COLLINEAR_PX。表格边框的前二长弧是
+    平行双边（相距数十px），不共线；被压线符号劈成两段的同一条
+    路径线，两段同线。a1 弦长过短（近环）不判共线。"""
+    p = a1["pixels"]
+    if len(p) < 2 or len(a2["pixels"]) < 2:
+        return False
+    (y0, x0), (y1, x1) = p[0], p[-1]
+    chord = float(np.hypot(x1 - x0, y1 - y0))
+    if chord < 50 * scale:
+        return False
+    tol = config.OBJ_LINE_RESCUE_COLLINEAR_PX * scale
+    for (qy, qx) in (a2["pixels"][0], a2["pixels"][-1]):
+        d = abs((x1 - x0) * (y0 - qy) - (x0 - qx) * (y1 - y0)) / chord
+        if d > tol:
+            return False
+    return True
+
+
 def _classify(feat, scale):
-    """单连通域分类。判序：路径类（低填充/简单弧）→ 连接器 → 符号 → 小碎片。"""
+    """单连通域分类。判序：路径类（低填充）→ 闭合圆环 → 简单弧救援
+    → 长线救援 → 连接器 → 符号 → 小碎片。"""
     s2 = scale * scale
     if feat["fill"] <= config.OBJ_PATH_FILL_MAX:
         return CAT_PATH, "填充率<=%.3f（细线网）" % config.OBJ_PATH_FILL_MAX
+    # 闭合圆环（2026-12-03 T_r02_c05误描修复）：无分支无端点的整环
+    # 不是路径桩（路径段必有端点或分支），是视图内圆/标记圆；
+    # 此前被简单弧救援误判路径类进走廊描红（实测双圆视图左圆
+    # 59x58）。小环（<=MARK_RING_MAX_BBOX_PX，N圈/C1圈量级）不在
+    # 此列：留走廊供锚点检出，孤立域擦除层按圆环标记处理。
+    if (feat["skeleton_junction_px"] == 0 and feat["skeleton_endpoints"] == 0
+            and max(feat["bbox_px"][2], feat["bbox_px"][3])
+            > config.MARK_RING_MAX_BBOX_PX * scale):
+        return CAT_SYMBOL, "闭合圆环（j=0/e=0/bbox>%d，视图内圆或标记圆，非路径）" % (
+            config.MARK_RING_MAX_BBOX_PX)
     if (feat["skeleton_junction_px"] <= config.OBJ_ARC_JPX_MAX * scale
             and feat["skeleton_endpoints"] <= config.OBJ_ARC_EP_MAX
             and feat["maxdist"] <= config.OBJ_LINE_MAXDIST_MAX * scale):
         return CAT_PATH, "简单弧救援（分支%d/端点%d/半宽%.1f，疑路径桩）" % (
             feat["skeleton_junction_px"], feat["skeleton_endpoints"], feat["maxdist"])
+    # 长线救援（2026-12-03 T_r02_c05漏描修复）：路径线压着卡扣/符号
+    # 时线+符号同属一个连通域，填充率被抬过路径上限、分支数超
+    # 简单弧上限，整线被误判连接器/符号团遮掉。骨架若有主导长弧
+    # （单弧贯通 bbox，或前二弧共线接续——被符号劈成两段的同一
+    # 条线），判路径类留走廊，符号笔画交卡扣成区/通道恢复处理。
+    # 表格边框前二长弧是平行双边不共线，连接器视图填充/长宽比
+    # 先拦（五块实测签名见 config OBJ_LINE_RESCUE_*）。
+    bw_, bh_ = feat["bbox_px"][2], feat["bbox_px"][3]
+    aspect = max(bw_, bh_) / max(min(bw_, bh_), 1)
+    if (feat["fill"] <= config.OBJ_LINE_RESCUE_FILL_MAX
+            and aspect >= config.OBJ_LINE_RESCUE_ASPECT_MIN
+            and feat["skeleton_endpoints"] >= 1
+            and feat.get("longest_arc_px", 0)
+            >= config.OBJ_LINE_RESCUE_ARC1_MIN_PX * scale
+            and (feat["longest_arc_px"] >= config.OBJ_LINE_RESCUE_SPAN_RATIO
+                 * max(bw_, bh_)
+                 or (feat.get("top2_collinear")
+                     and feat.get("top2_arc_px", 0)
+                     >= config.OBJ_LINE_RESCUE_TOP2_RATIO * max(bw_, bh_)))):
+        return CAT_PATH, ("长线救援（填充%.3f/长宽比%.1f/最长弧%dpx/"
+                          "前二弧%dpx共线=%s，线+压线符号）" % (
+                              feat["fill"], aspect, feat["longest_arc_px"],
+                              feat["top2_arc_px"], feat["top2_collinear"]))
     if feat["area_px"] >= config.OBJ_CONN_MIN_AREA_PX * s2:
         return CAT_CONNECTOR, "面积>=%d且填充率>%.3f（独立墨迹团）" % (
             config.OBJ_CONN_MIN_AREA_PX, config.OBJ_PATH_FILL_MAX)
@@ -273,7 +352,10 @@ def detect_objects(gray_notext, table_mask, layout, tile_bbox, px_per_unit,
             extra={"comp_id": f["comp_id"], "fill": f["fill"],
                    "skeleton_junction_px": f["skeleton_junction_px"],
                    "skeleton_endpoints": f["skeleton_endpoints"],
-                   "skeleton_px": f["skeleton_px"], "maxdist": f["maxdist"]})
+                   "skeleton_px": f["skeleton_px"], "maxdist": f["maxdist"],
+                   "longest_arc_px": f["longest_arc_px"],
+                   "top2_arc_px": f["top2_arc_px"],
+                   "top2_collinear": f["top2_collinear"]})
 
     # ⊙端口候选（不遮罩；位置依据待Q6确认，状态候选）
     for a in anchor_list:
@@ -310,6 +392,9 @@ def detect_objects(gray_notext, table_mask, layout, tile_bbox, px_per_unit,
         "params": {k: getattr(config, k) for k in (
             "OBJ_PATH_FILL_MAX", "OBJ_CONN_MIN_AREA_PX", "OBJ_MIN_AREA_PX",
             "OBJ_ARC_JPX_MAX", "OBJ_ARC_EP_MAX", "OBJ_LINE_MAXDIST_MAX",
+            "OBJ_LINE_RESCUE_FILL_MAX", "OBJ_LINE_RESCUE_ASPECT_MIN",
+            "OBJ_LINE_RESCUE_ARC1_MIN_PX", "OBJ_LINE_RESCUE_SPAN_RATIO",
+            "OBJ_LINE_RESCUE_TOP2_RATIO", "OBJ_LINE_RESCUE_COLLINEAR_PX",
             "OBJ_MASK_DILATE_PX", "OBJ_PORT_PROTECT_PAD_PX")},
     }
     return objects, corridor_mask, anchor_list, stats
