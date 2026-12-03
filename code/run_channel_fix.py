@@ -26,6 +26,10 @@ CZ05/CZ07 单侧未接（核验见 docs/GPT综合审核_核验与答复草案_20
 +唯一性筛选；补线沿真实路径画（弦线只许实测垂距达标时简化）；
 桩分类三分类（path/clip_stroke/pending，临界带不强制二分）；
 运行 JSON 带 code_version 与 config_snapshot。
+2026-12-03 GPT 第三轮复核整改：多路径检测加边排除验证（arc_seq
+≤2 不再漏检）；弦线简化三判据（垂距+长弦比+投影单调，阈值在
+config）；溯源字段（完整 SHA/输入与配置哈希/命令/依赖版本/起
+止时间/退出码/输出清单哈希）。
 用法：PYTHONPATH=/home/hatch/workspace/.pylibs python3 run_channel_fix.py
 """
 import argparse
@@ -176,12 +180,26 @@ def main():
     assert gg is not None, "缺 %s，先跑渲染" % geom_path
     H_img, W_img = gg.shape
     # 运行记录带代码版本与参数快照（GPT 第三轮 P0-3/P1-2：阈值、
-    # 配置、代码版本随每次运行保存）
+    # 配置、代码版本随每次运行保存）。溯源（GPT 第三轮复核 §5）：
+    # code_version 写完整 40 位本地 SHA（旧版短 SHA 在远程不可
+    # 解析）；本地→远程提交映射见 docs/提交映射表_本地远程.md；
+    # 输入/配置哈希、命令、依赖版本、起止时间、退出码、输出清
+    # 单哈希一并入 JSON（provenance 字段，收尾时补齐 outputs）。
+    import hashlib
+    import platform
     import subprocess
+
+    def _sha256_file(p):
+        h = hashlib.sha256()
+        with open(p, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        return h.hexdigest()
+
     try:
         code_version = subprocess.run(
             ["git", "-C", str(Path(__file__).resolve().parent.parent),
-             "rev-parse", "--short", "HEAD"],
+             "rev-parse", "HEAD"],
             capture_output=True, text=True, timeout=10).stdout.strip() \
             or "unknown"
     except Exception:
@@ -190,10 +208,30 @@ def main():
         k: v for k, v in sorted(vars(config).items())
         if k.startswith(("CHANNEL_", "CLIP_CHANNEL"))
         and isinstance(v, (int, float, str))}
+    provenance = {
+        "code_version_full_sha": code_version,
+        "code_version_note": "本地 git 完整 SHA；远程提交映射见 "
+                             "docs/提交映射表_本地远程.md",
+        "input_geom_path": str(geom_path),
+        "input_geom_sha256": _sha256_file(geom_path),
+        "config_py_sha256": _sha256_file(
+            Path(__file__).resolve().parent / "config.py"),
+        "config_snapshot_sha256": hashlib.sha256(json.dumps(
+            config_snapshot, sort_keys=True).encode("utf-8")).hexdigest(),
+        "command": "python3 " + " ".join(sys.argv),
+        "python_version": platform.python_version(),
+        "deps": {"cv2": cv2.__version__, "numpy": np.__version__,
+                 "skimage": __import__("skimage").__version__},
+        "started_at": datetime.now().isoformat(timespec="seconds"),
+        "finished_at": None,
+        "exit_code": None,
+        "outputs": [],
+    }
     out = {"tile": tile_name, "ts": ts, "run_id": "channel_fix_%s" % ts,
            "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑（第三轮：有序路径证据/沿路径补线/桩三分类）",
            "code_version": code_version,
            "config_snapshot": config_snapshot,
+           "provenance": provenance,
            "practice1": PRACTICE1 if tile_name == "tileA" else None}
 
     # ---- 练习2 全链（分区/对象/卡扣成区/眼圈/标记擦除/挖区骨架）----
@@ -475,9 +513,20 @@ def main():
                         s = pair_score(pool[i], pool[j])
                         if s:
                             rec.update(s)
-                            rec["max_dev_px"] = round(
-                                skel_utils.path_chord_deviation(
-                                    fp["path"]), 2)
+                            # 弦线简化三判据量测（GPT 第三轮复核
+                            # P0-2：垂距+长弦比+投影单调）
+                            _ok, _m, _why = skel_utils.chord_simplify_ok(
+                                fp["path"],
+                                config.CHANNEL_CHORD_MAX_DEV_PX,
+                                config.CHANNEL_CHORD_MAX_LEN_RATIO,
+                                config.CHANNEL_CHORD_MAX_BACKTRACK_PX,
+                                config.CHANNEL_CHORD_MIN_LEN_PX)
+                            rec["max_dev_px"] = round(_m["max_dev_px"], 2)
+                            rec["len_ratio"] = round(_m["len_ratio"], 3)
+                            rec["proj_backtrack_px"] = round(
+                                _m["proj_backtrack_px"], 2)
+                            rec["chord_ok"] = bool(_ok)
+                            rec["draw_reason"] = _why
                             cand_tuples.append((i, j, s["score"]))
                             cand_by_pair[(i, j)] = (fp, s, rec)
                     zone_candidates.append(rec)
@@ -489,7 +538,9 @@ def main():
                 a, b = pool[i], pool[j]
                 dev = rec["max_dev_px"]
                 pts_xy = [(x, y) for (y, x) in fp["path"]]
-                if dev <= config.CHANNEL_CHORD_MAX_DEV_PX:
+                # 弦线只许三判据同达标（垂距+长弦比+投影单调，
+                # GPT 第三轮复核 P0-2）；否则沿真实路径画
+                if rec["chord_ok"]:
                     cv2.line(fg2, (a["x"], a["y"]), (b["x"], b["y"]),
                              255, config.CLIP_CHANNEL_WIDTH_PX)
                     draw_mode = "chord"
@@ -508,6 +559,10 @@ def main():
                               "path_len_px": len(fp["path"]),
                               "path_arc_ids": fp["path_arc_ids"],
                               "max_dev_px": dev,
+                              "len_ratio": rec["len_ratio"],
+                              "proj_backtrack_px":
+                                  rec["proj_backtrack_px"],
+                              "draw_reason": rec["draw_reason"],
                               "draw_mode": draw_mode, **s})
                 chosen_idx.add(i)
                 chosen_idx.add(j)
@@ -651,6 +706,16 @@ def main():
     out["overlays"] = {"mask": mask_png.name, "channel": chan_png.name,
                        "channel_zoom_CZ34": chan_zoom_png.name,
                        "node": node_png.name}
+
+    # 溯源收尾：输出清单哈希（JSON 本身不计自哈希）、结束时间、
+    # 退出码（GPT 第三轮复核 §5）
+    provenance["outputs"] = [
+        {"path": str(p.relative_to(config.ROOT)),
+         "sha256": _sha256_file(p)}
+        for p in (mask_png, chan_png, chan_zoom_png, node_png)]
+    provenance["finished_at"] = datetime.now().isoformat(
+        timespec="seconds")
+    provenance["exit_code"] = 0
 
     out_path = config.WORK_DIR / ("channel_fix_%s.json" % ts)
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1,

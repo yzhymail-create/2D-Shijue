@@ -311,5 +311,134 @@ fp = skel_utils.find_path_via_zone(skel0c, amap0c, zone,
 check("chord_dev_branch_near_straight",
       fp["ok"] and skel_utils.path_chord_deviation(fp["path"]) == 0.0)
 
+# 18. GPT 第三轮复核 P0-1：arc_seq 长度 ≤2 时多路径检测（边排除
+#     验证）。旧版内点弧为空→检查跳过，竞争路线漏检且无证据。
+# 18a. 上线带 tick 特殊点 S，桩在 S 两侧弧（arc_seq=2）；区内
+#      下股（竖线在 x=10/20 接回上线）为竞争路线（更长，不并
+#      列）→ 证据必须记录（alt_len 非空、偏离>3），并列判据不
+#      触发故 ok 真。旧版此情形多解检查跳过、alt_len 恒空。
+pix6 = [(5, x) for x in range(31)] + [(9, x) for x in range(10, 21)] + \
+    [(y, 10) for y in range(6, 9)] + [(y, 20) for y in range(6, 9)] + \
+    [(6, 15)]
+skel6, deg6 = make((14, 34), pix6)
+amap6, _ = skel_utils.build_arc_table(skel6, deg6)
+zone6 = np.zeros((14, 34), dtype=bool)
+zone6[:, 10:21] = True
+
+
+def stub6(p):
+    return {"x": p[1], "y": p[0], "orig_arc_id": int(amap6[p])}
+
+
+fp = skel_utils.find_path_via_zone(skel6, amap6, zone6,
+                                   stub6((5, 12)), stub6((5, 18)), pad=4)
+check("len2_competitor_evidence_recorded",
+      len(fp["path_arc_ids"]) == 2 and fp["alt_len_px"] is not None
+      and fp["alt_max_dev_px"] > 3.0 and fp["ok"] and not fp["alt_route"],
+      "arcs=%s alt_len=%s alt_dev=%s"
+      % (fp["path_arc_ids"], fp["alt_len_px"], fp["alt_max_dev_px"]))
+
+# 18b. 两弧直连无竞争（tick 特殊点、单线）→ 唯一通过、无备选证据
+pix7 = [(5, x) for x in range(31)] + [(6, 15)]
+skel7, deg7 = make((12, 34), pix7)
+amap7, _ = skel_utils.build_arc_table(skel7, deg7)
+
+
+def stub7(p):
+    return {"x": p[1], "y": p[0], "orig_arc_id": int(amap7[p])}
+
+
+fp = skel_utils.find_path_via_zone(skel7, amap7, zone6,
+                                   stub7((5, 3)), stub7((5, 27)), pad=12)
+# 边排除会找到绕 tick 特殊点的斜邻捷径（偏离 1px 抖动级），
+# 只记证据不判多解；断言无偏离>3 的竞争路线
+check("len2_unique_no_competitor",
+      len(fp["path_arc_ids"]) == 2 and fp["ok"]
+      and fp["alt_max_dev_px"] <= 3.0 and not fp["alt_route"],
+      "arcs=%s alt_len=%s alt_dev=%s"
+      % (fp["path_arc_ids"], fp["alt_len_px"], fp["alt_max_dev_px"]))
+
+# 18c. len2 并列竞争（手定弧图：双股等长，左股+上股并为一弧，
+#      主路 arc_seq=2）→ 多解挂起 ok 假、alt 真
+amap5h = amap0e.copy()
+left_id = int(amap0e[5, 5])
+upper_id = int(amap0e[3, 15])
+amap5h[amap5h == left_id] = upper_id
+fp = skel_utils.find_path_via_zone(
+    skel0e, amap5h, zone_e,
+    {"x": 11, "y": 5, "orig_arc_id": upper_id},
+    {"x": 19, "y": 5, "orig_arc_id": int(amap5h[5, 19])}, pad=4)
+check("len2_tie_competitor_pending",
+      len(fp["path_arc_ids"]) == 2 and fp["alt_route"] and not fp["ok"],
+      "arcs=%s reason=%s" % (fp["path_arc_ids"], fp["reason"]))
+
+# 18d. 三岔：T 形分支在区内，支线为死端不连通对侧 → 唯一通过
+fp = skel_utils.find_path_via_zone(skel0c, amap0c, zone,
+                                   stub_dict_c((5, 8)),
+                                   stub_dict_c((5, 22)), pad=8)
+check("t_junction_unique", fp["ok"] and not fp["alt_route"],
+      "arcs=%s" % fp["path_arc_ids"])
+
+# 18e. 共享弧段后分离再汇合（两股等长）→ 多解挂起
+pix8 = [(5, x) for x in range(31) if not (13 <= x <= 17)] + \
+    [(y, 12) for y in range(3, 8)] + [(y, 18) for y in range(3, 8)] + \
+    [(3, x) for x in range(12, 19)] + [(7, x) for x in range(12, 19)]
+skel8, deg8 = make((12, 34), pix8)
+amap8, _ = skel_utils.build_arc_table(skel8, deg8)
+zone8 = np.zeros((12, 34), dtype=bool)
+zone8[:, 11:20] = True
+
+
+def stub8(p):
+    return {"x": p[1], "y": p[0], "orig_arc_id": int(amap8[p])}
+
+
+fp = skel_utils.find_path_via_zone(skel8, amap8, zone8,
+                                   stub8((5, 5)), stub8((5, 25)), pad=8)
+check("shared_then_split_tie_pending",
+      fp["alt_route"] and not fp["ok"],
+      "arcs=%s alt_len=%s" % (fp["path_arc_ids"], fp["alt_len_px"]))
+
+# 18f. 竞争路线在窗口边缘：双股贴区下界、pad 取小 → 仍检出
+zone_e2 = np.zeros((12, 34), dtype=bool)
+zone_e2[2:9, 12:19] = True
+fp = skel_utils.find_path_via_zone(skel0e, amap0e, zone_e2,
+                                   stub_dict_e((5, 11)),
+                                   stub_dict_e((5, 19)), pad=1)
+check("competitor_at_window_edge",
+      fp["alt_route"] and not fp["ok"],
+      "reason=%s alt_len=%s" % (fp["reason"], fp["alt_len_px"]))
+
+# 19. GPT 第三轮复核 P0-2：弦线简化三判据（垂距+长弦比+投影单调）
+# 19a. 直线：三判据达标
+ok, m, why = skel_utils.chord_simplify_ok(
+    [(5, x) for x in range(20)], 3.0, 1.15, 2.0, 8.0)
+check("chord_ok_straight", ok and m["len_ratio"] == 1.0
+      and m["proj_backtrack_px"] == 0.0, why)
+# 19b. 轻微弧线（垂距 2、长弦比小）→ 可简化
+arc2 = [(5 + int(round(2 * np.sin(np.pi * i / 19))), i)
+        for i in range(20)]
+ok, m, why = skel_utils.chord_simplify_ok(arc2, 3.0, 1.15, 2.0, 8.0)
+check("chord_ok_slight_arc", ok, "dev=%.2f ratio=%.3f %s"
+      % (m["max_dev_px"], m["len_ratio"], why))
+# 19c. 回折路径（探针同型：垂距 0、长弦比 1.6、投影回退）→ 禁
+fold = [(5, x) for x in range(2, 13)] + [(5, x) for x in range(11, 5, -1)] \
+    + [(5, x) for x in range(7, 23)]
+ok, m, why = skel_utils.chord_simplify_ok(fold, 3.0, 1.15, 2.0, 8.0)
+check("chord_no_fold", not ok and m["max_dev_px"] == 0.0
+      and m["len_ratio"] > 1.15 and m["proj_backtrack_px"] > 2.0,
+      "ratio=%.2f back=%.1f %s" % (m["len_ratio"],
+                                   m["proj_backtrack_px"], why))
+# 19d. 长绕行（垂距大）→ 禁
+ok, m, why = skel_utils.chord_simplify_ok(arc_path, 3.0, 1.15, 2.0, 8.0)
+check("chord_no_long_detour", not ok and m["max_dev_px"] > 3.0, why)
+# 19e. 环路（重复点）与弦长过短 → 禁
+loop = [(5, x) for x in range(10)] + [(5, x) for x in range(8, -1, -1)]
+ok, m, why = skel_utils.chord_simplify_ok(loop, 3.0, 1.15, 2.0, 8.0)
+check("chord_no_loop", not ok and m["has_repeat"], why)
+ok, m, why = skel_utils.chord_simplify_ok(
+    [(5, 0), (5, 3)], 3.0, 1.15, 2.0, 8.0)
+check("chord_no_short", not ok, why)
+
 print("\n%s（%d 项失败）" % ("全部通过" if not FAIL else "有失败", len(FAIL)))
 sys.exit(1 if FAIL else 0)

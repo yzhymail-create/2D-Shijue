@@ -1,0 +1,763 @@
+{
+ "checked": 40,
+ "verified": 4,
+ "legacy_unverified": 36,
+ "rows": [
+  {
+   "path": "qa/work_T_r00_c06/channel_fix_20261203_014335.json",
+   "tile": "T_r00_c06",
+   "run_id": "channel_fix_20261203_014335",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r00_c07/channel_fix_20261203_023759.json",
+   "tile": "T_r00_c07",
+   "run_id": "channel_fix_20261203_023759",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r00_c09/channel_fix_20261203_023731.json",
+   "tile": "T_r00_c09",
+   "run_id": "channel_fix_20261203_023731",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r00_c10/channel_fix_20261203_014340.json",
+   "tile": "T_r00_c10",
+   "run_id": "channel_fix_20261203_014340",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r01_c00/channel_fix_20261203_023710.json",
+   "tile": "T_r01_c00",
+   "run_id": "channel_fix_20261203_023710",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r01_c06/channel_fix_20261203_023745.json",
+   "tile": "T_r01_c06",
+   "run_id": "channel_fix_20261203_023745",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r01_c06/channel_fix_20261203_110439.json",
+   "tile": "T_r01_c06",
+   "run_id": "channel_fix_20261203_110439",
+   "code_version": "b27ec5161f30e5369b73163d0502032254815265",
+   "status": "verified",
+   "detail": "完整 SHA 可解析（含映射表）",
+   "provenance_missing": []
+  },
+  {
+   "path": "qa/work_T_r01_c08/channel_fix_20261203_023704.json",
+   "tile": "T_r01_c08",
+   "run_id": "channel_fix_20261203_023704",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r02_c01/channel_fix_20261203_023655.json",
+   "tile": "T_r02_c01",
+   "run_id": "channel_fix_20261203_023655",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r02_c08/channel_fix_20261203_023718.json",
+   "tile": "T_r02_c08",
+   "run_id": "channel_fix_20261203_023718",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r03_c00/channel_fix_20261203_023741.json",
+   "tile": "T_r03_c00",
+   "run_id": "channel_fix_20261203_023741",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r03_c01/channel_fix_20261203_023802.json",
+   "tile": "T_r03_c01",
+   "run_id": "channel_fix_20261203_023802",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r03_c08/channel_fix_20261203_023736.json",
+   "tile": "T_r03_c08",
+   "run_id": "channel_fix_20261203_023736",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r03_c09/channel_fix_20261203_023636.json",
+   "tile": "T_r03_c09",
+   "run_id": "channel_fix_20261203_023636",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r04_c01/channel_fix_20261203_014343.json",
+   "tile": "T_r04_c01",
+   "run_id": "channel_fix_20261203_014343",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r04_c01/channel_fix_20261203_014908.json",
+   "tile": "T_r04_c01",
+   "run_id": "channel_fix_20261203_014908",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r04_c01/channel_fix_20261203_022326.json",
+   "tile": "T_r04_c01",
+   "run_id": "channel_fix_20261203_022326",
+   "code_version": "5edbaaf",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'5edbaaf'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r04_c01/channel_fix_20261203_022556.json",
+   "tile": "T_r04_c01",
+   "run_id": "channel_fix_20261203_022556",
+   "code_version": "5edbaaf",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'5edbaaf'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r04_c01/channel_fix_20261203_022801.json",
+   "tile": "T_r04_c01",
+   "run_id": "channel_fix_20261203_022801",
+   "code_version": "5edbaaf",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'5edbaaf'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r04_c01/channel_fix_20261203_023630.json",
+   "tile": "T_r04_c01",
+   "run_id": "channel_fix_20261203_023630",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r04_c01/channel_fix_20261203_110432.json",
+   "tile": "T_r04_c01",
+   "run_id": "channel_fix_20261203_110432",
+   "code_version": "b27ec5161f30e5369b73163d0502032254815265",
+   "status": "verified",
+   "detail": "完整 SHA 可解析（含映射表）",
+   "provenance_missing": []
+  },
+  {
+   "path": "qa/work_T_r04_c04/channel_fix_20261203_023724.json",
+   "tile": "T_r04_c04",
+   "run_id": "channel_fix_20261203_023724",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_T_r04_c11/channel_fix_20261203_023649.json",
+   "tile": "T_r04_c11",
+   "run_id": "channel_fix_20261203_023649",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261202_235710.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261202_235710",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261203_000116.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261203_000116",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261203_014203.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261203_014203",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261203_014249.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261203_014249",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261203_014830.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261203_014830",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261203_022250.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261203_022250",
+   "code_version": "5edbaaf",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'5edbaaf'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261203_022519.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261203_022519",
+   "code_version": "5edbaaf",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'5edbaaf'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261203_022726.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261203_022726",
+   "code_version": "5edbaaf",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'5edbaaf'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261203_023554.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261203_023554",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_tileA/channel_fix_20261203_110350.json",
+   "tile": "tileA",
+   "run_id": "channel_fix_20261203_110350",
+   "code_version": "b27ec5161f30e5369b73163d0502032254815265",
+   "status": "verified",
+   "detail": "完整 SHA 可解析（含映射表）",
+   "provenance_missing": []
+  },
+  {
+   "path": "qa/work_val/channel_fix_20261203_014308.json",
+   "tile": "val",
+   "run_id": "channel_fix_20261203_014308",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_val/channel_fix_20261203_014850.json",
+   "tile": "val",
+   "run_id": "channel_fix_20261203_014850",
+   "code_version": "",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（''），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_val/channel_fix_20261203_022307.json",
+   "tile": "val",
+   "run_id": "channel_fix_20261203_022307",
+   "code_version": "5edbaaf",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'5edbaaf'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_val/channel_fix_20261203_022535.json",
+   "tile": "val",
+   "run_id": "channel_fix_20261203_022535",
+   "code_version": "5edbaaf",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'5edbaaf'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_val/channel_fix_20261203_022742.json",
+   "tile": "val",
+   "run_id": "channel_fix_20261203_022742",
+   "code_version": "5edbaaf",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'5edbaaf'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_val/channel_fix_20261203_023611.json",
+   "tile": "val",
+   "run_id": "channel_fix_20261203_023611",
+   "code_version": "d86f608",
+   "status": "legacy/unverified",
+   "detail": "code_version 非完整 SHA（'d86f608'），历史运行",
+   "provenance_missing": [
+    "input_geom_sha256",
+    "config_py_sha256",
+    "config_snapshot_sha256",
+    "command",
+    "python_version",
+    "deps",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs"
+   ]
+  },
+  {
+   "path": "qa/work_val/channel_fix_20261203_110410.json",
+   "tile": "val",
+   "run_id": "channel_fix_20261203_110410",
+   "code_version": "b27ec5161f30e5369b73163d0502032254815265",
+   "status": "verified",
+   "detail": "完整 SHA 可解析（含映射表）",
+   "provenance_missing": []
+  }
+ ]
+}

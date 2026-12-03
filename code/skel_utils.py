@@ -261,10 +261,12 @@ def _dilate3(mask):
     return out
 
 
-def _bfs_path(allowed, start, goal):
+def _bfs_path(allowed, start, goal, forbidden_edges=None):
     """在 allowed 布尔图上 BFS 求 start→goal 最短有序路径。
 
-    返回 [(y,x)...]（窗口坐标，含起终点）或 None。"""
+    forbidden_edges：禁走的无向边集合 {(p,q),(q,p)}（边排除验
+    证用，GPT 第三轮复核 P0-1）。返回 [(y,x)...]（窗口坐标，
+    含起终点）或 None。"""
     if not allowed[start] or not allowed[goal]:
         return None
     prev = {start: None}
@@ -284,6 +286,9 @@ def _bfs_path(allowed, start, goal):
                 for dx in (-1, 0, 1):
                     q = (cy + dy, cx + dx)
                     if q in prev:
+                        continue
+                    if forbidden_edges and \
+                            ((cy, cx), q) in forbidden_edges:
                         continue
                     if 0 <= q[0] < H and 0 <= q[1] < W and allowed[q]:
                         prev[q] = (cy, cx)
@@ -317,11 +322,15 @@ def find_path_via_zone(skel0, arc_map, zmask, a, b, pad=0,
     窗口内追不到时 ok=True 但 path 为空、reason 注明（调用方无
     路径证据不得补线）。
 
-    已知限制（自家审查 G-1，2026-12-03）：多解检查靠封主路径
-    内点弧（arc_seq[1:-1]）再找备选路；当 arc_seq 长度 ≤2（主路
-    只经入弧→特殊点→出弧）时内点弧为空，多解检查被跳过，双股
-    经特殊点并行的多解不会被检出。三块已补线对弧序列长 4~7，
-    本轮未触发；将来出现 ≤2 的配对须改封主路内点像素再查。
+    多解检查（GPT 第三轮复核 P0-1，2026-12-03 整改）：两路并行
+    找备选路——①逐段封主路径内点弧（arc_seq[1:-1]）；②边排除
+    验证：逐条禁走主路径的一条边再 BFS。②不依赖内点弧非空，
+    arc_seq 长度 ≤2（入弧→特殊点→出弧）时同样能检出竞争路线
+    （旧版此情形内点弧为空、多解检查被跳过，探针实测漏检）。
+    备选路只有与主路径并列（偏离>tol、长度≤主+tie_len、弦垂
+    距≤主+tie_dev）才判多解待确认；更长/更弯的绕行只记证据
+    （alt_len_px/alt_max_dev_px/alt_chord_dev_px）不阻断，判据
+    冻结口径不变（自家审查 Y-2）。
     """
     import numpy as np
     res = {"ok": False, "path": [], "path_arc_ids": [],
@@ -378,41 +387,56 @@ def find_path_via_zone(skel0, arc_map, zmask, a, b, pad=0,
         v = int(sub_arc[y, x])
         if v >= 1 and (not arc_seq or arc_seq[-1] != v):
             arc_seq.append(v)
-    # 多路径唯一性：通道定义为最短骨架路径。逐段封掉主路径的
-    # 区内弧（不封两端入/出弧，分叉特殊点保持可走）再找路；
-    # 备选路只有与主路径并列才算真多解（待确认）：偏离主路径
-    # > alt_dev_tol_px，且长度 <= 主路径+alt_tie_len_px，且弦
-    # 垂距 <= 主路径+alt_tie_dev_px（两条等长等直的平行股）。
-    # 更长或更弯的绕行（详图笔画贴线绕行）只记证据不阻断。
+    # 多路径唯一性：通道定义为最短骨架路径。两路找备选路：
+    # ①逐段封掉主路径的区内弧（不封两端入/出弧，分叉特殊点
+    # 保持可走）；②边排除验证（GPT 第三轮复核 P0-1）：逐条禁
+    # 走主路径的一条边再找路——不依赖内点弧非空，arc_seq 长度
+    # ≤2 时同样检出竞争路线（共享弧段后分离的路线靠禁走分离
+    # 段上的边显形）。备选路只有与主路径并列才算真多解（待确
+    # 认）：偏离主路径 > alt_dev_tol_px，且长度 <= 主路径+
+    # alt_tie_len_px，且弦垂距 <= 主路径+alt_tie_dev_px（两条
+    # 等长等直的平行股）。更长或更弯的绕行（详图笔画贴线绕行）
+    # 只记证据不阻断。
     alt = False
     alt_max_dev = 0.0
     alt_chord_dev = None
     alt_len = None
     main_chord_dev = path_chord_deviation(full_path)
+    main_pts = np.array(path, dtype=float)
+
+    def _eval_alt(alt_path):
+        nonlocal alt, alt_max_dev, alt_chord_dev, alt_len
+        if alt_path is None or alt:
+            return
+        alt_pts = np.array(alt_path, dtype=float)
+        d2 = ((alt_pts[:, None, :] - main_pts[None, :, :]) ** 2)
+        max_dev = float(np.sqrt(d2.sum(axis=2).min(axis=1)).max())
+        this_chord_dev = path_chord_deviation(
+            [(int(y + y0), int(x + x0)) for (y, x) in alt_path])
+        if alt_len is None or len(alt_path) < alt_len:
+            alt_len = len(alt_path)
+        if max_dev > alt_max_dev:
+            alt_max_dev = max_dev
+            alt_chord_dev = this_chord_dev
+        if max_dev > alt_dev_tol_px and \
+                len(alt_path) <= len(path) + alt_tie_len_px and \
+                this_chord_dev <= main_chord_dev + alt_tie_dev_px:
+            alt = True
+
     interior_arcs = arc_seq[1:-1] if len(arc_seq) > 2 else []
-    if interior_arcs:
-        main_pts = np.array(path, dtype=float)
-        for block_arc in interior_arcs:
-            blocked = allowed & (sub_arc != block_arc)
-            blocked[start] = True
-            blocked[goal] = True
-            alt_path = _bfs_path(blocked, start, goal)
-            if alt_path is None:
-                continue
-            alt_pts = np.array(alt_path, dtype=float)
-            d2 = ((alt_pts[:, None, :] - main_pts[None, :, :]) ** 2)
-            max_dev = float(np.sqrt(d2.sum(axis=2).min(axis=1)).max())
-            this_chord_dev = path_chord_deviation(
-                [(int(y + y0), int(x + x0)) for (y, x) in alt_path])
-            if alt_len is None or len(alt_path) < alt_len:
-                alt_len = len(alt_path)
-            if max_dev > alt_max_dev:
-                alt_max_dev = max_dev
-                alt_chord_dev = this_chord_dev
-            if max_dev > alt_dev_tol_px and \
-                    len(alt_path) <= len(path) + alt_tie_len_px and \
-                    this_chord_dev <= main_chord_dev + alt_tie_dev_px:
-                alt = True
+    for block_arc in interior_arcs:
+        if alt:
+            break
+        blocked = allowed & (sub_arc != block_arc)
+        blocked[start] = True
+        blocked[goal] = True
+        _eval_alt(_bfs_path(blocked, start, goal))
+    if not alt:
+        for k in range(len(path) - 1):
+            e = (path[k], path[k + 1])
+            _eval_alt(_bfs_path(allowed, start, goal,
+                                forbidden_edges={e, (e[1], e[0])}))
+            if alt:
                 break
     res["path"] = full_path
     res["path_arc_ids"] = arc_seq
@@ -490,3 +514,67 @@ def path_chord_deviation(path):
         return 0.0
     return max(abs((x - x0) * vy - (y - y0) * vx) / L
                for (y, x) in path)
+
+
+def path_chord_metrics(path):
+    """弦线简化三判据量测（GPT 第三轮复核 P0-2）。path=[(y,x)...]。
+
+    返回 dict：
+    - max_dev_px：路径点到起终点**有限线段**的最大距离（px，
+      投影钳制到 [0,弦长]，端点外按到端点距离算）；
+    - len_ratio：路径折线长/弦长（弦长 0 时为 inf）；
+    - proj_backtrack_px：投影沿弦方向的最大回退量（px，运行
+      最大值减当前投影的最大落差；单调时为 0）；
+    - chord_len_px：弦长；
+    - has_repeat：路径点是否重复（环路/自交）。"""
+    import math
+    m = {"max_dev_px": 0.0, "len_ratio": float("inf"),
+         "proj_backtrack_px": 0.0, "chord_len_px": 0.0,
+         "has_repeat": False}
+    if len(path) < 2:
+        return m
+    m["has_repeat"] = len(set(path)) != len(path)
+    (y0, x0), (y1, x1) = path[0], path[-1]
+    vx, vy = x1 - x0, y1 - y0
+    L = math.hypot(vx, vy)
+    m["chord_len_px"] = L
+    plen = sum(math.hypot(path[i + 1][0] - path[i][0],
+                          path[i + 1][1] - path[i][1])
+               for i in range(len(path) - 1))
+    if L == 0:
+        return m
+    m["len_ratio"] = plen / L
+    ux, uy = vx / L, vy / L
+    max_dev = 0.0
+    run_max = 0.0
+    backtrack = 0.0
+    for (y, x) in path:
+        t = (x - x0) * ux + (y - y0) * uy
+        tc = min(max(t, 0.0), L)
+        d = math.hypot(x - (x0 + ux * tc), y - (y0 + uy * tc))
+        max_dev = max(max_dev, d)
+        run_max = max(run_max, t)
+        backtrack = max(backtrack, run_max - t)
+    m["max_dev_px"] = max_dev
+    m["proj_backtrack_px"] = backtrack
+    return m
+
+
+def chord_simplify_ok(path, max_dev_px, max_len_ratio,
+                      max_backtrack_px, min_chord_len_px):
+    """弦线简化三判据（GPT 第三轮复核 P0-2）：垂距+长弦比+投影
+    单调同达标才许用弦线替代真实路径；退化（弦长过短/路径含
+    重复点环路）禁简化。返回 (ok, metrics, reason)。阈值由调用
+    方从 config 传入（名称只在 config 定义）。"""
+    m = path_chord_metrics(path)
+    if m["chord_len_px"] < min_chord_len_px:
+        return False, m, "弦长过短（退化），禁简化"
+    if m["has_repeat"]:
+        return False, m, "路径含重复点（环路），禁简化"
+    if m["max_dev_px"] > max_dev_px:
+        return False, m, "垂距超限"
+    if m["len_ratio"] > max_len_ratio:
+        return False, m, "路径长/弦长比超限（绕行/回折）"
+    if m["proj_backtrack_px"] > max_backtrack_px:
+        return False, m, "投影回退超限（回折）"
+    return True, m, "三判据达标，可弦线简化"

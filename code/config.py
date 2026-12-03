@@ -338,6 +338,12 @@ CHANNEL_STUB_STROKE_DIST_MAX_PX = 55  # 笔画桩终点距区上限（px）
 # P0-2 补线：沿真实有序路径画；弦线只许在真实路径对弦最大垂距
 # <=此值时作简化（实测 tileA 4 对垂距 1.0-1.7px，取 3.0）。
 CHANNEL_CHORD_MAX_DEV_PX = 3.0  # 弦线简化允许的最大垂距（px）
+# GPT 第三轮复核 P0-2：单垂距不足以判等价（回折路径垂距 0 但
+# 几何被改，探针实测长弦比 1.60/投影非单调仍放行）。三判据同
+# 达标才许弦线：垂距（有限线段距）+ 路径长/弦长比 + 投影回退量。
+CHANNEL_CHORD_MAX_LEN_RATIO = 1.15  # 路径长度/弦长上限（回折实测1.60）
+CHANNEL_CHORD_MAX_BACKTRACK_PX = 2.0  # 投影沿弦方向允许回退量上限（px）
+CHANNEL_CHORD_MIN_LEN_PX = 8.0  # 弦长低于此值退化（端点近重合）禁简化
 # P0-1 多路径唯一性：通道定义为最短骨架路径；备选路只有与主
 # 路径并列（长度不超主路径+ALT_TIE_LEN、弦垂距不超主路径+
 # ALT_TIE_DEV，且偏离主路径>ALT_ROUTE_DEV）才算真多解→待确认。
