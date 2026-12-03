@@ -25,6 +25,7 @@ import numpy as np
 from skimage.morphology import skeletonize
 
 import config
+import skel_utils
 import objects as objects_mod
 import trace_tile
 import zone
@@ -120,24 +121,10 @@ def main():
                if dist_zone[y, x] <= config.CLIP_CHANNEL_NEAR_PX]
 
     def arc_len_from(ep, cap=config.CLIP_CHANNEL_ARC_CAP_PX):
-        """从端点沿骨架走（度数2像素）到分支/另一端点的长度。"""
-        seen = {ep}
-        frontier = [ep]
-        n = 0
-        while frontier and n < cap:
-            nxt = []
-            for (y, x) in frontier:
-                for dy in (-1, 0, 1):
-                    for dx in (-1, 0, 1):
-                        q = (y + dy, x + dx)
-                        if q in seen or skel_cut[q] == 0:
-                            continue
-                        seen.add(q)
-                        n += 1
-                        if deg_cut[q] == 2:
-                            nxt.append(q)
-            frontier = nxt
-        return n
+        """从端点沿骨架走（度数2像素）到分支/另一端点的长度。
+        实现在 skel_utils（公共函数，含边界检查；原三处拷贝不查
+        边界、贴边端点会负索引回绕，GPT 综合审核 §3.5 整改）。"""
+        return skel_utils.arc_len_from(skel_cut, deg_cut, ep, cap)
 
     channels = []
     zone_lab = None

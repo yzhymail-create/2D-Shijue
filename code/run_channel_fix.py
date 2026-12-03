@@ -1,0 +1,514 @@
+# -*- coding: utf-8 -*-
+"""通道恢复整改入口（2026-12-03，GPT 综合审核 P0）。
+
+练习2 的通道接续是"最近欧氏距离配对+直线补线"，CZ03/CZ04 零接续、
+CZ05/CZ07 单侧未接（核验见 docs/GPT综合审核_核验与答复草案_20261203.md）。
+本入口在练习2 全链（卡扣成区+标记擦除+骨架+眼圈节点候选）之上重做
+通道恢复：
+
+1. 每区建边界交点清单：挖区后贴区骨架端点（断口桩）+ 原骨架穿界点
+   （entry_exit），每交点稳定 ID、原图位置、切线方向、区外弧长、弧
+   终点归属（端点/分支/图边），并分类：路径进出桩 / 卡扣笔画桩
+   （弧长与弧终点距区双判据，参数在 config CHANNEL_*）。
+2. 配对按方向连续+共线（切线反向+垂距），不以最近距离为唯一依据；
+   唯一最优才补线，配不准/多候选标待确认不补线；单侧桩标阻断。
+3. 路径未被区切断的区（眼圈在区外、环骨架连通）明确标"未切断，
+   无需接续"，不把零补线说成未恢复。
+4. 恢复后核连通分量/端点数（区窗口内，补线前后对照）。
+5. 节点候选双存：实体中心（小圆圆心）与线穿过处（路径桩坐标+
+   配对关系）分开字段（用户 2026-12-03 定：节点坐标取圆心）。
+
+不跑 OCR/命名/长度/拓扑（语义门控未开，只报观察+计数）。
+参数全在 config.py。真值不许改，本入口不读真值。
+用法：PYTHONPATH=/home/hatch/workspace/.pylibs python3 run_channel_fix.py
+"""
+import json
+import math
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, "/home/hatch/workspace/.pylibs")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import cv2
+import numpy as np
+from skimage.morphology import skeletonize
+
+import config
+import objects as objects_mod
+import skel_utils
+import trace_tile
+import zone
+
+BBOX = config.BBOX  # tileA（与 config 同值，只在 config 定义）
+# 练习1同口径结果（practice1_20261202_135527.json counts_after）
+PRACTICE1 = {"endpoints_deg1": 22, "junction_px_deg3": 235,
+             "skeleton_px": 13085, "foreground_px": 17502}
+ZOOM_CZ34_PX = (700, 850, 1300, 1100)  # CZ03/CZ04 放大区（像素 x1,y1,x2,y2）
+
+
+def skel_counts(fg):
+    skel = skeletonize(fg > 0).astype(np.uint8) * 255
+    deg = trace_tile.neighbor_degree(skel)
+    return skel, {
+        "foreground_px": int((fg > 0).sum()),
+        "skeleton_px": int((skel > 0).sum()),
+        "junction_px_deg3": int(((deg >= 3) & (skel > 0)).sum()),
+        "endpoints_deg1": int(((deg == 1) & (skel > 0)).sum()),
+    }
+
+
+def unit(v):
+    n = float(np.hypot(v[0], v[1]))
+    return (v[0] / n, v[1] / n) if n > 0 else (0.0, 0.0)
+
+
+def tangent_of(path):
+    """切线：路径点列起点指向第 CHANNEL_TANGENT_PX 个点（沿弧离开区）。"""
+    if len(path) < 2:
+        return (0.0, 0.0)
+    p0 = path[0]
+    p1 = path[min(config.CHANNEL_TANGENT_PX, len(path) - 1)]
+    return unit((p1[1] - p0[1], p1[0] - p0[0]))  # (dx, dy)
+
+
+def classify_stub(arc_len, end_dist):
+    """路径桩/卡扣笔画桩分类（双判据，config CHANNEL_*）。"""
+    if arc_len >= config.CLIP_CHANNEL_MIN_ARC_PX or \
+            end_dist >= config.CHANNEL_STUB_END_FAR_PX:
+        return "path"
+    return "clip_stroke"
+
+
+def pair_score(a, b):
+    """两桩配对分 [0,1]；不达标返回 None。
+
+    直通线证据：两桩切线近反向（各自沿弧离开区），且一桩落在另一
+    桩切线延长线附近（垂距小）。不以欧氏距离为依据。"""
+    ta, tb = a["tangent"], b["tangent"]
+    if ta == (0.0, 0.0) or tb == (0.0, 0.0):
+        return None
+    cosang = max(-1.0, min(1.0, -(ta[0] * tb[0] + ta[1] * tb[1])))
+    dev = math.degrees(math.acos(cosang))  # 0=完美反向
+    if dev > config.CHANNEL_PAIR_ANGLE_MAX_DEG:
+        return None
+    pa = np.array([a["x"], a["y"]], dtype=float)
+    pb = np.array([b["x"], b["y"]], dtype=float)
+
+    def perp(p, q, t):
+        v = q - p
+        return abs(v[0] * t[1] - v[1] * t[0])
+
+    perp_max = max(perp(pa, pb, ta), perp(pb, pa, tb))
+    if perp_max > config.CHANNEL_PAIR_PERP_MAX_PX:
+        return None
+    score = 0.5 * (1 - dev / config.CHANNEL_PAIR_ANGLE_MAX_DEG) + \
+        0.5 * (1 - perp_max / config.CHANNEL_PAIR_PERP_MAX_PX)
+    return {"score": round(float(score), 3), "angle_dev_deg": round(dev, 1),
+            "perp_px": round(float(perp_max), 1)}
+
+
+def window_stats(skel, deg, win):
+    """窗口内骨架连通分量数与端点数。"""
+    x1, y1, x2, y2 = win
+    sub = (skel[y1:y2, x1:x2] > 0).astype(np.uint8)
+    n, _ = cv2.connectedComponents(sub, connectivity=8)
+    eps = int(((deg[y1:y2, x1:x2] == 1) & (sub > 0)).sum())
+    return {"components": int(n - 1), "endpoints": eps}
+
+
+def main():
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    config.BBOX = BBOX
+    config.WORK_DIR = config.QA_DIR / "work_tileA"
+    ppu = config.PX_PER_UNIT
+    x1, y1, x2, y2 = BBOX
+    H_img = None
+
+    gg = cv2.imread(str(config.WORK_DIR / "tileA_geom_8px.png"),
+                    cv2.IMREAD_GRAYSCALE)
+    assert gg is not None, "缺 tileA_geom_8px.png，先跑渲染"
+    H_img, W_img = gg.shape
+    out = {"tile": "tileA", "ts": ts, "run_id": "channel_fix_%s" % ts,
+           "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑",
+           "practice1": PRACTICE1}
+
+    # ---- 练习2 全链（分区/对象/卡扣成区/眼圈/标记擦除/挖区骨架）----
+    lay = zone.load_layout(config.QA_DIR / "work_overview" / "layout.json")
+    rects, _ = zone.tables_from_layout(lay, BBOX, ppu, gg.shape)
+    table_mask = zone.make_mask(gg.shape, rects)
+    obj_list, corridor_mask, anchor_list, obj_stats = \
+        objects_mod.detect_objects(gg, table_mask, lay, BBOX, ppu, scale=1.0)
+    zones, zone_mask, fg, skel0 = objects_mod.detect_clip_detail_zones(
+        gg, corridor_mask, scale=1.0)
+    clip_nodes, best_by_zone = objects_mod.detect_clip_eyelet_nodes(
+        fg, zones, BBOX, ppu, scale=1.0)
+    zones_with_node = {nd["zone_id"] for nd in clip_nodes}
+    out["clip_zones_without_node"] = [
+        {"zone_id": z["zone_id"],
+         "best_coverage": best_by_zone.get(z["zone_id"])}
+        for z in zones if z["zone_id"] not in zones_with_node]
+    iso, main_id, lab = objects_mod.classify_isolated_components(
+        fg, skel0, scale=1.0)
+    erase_mask = np.zeros(gg.shape, dtype=np.uint8)
+    for c in iso:
+        if c["erase"]:
+            erase_mask[lab == c["comp_id"]] = 255
+    practice_mask = cv2.bitwise_or(
+        cv2.bitwise_or(corridor_mask, zone_mask), erase_mask)
+    fg2 = trace_tile.binarize(gg, mask=practice_mask)
+    fg2, n_removed2 = trace_tile.remove_small(fg2, config.MIN_COMPONENT_PX)
+    skel_cut = skeletonize(fg2 > 0).astype(np.uint8) * 255
+    deg_cut = trace_tile.neighbor_degree(skel_cut)
+    deg0 = trace_tile.neighbor_degree(skel0)
+    out["counts_before_channels"] = {
+        "foreground_px": int((fg2 > 0).sum()),
+        "skeleton_px": int((skel_cut > 0).sum()),
+        "junction_px_deg3": int(((deg_cut >= 3) & (skel_cut > 0)).sum()),
+        "endpoints_deg1": int(((deg_cut == 1) & (skel_cut > 0)).sum())}
+
+    # 补线前连通分量（全图，桩归属用）
+    _ncomp, comp_lab = cv2.connectedComponents(
+        (skel_cut > 0).astype(np.uint8), connectivity=8)
+    # 每区独立掩膜
+    _nz, zone_lab, _zs, _zc = cv2.connectedComponentsWithStats(
+        (zone_mask > 0).astype(np.uint8), connectivity=8)
+    ey, ex = np.nonzero((deg_cut == 1) & (skel_cut > 0))
+    all_eps = [(int(yy), int(xx)) for yy, xx in zip(ey.tolist(), ex.tolist())]
+
+    def px_to_drawing(px, py):
+        return [round(x1 + px / ppu, 1), round(y2 - py / ppu, 1)]
+
+    channels = []
+    drawn_lines = []  # (x1,y1,x2,y2) 像素，供叠加图
+    zone_results = {}
+    for z in zones:
+        bx, by, bw, bh = z["bbox_px"]
+        zid = int(zone_lab[by + bh // 2, bx + bw // 2])
+        zmask = (zone_lab == zid)
+        dist_z = cv2.distanceTransform(
+            (~zmask).astype(np.uint8), cv2.DIST_L2, 5)
+        win = (max(bx - config.CHANNEL_VERIFY_PAD_PX, 0),
+               max(by - config.CHANNEL_VERIFY_PAD_PX, 0),
+               min(bx + bw + config.CHANNEL_VERIFY_PAD_PX, W_img),
+               min(by + bh + config.CHANNEL_VERIFY_PAD_PX, H_img))
+        before = window_stats(skel_cut, deg_cut, win)
+        # 窗口内连通分量（connected_pairs 与 continuity_check 同口径，
+        # 防全图主网绕远路假连通）
+        wy0w, wy1w, wx0w, wx1w = win[1], win[3], win[0], win[2]
+        _wnw, wlab_win = cv2.connectedComponents(
+            (skel_cut[wy0w:wy1w, wx0w:wx1w] > 0).astype(np.uint8),
+            connectivity=8)
+
+        # ---- 交点清单 A：挖区后贴区端点（断口桩）----
+        inventory = []
+        sr = config.CLIP_CHANNEL_ZONE_SEARCH_PX
+        for (yy, xx) in all_eps:
+            y0, y1w = max(yy - sr, 0), min(yy + sr + 1, H_img)
+            x0, x1w = max(xx - sr, 0), min(xx + sr + 1, W_img)
+            if not zmask[y0:y1w, x0:x1w].any():
+                continue
+            n, et, end, path = skel_utils.walk_arc(
+                skel_cut, deg_cut, (yy, xx),
+                cap=config.CHANNEL_WALK_CAP_PX)
+            end_dist = float(dist_z[end[0], end[1]])
+            inventory.append({
+                "id": "%s-X%02d" % (z["zone_id"], len(inventory) + 1),
+                "kind": "cut_endpoint",
+                "x": xx, "y": yy,
+                "drawing": px_to_drawing(xx, yy),
+                "tangent": [round(v, 3) for v in tangent_of(path)],
+                "arc_len_px": int(n),
+                "arc_end_type": et,
+                "arc_end_px": [int(end[1]), int(end[0])],
+                "arc_end_dist_to_zone_px": round(end_dist, 1),
+                "component": int(comp_lab[yy, xx]),
+                "window_component": int(wlab_win[yy - wy0w, xx - wx0w])
+                if (wy0w <= yy < wy1w and wx0w <= xx < wx1w) else -1,
+                "class": classify_stub(n, end_dist),
+            })
+        # ---- 交点清单 B：原骨架穿界点（entry_exit，区外弧分类）----
+        crossings = []
+        for (px_, py_) in z["entry_exit_px"]:
+            sx, sy = int(round(px_)), int(round(py_))
+            best = None
+            for r in range(0, config.CHANNEL_CROSS_SEARCH_PX):
+                ys_, xs_ = np.nonzero(
+                    skel0[max(sy - r, 0):sy + r + 1,
+                          max(sx - r, 0):sx + r + 1] > 0)
+                if len(xs_):
+                    best = (int(ys_[0]) + max(sy - r, 0),
+                            int(xs_[0]) + max(sx - r, 0))
+                    break
+            if best is None:
+                crossings.append({"x": px_, "y": py_,
+                                  "class": "no_skeleton_nearby"})
+                continue
+            n, et, end, path = skel_utils.walk_arc(
+                skel0, deg0, best, cap=config.CHANNEL_WALK_CAP_PX,
+                blocked=zmask)
+            end_dist = float(dist_z[end[0], end[1]])
+            link = None
+            for it in inventory:
+                if abs(it["x"] - px_) <= config.CHANNEL_LINK_TOL_PX \
+                        and abs(it["y"] - py_) <= config.CHANNEL_LINK_TOL_PX:
+                    link = it["id"]
+                    break
+            crossings.append({
+                "x": px_, "y": py_, "outside_arc_px": int(n),
+                "arc_end_type": et,
+                "arc_end_dist_to_zone_px": round(end_dist, 1),
+                "class": classify_stub(n, end_dist),
+                "linked_cut_endpoint": link})
+
+        path_stubs = [it for it in inventory if it["class"] == "path"]
+        clip_stubs = [it for it in inventory if it["class"] != "path"]
+        pairs = []
+        pending = []
+        status = None
+        # 已连通的路径桩对（窗口内同分量才算区外已连通，与
+        # continuity_check 同口径；全图分量会绕主干远路假连通）
+        connected_pairs = []
+        for i in range(len(path_stubs)):
+            for j in range(i + 1, len(path_stubs)):
+                wi = path_stubs[i]["window_component"]
+                wj = path_stubs[j]["window_component"]
+                if wi > 0 and wi == wj:
+                    connected_pairs.append(
+                        [path_stubs[i]["id"], path_stubs[j]["id"]])
+        connected_ids = {pid for pr in connected_pairs for pid in pr}
+        remaining = [it for it in path_stubs if it["id"] not in connected_ids]
+
+        if len(path_stubs) == 0:
+            # 无路径桩：核眼圈环带连通性（路径是否经环骨架连通）
+            nd = next((c for c in clip_nodes
+                       if c["zone_id"] == z["zone_id"]), None)
+            cont = None
+            if nd is not None:
+                cx, cy, rr = nd["cx"], nd["cy"], int(nd["r_px"])
+                # 窗口内分量（防全图主网绕远路假连通）：眼圈环带
+                # (r+8~r+30) 内骨架按四象限扇区分组，对侧扇区
+                # (0&2 或 1&3) 在窗口内同分量才算路径经环连通；
+                # 带内卡扣笔画碎片分量不影响判定。
+                wy0, wy1 = win[1], win[3]
+                wx0, wx1 = win[0], win[2]
+                sub = (skel_cut[wy0:wy1, wx0:wx1] > 0).astype(np.uint8)
+                _wn, wlab = cv2.connectedComponents(sub, connectivity=8)
+                yy_g, xx_g = np.mgrid[wy0:wy1, wx0:wx1]
+                d = np.hypot(xx_g - cx, yy_g - cy)
+                band = (sub > 0) & (d >= rr + 8) & (d <= rr + 30)
+                bys, bxs = np.nonzero(band)
+                sector_comps = {0: set(), 1: set(), 2: set(), 3: set()}
+                for yy2, xx2 in zip(bys.tolist(), bxs.tolist()):
+                    ang = math.degrees(math.atan2(
+                        (yy2 + wy0) - cy, (xx2 + wx0) - cx)) % 360
+                    sector_comps[int(ang // 90)].add(int(wlab[yy2, xx2]))
+                shared = (sector_comps[0] & sector_comps[2]) | \
+                    (sector_comps[1] & sector_comps[3])
+                # 补强：同分量须在环带外（r+30 以外）也有骨架像素，
+                # 证明连到的是伸出环外的线，不只是环本身闭合
+                extends = {}
+                for c in shared:
+                    extends[int(c)] = bool(
+                        ((wlab == c) & (d > rr + 30)).any())
+                connected = bool(shared) and all(extends.values())
+                cont = {"band_skeleton_px": int(band.sum()),
+                        "sector_components": {
+                            str(k): sorted(v)
+                            for k, v in sector_comps.items()},
+                        "shared_components": sorted(int(c) for c in shared),
+                        "extends_outside_band": extends,
+                        "connected": connected}
+            if cont and cont["connected"]:
+                status = "未切断无需接续（路径经眼圈环骨架在区外连通）"
+            else:
+                status = "阻断待确认（无路径桩且连通性未证）"
+            zone_results[z["zone_id"]] = {
+                "continuity_check": cont}
+        elif len(remaining) == 0:
+            status = "未切断无需接续（路径桩区外已连通）"
+        elif len(remaining) == 1:
+            st = remaining[0]
+            pending.append({"id": st["id"], "reason":
+                            "单侧路径桩，区内/图内无对应桩"})
+            status = "阻断待确认（单侧路径桩）"
+        else:
+            # 方向+共线配对，唯一最优才补线
+            pool = list(remaining)
+            while len(pool) >= 2:
+                scored = []
+                for i in range(len(pool)):
+                    for j in range(i + 1, len(pool)):
+                        s = pair_score(pool[i], pool[j])
+                        if s:
+                            scored.append((s["score"], i, j, s))
+                if not scored:
+                    for it in pool:
+                        pending.append({"id": it["id"], "reason":
+                                        "无方向/共线达标的配对"})
+                    pool = []
+                    break
+                scored.sort(key=lambda t: -t[0])
+                best_score, bi, bj, bs = scored[0]
+                second = 0.0
+                for sc, i, j, _s in scored[1:]:
+                    if i in (bi, bj) or j in (bi, bj):
+                        second = max(second, sc)
+                if best_score - second < config.CHANNEL_PAIR_MARGIN:
+                    for k in (bi, bj):
+                        pending.append({"id": pool[k]["id"], "reason":
+                                        "配对不唯一（多候选），不补线"})
+                    pool = [p for k, p in enumerate(pool)
+                            if k not in (bi, bj)]
+                    continue
+                a, b = pool[bi], pool[bj]
+                cv2.line(fg2, (a["x"], a["y"]), (b["x"], b["y"]), 255,
+                         config.CLIP_CHANNEL_WIDTH_PX)
+                drawn_lines.append((a["x"], a["y"], b["x"], b["y"]))
+                pairs.append({"from": a["id"], "to": b["id"],
+                              "status": "已接续", **bs})
+                pool = [p for k, p in enumerate(pool) if k not in (bi, bj)]
+            for it in pool:
+                pending.append({"id": it["id"], "reason": "配对后剩余单桩"})
+            if pairs and not pending:
+                status = "已接续"
+            elif pairs:
+                status = "部分接续（余待确认）"
+            else:
+                status = "阻断待确认（配对未达标）"
+
+        zr = {"zone_id": z["zone_id"], "bbox_px": z["bbox_px"],
+              "inventory_cut_endpoints": inventory,
+              "inventory_entry_exit": crossings,
+              "path_stubs": [it["id"] for it in path_stubs],
+              "clip_stroke_stubs": [it["id"] for it in clip_stubs],
+              "already_connected_pairs": connected_pairs,
+              "pairs_drawn": pairs, "pending": pending,
+              "status": status,
+              "window_before": before,
+              "window": list(win)}
+        zr.update(zone_results.get(z["zone_id"], {}))
+        channels.append(zr)
+        zone_results[z["zone_id"]] = zr
+
+    # ---- 补线后骨架与连通核对 ----
+    skel2, counts2 = skel_counts(fg2)
+    counts2["removed_small"] = int(n_removed2)
+    deg2 = trace_tile.neighbor_degree(skel2)
+    for zr in channels:
+        zr["window_after"] = window_stats(skel2, deg2, tuple(zr["window"]))
+    out["channels"] = channels
+    out["counts_after"] = counts2
+    out["delta_vs_practice1"] = {
+        k: counts2[k] - PRACTICE1[k] for k in
+        ("endpoints_deg1", "junction_px_deg3", "skeleton_px",
+         "foreground_px")}
+
+    # ---- 节点双存：实体中心 vs 线穿过处/配对关系 ----
+    dist_skel = cv2.distanceTransform(
+        (skel2 == 0).astype(np.uint8), cv2.DIST_L2, 5)
+    dist_orig = cv2.distanceTransform(
+        (skel0 == 0).astype(np.uint8), cv2.DIST_L2, 5)
+    for nd in clip_nodes:
+        d = float(dist_skel[nd["cy"], nd["cx"]])
+        d0 = float(dist_orig[nd["cy"], nd["cx"]])
+        nd["dist_to_skeleton_px"] = round(d, 1)
+        nd["dist_to_skeleton_units"] = round(d / ppu, 2)
+        nd["dist_to_orig_skeleton_px"] = round(d0, 1)
+        nd["on_path_line_orig"] = bool(
+            d0 <= config.CLIP_EYELET_ONLINE_TOL_PX * 1.0)
+        nd["in_zone_mask"] = bool(zone_mask[nd["cy"], nd["cx"]] > 0)
+        zr = zone_results[nd["zone_id"]]
+        nd["entity_center"] = {"cx": nd["cx"], "cy": nd["cy"],
+                               "x": nd["x"], "y": nd["y"],
+                               "r_px": nd["r_px"],
+                               "note": "节点坐标取中心小圆圆心（用户2026-12-03定）"}
+        nd["zone_path_crossings"] = zr["path_stubs"]
+        nd["path_crossing_points_px"] = [
+            [it["x"], it["y"]] for it in zr["inventory_cut_endpoints"]
+            if it["class"] == "path"]
+        nd["connection_pairs"] = zr["pairs_drawn"]
+        nd["continuity_status"] = zr["status"]
+    out["clip_eyelet_nodes"] = clip_nodes
+
+    # ---- 叠加图（同一运行编号 ts）----
+    # 1) 遮罩图：原图 + 区掩膜半透明 + 区号
+    vis_m = cv2.cvtColor(gg, cv2.COLOR_GRAY2BGR)
+    tint = vis_m.copy()
+    tint[zone_mask > 0] = (255, 200, 0)
+    vis_m = cv2.addWeighted(vis_m, 0.55, tint, 0.45, 0)
+    for z in zones:
+        bx, by, bw, bh = z["bbox_px"]
+        cv2.putText(vis_m, z["zone_id"], (bx, max(by - 8, 20)),
+                    cv2.FONT_HERSHEY_SIMPLEX, 1.0, (200, 0, 0), 2)
+    mask_png = config.QA_DIR / ("tileA_channel_fix_mask_overlay_%s.png" % ts)
+    cv2.imwrite(str(mask_png), vis_m)
+
+    # 2) 通道图：最终骨架红 + 补线绿粗 + 交点清单标记
+    vis_c = cv2.cvtColor(gg, cv2.COLOR_GRAY2BGR)
+    vis_c[skel2 > 0] = (0, 0, 255)
+    for (ax, ay, bx2, by2) in drawn_lines:
+        cv2.line(vis_c, (ax, ay), (bx2, by2), (0, 180, 0), 5)
+    for zr in channels:
+        for it in zr["inventory_cut_endpoints"]:
+            if it["class"] == "path":
+                cv2.circle(vis_c, (it["x"], it["y"]), 12, (255, 0, 255), 3)
+                cv2.putText(vis_c, it["id"], (it["x"] + 14, it["y"] - 8),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 255), 2)
+            else:
+                cv2.circle(vis_c, (it["x"], it["y"]), 7, (0, 140, 255), 2)
+        for pd_ in zr["pending"]:
+            it = next(i for i in zr["inventory_cut_endpoints"]
+                      if i["id"] == pd_["id"])
+            cv2.drawMarker(vis_c, (it["x"], it["y"]), (0, 220, 220),
+                           cv2.MARKER_TILTED_CROSS, 26, 3)
+    chan_png = config.QA_DIR / ("tileA_channel_fix_channel_overlay_%s.png" % ts)
+    cv2.imwrite(str(chan_png), vis_c)
+    zx1, zy1, zx2, zy2 = ZOOM_CZ34_PX
+    chan_zoom_png = config.QA_DIR / (
+        "tileA_channel_fix_channel_overlay_zoom_CZ34_%s.png" % ts)
+    cv2.imwrite(str(chan_zoom_png), vis_c[zy1:zy2, zx1:zx2])
+
+    # 3) 节点图：最终骨架红 + 节点候选蓝 + 穿越点品红
+    vis_n = cv2.cvtColor(gg, cv2.COLOR_GRAY2BGR)
+    vis_n[skel2 > 0] = (0, 0, 255)
+    for nd in clip_nodes:
+        cv2.circle(vis_n, (nd["cx"], nd["cy"]), int(nd["r_px"]),
+                   (255, 0, 0), 3)
+        cv2.drawMarker(vis_n, (nd["cx"], nd["cy"]), (255, 0, 0),
+                       cv2.MARKER_CROSS, 24, 3)
+        cv2.putText(vis_n, "%s %s" % (nd["node_id"], nd["zone_id"]),
+                    (nd["cx"] + int(nd["r_px"]) + 6, nd["cy"] - 10),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255, 0, 0), 2)
+        for (px_, py_) in nd["path_crossing_points_px"]:
+            cv2.circle(vis_n, (px_, py_), 10, (255, 0, 255), 3)
+    node_png = config.QA_DIR / ("tileA_channel_fix_node_overlay_%s.png" % ts)
+    cv2.imwrite(str(node_png), vis_n)
+    out["overlays"] = {"mask": mask_png.name, "channel": chan_png.name,
+                       "channel_zoom_CZ34": chan_zoom_png.name,
+                       "node": node_png.name}
+
+    out_path = config.WORK_DIR / ("channel_fix_%s.json" % ts)
+    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1,
+                                   default=str), encoding="utf-8")
+    print("== tileA 通道恢复整改 ts=%s ==" % ts)
+    for zr in channels:
+        print("%s 交点(断口桩)%d 路径桩%d 卡扣桩%d 穿界点%d | 接上%d对 "
+              "待确认%d | %s | 窗口分量 %d->%d 端点 %d->%d" % (
+                  zr["zone_id"], len(zr["inventory_cut_endpoints"]),
+                  len(zr["path_stubs"]), len(zr["clip_stroke_stubs"]),
+                  len(zr["inventory_entry_exit"]), len(zr["pairs_drawn"]),
+                  len(zr["pending"]), zr["status"],
+                  zr["window_before"]["components"],
+                  zr["window_after"]["components"],
+                  zr["window_before"]["endpoints"],
+                  zr["window_after"]["endpoints"]))
+    print("补线后计数:", counts2)
+    print("对练习1差:", out["delta_vs_practice1"])
+    print("叠加图:", out["overlays"])
+    print("产物:", out_path)
+
+
+if __name__ == "__main__":
+    main()
