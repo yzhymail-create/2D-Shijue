@@ -303,7 +303,7 @@ def main():
         return [round(x1 + px / ppu, 1), round(y2 - py / ppu, 1)]
 
     channels = []
-    drawn_lines = []  # 补线折线点列 [(x,y)...]，供叠加图
+    drawn_lines = []  # 补线折线点列 [(x,y)...]（内部记录，叠加图不画）
     zone_results = {}
     for z in zones:
         bx, by, bw, bh = z["bbox_px"]
@@ -660,14 +660,14 @@ def main():
     mask_png = config.QA_DIR / ("%s_channel_fix_mask_overlay_%s.png" % (tile_name, ts))
     cv2.imwrite(str(mask_png), vis_m)
 
-    # 2) 通道图：补线前骨架蓝 + 最终骨架红 + 补线绿粗（沿实际
-    #    路径折线）+ 交点清单标记（GPT 第三轮 P0-2 验收证据）
+    # 2) 通道图：补线前骨架蓝 + 最终骨架红 + 交点清单标记
+    #    （GPT 第三轮 P0-2 验收证据）。补线绿粗已去掉：绿线是
+    #    合成补画、图上无用，连接只记 JSON（用户2026-12-03定）；
+    #    补线仍参与内部连通计算（fg2/skel2），图上与普通骨架
+    #    同为红线。
     vis_c = cv2.cvtColor(gg, cv2.COLOR_GRAY2BGR)
     vis_c[skel_cut > 0] = (255, 0, 0)
     vis_c[skel2 > 0] = (0, 0, 255)
-    for pts in drawn_lines:
-        cv2.polylines(vis_c, [np.array(pts, dtype=np.int32)], False,
-                      (0, 180, 0), 5)
     for zr in channels:
         for it in zr["inventory_cut_endpoints"]:
             if it["class"] == "path":
