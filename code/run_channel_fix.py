@@ -30,6 +30,10 @@ CZ05/CZ07 单侧未接（核验见 docs/GPT综合审核_核验与答复草案_20
 ≤2 不再漏检）；弦线简化三判据（垂距+长弦比+投影单调，阈值在
 config）；溯源字段（完整 SHA/输入与配置哈希/命令/依赖版本/起
 止时间/退出码/输出清单哈希）。
+2026-12-05 补边界接续数据 R53 五项（boundary_continuation 字段：
+整图坐标范围/变换/边界进出候选/边界附近线段节点运行内唯一
+ID/重叠区对象来源块清单），最终骨架另存 PNG，manifest 条目
+回写摘要；只记录不改识别结果。
 用法：PYTHONPATH=/home/hatch/workspace/.pylibs python3 run_channel_fix.py
 """
 import argparse
@@ -206,7 +210,7 @@ def main():
         code_version = "unknown"
     config_snapshot = {
         k: v for k, v in sorted(vars(config).items())
-        if k.startswith(("CHANNEL_", "CLIP_CHANNEL"))
+        if k.startswith(("CHANNEL_", "CLIP_CHANNEL", "BOUNDARY_"))
         and isinstance(v, (int, float, str))}
     provenance = {
         "code_version_full_sha": code_version,
@@ -647,6 +651,251 @@ def main():
         nd["continuity_status"] = zr["status"]
     out["clip_eyelet_nodes"] = clip_nodes
 
+    # ---- 边界接续数据 R53 五项（2026-12-05 用户开工令）----
+    # ①整图坐标范围（含重叠）②块→整图变换 ③路径在块边界的
+    # 进入/离开候选 ④边界附近候选线段与节点的运行内唯一 ID
+    # ⑤重叠区内对象的来源块清单。坐标一律整图坐标（图纸单位），
+    # 块内像素坐标保留并标明。只记录不改识别结果（counts/区
+    # 状态/pairs 不受影响）；最终骨架另存 PNG 供相邻块对位核查
+    # （code/check_boundary_alignment.py）。
+    arc_map2, arcs2 = skel_utils.build_arc_table(skel2, deg2)
+    skel_png = config.WORK_DIR / ("skeleton_final_%s.png" % ts)
+    cv2.imwrite(str(skel_png), skel2)
+    out["skeleton_final_png"] = skel_png.name
+
+    man_path = config.QA_DIR / "tiles" / "manifest.json"
+    man_tiles = []
+    if man_path.exists():
+        man_tiles = json.loads(
+            man_path.read_text(encoding="utf-8"))["tiles"]
+
+    def _rect_intersect(a, b):
+        ix1, iy1 = max(a[0], b[0]), max(a[1], b[1])
+        ix2, iy2 = min(a[2], b[2]), min(a[3], b[3])
+        if ix2 > ix1 and iy2 > iy1:
+            return [round(ix1, 1), round(iy1, 1),
+                    round(ix2, 1), round(iy2, 1)]
+        return None
+
+    def _tiles_containing(dx, dy):
+        return [t["tile_id"] for t in man_tiles
+                if t["bbox_drawing"][0] <= dx <= t["bbox_drawing"][2]
+                and t["bbox_drawing"][1] <= dy <= t["bbox_drawing"][3]]
+
+    # ①整图坐标范围与重叠带（与 manifest 各块 bbox 求交）
+    overlap_bands = []
+    for t in man_tiles:
+        if t["tile_id"] == tile_name:
+            continue
+        r = _rect_intersect(list(bbox), t["bbox_drawing"])
+        if r:
+            overlap_bands.append({"tile_id": t["tile_id"],
+                                  "overlap_rect_drawing": r})
+
+    # ③边界穿越候选：最终骨架贴图边像素按连通域聚簇
+    M = config.BOUNDARY_MARGIN_PX
+    band = np.zeros(gg.shape, dtype=np.uint8)
+    band[:M, :] = 1
+    band[-M:, :] = 1
+    band[:, :M] = 1
+    band[:, -M:] = 1
+    band_skel = ((skel2 > 0) & (band > 0)).astype(np.uint8)
+    _nb, blab = cv2.connectedComponents(band_skel, connectivity=8)
+    crossings = []
+    for cid in range(1, _nb):
+        pys, pxs = np.nonzero(blab == cid)
+        if len(pxs) == 0:
+            continue
+        cxp, cyp = float(pxs.mean()), float(pys.mean())
+        k = int(np.argmin((pxs - cxp) ** 2 + (pys - cyp) ** 2))
+        ry, rx = int(pys[k]), int(pxs[k])
+        sides = []
+        if (pys < M).any():
+            sides.append("N")
+        if (pys >= H_img - M).any():
+            sides.append("S")
+        if (pxs < M).any():
+            sides.append("W")
+        if (pxs >= W_img - M).any():
+            sides.append("E")
+        aid = int(arc_map2[ry, rx])
+        if aid < 1:
+            for yy3, xx3 in zip(pys.tolist(), pxs.tolist()):
+                if int(arc_map2[yy3, xx3]) >= 1:
+                    aid = int(arc_map2[yy3, xx3])
+                    break
+        tr = skel_utils.trace_arc_ordered(
+            skel2, deg2, (ry, rx), cap=config.CHANNEL_WALK_CAP_PX)
+        _side = max(tr["sides"], key=lambda s: s["length"])
+        tg = tangent_of(_side["path"])  # 图像坐标 (dx, dy向下)
+        tg_d = [tg[0], -tg[1]]          # 整图方向（图纸 y 向上）
+        # Y-2（2026-12-05 审查）：切线归一为一律朝块外——按代表点
+        # 所在边（距边最近者）的外法线定符号，拼接配对方向判据
+        # 不再受弧长侧别影响；切线与边平行（点乘=0）时保持原向。
+        _outward = {"N": (0.0, 1.0), "S": (0.0, -1.0),
+                    "W": (-1.0, 0.0), "E": (1.0, 0.0)}
+        _edge_dist = {"N": ry, "S": H_img - 1 - ry,
+                      "W": rx, "E": W_img - 1 - rx}
+        _main_side = min(sides, key=lambda s: _edge_dist[s]) \
+            if sides else None
+        if _main_side:
+            _nx, _ny = _outward[_main_side]
+            if tg_d[0] * _nx + tg_d[1] * _ny < 0:
+                tg_d = [-tg_d[0], -tg_d[1]]
+        # Y-1（2026-12-05 审查）：长簇（贴边跑一段的线）不再只给
+        # 质心单点，改记沿边起止范围；px/drawing 保留为簇参考
+        # 点，拼接配对以 edge_run 起止为准。
+        _long = len(pxs) > config.BOUNDARY_CLUSTER_RUN_MIN_PX
+        _edge_run = None
+        if _long and _main_side:
+            if _main_side in ("W", "E"):
+                _i0 = int(np.argmin(pys)); _i1 = int(np.argmax(pys))
+            else:
+                _i0 = int(np.argmin(pxs)); _i1 = int(np.argmax(pxs))
+            _edge_run = {
+                "side": _main_side,
+                "start_px": [int(pxs[_i0]), int(pys[_i0])],
+                "end_px": [int(pxs[_i1]), int(pys[_i1])],
+                "start_drawing": px_to_drawing(
+                    int(pxs[_i0]), int(pys[_i0])),
+                "end_drawing": px_to_drawing(
+                    int(pxs[_i1]), int(pys[_i1])),
+            }
+        crossings.append({
+            "id": "%s-BX-%03d" % (tile_name, len(crossings) + 1),
+            "sides": sides,
+            "px": [rx, ry],
+            "drawing": px_to_drawing(rx, ry),
+            "cluster_kind": "edge_run" if _long else "point",
+            "edge_run": _edge_run,
+            "tangent_drawing": [round(tg_d[0], 3), round(tg_d[1], 3)],
+            "arc_id_final_skeleton": aid if aid >= 1 else None,
+            # G-1：实为从穿越点出发较长一侧的弧长，非整弧长
+            "arc_side_len_px": int(_side["length"]),
+            "cluster_px": int(len(pxs)),
+        })
+
+    # ④边界附近候选线段与节点（运行内唯一 ID：块号+序号）
+    near_segments = []
+    for aid in sorted(arcs2):
+        pix = arcs2[aid]["pixels"]
+        dmin = min(min(x, W_img - 1 - x, y, H_img - 1 - y)
+                   for (y, x) in pix)
+        if dmin > config.BOUNDARY_NEAR_PX:
+            continue
+        ea, eb = arcs2[aid]["end_a"], arcs2[aid]["end_b"]
+        near_segments.append({
+            "id": "%s-BSEG-%03d" % (tile_name, len(near_segments) + 1),
+            "arc_id_final_skeleton": int(aid),
+            "length_px": int(arcs2[aid]["length"]),
+            "end_a_drawing": px_to_drawing(ea[1], ea[0]) if ea else None,
+            "end_b_drawing": px_to_drawing(eb[1], eb[0]) if eb else None,
+            "min_dist_to_border_px": int(dmin),
+            "crossing_ids": [c["id"] for c in crossings
+                             if c["arc_id_final_skeleton"] == aid],
+        })
+    near_nodes = []
+    for nd in clip_nodes:
+        dmin = min(nd["cx"], W_img - 1 - nd["cx"],
+                   nd["cy"], H_img - 1 - nd["cy"])
+        if dmin > config.BOUNDARY_NEAR_PX:
+            continue
+        near_nodes.append({
+            "id": "%s-BNODE-%03d" % (tile_name, len(near_nodes) + 1),
+            "node_id": nd["node_id"], "zone_id": nd["zone_id"],
+            "drawing": [nd["x"], nd["y"]],
+            "min_dist_to_border_px": int(dmin),
+        })
+
+    # ⑤重叠区内对象来源块清单（对象整图坐标落入哪些 manifest 块）
+    # Y-3（2026-12-05 审查）：overlap_objects 只收 source_tiles
+    # ≥2 的真重叠区对象（与 R53 原文对齐）；全部对象另记
+    # grid_tiles_containing（对象落在哪些网格块，tileA/val 等
+    # 非网格块的拼接定位靠它）。
+    _all_objects = []
+    for nd in clip_nodes:
+        src = _tiles_containing(nd["x"], nd["y"])
+        if src:
+            _all_objects.append({
+                "kind": "clip_eyelet_node", "ref_id": nd["node_id"],
+                "drawing": [nd["x"], nd["y"]],
+                "source_tiles": src})
+    for c in crossings:
+        src = _tiles_containing(c["drawing"][0], c["drawing"][1])
+        if src:
+            _all_objects.append({
+                "kind": "boundary_crossing", "ref_id": c["id"],
+                "drawing": c["drawing"], "source_tiles": src})
+    for z in zones:
+        bx, by, bw, bh = z["bbox_px"]
+        zr_d = [round(x1 + bx / ppu, 1), round(y2 - (by + bh) / ppu, 1),
+                round(x1 + (bx + bw) / ppu, 1), round(y2 - by / ppu, 1)]
+        src = [t["tile_id"] for t in man_tiles
+               if _rect_intersect(zr_d, t["bbox_drawing"])]
+        if src:
+            _all_objects.append({
+                "kind": "clip_zone", "ref_id": z["zone_id"],
+                "bbox_drawing": zr_d, "source_tiles": src})
+    overlap_objects = [o for o in _all_objects
+                       if len(o["source_tiles"]) >= 2]
+
+    out["boundary_continuation"] = {
+        "tile_bbox_drawing": [round(v, 1) for v in bbox],
+        "tile_bbox_note": "渲染范围（含与相邻块的重叠带）",
+        "overlap_bands": overlap_bands,
+        "px_to_drawing_transform": {
+            "origin_drawing": [round(x1, 1), round(y2, 1)],
+            "px_per_unit": ppu,
+            "image_size_px": [W_img, H_img],
+            "formula": "drawing_x = x1 + px/ppu; "
+                       "drawing_y = y2 - py/ppu（图像 y 向下，图纸 y 向上）",
+            "inverse": "px = (drawing_x - x1)*ppu; "
+                       "py = (y2 - drawing_y)*ppu",
+        },
+        "boundary_crossings": crossings,
+        "boundary_near_segments": near_segments,
+        "boundary_near_nodes": near_nodes,
+        "overlap_objects": overlap_objects,
+        "grid_tiles_containing": _all_objects,
+        "params": {"BOUNDARY_MARGIN_PX": config.BOUNDARY_MARGIN_PX,
+                   "BOUNDARY_NEAR_PX": config.BOUNDARY_NEAR_PX,
+                   "BOUNDARY_CLUSTER_RUN_MIN_PX":
+                       config.BOUNDARY_CLUSTER_RUN_MIN_PX},
+        "note": "R53 五项记录；只记录不改识别结果。坐标 drawing 为"
+                "整图坐标（图纸单位），px 为块内像素坐标。"
+                "tangent_drawing 一律朝块外（按所在边外法线归一，"
+                "2026-12-05 审查 Y-2）；cluster_kind=edge_run 时"
+                "位置以 edge_run 沿边起止为准，px/drawing 为簇参考"
+                "点（Y-1）；arc_side_len_px 为从穿越点出发较长一侧"
+                "弧长，非整弧长（G-1）；overlap_objects 只收来源块"
+                "≥2 的真重叠区对象，全部对象见 grid_tiles_containing"
+                "（Y-3）。距边 3px 处断掉的近边断头不产生穿越候选，"
+                "靠 boundary_near_segments（40px）兜底（G-2）。",
+    }
+
+    # manifest 衔接：本块条目回写接续数据摘要（tileA/val 不在
+    # manifest 网格内，跳过并在报告注明）。G-3：回写是整文件
+    # 读-改-写，只适合串行跑；将来并行跑多块须改每块独立
+    # 摘要文件再汇总，避免互相覆盖。
+    if tile_name in {t["tile_id"] for t in man_tiles}:
+        man = json.loads(man_path.read_text(encoding="utf-8"))
+        for t in man["tiles"]:
+            if t["tile_id"] == tile_name:
+                t["boundary_continuation"] = {
+                    "run_id": out["run_id"],
+                    "json": "qa/%s/channel_fix_%s.json" % (spec["work"], ts),
+                    "skeleton_png": "qa/%s/%s" % (spec["work"],
+                                                  skel_png.name),
+                    "n_crossings": len(crossings),
+                    "n_boundary_segments": len(near_segments),
+                    "n_boundary_nodes": len(near_nodes),
+                    "n_overlap_objects": len(overlap_objects),
+                    "recorded_at": datetime.now().isoformat(
+                        timespec="seconds"),
+                }
+        man_path.write_text(json.dumps(man, ensure_ascii=False,
+                                       indent=1), encoding="utf-8")
+
     # ---- 叠加图（同一运行编号 ts）----
     # 1) 遮罩图：原图 + 区掩膜半透明 + 区号
     vis_m = cv2.cvtColor(gg, cv2.COLOR_GRAY2BGR)
@@ -702,7 +951,7 @@ def main():
     provenance["outputs"] = [
         {"path": str(p.relative_to(config.ROOT)),
          "sha256": _sha256_file(p)}
-        for p in (mask_png, chan_png, chan_zoom_png, node_png)]
+        for p in (mask_png, chan_png, chan_zoom_png, node_png, skel_png)]
     provenance["finished_at"] = datetime.now().isoformat(
         timespec="seconds")
     provenance["exit_code"] = 0

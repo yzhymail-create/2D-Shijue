@@ -1421,6 +1421,16 @@
     "height_px": 2400,
     "entities_kept_full": 8772,
     "elapsed_s": 59.8
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_233900",
+    "json": "qa/work_T_r01_c06/channel_fix_20261204_233900.json",
+    "skeleton_png": "qa/work_T_r01_c06/skeleton_final_20261204_233900.png",
+    "n_crossings": 10,
+    "n_boundary_segments": 13,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 14,
+    "recorded_at": "2026-12-04T23:39:37"
    }
   },
   {
@@ -2273,6 +2283,16 @@
     "height_px": 2400,
     "entities_kept_full": 7797,
     "elapsed_s": 49.0
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_234019",
+    "json": "qa/work_T_r02_c05/channel_fix_20261204_234019.json",
+    "skeleton_png": "qa/work_T_r02_c05/skeleton_final_20261204_234019.png",
+    "n_crossings": 9,
+    "n_boundary_segments": 11,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 16,
+    "recorded_at": "2026-12-04T23:40:48"
    }
   },
   {
@@ -2687,6 +2707,16 @@
     "height_px": 2400,
     "entities_kept_full": 3275,
     "elapsed_s": 37.6
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_233940",
+    "json": "qa/work_T_r03_c01/channel_fix_20261204_233940.json",
+    "skeleton_png": "qa/work_T_r03_c01/skeleton_final_20261204_233940.png",
+    "n_crossings": 1,
+    "n_boundary_segments": 1,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 7,
+    "recorded_at": "2026-12-04T23:39:55"
    }
   },
   {
@@ -3098,6 +3128,16 @@
     "height_px": 2400,
     "entities_kept_full": 3297,
     "elapsed_s": 38.3
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_234051",
+    "json": "qa/work_T_r03_c05/channel_fix_20261204_234051.json",
+    "skeleton_png": "qa/work_T_r03_c05/skeleton_final_20261204_234051.png",
+    "n_crossings": 2,
+    "n_boundary_segments": 3,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 4,
+    "recorded_at": "2026-12-04T23:41:02"
    }
   },
   {
@@ -3500,6 +3540,16 @@
     "height_px": 2400,
     "entities_kept_full": 1544,
     "elapsed_s": 30.0
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_233846",
+    "json": "qa/work_T_r04_c01/channel_fix_20261204_233846.json",
+    "skeleton_png": "qa/work_T_r04_c01/skeleton_final_20261204_233846.png",
+    "n_crossings": 5,
+    "n_boundary_segments": 12,
+    "n_boundary_nodes": 3,
+    "n_overlap_objects": 11,
+    "recorded_at": "2026-12-04T23:38:58"
    }
   },
   {
@@ -3540,6 +3590,16 @@
     "height_px": 2400,
     "entities_kept_full": 3155,
     "elapsed_s": 34.0
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_233958",
+    "json": "qa/work_T_r04_c02/channel_fix_20261204_233958.json",
+    "skeleton_png": "qa/work_T_r04_c02/skeleton_final_20261204_233958.png",
+    "n_crossings": 2,
+    "n_boundary_segments": 22,
+    "n_boundary_nodes": 4,
+    "n_overlap_objects": 14,
+    "recorded_at": "2026-12-04T23:40:17"
    }
   },
   {
