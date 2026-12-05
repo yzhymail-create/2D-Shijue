@@ -1,0 +1,9 @@
+ezdxf==1.4.5
+opencv-python==5.0.0
+numpy==2.5.4
+Pillow==13.0.0
+matplotlib==3.11.2
+rapidocr_onnxruntime==1.4.4
+onnxruntime==1.31.0
+scikit-image==0.26.0
+openpyxl==3.1.5
