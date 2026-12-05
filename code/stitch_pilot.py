@@ -880,11 +880,24 @@ def adjudicate_continuation_conflicts(edges):
                      "pos_max_px": round(max(p for p, _, _ in cl), 1)},
                     [(e, side) for _, e, side in cl]))
 
+    def _evidence_fields(e):
+        # 证据完整度（GPT P1-4 全面复核 P1-1）：切线差缺失（None）
+        # 不得当作 0°——缺失是证据不足，不是方向完美。
+        missing = [k for k in ("bx_tangent_diff_deg",
+                               "arc_tangent_diff_deg") if e[k] is None]
+        completeness = ("complete" if not missing else
+                        "missing" if len(missing) == 2 else "partial")
+        return missing, completeness
+
     def _rank_key(e):
-        # 证据排序：距离小、切线差小在前；只供复核排序，不强选
-        tang = max(e["bx_tangent_diff_deg"] or 0.0,
-                   e["arc_tangent_diff_deg"] or 0.0)
-        return (e["dist_units"], tang, e["continuation_id"])
+        # 证据排序：证据完整者在前（缺失切线排在有证据之后），
+        # 再按距离小、切线差小；只供复核排序，不强选。两项切线
+        # 均缺失时切线键取 inf，不伪装成 0°。
+        missing, _ = _evidence_fields(e)
+        diffs = [e[k] for k in ("bx_tangent_diff_deg",
+                                "arc_tangent_diff_deg") if e[k] is not None]
+        tang = max(diffs) if diffs else float("inf")
+        return (len(missing), e["dist_units"], tang, e["continuation_id"])
 
     groups = []
     downgraded = set()
@@ -925,9 +938,12 @@ def adjudicate_continuation_conflicts(edges):
                  "status_after": e["status"],
                  "dist_units": e["dist_units"],
                  "bx_tangent_diff_deg": e["bx_tangent_diff_deg"],
-                 "arc_tangent_diff_deg": e["arc_tangent_diff_deg"]}
+                 "arc_tangent_diff_deg": e["arc_tangent_diff_deg"],
+                 "evidence_completeness": _evidence_fields(e)[1],
+                 "missing_fields": _evidence_fields(e)[0]}
                 for e in members],
-            "ranking_basis": "dist_units 升序 → max(bx/arc 切线差) 升序 → "
+            "ranking_basis": "证据完整度（缺失切线在后，缺失不作 0°）→ "
+                             "dist_units 升序 → max(bx/arc 切线差) 升序 → "
                              "continuation_id；排序只供人工复核，不自动选胜者",
             "decision": "probable 全部降 candidate（%d 条），candidate "
                         "保持；无真值不强选" % n_prob,
@@ -1223,7 +1239,8 @@ def _vj_position_clusters(items, snap):
     return clusters
 
 
-def build_segment_topology(global_arcs, global_junctions, continuation_edges):
+def build_segment_topology(global_arcs, global_junctions, continuation_edges,
+                           canonical_map=None):
     """segment 级拓扑（GPT a0cf9ff 复核 P0-1）：
 
     - probable 接续边在弧内部附着处建 VirtualJunction（记录来源
@@ -1235,12 +1252,38 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
       边两侧附着顶点并为同一遍历顶点，不再整弧 link。
     - 每条接续边计算两代表折线的几何重叠（polyline_overlap），
       供重复覆盖核查（不重复累计）。
+
+    拓扑消费门（GPT P1-4 全面复核 P0-1/P0-2/P0-3）——状态标签
+    不代替拓扑隔离，以下三类不得连接遍历图：
+    - P0-1：CE 任一内部附着 VJ 为 candidate（切线证据冲突/缺失）
+      → 该 CE 拓扑消费降级（topology_status=candidate），不 union、
+      不进 seg_adj，未连接端点与阻断原因入 topology_blocked；
+    - P0-3：CE 任一侧顶点为 ambiguous/conflict 全局交点 → 同上
+      降级；且子段端落在 ambiguous/conflict 交点时取独立遍历
+      顶点（每子段端一个），不经该交点把多条线并成正式顶点，
+      只有 probable_match/unmatched 交点允许连接；
+    - P0-2：canonical_map 中被覆盖弧的子段标记 canonical_
+      consumed，不进遍历/邻接/度数，几何由 canonical 区间承载
+      （端点信息保留在消费映射）；触及被覆盖弧的 CE 记
+      topology_status=canonical_consumed，不 union。partial_
+      overlap 低质量侧重叠区间计入子段 overlap_duplicate_
+      length_px，长度按去重口径扣减。
     返回 dict：virtual_junctions / arc_segments / seg_adj /
     vertex_members（遍历顶点→成员 GJ/VJ id 列表）/
     vertex_degree（遍历顶点→入射子段端数）/
-    edge_vertices（continuation_id→[vertex_a, vertex_b] 原始顶点）。"""
+    edge_vertices（continuation_id→[vertex_a, vertex_b] 原始顶点）/
+    topology_blocked（被拓扑消费门阻断的 CE 及原因/端点）。"""
     ga_by_id = {g["global_arc_id"]: g for g in global_arcs}
     snap = config.STITCH_VJ_END_SNAP_PX
+    gj_status = {g["global_junction_id"]: g.get("merge_status")
+                 for g in global_junctions}
+    gj_blocked = {gid for gid, st in gj_status.items()
+                  if st in ("ambiguous", "conflict")}
+    canonical_map = canonical_map or {"covered": {},
+                                      "partial_duplicate_intervals": {},
+                                      "canonical_of": {}}
+    covered_arcs = canonical_map.get("covered", {})
+    partial_dup = canonical_map.get("partial_duplicate_intervals", {})
 
     def side_vertex(ce, side):
         """接续边一侧的原始顶点：端点附着→全局交点，内部附着→
@@ -1344,6 +1387,72 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
     for cid, (va, vb) in edge_vertices.items():
         edge_vertices[cid] = [resolve(va), resolve(vb)]
 
+    # ---- 拓扑消费门（P0-1/P0-2/P0-3）：逐 CE 判定能否进遍历 ----
+    # VJ 已建（含 candidate 降级），此处把 VJ 状态传导到 CE 的
+    # 拓扑消费：任一内部附着 VJ 未过证据 → CE 不 union（只降 VJ
+    # 不降 CE 会出现"状态 candidate、拓扑已连接"）。ambiguous/
+    # conflict 交点与被 canonical 覆盖的弧同理阻断。阻断的 CE
+    # 保留候选关系（edge_vertices/overlap 照常输出），未连接端点
+    # 与阻断原因入 topology_blocked（主流程并入未接通清单）。
+    vj_status_by_id = {v["virtual_junction_id"]: v["status"]
+                       for v in virtual_junctions}
+    topology_blocked = []
+    for ce in continuation_edges:
+        if ce["status"] != "probable":
+            ce["topology_status"] = ce["status"]
+            continue
+        cid = ce["continuation_id"]
+        va, vb = edge_vertices[cid]
+        reasons = []
+        blocked_vjs = []
+        for side, v in (("a", va), ("b", vb)):
+            if v and v.startswith("VJ") \
+                    and vj_status_by_id.get(v) != "probable":
+                blocked_vjs.append(v)
+                reasons.append(
+                    "%s 侧内部附着虚拟节点 %s 切线证据未过（candidate）"
+                    % (side, v))
+            if v in gj_blocked:
+                reasons.append(
+                    "%s 侧顶点为 %s 全局交点 %s（竞争未裁决）"
+                    % (side, gj_status[v], v))
+        cov_sides = [s for s in ("a", "b")
+                     if ce["global_arc_" + s] in covered_arcs]
+        if cov_sides:
+            ce["topology_status"] = "canonical_consumed"
+            reason = ("弧 %s 被 canonical 消费（%s），接续由消费映射"
+                      "承载，不单独 union" % (
+                          "、".join(ce["global_arc_" + s]
+                                    for s in cov_sides),
+                          "、".join(covered_arcs[ce["global_arc_" + s]][
+                              "canonical_arc"] for s in cov_sides)))
+            ce["topology_block_reason"] = reason
+            topology_blocked.append({
+                "continuation_id": cid, "kind": "canonical_consumed",
+                "reason": reason, "blocked_virtual_junction_ids": [],
+                "endpoints": [
+                    {"side": s, "global_arc_id": ce["global_arc_" + s],
+                     "vertex": edge_vertices[cid][0 if s == "a" else 1],
+                     "attachment": ce["attachment_%s_global" % s]}
+                    for s in ("a", "b")]})
+            continue
+        if reasons:
+            ce["topology_status"] = "candidate"
+            ce["topology_block_reason"] = "；".join(reasons) + \
+                "，拓扑消费降级（不 union、不进 seg_adj）"
+            ce["blocked_virtual_junction_ids"] = blocked_vjs
+            topology_blocked.append({
+                "continuation_id": cid, "kind": "evidence_blocked",
+                "reason": ce["topology_block_reason"],
+                "blocked_virtual_junction_ids": blocked_vjs,
+                "endpoints": [
+                    {"side": s, "global_arc_id": ce["global_arc_" + s],
+                     "vertex": edge_vertices[cid][0 if s == "a" else 1],
+                     "attachment": ce["attachment_%s_global" % s]}
+                    for s in ("a", "b")]})
+        else:
+            ce["topology_status"] = "probable"
+
     # ---- 遍历顶点：probable 接续边两侧顶点并集 ----
     parent = {}
 
@@ -1363,7 +1472,12 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
         find(gj["global_junction_id"])
     for vj in virtual_junctions:
         find(vj["virtual_junction_id"])
-    for va, vb in edge_vertices.values():
+    ce_by_cid_topo = {c["continuation_id"]: c
+                      for c in continuation_edges}
+    for cid, (va, vb) in edge_vertices.items():
+        # 只 union 通过拓扑消费门的 CE（P0-1/P0-2/P0-3）
+        if ce_by_cid_topo[cid].get("topology_status") != "probable":
+            continue
         if va and vb:
             union(va, vb)
     vertex_members = {}
@@ -1373,7 +1487,7 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
         vertex_members[k].sort()
     cont_at_vertex = {}
     for ce in continuation_edges:
-        if ce["status"] != "probable":
+        if ce.get("topology_status") != "probable":
             continue
         va, vb = edge_vertices[ce["continuation_id"]]
         if va:
@@ -1381,6 +1495,18 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
                 ce["continuation_id"])
 
     # ---- ArcSegment 切分 ----
+    def _trav_vertex(v, seg_id, end):
+        """子段端遍历顶点（P0-3）：ambiguous/conflict 交点不作正式
+        遍历顶点——每子段端取独立顶点（不经该交点并线），成员
+        回指原交点供绘图/定位；其余顶点走 union-find 根。"""
+        if not v:
+            return None
+        if v in gj_blocked:
+            tv = "%s#%s#%s" % (v, seg_id, end)
+            vertex_members[tv] = [v]
+            return tv
+        return find(v)
+
     arc_segments = []
     for ga in global_arcs:
         gid = ga["global_arc_id"]
@@ -1390,25 +1516,52 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
         bounds = [(0.0, ga["end_a_global_junction"])] + \
             [(pos, vid) for pos, vid in cuts] + \
             [(total, ga["end_b_global_junction"])]
+        cov = covered_arcs.get(gid)
+        dup_ivs = partial_dup.get(gid, [])
         for k in range(len(bounds) - 1):
             (s0, v0), (s1, v1) = bounds[k], bounds[k + 1]
-            arc_segments.append({
-                "segment_id": "GS%03d" % (len(arc_segments) + 1),
+            seg_id = "GS%03d" % (len(arc_segments) + 1)
+            seg = {
+                "segment_id": seg_id,
                 "global_arc_id": gid,
                 "rep_observation": ga["rep_observation"],
                 "interval_px": [round(s0, 1), round(s1, 1)],
                 "length_px": round(s1 - s0, 1),
                 "points_drawing": sub_polyline(rep_pts, s0, s1),
                 "start_vertex": v0, "end_vertex": v1,
-                "start_traversal_vertex": find(v0) if v0 else None,
-                "end_traversal_vertex": find(v1) if v1 else None,
+                "start_traversal_vertex": _trav_vertex(v0, seg_id, "start"),
+                "end_traversal_vertex": _trav_vertex(v1, seg_id, "end"),
                 "status": ga["merge_status"],
-            })
+            }
+            if cov is not None:
+                # P0-2：被覆盖弧子段不进遍历，几何由 canonical
+                # 对应区间承载（区间端点投影到 canonical 折线）
+                can_pts = ga_by_id[cov["canonical_arc"]]["points_drawing"]
+                pr0 = project_point_to_polyline(
+                    point_at_arclength(rep_pts, s0), can_pts)
+                pr1 = project_point_to_polyline(
+                    point_at_arclength(rep_pts, s1), can_pts)
+                poss = [p["arc_length_pos_px"] for p in (pr0, pr1) if p]
+                seg["canonical_consumed"] = True
+                seg["canonical_arc"] = cov["canonical_arc"]
+                seg["canonical_interval_px"] = \
+                    [round(min(poss), 1), round(max(poss), 1)] \
+                    if len(poss) == 2 else None
+            if dup_ivs:
+                # partial_overlap 低质量侧：与对方重叠的区间长度
+                # 记重复量，长度去重口径扣减（不重复累计）
+                dup_len = 0.0
+                for lo, hi in dup_ivs:
+                    dup_len += max(0.0, min(s1, hi) - max(s0, lo))
+                seg["overlap_duplicate_length_px"] = round(dup_len, 1)
+            arc_segments.append(seg)
 
     # ---- 子段邻接 ----
     seg_by_id = {s["segment_id"]: s for s in arc_segments}
     incident = {}  # traversal vertex -> [(seg_id, end)]
     for s in arc_segments:
+        if s.get("canonical_consumed"):
+            continue  # P0-2：被覆盖子段不入射遍历顶点、不计度数
         for tv, end in ((s["start_traversal_vertex"], "start"),
                         (s["end_traversal_vertex"], "end")):
             if tv:
@@ -1437,6 +1590,8 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
     # 同弧相邻子段在 VJ 处确定连续（同一条弧的相邻区间）
     by_arc = {}
     for s in arc_segments:
+        if s.get("canonical_consumed"):
+            continue  # P0-2：被覆盖子段不建邻接
         by_arc.setdefault(s["global_arc_id"], []).append(s)
     for gid, segs in by_arc.items():
         segs.sort(key=lambda s: s["interval_px"][0])
@@ -1463,7 +1618,8 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
             "arc_segments": arc_segments, "seg_adj": seg_adj,
             "vertex_members": vertex_members,
             "vertex_degree": vertex_degree,
-            "edge_vertices": edge_vertices}
+            "edge_vertices": edge_vertices,
+            "topology_blocked": topology_blocked}
 
 
 def _complement_intervals(intervals, total):
@@ -1503,6 +1659,16 @@ def _direction_correspondence(pa, pb, tol_px=None):
     return "mixed"
 
 
+def _canonical_quality_key(ga):
+    """canonical 选择几何质量键（GPT P1-4 全面复核 P0-2）：来源
+    观测多（跨块佐证多）优先，其次代表几何长（完整度高）优先，
+    tie-break 取全局弧 id 小者（确定性，不依赖输入顺序）。返回
+    可比较元组，越大越优；id 部分取负序号实现"小 id 优先"。"""
+    gid = ga["global_arc_id"]
+    num = int(gid[2:]) if gid[2:].isdigit() else 0
+    return (len(ga["source_observations"]), ga["length_px_geom"], -num)
+
+
 def build_arc_overlap_relations(global_arcs, continuation_edges,
                                 obs_len_by_id):
     """弧间几何重叠关系（GPT 第三轮复核 P0-1）：对每条接续边涉及
@@ -1517,40 +1683,67 @@ def build_arc_overlap_relations(global_arcs, continuation_edges,
     （canonical）单条路径长度；geometric_union_length_px=两弧几何
     并集长度（len_a+len_b-重叠长度）；source_observations_
     cumulative_length_px=两侧全部来源观测弧长累计（观测口径，
-    含重复观测，只作来源记录）。"""
+    含重复观测，只作来源记录）。
+
+    同一弧对在不同弧长位置可有多条接续边（P1-3）：几何重叠只算
+    一次，但 relation 保留 continuation_ids 完整列表与每条 CE 的
+    两侧附着位置，不只回指第一条。
+    duplicate 的 canonical 按几何质量规则选（_canonical_quality_
+    key：来源观测数→几何长度→id 小者），不再固定取排序后 pair[0]，
+    并输出选择理由。"""
     ga_by_id = {g["global_arc_id"]: g for g in global_arcs}
-    seen = set()
-    relations = []
+    # 按弧对分组接续边（保持首次出现顺序，确定性）
+    pair_ces = {}
     for ce in continuation_edges:
         pair = tuple(sorted([ce["global_arc_a"], ce["global_arc_b"]]))
-        if pair in seen:
-            continue
-        seen.add(pair)
+        pair_ces.setdefault(pair, []).append(ce)
+    relations = []
+    for pair, ces in pair_ces.items():
         ga, gb = ga_by_id[pair[0]], ga_by_id[pair[1]]
-        ov = ce.get("overlap") or polyline_overlap(
-            ga["points_drawing"], gb["points_drawing"])
-        # overlap 以 ce 的 a/b 朝向计算；pair 已排序，必要时对调
-        if ce["global_arc_a"] == pair[0]:
-            len_on_a, ivs_a = ov["overlap_length_px_on_a"], \
-                ov["intervals_on_a_px"]
-            len_on_b, ivs_b = ov["overlap_length_px_on_b"], \
-                ov["intervals_on_b_px"]
-        else:
-            len_on_a, ivs_a = ov["overlap_length_px_on_b"], \
-                ov["intervals_on_b_px"]
-            len_on_b, ivs_b = ov["overlap_length_px_on_a"], \
-                ov["intervals_on_a_px"]
+        # 几何重叠按 pair 朝向（a=pair[0]）只算一次；同时按每条
+        # CE 自身 a/b 朝向回填 ce["overlap"]（拓扑阶段复用）
+        ov = polyline_overlap(ga["points_drawing"], gb["points_drawing"])
+        for ce in ces:
+            if ce["global_arc_a"] == pair[0]:
+                ce["overlap"] = ov
+            else:
+                ce["overlap"] = {
+                    "overlap_length_px_on_a": ov["overlap_length_px_on_b"],
+                    "overlap_span_px_on_a": ov["overlap_span_px_on_b"],
+                    "intervals_on_a_px": ov["intervals_on_b_px"],
+                    "interval_on_a_px": ov["interval_on_b_px"],
+                    "overlap_length_px_on_b": ov["overlap_length_px_on_a"],
+                    "overlap_span_px_on_b": ov["overlap_span_px_on_a"],
+                    "intervals_on_b_px": ov["intervals_on_a_px"],
+                    "interval_on_b_px": ov["interval_on_a_px"],
+                    "tol_px": ov["tol_px"]}
+        len_on_a, ivs_a = ov["overlap_length_px_on_a"], \
+            ov["intervals_on_a_px"]
+        len_on_b, ivs_b = ov["overlap_length_px_on_b"], \
+            ov["intervals_on_b_px"]
         la = ga["length_px_geom"]
         lb = gb["length_px_geom"]
         frac_a = len_on_a / la if la else 0.0
         frac_b = len_on_b / lb if lb else 0.0
         thr = config.STITCH_COVER_FRAC_MIN
+        canon_reason = None
         if frac_a >= thr and frac_b >= thr:
-            rel, covered_arc, canonical = "duplicate", None, pair[0]
+            rel, covered_arc = "duplicate", None
+            canonical = max((ga, gb), key=_canonical_quality_key)[
+                "global_arc_id"]
+            canon_reason = (
+                "duplicate 按几何质量选 canonical：来源观测数 %d vs %d、"
+                "几何长度 %.1f vs %.1f px，取 %s（观测多→几何长→id 小者）"
+                % (len(ga["source_observations"]),
+                   len(gb["source_observations"]), la, lb, canonical))
         elif frac_a >= thr:
             rel, covered_arc, canonical = "covered_by", pair[0], pair[1]
+            canon_reason = "covered_by：%s 被 %s 完全包含（覆盖比例 %.3f），" \
+                "canonical 取包含弧" % (pair[0], pair[1], frac_a)
         elif frac_b >= thr:
             rel, covered_arc, canonical = "covered_by", pair[1], pair[0]
+            canon_reason = "covered_by：%s 被 %s 完全包含（覆盖比例 %.3f），" \
+                "canonical 取包含弧" % (pair[1], pair[0], frac_b)
         elif len_on_a > 0 or len_on_b > 0:
             rel, covered_arc, canonical = "partial_overlap", None, None
         else:
@@ -1566,14 +1759,24 @@ def build_arc_overlap_relations(global_arcs, continuation_edges,
             "relation": rel,
             "covered_arc": covered_arc,
             "canonical_arc": canonical,
+            "canonical_selection_reason": canon_reason,
             "canonical_geometry": {
                 "source_global_arc": canonical,
                 "rep_observation": canon_ga["rep_observation"]
                 if canon_ga else None,
                 "note": "规范几何取 canonical 弧代表折线；被包含弧不"
-                        "再单独计长，下游按 canonical 消费"}
+                        "再单独计长，拓扑/长度按 canonical 消费映射"
+                        "（build_canonical_consumption）去重"}
             if canonical else None,
-            "continuation_id": ce["continuation_id"],
+            "continuation_id": ces[0]["continuation_id"],
+            "continuation_ids": [c["continuation_id"] for c in ces],
+            "continuation_attachments": [
+                {"continuation_id": c["continuation_id"],
+                 "global_arc_a": c["global_arc_a"],
+                 "global_arc_b": c["global_arc_b"],
+                 "attachment_a_global": c["attachment_a_global"],
+                 "attachment_b_global": c["attachment_b_global"]}
+                for c in ces],
             "cover_frac_on_a": round(frac_a, 3),
             "cover_frac_on_b": round(frac_b, 3),
             "overlap_intervals_on_a_px": ivs_a,
@@ -1594,6 +1797,133 @@ def build_arc_overlap_relations(global_arcs, continuation_edges,
                 "overlap_length_px": ovl_len},
         })
     return relations
+
+
+def build_canonical_consumption(global_arcs, relations):
+    """canonical 消费映射（GPT P1-4 全面复核 P0-2）：把弧重叠关系
+    变成拓扑/长度真正消费的映射，在拓扑构建之前计算。
+
+    - covered_by / duplicate：被覆盖弧（duplicate 时为非 canonical
+      一侧）整弧几何由 canonical 弧对应区间承载——该弧子段在
+      拓扑中标记 canonical_consumed，不进遍历、不计长；但短弧的
+      有效端点信息不丢：endpoint_map 保留短弧两端全局交点 id、
+      来源观测，及其端点投影到 canonical 折线的弧长位置与最近
+      canonical 顶点（端点交点或内部位置）。
+    - partial_overlap：两弧都保留遍历；几何质量较低一侧的重叠
+      区间记为 duplicate 区间，其子段长度按去重口径扣减
+      （length_px_deduped），并集长度不重复累计。
+
+    返回 {"covered": {covered_gid: {...映射...}},
+          "partial_duplicate_intervals": {gid: [[lo,hi],...]},
+          "canonical_of": {covered_gid: canonical_gid}}。"""
+    ga_by_id = {g["global_arc_id"]: g for g in global_arcs}
+    snap = config.STITCH_VJ_END_SNAP_PX
+    covered = {}
+    covered_conflicts = []
+    partial_dup_acc = {}
+    canonical_of = {}
+
+    def _union_intervals(ivs):
+        """区间并集：排序后合并重叠/相邻区间（审查 Y-1）。"""
+        if not ivs:
+            return []
+        out = []
+        for lo, hi in sorted((float(a), float(b)) for a, b in ivs):
+            if out and lo <= out[-1][1]:
+                out[-1][1] = max(out[-1][1], hi)
+            else:
+                out.append([lo, hi])
+        return [[round(a, 1), round(b, 1)] for a, b in out]
+
+    def _endpoint_map(cov_ga, can_ga):
+        can_pts = can_ga["points_drawing"]
+        total = polyline_length_px(can_pts)
+        out = {}
+        for end, pt in (("a", cov_ga["points_drawing"][0]),
+                        ("b", cov_ga["points_drawing"][-1])):
+            pr = project_point_to_polyline(pt, can_pts)
+            pos = pr["arc_length_pos_px"] if pr else None
+            if pos is None:
+                vertex = None
+            elif pos <= snap:
+                vertex = can_ga["end_a_global_junction"]
+            elif pos >= total - snap:
+                vertex = can_ga["end_b_global_junction"]
+            else:
+                vertex = None
+            out[end] = {
+                "covered_end_global_junction":
+                    cov_ga["end_a_global_junction"] if end == "a"
+                    else cov_ga["end_b_global_junction"],
+                "covered_end_point_drawing": [round(v, 3) for v in pt],
+                "canonical_arc_length_pos_px":
+                    round(pos, 1) if pos is not None else None,
+                "canonical_vertex": vertex,
+                "canonical_vertex_kind": "junction" if vertex else
+                "interior_position",
+                "projection_dist_units":
+                    round(pr["dist_units"], 3) if pr else None}
+        return out
+
+    for rel in relations:
+        pair = (rel["global_arc_a"], rel["global_arc_b"])
+        if rel["relation"] in ("covered_by", "duplicate") \
+                and rel["canonical_arc"]:
+            canonical = rel["canonical_arc"]
+            cov_gid = rel["covered_arc"] or (
+                pair[1] if canonical == pair[0] else pair[0])
+            cov_ga, can_ga = ga_by_id[cov_gid], ga_by_id[canonical]
+            side = "a" if cov_gid == pair[0] else "b"
+            can_side = "b" if side == "a" else "a"
+            if cov_gid in covered:
+                # 审查 Y-1：同一弧被两条 covered_by/duplicate 关系
+                # 覆盖时不静默覆盖——保留首条映射，后到关系记入
+                # covered_conflicts 并挂到条目上待人工裁决
+                covered_conflicts.append({
+                    "covered_arc": cov_gid,
+                    "kept_relation_id":
+                        covered[cov_gid]["relation_id"],
+                    "kept_canonical_arc":
+                        covered[cov_gid]["canonical_arc"],
+                    "extra_relation_id": rel["relation_id"],
+                    "extra_canonical_arc": canonical,
+                    "note": "同一被覆盖弧出现多条覆盖关系：保留首条"
+                            "映射，后到关系只记录不覆盖"})
+                covered[cov_gid].setdefault(
+                    "also_covered_relation_ids", []).append(
+                        rel["relation_id"])
+                continue
+            covered[cov_gid] = {
+                "covered_arc": cov_gid, "canonical_arc": canonical,
+                "relation_id": rel["relation_id"],
+                "relation": rel["relation"],
+                "covered_intervals_on_covered_px":
+                    rel["overlap_intervals_on_%s_px" % side],
+                "covered_intervals_on_canonical_px":
+                    rel["overlap_intervals_on_%s_px" % can_side],
+                "endpoint_map": _endpoint_map(cov_ga, can_ga),
+                "source_observations": cov_ga["source_observations"],
+                "canonical_source_observations":
+                    can_ga["source_observations"],
+                "note": "被覆盖弧几何由 canonical 对应区间承载：子段"
+                        "不进遍历、不计长；端点交点/来源经 endpoint_map "
+                        "保留，不随几何去重丢失"}
+            canonical_of[cov_gid] = canonical
+        elif rel["relation"] == "partial_overlap":
+            ga, gb = ga_by_id[pair[0]], ga_by_id[pair[1]]
+            lower = min((ga, gb), key=_canonical_quality_key)
+            side = "a" if lower["global_arc_id"] == pair[0] else "b"
+            # 审查 Y-1：同一弧多次作为低质量侧时区间累积后取
+            # 并集，不让后一条关系覆盖前一条的重复区间
+            partial_dup_acc.setdefault(
+                lower["global_arc_id"], []).extend(
+                    rel["overlap_intervals_on_%s_px" % side])
+    partial_dup = {gid: _union_intervals(ivs)
+                   for gid, ivs in partial_dup_acc.items()}
+    return {"covered": covered,
+            "covered_conflicts": covered_conflicts,
+            "partial_duplicate_intervals": partial_dup,
+            "canonical_of": canonical_of}
 
 
 # ---- R2 全局卡扣区（GPT R55 第二轮复核 P0-2）----
@@ -2115,13 +2445,16 @@ def main():
         if deg == 1:
             local_terminals += 1
 
-    topo = build_segment_topology(global_arcs, global_junctions,
-                                  continuation_edges)
-    # 弧间重叠关系（GPT 第三轮复核 P0-1）：duplicate/covered-by/
-    # partial_overlap 明确输出 + 长度三指标分开
+    # 弧间重叠关系与 canonical 消费映射前置到拓扑构建之前
+    # （GPT P1-4 全面复核 P0-2）：关系先算、消费映射先定，拓扑
+    # 与长度再按去重后几何区间消费，不再"先建全部子段再报告"。
     obs_len_by_id = {a["observation_id"]: a["length_px"] for a in arcs}
     arc_relations = build_arc_overlap_relations(
         global_arcs, continuation_edges, obs_len_by_id)
+    canonical_map = build_canonical_consumption(global_arcs, arc_relations)
+    topo = build_segment_topology(global_arcs, global_junctions,
+                                  continuation_edges,
+                                  canonical_map=canonical_map)
     # 区-弧关系与经区候选接续（R2，P0-2 第 3/4 条）
     zone_arc_relations, zone_relation_counts = build_zone_arc_relations(
         global_zones, global_arcs)
@@ -2152,6 +2485,14 @@ def main():
         tv = _tv_of(gj["global_junction_id"])
         gj["traversal_vertex"] = tv
         gj["global_topology_degree"] = vertex_degree.get(tv, 0)
+        if gj["merge_status"] in ("ambiguous", "conflict"):
+            # P0-3：不作正式遍历顶点，子段端各取独立顶点（度数按
+            # 各独立顶点计入 terminals，本字段只作标记）
+            gj["traversal_blocked"] = True
+            gj["traversal_block_reason"] = (
+                "%s 交点竞争未裁决，不合并为正式遍历顶点；入射子段端"
+                "各取独立顶点，候选关系保留在 candidate_edges.junctions"
+                % gj["merge_status"])
     for vj in virtual_junctions:
         tv = _tv_of(vj["virtual_junction_id"])
         vj["traversal_vertex"] = tv
@@ -2272,13 +2613,22 @@ def main():
                "n_segments": len(seq), "n_arcs": len(arc_ids),
                "length_px": round(sum(seg_by_id[s]["length_px"]
                                       for s in seq), 1),
+               # 去重口径长度（P0-2）：扣 partial_overlap 低质量侧
+               # 重叠重复量；被 canonical 覆盖子段不入序列不计长
+               "length_px_deduped": round(sum(
+                   seg_by_id[s]["length_px"]
+                   - seg_by_id[s].get("overlap_duplicate_length_px", 0.0)
+                   for s in seq), 1),
                "sequence_status": st,
                "evidence_chain": chain}
         if note:
             rec["note"] = note
         sequences.append(rec)
 
-    starts = [s["segment_id"] for s in arc_segments
+    # P0-2：被 canonical 覆盖的子段不进路径序列（几何由 canonical
+    # 区间承载，端点信息在消费映射保留）
+    walkable = [s for s in arc_segments if not s.get("canonical_consumed")]
+    starts = [s["segment_id"] for s in walkable
               if len(seg_adj[s["segment_id"]]) != 2]
     for s in starts:
         if s in used_segs:
@@ -2292,7 +2642,7 @@ def main():
                 continue
             seq, conns = _walk(s, nb, via)
             _emit(seq, conns)
-    for s in arc_segments:  # 纯环（邻接度全 2 的剩余连通分量）
+    for s in walkable:  # 纯环（邻接度全 2 的剩余连通分量）
         sid = s["segment_id"]
         if sid in used_segs:
             continue
@@ -2330,6 +2680,17 @@ def main():
                                 "id": ce["continuation_id"],
                                 "reason": ce["status_reason"],
                                 "source_observations": [ce["arc_a"], ce["arc_b"]]})
+    # P0-1/P0-2/P0-3 拓扑消费门阻断：probable 边因 VJ 证据/交点
+    # 竞争/canonical 消费未进遍历，未连接端点与阻断原因入清单
+    for tb in topo["topology_blocked"]:
+        unconnected.append({
+            "kind": "continuation_topology_blocked",
+            "id": tb["continuation_id"],
+            "reason": tb["reason"],
+            "blocked_kind": tb["kind"],
+            "blocked_virtual_junction_ids":
+                tb["blocked_virtual_junction_ids"],
+            "unconnected_endpoints": tb["endpoints"]})
     for r in bx_records:
         if r["outcome"] == "unmatched":
             unconnected.append({"kind": "bx_unmatched", "id": r["bx_a"],
@@ -2448,6 +2809,9 @@ def main():
             "continuation_conflict_groups": len(cont_conflict_groups),
             "continuation_downgraded": sum(
                 1 for c in continuation_edges if "global_conflict" in c),
+            "continuation_topology_blocked": len(topo["topology_blocked"]),
+            "segments_canonical_consumed": sum(
+                1 for s in arc_segments if s.get("canonical_consumed")),
             "arc_overlap_relations": len(arc_relations),
             "relation_counts": {
                 r: sum(1 for x in arc_relations if x["relation"] == r)
@@ -2521,15 +2885,25 @@ def main():
                             "为列表（一边可属多组），global_conflict."
                             "group_ids 与之同步" % config.STITCH_CONT_CONFLICT_POS_TOL_PX,
         "arc_overlap_relations": arc_relations,
+        "canonical_consumption": canonical_map,
+        "topology_blocked": topo["topology_blocked"],
         "relation_caliber": "duplicate=两侧覆盖比例均>=%.2f；covered_by="
                             "短弧被长弧完全包含（covered_arc 被包含、"
                             "canonical_arc 为规范几何）；partial_overlap="
                             "双侧部分重叠（输出双侧重叠/未重叠区间与方向"
-                            "对应）。长度三指标：single_path_length_px="
-                            "规范几何单条路径长度；geometric_union_"
-                            "length_px=两弧并集长度；source_observations_"
-                            "cumulative_length_px=来源观测累计（观测口径，"
-                            "不得当路径长度用）" % config.STITCH_COVER_FRAC_MIN,
+                            "对应）。canonical 选择：covered_by 取包含弧；"
+                            "duplicate 按几何质量（来源观测数→几何长度→"
+                            "id 小者），理由见 canonical_selection_reason。"
+                            "消费（P0-2）：被覆盖弧子段不进遍历不计长，"
+                            "端点信息经 canonical_consumption.endpoint_"
+                            "map 保留；partial_overlap 低质量侧重叠量计入"
+                            "子段 overlap_duplicate_length_px，序列长度"
+                            "另出 length_px_deduped。长度三指标：single_"
+                            "path_length_px=规范几何单条路径长度；"
+                            "geometric_union_length_px=两弧并集长度；"
+                            "source_observations_cumulative_length_px="
+                            "来源观测累计（观测口径，不得当路径长度用）"
+                            % config.STITCH_COVER_FRAC_MIN,
         "global_nodes": global_nodes, "global_junctions": global_junctions,
         "virtual_junctions": virtual_junctions,
         "global_arcs": global_arcs, "arc_segments": arc_segments,

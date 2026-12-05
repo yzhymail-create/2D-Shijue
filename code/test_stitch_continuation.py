@@ -237,10 +237,14 @@ ovl = (e_stub["overlap"]["overlap_length_px_on_a"]
        + e_top["overlap"]["overlap_length_px_on_a"])
 check("T5 并集覆盖不重复累计（总长-重叠≈并集）",
       abs(sum_len - ovl - union_px) <= 24)
-# 每子段只消费一次
+# 每子段只消费一次（P0-2 后：被 canonical 覆盖子段不进序列，
+# 其余子段恰消费一次）
 all_seg_ids = [s for sq in res["path_sequences"] for s in sq["segment_ids"]]
-check("T5 每子段只消费一次",
-      len(all_seg_ids) == len(set(all_seg_ids)) == len(segs))
+consumed_ids = {s["segment_id"] for s in segs if s.get("canonical_consumed")}
+check("T5 每子段只消费一次（被覆盖子段除外）",
+      len(all_seg_ids) == len(set(all_seg_ids))
+      == len(segs) - len(consumed_ids)
+      and not (consumed_ids & set(all_seg_ids)))
 # 同弧子段同序列；CZ07 序列不 confirmed；平行邻线不混入
 seq_of = {}
 for sq in res["path_sequences"]:
@@ -253,7 +257,13 @@ check("T5 整段弧两子段同序列、上段弧两子段同序列",
 check("T5 CZ07 序列不 confirmed 且有证据链", all(
     seq_of[s["segment_id"]]["sequence_status"] != "confirmed"
     and len(seq_of[s["segment_id"]]["evidence_chain"]) >= 3
-    for gid in cz_ids for s in segs_of[gid]))
+    for gid in cz_ids for s in segs_of[gid]
+    if not s.get("canonical_consumed")))
+check("T5 CZ07 重复段子段被 canonical 消费（不入序列、区间映射在）",
+      stub_seg.get("canonical_consumed") is True
+      and stub_seg["canonical_arc"] == ga_long["global_arc_id"]
+      and stub_seg["canonical_interval_px"] == [420.0, 477.0]
+      and stub_seg["segment_id"] not in seq_of)
 par_ids = {ga["global_arc_id"] for ga in res["global_arcs"]
            if all(26510 <= p[0] <= 26514 for p in ga["points_drawing"])}
 check("T5 平行邻线（x≈26512）不与 CZ07 同序列/接续",
@@ -693,6 +703,211 @@ check("T16 invalid 附着跳过不崩、valid 边 probable 保持",
       cg == [] and es[2]["status"] == "probable"
       and "conflict_group_ids" not in es[0]
       and "conflict_group_ids" not in es[1])
+
+# ---------- T17 candidate VJ 不连接遍历（GPT P1-4 全面复核 P0-1）----------
+# GA1 竖线 y0~100；GA2 y40~60 端 b 接 GA1 内部 320px。CE probable
+# 但 bx 切线缺失 → VJ candidate → CE 拓扑消费降级：两侧子段不
+# 并顶点、不进 seg_adj，阻断入 topology_blocked。对照组切线齐全
+# 正常并顶点（合并顶点度数 3）。
+gas17 = [mk_ga("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+         mk_ga("GA2", [(0, 40), (0, 60)], "GJ3", "GJ4")]
+gjs17 = [{"global_junction_id": "GJ%d" % i} for i in range(1, 5)]
+ce17 = mk_ce("CE17", "GA2", "GA1", "b", 160.0, "interior", 320.0)
+ce17["bx_tangent_diff_deg"] = None  # 切线证据缺失
+topo17 = sp.build_segment_topology(gas17, gjs17, [ce17])
+vj17 = topo17["virtual_junctions"][0]
+seg_ga2 = [s for s in topo17["arc_segments"]
+           if s["global_arc_id"] == "GA2"][0]
+segs_ga1 = [s for s in topo17["arc_segments"]
+            if s["global_arc_id"] == "GA1"]
+check("T17 切线缺失 VJ 降 candidate、CE 拓扑消费降级",
+      vj17["status"] == "candidate"
+      and ce17["topology_status"] == "candidate"
+      and ce17["blocked_virtual_junction_ids"]
+      == [vj17["virtual_junction_id"]])
+check("T17 candidate VJ 不并顶点（GA2 端与 VJ 不同遍历顶点）",
+      seg_ga2["end_traversal_vertex"] != segs_ga1[0]["end_traversal_vertex"]
+      and all(seg_ga2["segment_id"] not in
+              [n for n, _ in topo17["seg_adj"][s["segment_id"]]]
+              for s in segs_ga1)
+      and topo17["seg_adj"][seg_ga2["segment_id"]] == [])
+check("T17 阻断入 topology_blocked（端点+原因）",
+      len(topo17["topology_blocked"]) == 1
+      and topo17["topology_blocked"][0]["kind"] == "evidence_blocked"
+      and len(topo17["topology_blocked"][0]["endpoints"]) == 2
+      and "candidate" in topo17["topology_blocked"][0]["reason"])
+ce17b = mk_ce("CE17b", "GA2", "GA1", "b", 160.0, "interior", 320.0)
+topo17b = sp.build_segment_topology(gas17, gjs17, [ce17b])
+check("T17 对照：切线齐全 VJ probable、CE 进遍历并顶点（度数3）",
+      topo17b["virtual_junctions"][0]["status"] == "probable"
+      and ce17b["topology_status"] == "probable"
+      and topo17b["topology_blocked"] == []
+      and all(topo17b["vertex_degree"][tv] == 3
+              for tv, mem in topo17b["vertex_members"].items()
+              if any(m.startswith("VJ") for m in mem)))
+
+# ---------- T18 canonical 消费三类（GPT P1-4 全面复核 P0-2）----------
+def mk_ga2(gid, pts, ja, jb, n_obs=1):
+    g = mk_ga(gid, pts, ja, jb)
+    g["length_px_geom"] = round(sp.polyline_length_px(g["points_drawing"]), 1)
+    g["source_observations"] = ["r:X:%s#%d" % (gid, i) for i in range(n_obs)]
+    return g
+
+
+# covered_by：GA2(y40~60) 全含于 GA1(y0~100)
+gas18 = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+         mk_ga2("GA2", [(0, 40), (0, 60)], "GJ3", "GJ4")]
+ce18 = mk_ce("CE18", "GA2", "GA1", "b", 160.0, "interior", 320.0)
+obs_len18 = {o: 800.0 for o in gas18[0]["source_observations"]}
+obs_len18.update({o: 160.0 for o in gas18[1]["source_observations"]})
+rels18 = sp.build_arc_overlap_relations(gas18, [ce18], obs_len18)
+cmap18 = sp.build_canonical_consumption(gas18, rels18)
+check("T18 covered_by 关系与三长度（单路径/并集=800、来源累计=960）",
+      rels18[0]["relation"] == "covered_by"
+      and rels18[0]["covered_arc"] == "GA2"
+      and rels18[0]["canonical_arc"] == "GA1"
+      and rels18[0]["lengths_px"]["single_path_length_px"] == 800.0
+      and rels18[0]["lengths_px"]["geometric_union_length_px"] == 800.0
+      and rels18[0]["lengths_px"]
+      ["source_observations_cumulative_length_px"] == 960.0)
+em18 = cmap18["covered"]["GA2"]["endpoint_map"]
+check("T18 短弧端点不丢（GJ3/GJ4 保留、映射到 canonical 320/480px）",
+      em18["a"]["covered_end_global_junction"] == "GJ3"
+      and em18["b"]["covered_end_global_junction"] == "GJ4"
+      and abs(em18["a"]["canonical_arc_length_pos_px"] - 320.0) < 1.0
+      and abs(em18["b"]["canonical_arc_length_pos_px"] - 480.0) < 1.0)
+gjs18 = [{"global_junction_id": "GJ%d" % i} for i in range(1, 5)]
+topo18 = sp.build_segment_topology(gas18, gjs18, [ce18],
+                                   canonical_map=cmap18)
+seg18 = [s for s in topo18["arc_segments"] if s["global_arc_id"] == "GA2"]
+check("T18 被覆盖子段不进遍历（consumed 标记+canonical 区间+无邻接）",
+      len(seg18) == 1 and seg18[0].get("canonical_consumed") is True
+      and seg18[0]["canonical_arc"] == "GA1"
+      and seg18[0]["canonical_interval_px"] == [320.0, 480.0]
+      and topo18["seg_adj"][seg18[0]["segment_id"]] == []
+      and ce18["topology_status"] == "canonical_consumed")
+# duplicate：同几何两弧，来源观测多者为 canonical（质量规则）
+gas18d = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2", n_obs=1),
+          mk_ga2("GA2", [(0, 0), (0, 100)], "GJ3", "GJ4", n_obs=2)]
+ce18d = mk_ce("CE18d", "GA1", "GA2", "b", 800.0, "b", 800.0)
+rels18d = sp.build_arc_overlap_relations(gas18d, [ce18d], {})
+check("T18 duplicate canonical 按质量选（观测多者 GA2，非 pair[0]）",
+      rels18d[0]["relation"] == "duplicate"
+      and rels18d[0]["canonical_arc"] == "GA2"
+      and "GA2" in rels18d[0]["canonical_selection_reason"]
+      and rels18d[0]["lengths_px"]["geometric_union_length_px"] == 800.0)
+# partial_overlap：GA1 y0~100 与 GA3 y80~140 重叠 160px，两弧都
+# 遍历，低质量侧（GA3 较短）重叠量扣减，去重总长=并集 1120
+gas18p = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+          mk_ga2("GA3", [(0, 80), (0, 140)], "GJ5", "GJ6")]
+ce18p = mk_ce("CE18p", "GA1", "GA3", "b", 800.0, "interior", 160.0)
+rels18p = sp.build_arc_overlap_relations(gas18p, [ce18p], {})
+cmap18p = sp.build_canonical_consumption(gas18p, rels18p)
+gjs18p = [{"global_junction_id": "GJ%d" % i} for i in (1, 2, 5, 6)]
+topo18p = sp.build_segment_topology(gas18p, gjs18p, [ce18p],
+                                    canonical_map=cmap18p)
+dedup_total = sum(s["length_px"] - s.get("overlap_duplicate_length_px", 0.0)
+                  for s in topo18p["arc_segments"])
+check("T18 partial_overlap 去重总长=并集 1120（两弧都遍历）",
+      rels18p[0]["relation"] == "partial_overlap"
+      and rels18p[0]["lengths_px"]["geometric_union_length_px"] == 1120.0
+      and abs(dedup_total - 1120.0) < 0.2
+      and cmap18p["partial_duplicate_intervals"].get("GA3") == [[0.0, 160.0]])
+
+# ---------- T19 ambiguous 交点不作遍历顶点（GPT P1-4 全面复核 P0-3）----------
+gas19 = [mk_ga("GA1", [(0, 0), (0, 50)], "GJ1", "GJX"),
+         mk_ga("GA2", [(0, 50), (0, 100)], "GJX", "GJ2"),
+         mk_ga("GA3", [(0, 50), (50, 50)], "GJX", "GJ3")]
+gjs19 = [{"global_junction_id": "GJ1", "merge_status": "unmatched"},
+         {"global_junction_id": "GJ2", "merge_status": "unmatched"},
+         {"global_junction_id": "GJ3", "merge_status": "unmatched"},
+         {"global_junction_id": "GJX", "merge_status": "ambiguous"}]
+topo19 = sp.build_segment_topology(gas19, gjs19, [])
+s19 = {s["global_arc_id"]: s for s in topo19["arc_segments"]}
+tvs19 = {s19["GA1"]["end_traversal_vertex"],
+         s19["GA2"]["start_traversal_vertex"],
+         s19["GA3"]["start_traversal_vertex"]}
+check("T19 三块竞争交点：三端各独立顶点、互不连接（终端各1）",
+      len(tvs19) == 3
+      and all(topo19["vertex_degree"][tv] == 1 for tv in tvs19)
+      and all(topo19["seg_adj"][s["segment_id"]] == []
+              for s in topo19["arc_segments"]))
+gjs19b = [dict(g, merge_status="probable_match") if g["global_junction_id"]
+          == "GJX" else g for g in gjs19]
+topo19b = sp.build_segment_topology(gas19, gjs19b, [])
+s19b = {s["global_arc_id"]: s for s in topo19b["arc_segments"]}
+check("T19 对照：probable_match 交点三端同顶点（度数3）",
+      s19b["GA1"]["end_traversal_vertex"]
+      == s19b["GA2"]["start_traversal_vertex"]
+      == s19b["GA3"]["start_traversal_vertex"]
+      and topo19b["vertex_degree"]
+      [s19b["GA1"]["end_traversal_vertex"]] == 3)
+
+# ---------- T20 证据排序缺失切线在后（GPT P1-4 全面复核 P1-1）----------
+es = [mk_ce15("CEmiss", "GA1", "b", 800.0, "GA3", "a", 0.0, dist=0.1,
+              tang=None),
+      mk_ce15("CEfull", "GA1", "b", 800.0, "GA2", "a", 0.0, dist=0.1,
+              tang=5.0)]
+cg = sp.adjudicate_continuation_conflicts(es)
+rank20 = cg[0]["evidence_ranking"]
+check("T20 同距离完整 5° 排在切线缺失之前",
+      rank20[0]["continuation_id"] == "CEfull"
+      and rank20[1]["continuation_id"] == "CEmiss")
+check("T20 排序输出证据完整度与缺失字段",
+      rank20[0]["evidence_completeness"] == "complete"
+      and rank20[0]["missing_fields"] == []
+      and rank20[1]["evidence_completeness"] == "missing"
+      and rank20[1]["missing_fields"]
+      == ["bx_tangent_diff_deg", "arc_tangent_diff_deg"]
+      and "缺失" in cg[0]["ranking_basis"])
+
+# ---------- T21 同弧对多 CE 回指不丢（GPT P1-4 全面复核 P1-3）----------
+gas21 = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+         mk_ga2("GA3", [(0, 80), (0, 140)], "GJ5", "GJ6")]
+ce21a = mk_ce("CE21a", "GA1", "GA3", "b", 800.0, "interior", 160.0)
+ce21b = mk_ce("CE21b", "GA1", "GA3", "interior", 640.0, "a", 0.0)
+rels21 = sp.build_arc_overlap_relations(gas21, [ce21a, ce21b], {})
+check("T21 同 GA 对两 CE：一条几何关系、回指两条不丢",
+      len(rels21) == 1
+      and rels21[0]["continuation_ids"] == ["CE21a", "CE21b"]
+      and len(rels21[0]["continuation_attachments"]) == 2
+      and rels21[0]["continuation_attachments"][1]
+      ["attachment_a_global"]["arc_length_pos_px"] == 640.0)
+
+# ---------- T22 同弧多 partial 关系区间并集（审查 Y-1）----------
+# GA3(y80~140) 同时是 GA1(y0~100) 与 GA5(y110~190) 两条 partial
+# 关系的低质量侧：重复区间 [0,160]+[240,480] 须累积取并集，
+# 去重总长=并集 1520（旧赋值覆盖会只剩一条、去重长多报）
+gas22 = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+         mk_ga2("GA3", [(0, 80), (0, 140)], "GJ5", "GJ6"),
+         mk_ga2("GA5", [(0, 110), (0, 190)], "GJ7", "GJ8")]
+ce22a = mk_ce("CE22a", "GA1", "GA3", "b", 800.0, "interior", 160.0)
+ce22b = mk_ce("CE22b", "GA5", "GA3", "a", 0.0, "interior", 240.0)
+rels22 = sp.build_arc_overlap_relations(gas22, [ce22a, ce22b], {})
+cmap22 = sp.build_canonical_consumption(gas22, rels22)
+gjs22 = [{"global_junction_id": "GJ%d" % i} for i in (1, 2, 5, 6, 7, 8)]
+topo22 = sp.build_segment_topology(gas22, gjs22, [ce22a, ce22b],
+                                   canonical_map=cmap22)
+dedup22 = sum(s["length_px"] - s.get("overlap_duplicate_length_px", 0.0)
+              for s in topo22["arc_segments"])
+check("T22 同弧两条 partial：重复区间累积取并集、去重长=并集 1520",
+      len(rels22) == 2
+      and cmap22["partial_duplicate_intervals"].get("GA3")
+      == [[0.0, 160.0], [240.0, 480.0]]
+      and abs(dedup22 - 1520.0) < 0.2)
+# 同一被覆盖弧两条 covered_by：不静默覆盖，保留首条+冲突记录
+gas22c = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+          mk_ga2("GA2", [(0, 40), (0, 60)], "GJ3", "GJ4"),
+          mk_ga2("GA5", [(0, 30), (0, 90)], "GJ7", "GJ8")]
+ce22c1 = mk_ce("CE22c1", "GA2", "GA1", "b", 160.0, "interior", 320.0)
+ce22c2 = mk_ce("CE22c2", "GA2", "GA5", "b", 160.0, "interior", 240.0)
+rels22c = sp.build_arc_overlap_relations(gas22c, [ce22c1, ce22c2], {})
+cmap22c = sp.build_canonical_consumption(gas22c, rels22c)
+check("T22 同弧两条 covered_by：保留首条映射+冲突记录不静默覆盖",
+      len(cmap22c["covered_conflicts"]) == 1
+      and cmap22c["covered"]["GA2"]["canonical_arc"] in ("GA1", "GA5")
+      and cmap22c["covered"]["GA2"].get("also_covered_relation_ids")
+      and cmap22c["covered_conflicts"][0]["covered_arc"] == "GA2")
 
 fails = [n for n, ok in PASS if not ok]
 print("\n%d/%d PASS" % (len(PASS) - len(fails), len(PASS)))
