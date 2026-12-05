@@ -23,6 +23,16 @@
   回归（冲突组 2、降级 0、CE005/CE006 仍 probable）；
 - T16 审查 Y-1/G-1 探针：一边两端各被抢 → conflict_group_ids
   两组齐全、global_conflict 回指同步；invalid 附着跳过不崩。
+- T23 冲突组审计字段（GPT P1-4 全面复核 P1-2）：BX/tile 对/局部
+  弧观测/附着坐标/竞争侧来源/supporting、组级 bx_ids/tile_pairs、
+  三边链式共享 CE、端点与内部相邻边界、输入顺序不变性；
+- T24 overlap 回折/跳变保护（P1-4）：U 形回折、自接近双线跳臂、
+  同段多次投影、跨折点不误拆、垂直交叉切向拒绝、45° 阶梯不误拒，
+  均与已知真值区间/长度逐点比较；
+- T25 端到端几何断言（P1-5，真实 JSON+回绘图）：序列几何连续、
+  长度守恒、同弧子段区间覆盖、ambiguous 交点隔离、序列只消费
+  topology probable 的 CE、canonical 消费总长守恒、CE 回指完整、
+  JSON↔回绘图几何一致（断言查图结构与路径几何，不只计数）。
 运行：python3 code/test_stitch_continuation.py
 （本地依赖目录缺省取项目上级 .pylibs，可用环境变量
 HARNESS_LOCAL_LIBS 指定；Windows 按 requirements.txt 安装。）
@@ -908,6 +918,286 @@ check("T22 同弧两条 covered_by：保留首条映射+冲突记录不静默覆
       and cmap22c["covered"]["GA2"]["canonical_arc"] in ("GA1", "GA5")
       and cmap22c["covered"]["GA2"].get("also_covered_relation_ids")
       and cmap22c["covered_conflicts"][0]["covered_arc"] == "GA2")
+
+# ---------- T23 冲突组审计字段（GPT P1-4 全面复核 P1-2）----------
+def mk_ce23(cid, ga, end_a, pos_a, gb, end_b, pos_b, status="probable",
+            dist=0.1, tang=0.0, tile_a="TA", tile_b="TB", supporting=()):
+    return {"continuation_id": cid, "status": status,
+            "status_reason": "r", "kind": "coincident_bx",
+            "bx_a": "run:%s:%s-BX-1" % (tile_a, cid),
+            "bx_b": "run:%s:%s-BX-2" % (tile_b, cid),
+            "tile_a": tile_a, "tile_b": tile_b,
+            "arc_a": "run:%s:ARC-%s-a" % (tile_a, cid),
+            "arc_b": "run:%s:ARC-%s-b" % (tile_b, cid),
+            "dist_units": dist,
+            "bx_tangent_diff_deg": tang, "arc_tangent_diff_deg": tang,
+            "global_arc_a": ga, "global_arc_b": gb,
+            "attachment_a": {"end": end_a}, "attachment_b": {"end": end_b},
+            "attachment_a_global": {
+                "valid": True, "end": end_a, "arc_length_pos_px": pos_a,
+                "point_drawing": [100.0, 200.0]},
+            "attachment_b_global": {
+                "valid": True, "end": end_b, "arc_length_pos_px": pos_b,
+                "point_drawing": [100.0, 210.0]},
+            "supporting": list(supporting)}
+
+
+# ① 审计字段齐：BX 身份/tile 对/局部弧观测/附着坐标/竞争侧来源
+sup23 = [{"bx_a": "run:TC:CEa-BX-9", "bx_b": "run:TD:CEa-BX-8",
+          "kind": "through_arc", "tile_a": "TC", "tile_b": "TD",
+          "arc_a": "run:TC:ARC-9", "arc_b": "run:TD:ARC-8",
+          "dist_units": 0.3,
+          "attachment_a_global": {"valid": True, "end": "b",
+                                  "arc_length_pos_px": 800.0},
+          "attachment_b_global": {"valid": True, "end": "a",
+                                  "arc_length_pos_px": 0.0}}]
+es = [mk_ce23("CEa", "GA1", "b", 800.0, "GA2", "a", 0.0,
+              supporting=sup23),
+      mk_ce23("CEb", "GA1", "b", 800.0, "GA3", "a", 0.0, dist=0.2,
+              tile_a="TE", tile_b="TF")]
+cg = sp.adjudicate_continuation_conflicts(es)
+aud = {a["continuation_id"]: a for a in cg[0]["audit"]}
+check("T23 审计字段齐（BX/tile对/局部弧观测/附着坐标/竞争侧来源）",
+      len(cg) == 1
+      and aud["CEa"]["bx_a"] == "run:TA:CEa-BX-1"
+      and aud["CEa"]["bx_b"] == "run:TB:CEa-BX-2"
+      and aud["CEa"]["tile_pair"] == ["TA", "TB"]
+      and aud["CEa"]["local_arc_observation_ids"]
+      == ["run:TA:ARC-CEa-a", "run:TB:ARC-CEa-b"]
+      and aud["CEa"]["claim_sides"] == ["a"]
+      and aud["CEa"]["claim_local_sources"][0]
+      ["local_arc_observation_id"] == "run:TA:ARC-CEa-a"
+      and aud["CEa"]["claim_local_sources"][0]["tile"] == "TA"
+      and aud["CEa"]["attachment_a_global"]["point_drawing"]
+      == [100.0, 200.0]
+      and aud["CEa"]["attachment_b_global"]["arc_length_pos_px"] == 0.0)
+check("T23 supporting 来源与组级 bx_ids/tile_pairs 汇总",
+      aud["CEa"]["supporting_sources"][0]["bx_a"] == "run:TC:CEa-BX-9"
+      and aud["CEa"]["supporting_sources"][0]["tile_pair"] == ["TC", "TD"]
+      and aud["CEa"]["supporting_sources"][0]
+      ["local_arc_observation_ids"] == ["run:TC:ARC-9", "run:TD:ARC-8"]
+      and set(cg[0]["bx_ids"]) == {
+          "run:TA:CEa-BX-1", "run:TB:CEa-BX-2", "run:TC:CEa-BX-9",
+          "run:TD:CEa-BX-8", "run:TE:CEb-BX-1", "run:TF:CEb-BX-2"}
+      and cg[0]["tile_pairs"] == [["TA", "TB"], ["TC", "TD"],
+                                  ["TE", "TF"]])
+# ② 三边链式共享 CE：CE2 两端分别入两组（链 CE1-CE2-CE3），
+#    审计 claim_sides 逐组正确、三边全降
+es = [mk_ce23("CE1", "GA1", "b", 800.0, "GA2", "a", 0.0),
+      mk_ce23("CE2", "GA1", "b", 800.0, "GA5", "a", 0.0, dist=0.2),
+      mk_ce23("CE3", "GA5", "a", 0.0, "GA3", "a", 0.0, dist=0.3)]
+cg = sp.adjudicate_continuation_conflicts(es)
+aud1 = {a["continuation_id"]: a for a in cg[0]["audit"]}
+aud2 = {a["continuation_id"]: a for a in cg[1]["audit"]}
+check("T23 三边链式共享 CE2：两组、claim_sides 逐组对、全降",
+      len(cg) == 2 and aud1["CE2"]["claim_sides"] == ["a"]
+      and aud2["CE2"]["claim_sides"] == ["b"]
+      and es[1]["conflict_group_ids"] == ["CG001", "CG002"]
+      and all(e["status"] == "candidate" for e in es))
+# ③ 端点与内部相邻边界：端点 b 与内部 780px（距端 20>tol）不
+#    交叉判；内部 780 与 790（差 10<=tol）互斥，端点边不入组
+es = [mk_ce23("CEend", "GA1", "b", 800.0, "GA2", "a", 0.0),
+      mk_ce23("CEi1", "GA3", "b", 160.0, "GA1", "interior", 780.0)]
+cg = sp.adjudicate_continuation_conflicts(es)
+check("T23 端点与内部相邻（780px）不交叉判、无冲突",
+      cg == [] and all(e["status"] == "probable" for e in es))
+es = [mk_ce23("CEend", "GA1", "b", 800.0, "GA2", "a", 0.0),
+      mk_ce23("CEi1", "GA3", "b", 160.0, "GA1", "interior", 780.0),
+      mk_ce23("CEi2", "GA4", "b", 160.0, "GA1", "interior", 790.0)]
+cg = sp.adjudicate_continuation_conflicts(es)
+check("T23 内部相邻 780/790 互斥成组、端点边不入组保持 probable",
+      len(cg) == 1 and set(cg[0]["continuation_ids"]) == {"CEi1", "CEi2"}
+      and es[0]["status"] == "probable")
+# ④ 输入顺序/tile 组合顺序变更：组 id/成员/原因/审计不变
+import copy as _copy
+base23 = [mk_ce23("CE1", "GA1", "b", 800.0, "GA5", "a", 0.0),
+          mk_ce23("CE2", "GA1", "b", 800.0, "GA2", "a", 0.0, dist=0.2),
+          mk_ce23("CE3", "GA5", "a", 0.0, "GA3", "a", 0.0, dist=0.3),
+          mk_ce23("CE4", "GA7", "b", 160.0, "GA9", "interior", 100.0),
+          mk_ce23("CE5", "GA8", "b", 160.0, "GA9", "interior", 105.0,
+                  dist=0.4)]
+cg_a = sp.adjudicate_continuation_conflicts(_copy.deepcopy(base23))
+cg_b = sp.adjudicate_continuation_conflicts(
+    _copy.deepcopy(list(reversed(base23))))
+check("T23 输入逆序：冲突组 id/成员/原因/审计完全一致",
+      cg_a == cg_b and len(cg_a) == 3)
+# ⑤ 真实数据：冲突组带审计、tile 对非空、bx_ids 非空
+check("T23 真实数据冲突组审计齐（tile 对/BX 身份/附着坐标）",
+      all(g.get("audit") and g["bx_ids"]
+          and all(a["tile_pair"][0] and a["tile_pair"][1]
+                  and a["attachment_a_global"]["point_drawing"]
+                  for a in g["audit"])
+          for g in res["continuation_conflict_groups"]))
+
+# ---------- T24 overlap 回折/跳变保护（GPT P1-4 全面复核 P1-4）----------
+# ① U 形回折：源线沿目标竖线去程后斜折回（回程 x 0→0.2 在
+#    容差内、方向近竖直不过切向门），投影弧长 0→400→0 回折；
+#    真值覆盖区间 [0,400]px 只计一次（旧 abs 累计会算 ~800）
+ov = sp.polyline_overlap([(0, 0), (0, 50), (0.2, 0)],
+                         [(0, 0), (0, 50)])
+check("T24 U形回折：覆盖长≈400（不重复累计）+回折拆分标记",
+      abs(ov["overlap_length_px_on_b"] - 400) <= 8
+      and ov["ambiguous_on_b"]
+      and ov["ambiguity_on_b"]["foldback_splits"] >= 1)
+# ② 自接近双线跳变：目标为间距 0.6 的双臂回路，源线浅角斜穿
+#    两臂，投影中途跳臂；真值两区间 [0,200]+[~605,~805] 长 400
+ov = sp.polyline_overlap([(0, 0.1), (20, 0.1), (30, 0.5), (50, 0.5)],
+                         [(0, 0), (50, 0), (50, 0.6), (0, 0.6)])
+check("T24 自接近跳臂：拆两区间、长≈400、跳变标记",
+      len(ov["intervals_on_b_px"]) == 2
+      and abs(ov["overlap_length_px_on_b"] - 400) <= 16
+      and ov["ambiguity_on_b"]["jump_splits"] >= 1
+      and ov["ambiguous_on_b"])
+# ③ 同一目标段多次投影：源线 0→50→20→80 往返，真值并集
+#    [0,640]px（旧 abs 累计 1120）
+ov = sp.polyline_overlap([(0, 0.2), (50, 0.2), (20, 0.2), (80, 0.2)],
+                         [(0, 0), (100, 0)])
+check("T24 同段多次投影：并集长≈640、三段区间、回折拆分>=2",
+      abs(ov["overlap_length_px_on_b"] - 640) <= 16
+      and len(ov["intervals_on_b_px"]) == 3
+      and ov["ambiguity_on_b"]["foldback_splits"] >= 2)
+# ④ 采样跨折点不误拆：源=目标同形 L 形，全长覆盖无歧义
+ov = sp.polyline_overlap([(0, 0), (50, 0), (50, 50)],
+                         [(0, 0), (50, 0), (50, 50)])
+check("T24 跨折点：全长 800、无拆分、无歧义",
+      abs(ov["overlap_length_px_on_b"] - 800) <= 8
+      and not ov["ambiguous_on_b"]
+      and len(ov["intervals_on_b_px"]) == 1)
+# ⑤ 垂直交叉不算覆盖：源线垂直穿过目标，切向拒绝
+ov = sp.polyline_overlap([(50, -10), (50, 10)], [(0, 0), (100, 0)])
+check("T24 垂直交叉：覆盖长 0、切向拒绝计数>0",
+      ov["overlap_length_px_on_b"] == 0
+      and ov["ambiguity_on_b"]["tangent_rejects"] >= 1
+      and ov["ambiguous_on_b"])
+# ⑥ 对角阶梯（45° 步进）不误拒：骨架阶梯抖动是正常同物重叠
+stair = [(0.25 * (i % 2), 0.25 * i) for i in range(201)]
+ov = sp.polyline_overlap(stair, [(0, 0), (0, 50)])
+check("T24 45°阶梯：全长覆盖、切向拒绝 0、无歧义",
+      abs(ov["overlap_length_px_on_b"] - 400) <= 16
+      and ov["ambiguity_on_b"]["tangent_rejects"] == 0
+      and not ov["ambiguous_on_b"])
+
+# ---------- T25 端到端几何断言（GPT P1-4 全面复核 P1-5，真实 JSON）----------
+segs25 = {s["segment_id"]: s for s in res["arc_segments"]}
+gas25 = {g["global_arc_id"]: g for g in res["global_arcs"]}
+ces25 = {c["continuation_id"]: c for c in res["continuation_edges"]}
+
+
+def _seg_end_pt(s, tv):
+    return s["points_drawing"][0] \
+        if s["start_traversal_vertex"] == tv else s["points_drawing"][-1]
+
+
+# ① 序列几何连续：相邻子段共享遍历顶点且该顶点处几何端点重合
+cont_ok = True
+for sq in res["path_sequences"]:
+    for s1id, s2id in zip(sq["segment_ids"], sq["segment_ids"][1:]):
+        s1, s2 = segs25[s1id], segs25[s2id]
+        shared = {s1["start_traversal_vertex"],
+                  s1["end_traversal_vertex"]} & \
+            {s2["start_traversal_vertex"], s2["end_traversal_vertex"]}
+        if not shared:
+            cont_ok = False
+            break
+        tv = next(iter(shared))
+        p1, p2 = _seg_end_pt(s1, tv), _seg_end_pt(s2, tv)
+        if math.hypot(p1[0] - p2[0], p1[1] - p2[1]) > 0.5:
+            cont_ok = False
+            break
+check("T25 序列几何连续（相邻子段共享顶点、端点重合<=0.5单位）",
+      cont_ok)
+# ② 序列长度=子段和（原长与去重长双口径）
+check("T25 序列长度=子段长度和（双口径逐条核对）",
+      all(abs(sq["length_px"] - sum(segs25[s]["length_px"]
+                                    for s in sq["segment_ids"])) <= 0.2
+          and abs(sq["length_px_deduped"] - sum(
+              segs25[s]["length_px"]
+              - segs25[s].get("overlap_duplicate_length_px", 0.0)
+              for s in sq["segment_ids"])) <= 0.2
+          for sq in res["path_sequences"]))
+# ③ 同 GA 子段区间：连续、无重叠、覆盖 [0, 几何全长]
+iv_ok = True
+for gid, ga in gas25.items():
+    ivs = sorted(s["interval_px"] for s in res["arc_segments"]
+                 if s["global_arc_id"] == gid)
+    if not ivs or abs(ivs[0][0]) > 0.15 \
+            or abs(ivs[-1][1] - ga["length_px_geom"]) > 0.2 \
+            or any(abs(ivs[i + 1][0] - ivs[i][1]) > 0.15
+                   for i in range(len(ivs) - 1)):
+        iv_ok = False
+        break
+check("T25 同弧子段区间连续无重叠、覆盖全长", iv_ok)
+# ④ ambiguous GJ 隔离：落在该交点的子段端遍历顶点两两不同
+amb_gj = {g["global_junction_id"] for g in res["global_junctions"]
+          if g["merge_status"] in ("ambiguous", "conflict")}
+iso_ok = True
+for gjid in amb_gj:
+    tvs = []
+    for s in res["arc_segments"]:
+        if s["start_vertex"] == gjid:
+            tvs.append(s["start_traversal_vertex"])
+        if s["end_vertex"] == gjid:
+            tvs.append(s["end_traversal_vertex"])
+    if len(tvs) != len(set(tvs)):
+        iso_ok = False
+        break
+check("T25 ambiguous 交点隔离（同交点子段端遍历顶点两两不同）",
+      iso_ok and len(amb_gj) == 35)
+# ⑤ candidate VJ/CE 不连接：序列连接只引用 topology probable 的 CE；
+#    topology 非 probable 的 CE 不出现在任何序列连接中
+conn_cids = set()
+for sq in res["path_sequences"]:
+    for c in sq["connections"]:
+        conn_cids.update(c.get("continuation_ids", []))
+check("T25 序列连接只消费 topology probable 的 CE",
+      all(ces25[c]["topology_status"] == "probable" for c in conn_cids)
+      and all(c["continuation_id"] not in conn_cids
+              for c in res["continuation_edges"]
+              if c.get("topology_status") != "probable"))
+# ⑥ canonical 真实影响长度：被覆盖弧子段全 consumed 且不入序列；
+#    序列去重总长 = 全弧几何总长 - 被覆盖子段长 - partial 重复量
+in_seq = {s for sq in res["path_sequences"] for s in sq["segment_ids"]}
+consumed = [s for s in res["arc_segments"] if s.get("canonical_consumed")]
+check("T25 canonical 消费真实生效（被覆盖子段不入序列、总长守恒）",
+      consumed and all(s["segment_id"] not in in_seq for s in consumed)
+      and abs(sum(sq["length_px_deduped"]
+                  for sq in res["path_sequences"])
+              - (sum(g["length_px_geom"] for g in res["global_arcs"])
+                 - sum(s["length_px"] for s in consumed)
+                 - sum(s.get("overlap_duplicate_length_px", 0.0)
+                       for s in res["arc_segments"]))) <= 1.0)
+# ⑦ 多 CE 回指完整：每条 CE 恰属一条 overlap relation
+rel_cids = [c for r in res["arc_overlap_relations"]
+            for c in r["continuation_ids"]]
+check("T25 每条 CE 恰回指一条 overlap relation（不丢不重）",
+      sorted(rel_cids) == sorted(ces25))
+# ⑧ JSON 与回绘图几何一致：按 tiles bbox 重建变换，子段采样点
+#    与 VJ 点须落在图上非白像素（不只比哈希）
+import cv2 as _cv2
+img = _cv2.imread(str(_PROJECT_ROOT / "qa/stitch_pilot/stitch_redraw.png"))
+bbs = [t["bbox_drawing"] for t in res["tiles"]]
+_x1 = min(b[0] for b in bbs)
+_x2 = max(b[2] for b in bbs)
+_y1 = min(b[1] for b in bbs)
+_y2 = max(b[3] for b in bbs)
+H25, W25 = img.shape[:2]
+
+
+def _hit(p, r):
+    cx = int((p[0] - _x1) * sp.PPU)
+    cy = int((_y2 - p[1]) * sp.PPU)
+    patch = img[max(0, cy - r):cy + r + 1, max(0, cx - r):cx + r + 1]
+    return bool((patch < 250).any())
+
+
+seg_hit = all(
+    _hit(s["points_drawing"][len(s["points_drawing"]) // 2], 2)
+    for s in res["arc_segments"] if len(s["points_drawing"]) >= 2)
+vj_hit = all(_hit(v["point_drawing"], 4)
+             for v in res["virtual_junctions"])
+check("T25 回绘图尺寸与 JSON 坐标系一致、子段/VJ 几何落图",
+      W25 == int((_x2 - _x1) * sp.PPU)
+      and H25 == int((_y2 - _y1) * sp.PPU) and seg_hit and vj_hit)
 
 fails = [n for n, ok in PASS if not ok]
 print("\n%d/%d PASS" % (len(PASS) - len(fails), len(PASS)))

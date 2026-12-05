@@ -93,6 +93,23 @@ R2 全局卡扣区（2026-12-05，GPT R55 第二轮复核 P0-2）：
   只登记关系与证据）。
 - 眼圈节点经 zone_id 关联到全局区（associated_global_nodes）。
 
+GPT P1-4 全面复核余项 P1 整改（2026-12-05）：
+- P1-2 冲突组审计字段：每组输出逐条成员 CE 的 BX_A/BX_B、tile
+  pair、两侧局部弧观测 ID、两侧全局附着坐标、竞争发生侧与局部
+  来源、supporting 来源，组级汇总 bx_ids/tile_pairs（CE 新增
+  tile_a/tile_b 字段）；16px 内部位置容差标定计划写 config 注释
+  （跨块真值带统计，本轮不调值）。
+- P1-4 polyline_overlap 回折/跳变保护：投影序列逐对检查目标
+  弧长位置连续性、投影点空间距离、切向一致性（门
+  STITCH_OVERLAP_TANGENT_MAX_DEG=60°，45° 骨架阶梯步进放行），
+  跳变/回折（自极值退回超采样步长）拆分覆盖段并标记
+  ambiguous；真实覆盖长度改覆盖区间并集测度（同一目标段多次
+  投影只计一次）；relation 输出 overlap_ambiguous 标记。
+- P1-5 端到端几何测试（test_stitch_continuation T23/T24/T25）：
+  审计字段与顺序不变性、回折/跳变合成真值、真实 JSON 序列
+  几何连续/长度守恒/交点隔离/canonical 消费/回指完整与
+  JSON↔回绘图几何一致（断言查图结构与路径几何，不只计数）。
+
 产物落 qa/stitch_pilot/，原始观测不可变（本脚本只读上游 JSON/PNG）。
 用法：PYTHONPATH=<pylibs> python3 stitch_pilot.py
 """
@@ -293,61 +310,145 @@ def _densify(pts, step_units):
 
 def polyline_overlap(pa, pb, tol_px=None):
     """两折线的几何重叠（GPT a0cf9ff 复核 P0-1/P1-4；GPT 第三轮
-    复核 P0-2）：把 pa 采样点投影到 pb，距 pb <=tol 的采样点视为
-    覆盖。按源采样顺序把连续覆盖采样分成覆盖段，每段在目标折线
-    上是一个覆盖区间；真实覆盖长度按段内相邻投影弧长位置差累计
-    （采样点间弧长），两段之间的未覆盖空隙不计入。双向各算一次。
+    复核 P0-2；GPT P1-4 全面复核 P1-4 回折/跳变保护）：把 pa
+    采样点投影到 pb，距 pb <=tol 且切向一致的采样点视为覆盖。
+    按源采样顺序把连续覆盖采样分成覆盖段，每段在目标折线上是
+    一个覆盖区间；真实覆盖长度 = 各覆盖区间在目标弧长坐标上的
+    并集测度（区间重叠只算一次），两段之间的未覆盖空隙不计入。
+    双向各算一次。
+
+    投影序列保护（P1-4）：源采样连续不等于目标覆盖连续，逐对
+    相邻覆盖采样检查三项，任一触发即在该处拆分覆盖段并标记
+    ambiguous（不把跳变/回折累计进覆盖长度）：
+    - 目标弧长位置连续性：相邻投影弧长位置差超过
+      采样步长+2*tol+1px（投影跳到自接近区的另一分支）→ 拆分；
+    - 投影点空间距离：相邻投影点空间距超过同上界（单位换算）
+      → 拆分；
+    - 切向一致性：源局部方向与投影段切线方向差（方向无关）
+      超过 STITCH_OVERLAP_TANGENT_MAX_DEG → 该采样点不算覆盖
+      （投影落到交叉分支），记 tangent_rejects；
+    - 回折：投影弧长位置自本段极值反向退回超过一个采样步长
+      （源线折回重复投影同一目标段）→ 拆分。
+    拆分后各段区间取并集测度，同一目标段被多次投影只计一次。
 
     返回字段（_on_a 指 pa 被 pb 覆盖的量，_on_b 反之）：
     - intervals_on_a_px / intervals_on_b_px：覆盖区间列表
       [[起,止],...]（目标折线弧长位置，px），无覆盖为 []；
-    - overlap_length_px_on_a / _on_b：真实覆盖长度（各区间内按
-      相邻投影弧长差累计，px）；
+    - overlap_length_px_on_a / _on_b：真实覆盖长度（覆盖区间
+      并集测度，px）；
     - overlap_span_px_on_a / _on_b：覆盖跨度（最远两覆盖点弧长
       差，px），仅作跨度记录，不得当覆盖长度用；
     - interval_on_a_px / _on_b：兼容旧字段，= 跨度区间 [lo,hi]
-      （无覆盖为 None），语义是 span 不是 length。
+      （无覆盖为 None），语义是 span 不是 length；
+    - ambiguous_on_a / _on_b：投影序列出现跳变/回折/切向拒绝
+      时为 True（覆盖结论存疑，下游不得当无歧义重叠用）；
+    - ambiguity_on_a / _on_b：{jump_splits, foldback_splits,
+      tangent_rejects} 计数。
     """
     if tol_px is None:
         tol_px = config.STITCH_CURVE_CHAMFER_MAX_PX
     tol_units = tol_px / PPU
-    step = config.STITCH_CURVE_SAMPLE_STEP_PX / PPU
+    step_px = config.STITCH_CURVE_SAMPLE_STEP_PX
+    step = step_px / PPU
+    # 相邻投影弧长位置差上界：源采样步长 + 两端各 tol 的投影
+    # 摆动 + 1px 取整余量（px）
+    jump_max_px = step_px + 2 * tol_px + 1.0
+    jump_max_units = jump_max_px / PPU
+    tang_max = config.STITCH_OVERLAP_TANGENT_MAX_DEG
 
     def covered(src, dst):
-        # 沿源采样顺序收集 (是否覆盖, 目标弧长位置)
-        marks = []
-        for p in _densify(src, step):
+        samples = _densify(src, step)
+        # 每采样点的投影记录（覆盖与否在下方逐项判定）
+        recs = []
+        for i, p in enumerate(samples):
             pr = project_point_to_polyline(p, dst)
-            if pr is not None and pr["dist_units"] <= tol_units:
-                marks.append(pr["arc_length_pos_px"])
-            else:
-                marks.append(None)
-        intervals = []
-        length = 0.0
-        run = []
-        for m in marks + [None]:
-            if m is not None:
-                run.append(m)
+            if pr is None or pr["dist_units"] > tol_units:
+                recs.append(None)
                 continue
+            # 源局部方向：与前一样本连线方向（首样本用后一样本）
+            if i > 0:
+                d = [p[0] - samples[i - 1][0], p[1] - samples[i - 1][1]]
+            elif len(samples) > 1:
+                d = [samples[1][0] - p[0], samples[1][1] - p[1]]
+            else:
+                d = [0.0, 0.0]
+            dn = math.hypot(d[0], d[1])
+            ang = angle_deg([d[0] / dn, d[1] / dn],
+                            pr["tangent_drawing"]) if dn > 0 else None
+            recs.append({"pos": pr["arc_length_pos_px"],
+                         "proj": pr["projection"], "ang": ang})
+        amb = {"jump_splits": 0, "foldback_splits": 0,
+               "tangent_rejects": 0}
+        intervals = []
+        run = []          # 当前覆盖段的弧长位置列表
+        run_dir = 0       # 本段投影弧长走向（+1/-1，0 未定）
+        run_extreme = None
+
+        def close_run():
             if len(run) >= 2:
-                intervals.append([round(min(run), 1), round(max(run), 1)])
-                length += sum(abs(b - a) for a, b in zip(run, run[1:]))
-            run = []
+                intervals.append([round(min(run), 1),
+                                  round(max(run), 1)])
+
+        prev = None       # 上一覆盖采样的投影记录
+        for r in recs + [None]:
+            if r is None or (r["ang"] is not None and r["ang"] > tang_max):
+                if r is not None:
+                    amb["tangent_rejects"] += 1
+                close_run()
+                run, run_dir, run_extreme, prev = [], 0, None, None
+                continue
+            if prev is not None:
+                dpos = r["pos"] - prev["pos"]
+                dproj = math.hypot(r["proj"][0] - prev["proj"][0],
+                                   r["proj"][1] - prev["proj"][1])
+                split = None
+                if abs(dpos) > jump_max_px or dproj > jump_max_units:
+                    split = "jump_splits"
+                elif run_dir != 0 and run_extreme is not None:
+                    retreat = (run_extreme - r["pos"]) if run_dir > 0 \
+                        else (r["pos"] - run_extreme)
+                    if retreat > step_px:
+                        split = "foldback_splits"
+                if split:
+                    amb[split] += 1
+                    close_run()
+                    run, run_dir, run_extreme = [], 0, None
+                elif run_dir == 0 and dpos != 0:
+                    run_dir = 1 if dpos > 0 else -1
+            run.append(r["pos"])
+            if run_extreme is None:
+                run_extreme = r["pos"]
+            elif run_dir > 0:
+                run_extreme = max(run_extreme, r["pos"])
+            elif run_dir < 0:
+                run_extreme = min(run_extreme, r["pos"])
+            prev = r
         if not intervals:
-            return [], 0.0, 0.0, None
+            return [], 0.0, 0.0, None, amb
+        # 真实覆盖长度 = 覆盖区间并集测度（重叠区间只算一次）
+        merged = []
+        for iv in sorted(intervals):
+            if merged and iv[0] <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], iv[1])
+            else:
+                merged.append(list(iv))
+        length = sum(b - a for a, b in merged)
         lo = min(iv[0] for iv in intervals)
         hi = max(iv[1] for iv in intervals)
         return intervals, round(length, 1), round(hi - lo, 1), \
-            [round(lo, 1), round(hi, 1)]
+            [round(lo, 1), round(hi, 1)], amb
 
-    ivs_b, len_b, span_b, iv_b = covered(pa, pb)
-    ivs_a, len_a, span_a, iv_a = covered(pb, pa)
+    ivs_b, len_b, span_b, iv_b, amb_b = covered(pa, pb)
+    ivs_a, len_a, span_a, iv_a, amb_a = covered(pb, pa)
     return {"overlap_length_px_on_a": len_a,
             "overlap_span_px_on_a": span_a,
             "intervals_on_a_px": ivs_a, "interval_on_a_px": iv_a,
             "overlap_length_px_on_b": len_b,
             "overlap_span_px_on_b": span_b,
             "intervals_on_b_px": ivs_b, "interval_on_b_px": iv_b,
+            "ambiguous_on_a": any(amb_a.values()),
+            "ambiguous_on_b": any(amb_b.values()),
+            "ambiguity_on_a": amb_a, "ambiguity_on_b": amb_b,
             "tol_px": tol_px}
 
 
@@ -796,6 +897,8 @@ def _merge_continuation_edges(raw_edges):
             for e in members[1:]:
                 supporting.append(
                     {"bx_a": e["bx_a"], "bx_b": e["bx_b"], "kind": e["kind"],
+                     "tile_a": e.get("tile_a"), "tile_b": e.get("tile_b"),
+                     "arc_a": e.get("arc_a"), "arc_b": e.get("arc_b"),
                      "dist_units": e["dist_units"],
                      "attachment_a_global": e["attachment_a_global"],
                      "attachment_b_global": e["attachment_b_global"]})
@@ -843,9 +946,21 @@ def adjudicate_continuation_conflicts(edges):
     rejected 不进 edges，此处再防御一层，免得未来新调用方把
     invalid 边喂进来在内部聚类排序上崩。
 
+    审计字段（GPT P1-4 全面复核 P1-2）：每组除 CE 列表外输出
+    audit——逐条成员 CE 的 BX_A/BX_B（through_arc 为虚拟投影
+    点）、tile pair、两侧局部弧观测 ID、两侧全局附着（端点/
+    内部+弧长位置+整图坐标）、本组竞争发生侧（claim_sides）与
+    该侧局部来源（局部附着端+局部弧观测+tile），以及合并入
+    该 CE 的 supporting 来源（其他 BX 对同物理接续的重复
+    报告）；组级另汇总 bx_ids 与 tile_pairs。让人能回图定位
+    竞争源、区分"同一物理穿越点多 BX 报告"与"相邻真实穿越
+    点竞争"。组构建只依赖排序后的声明集合（端点按 (弧,端)、
+    内部按弧 id、成员按证据排序键含 continuation_id），输入
+    edges 顺序与 tile 组合顺序变更不改变组 id/成员/原因。
+
     返回冲突组列表（每组：组 id、附着位置、组内 CE 列表、证据
-    排序依据、判定原因、阈值版本）；无冲突返回 []。edges 原地
-    更新 status（须已有 continuation_id）。"""
+    排序依据、审计字段、判定原因、阈值版本）；无冲突返回 []。
+    edges 原地更新 status（须已有 continuation_id）。"""
     tol = config.STITCH_CONT_CONFLICT_POS_TOL_PX
     # 附着声明：(gid) -> 端点声明 {(gid,end): [(edge,side)]}
     # 与内部声明 [(pos, edge, side)]
@@ -899,13 +1014,51 @@ def adjudicate_continuation_conflicts(edges):
         tang = max(diffs) if diffs else float("inf")
         return (len(missing), e["dist_units"], tang, e["continuation_id"])
 
+    def _att_summary(att):
+        att = att or {}
+        return {"valid": att.get("valid"), "end": att.get("end"),
+                "arc_length_pos_px": att.get("arc_length_pos_px"),
+                "point_drawing": att.get("point_drawing")}
+
+    def _audit_entry(e, sides):
+        # 单条成员 CE 的审计记录（P1-2）：BX 身份、tile 对、两侧
+        # 局部弧观测、两侧全局附着坐标、本组竞争发生侧及其局部
+        # 来源、合并入该 CE 的 supporting 来源
+        return {
+            "continuation_id": e["continuation_id"],
+            "kind": e.get("kind"),
+            "bx_a": e.get("bx_a"), "bx_b": e.get("bx_b"),
+            "bx_b_virtual_point": e.get("bx_b_virtual_point"),
+            "tile_pair": [e.get("tile_a"), e.get("tile_b")],
+            "local_arc_observation_ids": [e.get("arc_a"), e.get("arc_b")],
+            "claim_sides": sorted(sides),
+            "claim_local_sources": [
+                {"side": s,
+                 "local_arc_observation_id": e.get("arc_" + s),
+                 "tile": e.get("tile_" + s),
+                 "local_attachment": e.get("attachment_" + s)}
+                for s in sorted(sides)],
+            "attachment_a_global": _att_summary(
+                e.get("attachment_a_global")),
+            "attachment_b_global": _att_summary(
+                e.get("attachment_b_global")),
+            "supporting_sources": [
+                {"bx_a": s.get("bx_a"), "bx_b": s.get("bx_b"),
+                 "kind": s.get("kind"),
+                 "tile_pair": [s.get("tile_a"), s.get("tile_b")],
+                 "local_arc_observation_ids": [s.get("arc_a"),
+                                               s.get("arc_b")]}
+                for s in e.get("supporting", [])]}
+
     groups = []
     downgraded = set()
     for attach, claims in raw_groups:
-        # 同一边在同组只记一次（两端同弧不可能，防御去重）
+        # 同一边在同组只记一次成员，但保留其全部竞争发生侧
+        # （两端同弧不可能，防御去重；一 CE 可两端各在不同组）
         uniq = {}
         for e, side in claims:
-            uniq.setdefault(e["continuation_id"], (e, side))
+            ent = uniq.setdefault(e["continuation_id"], (e, set()))
+            ent[1].add(side)
         members = sorted((e for e, _ in uniq.values()), key=_rank_key)
         gid = "CG%03d" % (len(groups) + 1)
         n_prob = sum(1 for e in members if e["status"] == "probable")
@@ -929,10 +1082,28 @@ def adjudicate_continuation_conflicts(edges):
                                         "downgraded_from": "probable",
                                         "reason": reason}
                 downgraded.add(e["continuation_id"])
+        audit = [_audit_entry(e, uniq[e["continuation_id"]][1])
+                 for e in members]
+        bx_ids = set()
+        tile_pairs = set()
+        for a in audit:
+            for k in ("bx_a", "bx_b"):
+                if a[k]:
+                    bx_ids.add(a[k])
+            tile_pairs.add(tuple(a["tile_pair"]))
+            for s in a["supporting_sources"]:
+                for k in ("bx_a", "bx_b"):
+                    if s[k]:
+                        bx_ids.add(s[k])
+                tile_pairs.add(tuple(s["tile_pair"]))
         groups.append({
             "conflict_group_id": gid,
             "attachment": attach,
             "continuation_ids": [e["continuation_id"] for e in members],
+            "audit": audit,
+            "bx_ids": sorted(bx_ids),
+            "tile_pairs": [list(p) for p in sorted(
+                tile_pairs, key=lambda p: (str(p[0]), str(p[1])))],
             "evidence_ranking": [
                 {"continuation_id": e["continuation_id"],
                  "status_after": e["status"],
@@ -1047,6 +1218,7 @@ def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
             cands.append({
                 "kind": "coincident_bx", "bx_a": bx_a["observation_id"],
                 "bx_b": bx_b["observation_id"],
+                "tile_a": bx_a["tile"], "tile_b": bx_b["tile"],
                 "arc_a": assoc_a["arc"]["observation_id"],
                 "arc_b": assoc_b["arc"]["observation_id"],
                 "global_arc_a": ga, "global_arc_b": gb,
@@ -1110,6 +1282,7 @@ def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
                     "kind": "through_arc", "bx_a": bx_a["observation_id"],
                     "bx_b": None, "bx_b_virtual_point":
                         [round(v, 3) for v in proj["projection"]],
+                    "tile_a": bx_a["tile"], "tile_b": arc_b["tile"],
                     "arc_a": assoc_a["arc"]["observation_id"],
                     "arc_b": arc_b["observation_id"],
                     "global_arc_a": ga, "global_arc_b": gb,
@@ -1716,6 +1889,10 @@ def build_arc_overlap_relations(global_arcs, continuation_edges,
                     "overlap_span_px_on_b": ov["overlap_span_px_on_a"],
                     "intervals_on_b_px": ov["intervals_on_a_px"],
                     "interval_on_b_px": ov["interval_on_a_px"],
+                    "ambiguous_on_a": ov["ambiguous_on_b"],
+                    "ambiguous_on_b": ov["ambiguous_on_a"],
+                    "ambiguity_on_a": ov["ambiguity_on_b"],
+                    "ambiguity_on_b": ov["ambiguity_on_a"],
                     "tol_px": ov["tol_px"]}
         len_on_a, ivs_a = ov["overlap_length_px_on_a"], \
             ov["intervals_on_a_px"]
@@ -1779,6 +1956,12 @@ def build_arc_overlap_relations(global_arcs, continuation_edges,
                 for c in ces],
             "cover_frac_on_a": round(frac_a, 3),
             "cover_frac_on_b": round(frac_b, 3),
+            # 投影序列歧义（P1-4）：任一方向出现跳变/回折/切向
+            # 拒绝时覆盖量存疑，关系结论须带此标记供下游降权
+            "overlap_ambiguous": bool(ov["ambiguous_on_a"]
+                                      or ov["ambiguous_on_b"]),
+            "overlap_ambiguity": {"on_a": ov["ambiguity_on_a"],
+                                  "on_b": ov["ambiguity_on_b"]},
             "overlap_intervals_on_a_px": ivs_a,
             "overlap_intervals_on_b_px": ivs_b,
             "non_overlap_intervals_on_a_px":
