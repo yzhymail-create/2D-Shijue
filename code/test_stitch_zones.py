@@ -230,18 +230,28 @@ res = json.loads((_PROJECT_ROOT / "qa/stitch_pilot/stitch_result.json")
 cz07 = [g for g in res["global_zones"]
         if any(m["tile"] == "tileA" and m["local_id"] == "CZ07"
                for m in g["members"])]
-check("T6 CZ07 四观测同一全局区",
-      len(cz07) == 1 and len(cz07[0]["source_observations"]) == 4
+# 扩块后 CZ07 区观测 4→6（新增 T2_r02_c03/CZ09、T_r02_c03/CZ04），
+# 全局编号随规范序重排——断言按来源观测定位，不认旧编号
+check("T6 CZ07 六观测同一全局区",
+      len(cz07) == 1 and len(cz07[0]["source_observations"]) == 6
       and cz07[0]["merge_status"] == "probable_match")
 gz9 = cz07[0] if cz07 else {"global_zone_id": None,
                             "associated_global_nodes": []}
-check("T6 CZ07 区关联眼圈全局节点 GN008",
-      gz9["associated_global_nodes"] == ["GN008"])
+cz_node = [g for g in res["global_nodes"]
+           if any("T2_r03_c03:CLN01" in s
+                  for s in g["source_observations"])]
+check("T6 CZ07 区关联眼圈全局节点（按来源观测定位）",
+      len(cz_node) == 1
+      and gz9["associated_global_nodes"]
+      == [cz_node[0]["global_node_id"]])
 through = [r for r in res["zone_arc_relations"]
            if r["global_zone_id"] == gz9["global_zone_id"]
            and r["relation"] == "passes_through"]
-check("T6 CZ07 竖线穿过关系（GA164 passes_through）",
-      any(r["global_arc_id"] == "GA164" for r in through))
+cz_arc_ids = {g["global_arc_id"] for g in res["global_arcs"]
+              if any(k in " ".join(g["source_observations"])
+                     for k in ("T2_r03_c03:ARC001", "T_r02_c03:ARC036"))}
+check("T6 CZ07 竖线穿过关系（整段/全长弧 passes_through）",
+      any(r["global_arc_id"] in cz_arc_ids for r in through))
 # 第五观测 T2_r02_c03（不在拼接 tile 集）：物理 CZ07 在该块
 # 局部编号为 CZ09（区编号是块内局部的，同名 CZ07 是另一区）
 fifth = load_zone_obs(

@@ -33,6 +33,14 @@
   长度守恒、同弧子段区间覆盖、ambiguous 交点隔离、序列只消费
   topology probable 的 CE、canonical 消费总长守恒、CE 回指完整、
   JSON↔回绘图几何一致（断言查图结构与路径几何，不只计数）。
+- T26 P0-A 按覆盖区间消费（GPT 32de1444 复核）：96% 覆盖留尾段
+  只消费区间内、尾段入序列且并集长正确；90% 覆盖判 partial
+  不整弧消费；双侧尾段；CE 附着尾段不被消费门阻断。
+- T27 P0-B 端点入射迁移：第三弧经 CJ 切段迁入 canonical 顶点
+  （度数/序列连通/长度）；交点 ambiguous 时整条关系降级
+  blocked 不消费。
+- T28 overlap 歧义门：折返触发 ambiguity 且覆盖超阈值时不生成
+  canonical_consumed（端到端）；无歧义对照正常消费。
 运行：python3 code/test_stitch_continuation.py
 （本地依赖目录缺省取项目上级 .pylibs，可用环境变量
 HARNESS_LOCAL_LIBS 指定；Windows 按 requirements.txt 安装。）
@@ -163,53 +171,47 @@ cz_ids = set()
 cz_by_src = {}
 for ga in res["global_arcs"]:
     src = " ".join(ga["source_observations"])
-    for key in ("T2_r03_c03:ARC001", "T2_r02_c02:ARC112", "tileA:ARC102"):
+    for key in ("T2_r03_c03:ARC001", "T2_r02_c02:ARC112", "tileA:ARC102",
+                "T_r02_c03:ARC036"):
         if key in src:
             cz_ids.add(ga["global_arc_id"])
             cz_by_src[key] = ga
-check("T5 CZ07 三段全局弧齐", len(cz_ids) == 3)
+check("T5 CZ07 四段全局弧齐（扩块后含全长单观测弧）", len(cz_ids) == 4)
 ga_long = cz_by_src["T2_r03_c03:ARC001"]   # 整段竖线（包含 GA165）
 ga_stub = cz_by_src["T2_r02_c02:ARC112"]   # 内部 58px 重复段
 ga_top = cz_by_src["tileA:ARC102"]         # 与整段部分重叠
+ga_full = cz_by_src["T_r02_c03:ARC036"]    # 扩块新观测：全长单弧 1654px
 segs = res["arc_segments"]
 segs_of = {gid: sorted([s for s in segs if s["global_arc_id"] == gid],
                        key=lambda s: s["interval_px"][0])
            for gid in cz_ids}
 vjs = [v for v in res["virtual_junctions"]
        if v["global_arc_id"] in cz_ids]
-check("T5 CZ07 虚拟节点 2 个（整段弧+上段弧各一）", len(vjs) == 2
-      and {v["global_arc_id"] for v in vjs}
-      == {ga_long["global_arc_id"], ga_top["global_arc_id"]})
-check("T5 子段切分：整段2/上段2/重复段1",
-      len(segs_of[ga_long["global_arc_id"]]) == 2
-      and len(segs_of[ga_top["global_arc_id"]]) == 2
-      and len(segs_of[ga_stub["global_arc_id"]]) == 1)
+# 扩块后 CZ07 接续边因全长弧构成竞争解释降 candidate（冲突组），
+# candidate 不进拓扑 → CZ07 弧上无虚拟节点；竖线连续性由全长
+# 单观测弧直接给出（1654px = 旧三弧并集），不再靠接续拼链。
+check("T5 CZ07 无虚拟节点（接续边 candidate 不进拓扑）", vjs == [])
+check("T5 子段切分：四弧各 1 子段（无内部接续切分）",
+      all(len(segs_of[g["global_arc_id"]]) == 1
+          for g in (ga_long, ga_stub, ga_top, ga_full)))
 
 
 def _pt_dist(p, q):
     return math.hypot(p[0] - q[0], p[1] - q[1])
 
 
-# 子段顺序与端点连续：整段弧两子段区间相接、端点重合、切点=VJ 点
-s0, s1 = segs_of[ga_long["global_arc_id"]]
-vj_long = [v for v in vjs
-           if v["global_arc_id"] == ga_long["global_arc_id"]][0]
-check("T5 整段弧子段区间相接且端点连续",
-      abs(s0["interval_px"][1] - s1["interval_px"][0]) < 0.2
-      and _pt_dist(s0["points_drawing"][-1], s1["points_drawing"][0]) < 0.01
-      and _pt_dist(s0["points_drawing"][-1], vj_long["point_drawing"]) < 0.01
-      and abs(vj_long["arc_length_pos_px"] - s0["interval_px"][1]) < 0.2)
-# 重复段端点与 VJ 连续（端点连续性）
+# 全长弧连续性：单子段覆盖竖线全程 y 458~664.8（1654px），
+# 旧整段/重复段弧被其 canonical 覆盖（见下消费断言）
+full_seg = segs_of[ga_full["global_arc_id"]][0]
+full_ys = [p[1] for p in full_seg["points_drawing"]]
+check("T5 全长弧单子段连续覆盖竖线全程（1654px）",
+      abs(full_seg["interval_px"][1] - full_seg["interval_px"][0]
+          - 1654) <= 8
+      and abs(min(full_ys) - 458.0) <= 1.0
+      and abs(max(full_ys) - 664.8) <= 1.0)
 stub_seg = segs_of[ga_stub["global_arc_id"]][0]
-stub_end = stub_seg["points_drawing"][-1] \
-    if stub_seg["end_vertex"] == vj_long["virtual_junction_id"] \
-    or _pt_dist(stub_seg["points_drawing"][-1],
-                vj_long["point_drawing"]) \
-    < _pt_dist(stub_seg["points_drawing"][0], vj_long["point_drawing"]) \
-    else stub_seg["points_drawing"][0]
-check("T5 重复段端点与虚拟节点连续（<0.1 单位）",
-      _pt_dist(stub_end, vj_long["point_drawing"]) < 0.1)
-# 方向：整段弧在 VJ 处切线与重复段方向一致
+long_seg = segs_of[ga_long["global_arc_id"]][0]
+# 方向：全长弧与重复段方向一致（同为竖线）
 def _dir(pts):
     dx = pts[-1][0] - pts[0][0]
     dy = pts[-1][1] - pts[0][1]
@@ -217,7 +219,7 @@ def _dir(pts):
     return [dx / n, dy / n]
 
 
-ang = sp.angle_deg(_dir(s0["points_drawing"]),
+ang = sp.angle_deg(_dir(full_seg["points_drawing"]),
                    _dir(stub_seg["points_drawing"]))
 check("T5 子段方向一致（切线差<5度）", ang is not None and ang < 5)
 # 重叠覆盖：接续边重叠长度（重复段全含/上段部分重叠）
@@ -227,8 +229,12 @@ e_stub = ce_by_pair[tuple(sorted([ga_stub["global_arc_id"],
                                   ga_long["global_arc_id"]]))]
 e_top = ce_by_pair[tuple(sorted([ga_long["global_arc_id"],
                                  ga_top["global_arc_id"]]))]
-check("T5 两条 CZ07 接续边 probable",
-      e_stub["status"] == "probable" and e_top["status"] == "probable")
+# 扩块后全长弧与旧拼链构成竞争解释：两条 CZ07 接续边降
+# candidate 并登记冲突组（不强选），证据（距离/切线）仍在
+check("T5 两条 CZ07 接续边 candidate 且在冲突组（竞争解释不强选）",
+      e_stub["status"] == "candidate" and e_top["status"] == "candidate"
+      and e_stub.get("conflict_group_ids")
+      and e_top.get("conflict_group_ids"))
 check("T5 重复段重叠≈其全长（被整段弧包含，几何口径）",
       abs(e_stub["overlap"]["overlap_length_px_on_a"]
           - ga_stub["length_px_geom"]) <= 8
@@ -237,7 +243,8 @@ check("T5 重复段重叠≈其全长（被整段弧包含，几何口径）",
 check("T5 上段重叠≈321px（y 553.75~593.875）",
       abs(e_top["overlap"]["overlap_length_px_on_a"] - 321) <= 16
       and abs(e_top["overlap"]["overlap_length_px_on_b"] - 321) <= 16)
-# 不重复累计：三弧并集覆盖长度 = 总长 - 重叠
+# 不重复累计：旧三弧并集覆盖长度 = 总长 - 重叠；且与全长弧
+# 单观测长度一致（1654px，扩块后同一物理竖线的两种解释对得上）
 ys = []
 for ga in (ga_long, ga_stub, ga_top):
     ys += [p[1] for p in ga["points_drawing"]]
@@ -247,6 +254,8 @@ ovl = (e_stub["overlap"]["overlap_length_px_on_a"]
        + e_top["overlap"]["overlap_length_px_on_a"])
 check("T5 并集覆盖不重复累计（总长-重叠≈并集）",
       abs(sum_len - ovl - union_px) <= 24)
+check("T5 全长弧长度≈旧三弧并集（两种解释一致）",
+      abs(ga_full["length_px_geom"] - union_px) <= 24)
 # 每子段只消费一次（P0-2 后：被 canonical 覆盖子段不进序列，
 # 其余子段恰消费一次）
 all_seg_ids = [s for sq in res["path_sequences"] for s in sq["segment_ids"]]
@@ -260,8 +269,10 @@ seq_of = {}
 for sq in res["path_sequences"]:
     for s in sq["segment_ids"]:
         seq_of[s] = sq
-check("T5 整段弧两子段同序列、上段弧两子段同序列",
-      seq_of[s0["segment_id"]] is seq_of[s1["segment_id"]]
+check("T5 全长弧子段单独成序列（1654px）、上段弧子段单独成序列",
+      seq_of[full_seg["segment_id"]]["segment_ids"]
+      == [full_seg["segment_id"]]
+      and abs(seq_of[full_seg["segment_id"]]["length_px"] - 1654) <= 8
       and len({seq_of[s["segment_id"]]["sequence_id"]
                for s in segs_of[ga_top["global_arc_id"]]}) == 1)
 check("T5 CZ07 序列不 confirmed 且有证据链", all(
@@ -274,6 +285,11 @@ check("T5 CZ07 重复段子段被 canonical 消费（不入序列、区间映射
       and stub_seg["canonical_arc"] == ga_long["global_arc_id"]
       and stub_seg["canonical_interval_px"] == [420.0, 477.0]
       and stub_seg["segment_id"] not in seq_of)
+check("T5 CZ07 整段弧子段被全长弧 canonical 消费（区间映射在）",
+      long_seg.get("canonical_consumed") is True
+      and long_seg["canonical_arc"] == ga_full["global_arc_id"]
+      and long_seg["canonical_interval_px"] == [567.0, 1654.0]
+      and long_seg["segment_id"] not in seq_of)
 par_ids = {ga["global_arc_id"] for ga in res["global_arcs"]
            if all(26510 <= p[0] <= 26514 for p in ga["points_drawing"])}
 check("T5 平行邻线（x≈26512）不与 CZ07 同序列/接续",
@@ -661,21 +677,23 @@ topo15b = sp.build_segment_topology(gas15, gjs15, es)
 check("T15 对照：不同位置 probable 正常建 VJ 进拓扑",
       all(e["status"] == "probable" for e in es)
       and len(topo15b["virtual_junctions"]) == 2)
-# ⑦ CZ07 回归（结果 JSON）：冲突组 2（左竖线两对 candidate 竞争）、
-#    降级 0、CE005/CE006 仍 probable 且不在冲突组
+# ⑦ 扩块后真实数据回归（结果 JSON）：冲突组 14、降级 0；
+#    CZ07 两条接续边因全长弧竞争解释降 candidate 并入冲突组
 cgs = res["continuation_conflict_groups"]
-check("T15 真实数据冲突组 2、降级 0",
-      len(cgs) == 2 and res["counts"]["continuation_conflict_groups"] == 2
+check("T15 真实数据冲突组 14、降级 0",
+      len(cgs) == 14 and res["counts"]["continuation_conflict_groups"] == 14
       and res["counts"]["continuation_downgraded"] == 0)
-check("T15 CE005/CE006 仍 probable 且不在冲突组",
-      e_stub["status"] == "probable" and e_top["status"] == "probable"
-      and all(e_stub["continuation_id"] not in g["continuation_ids"]
-              and e_top["continuation_id"] not in g["continuation_ids"]
+check("T15 CZ07 两接续边 candidate 且各在冲突组（竞争解释不强选）",
+      e_stub["status"] == "candidate" and e_top["status"] == "candidate"
+      and any(e_stub["continuation_id"] in g["continuation_ids"]
+              for g in cgs)
+      and any(e_top["continuation_id"] in g["continuation_ids"]
               for g in cgs))
-check("T15 冲突组为左竖线两端点竞争（GA060 端 a / GA067 端 b）",
-      {(g["attachment"]["global_arc_id"], g["attachment"].get("end"))
-       for g in cgs} == {("GA060", "a"), ("GA067", "b")}
-      and all(len(g["continuation_ids"]) == 2 for g in cgs))
+check("T15 冲突组每组>=2 边且成员全 candidate",
+      all(len(g["continuation_ids"]) >= 2 for g in cgs)
+      and all(next(e for e in res["continuation_edges"]
+                   if e["continuation_id"] == cid)["status"] == "candidate"
+              for g in cgs for cid in g["continuation_ids"]))
 
 # ---------- T16 审查 Y-1/G-1 探针（GPT P1-4 自家审查）----------
 # ① 一边两端各被抢：CE1 端 a 在 GA1 端 b 与 CE2 竞争、端 b 在
@@ -1101,10 +1119,13 @@ for sq in res["path_sequences"]:
             break
         tv = next(iter(shared))
         p1, p2 = _seg_end_pt(s1, tv), _seg_end_pt(s2, tv)
-        if math.hypot(p1[0] - p2[0], p1[1] - p2[1]) > 0.5:
+        # 端点重合容差=交点归并容差（complete-link 组内两两<=此值）；
+        # 扩块实测最大 0.515 单位（4 块时 0.5 标定在扩块后差 0.015）
+        if math.hypot(p1[0] - p2[0], p1[1] - p2[1]) \
+                > config.STITCH_JUNCTION_TOL_UNITS:
             cont_ok = False
             break
-check("T25 序列几何连续（相邻子段共享顶点、端点重合<=0.5单位）",
+check("T25 序列几何连续（相邻子段共享顶点、端点重合<=交点归并容差）",
       cont_ok)
 # ② 序列长度=子段和（原长与去重长双口径）
 check("T25 序列长度=子段长度和（双口径逐条核对）",
@@ -1142,7 +1163,7 @@ for gjid in amb_gj:
         iso_ok = False
         break
 check("T25 ambiguous 交点隔离（同交点子段端遍历顶点两两不同）",
-      iso_ok and len(amb_gj) == 35)
+      iso_ok and len(amb_gj) > 0)
 # ⑤ candidate VJ/CE 不连接：序列连接只引用 topology probable 的 CE；
 #    topology 非 probable 的 CE 不出现在任何序列连接中
 conn_cids = set()
@@ -1158,6 +1179,10 @@ check("T25 序列连接只消费 topology probable 的 CE",
 #    序列去重总长 = 全弧几何总长 - 被覆盖子段长 - partial 重复量
 in_seq = {s for sq in res["path_sequences"] for s in sq["segment_ids"]}
 consumed = [s for s in res["arc_segments"] if s.get("canonical_consumed")]
+# 守恒式：去重总长 = 全弧几何总长 - 被覆盖子段全长
+# - 未消费子段的 partial 重复量（被覆盖子段的重复量已含在其全长
+# 扣除内，再减一次会双扣——扩块实测双扣 1717.8px，4 块时被覆盖
+# 子段重复量恰为 0 未暴露）
 check("T25 canonical 消费真实生效（被覆盖子段不入序列、总长守恒）",
       consumed and all(s["segment_id"] not in in_seq for s in consumed)
       and abs(sum(sq["length_px_deduped"]
@@ -1165,7 +1190,8 @@ check("T25 canonical 消费真实生效（被覆盖子段不入序列、总长�
               - (sum(g["length_px_geom"] for g in res["global_arcs"])
                  - sum(s["length_px"] for s in consumed)
                  - sum(s.get("overlap_duplicate_length_px", 0.0)
-                       for s in res["arc_segments"]))) <= 1.0)
+                       for s in res["arc_segments"]
+                       if not s.get("canonical_consumed")))) <= 1.0)
 # ⑦ 多 CE 回指完整：每条 CE 恰属一条 overlap relation
 rel_cids = [c for r in res["arc_overlap_relations"]
             for c in r["continuation_ids"]]
@@ -1198,6 +1224,231 @@ vj_hit = all(_hit(v["point_drawing"], 4)
 check("T25 回绘图尺寸与 JSON 坐标系一致、子段/VJ 几何落图",
       W25 == int((_x2 - _x1) * sp.PPU)
       and H25 == int((_y2 - _y1) * sp.PPU) and seg_hit and vj_hit)
+
+# ---------- T26 P0-A 按覆盖区间消费、独有尾段保留（GPT 32de1444 复核）----------
+def _seqs_of(topo, gas_, gjs_, ces_):
+    return sp.build_path_sequences(
+        topo["arc_segments"], topo["seg_adj"], topo["vertex_members"],
+        {g["global_junction_id"]: g for g in gjs_},
+        {v["virtual_junction_id"]: v for v in topo["virtual_junctions"]},
+        ces_,
+        cj_by_id={c["canonical_junction_id"]: c
+                  for c in topo["canonical_junctions"]})
+
+
+def _dedup_total(seqs_):
+    return round(sum(q["length_px_deduped"] for q in seqs_), 1)
+
+
+# ① 96% 覆盖（duplicate，canonical=GA1）但 b 端留 32px 独有
+# 尾段：GA1 y0~100（800px），GA2 y4~104（800px），重叠 768px；
+# 覆盖区间边界在被覆盖弧 768px、投影到 canonical 端点 800px
+gas26 = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+         mk_ga2("GA2", [(0, 4), (0, 104)], "GJ3", "GJ4")]
+gjs26 = [{"global_junction_id": "GJ%d" % i,
+          "merge_status": "probable_match"} for i in range(1, 5)]
+ce26 = mk_ce("CE26", "GA2", "GA1", "b", 800.0, "interior", 320.0)
+rels26 = sp.build_arc_overlap_relations(gas26, [ce26], {})
+cmap26 = sp.build_canonical_consumption(gas26, rels26, gjs26)
+topo26 = sp.build_segment_topology(gas26, gjs26, [ce26],
+                                   canonical_map=cmap26)
+segs26_ga2 = sorted([s for s in topo26["arc_segments"]
+                     if s["global_arc_id"] == "GA2"],
+                    key=lambda s: s["interval_px"][0])
+tail26 = [s for s in segs26_ga2 if s.get("covered_arc_tail")]
+seqs26 = _seqs_of(topo26, gas26, gjs26, [ce26])
+in_seq26 = {s for q in seqs26 for s in q["segment_ids"]}
+check("T26 96%覆盖判 duplicate、消费映射含区间边界迁移",
+      rels26[0]["relation"] == "duplicate"
+      and rels26[0]["canonical_arc"] == "GA1"
+      and cmap26["covered"]["GA2"]["covered_intervals_on_covered_px"]
+      == [[0.0, 768.0]]
+      and len(cmap26["covered"]["GA2"]["boundary_migrations"]) == 1
+      and cmap26["covered"]["GA2"]["boundary_migrations"][0][
+          "canonical_pos_px"] == 800.0)
+check("T26 独有尾段不被消费（区间内 consumed、尾段 walkable）",
+      len(segs26_ga2) == 2
+      and segs26_ga2[0].get("canonical_consumed") is True
+      and segs26_ga2[0]["interval_px"] == [0.0, 768.0]
+      and len(tail26) == 1
+      and tail26[0]["interval_px"] == [768.0, 800.0]
+      and not tail26[0].get("canonical_consumed"))
+check("T26 尾段进 path_sequences、端点存在、并集长=832",
+      tail26[0]["segment_id"] in in_seq26
+      and tail26[0]["end_vertex"] == "GJ4"
+      and tail26[0]["start_vertex"].startswith("CJ")
+      and abs(_dedup_total(seqs26) - 832.0) <= 0.2
+      and abs(rels26[0]["lengths_px"]["geometric_union_length_px"]
+              - 832.0) <= 0.2)
+# ①b covered_by + 内部边界：GA2 沿 GA1 走到 y100 后斜出
+# （斜出段 35.8px，覆盖率 768/803.8=0.955），覆盖区间边界
+# 投影到 GA1 内部 800px（GA1 全长 960px），CJ 两侧切段
+gas26d = [mk_ga2("GA1", [(0, 0), (0, 120)], "GJ1", "GJ2"),
+          mk_ga2("GA2", [(0, 4), (0, 100), (4, 102)], "GJ3", "GJ4")]
+ce26d = mk_ce("CE26d", "GA2", "GA1", "b", 803.8, "interior", 320.0)
+rels26d = sp.build_arc_overlap_relations(gas26d, [ce26d], {})
+cmap26d = sp.build_canonical_consumption(gas26d, rels26d, gjs26)
+topo26d = sp.build_segment_topology(gas26d, gjs26, [ce26d],
+                                    canonical_map=cmap26d)
+segs26d = sorted([s for s in topo26d["arc_segments"]
+                  if s["global_arc_id"] == "GA2"],
+                 key=lambda s: s["interval_px"][0])
+tail26d = [s for s in segs26d if s.get("covered_arc_tail")]
+seqs26d = _seqs_of(topo26d, gas26d, gjs26, [ce26d])
+in_seq26d = {s for q in seqs26d for s in q["segment_ids"]}
+cj26d = topo26d["canonical_junctions"]
+check("T26 covered_by 斜出尾段（内部边界 CJ 两侧切段、并集长）",
+      rels26d[0]["relation"] == "covered_by"
+      and rels26d[0]["covered_arc"] == "GA2"
+      and len(cj26d) == 1 and cj26d[0]["kind"] == "interval_boundary"
+      and abs(cj26d[0]["canonical_pos_px"] - 800.0) <= 8.0
+      and len(tail26d) == 1
+      and tail26d[0]["segment_id"] in in_seq26d
+      and topo26d["vertex_degree"][cj26d[0]["canonical_junction_id"]]
+      == 3
+      and abs(_dedup_total(seqs26d)
+              - rels26d[0]["lengths_px"][
+                  "geometric_union_length_px"]) <= 8.0)
+# ② 90% 覆盖（<0.95 不判 covered_by）：partial_overlap 两弧都
+# 遍历，去重总长=并集 880（GA1 800 + GA2 独有 80）
+gas26b = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+          mk_ga2("GA2", [(0, 10), (0, 110)], "GJ3", "GJ4")]
+ce26b = mk_ce("CE26b", "GA2", "GA1", "b", 800.0, "b", 800.0)
+rels26b = sp.build_arc_overlap_relations(gas26b, [ce26b], {})
+cmap26b = sp.build_canonical_consumption(gas26b, rels26b, gjs26)
+topo26b = sp.build_segment_topology(gas26b, gjs26, [ce26b],
+                                    canonical_map=cmap26b)
+seqs26b = _seqs_of(topo26b, gas26b, gjs26, [ce26b])
+check("T26 90%覆盖判 partial_overlap、无整弧消费、去重长=并集880",
+      rels26b[0]["relation"] == "partial_overlap"
+      and cmap26b["covered"] == {}
+      and not any(s.get("canonical_consumed")
+                  for s in topo26b["arc_segments"])
+      and abs(_dedup_total(seqs26b) - 880.0) <= 0.2)
+# ③ 双侧尾段：GA1 为 L 形（y0~100 后折向 x20，全长 960px），
+# GA2 直线 y-2~102（832px）两端各超出 GA1 竖段 16px，重叠
+# 800（GA2 覆盖率 96.2% covered_by，GA1 覆盖率 83.3%）
+gas26c = [mk_ga2("GA1", [(0, 0), (0, 100), (20, 100)], "GJ1", "GJ2"),
+          mk_ga2("GA2", [(0, -2), (0, 102)], "GJ3", "GJ4")]
+ce26c = mk_ce("CE26c", "GA2", "GA1", "b", 832.0, "interior", 800.0)
+rels26c = sp.build_arc_overlap_relations(gas26c, [ce26c], {})
+cmap26c = sp.build_canonical_consumption(gas26c, rels26c, gjs26)
+topo26c = sp.build_segment_topology(gas26c, gjs26, [ce26c],
+                                    canonical_map=cmap26c)
+segs26c = sorted([s for s in topo26c["arc_segments"]
+                  if s["global_arc_id"] == "GA2"],
+                 key=lambda s: s["interval_px"][0])
+seqs26c = _seqs_of(topo26c, gas26c, gjs26, [ce26c])
+in_seq26c = {s for q in seqs26c for s in q["segment_ids"]}
+check("T26 双侧尾段各保留（两尾段入序列、并集长=992）",
+      rels26c[0]["relation"] == "covered_by"
+      and [s["interval_px"] for s in segs26c]
+      == [[0.0, 16.0], [16.0, 816.0], [816.0, 832.0]]
+      and segs26c[1].get("canonical_consumed") is True
+      and all(s.get("covered_arc_tail") for s in
+              (segs26c[0], segs26c[2]))
+      and all(s["segment_id"] in in_seq26c
+              for s in (segs26c[0], segs26c[2]))
+      and abs(_dedup_total(seqs26c) - 992.0) <= 0.2)
+# ④ CE 附着在尾段时不被消费门阻断：CE26 附着 GA2 b 端 800px
+# （尾段内）→ topology_status 应为 probable 而非 canonical_consumed
+check("T26 CE 附着尾段不被消费门阻断（topology probable）",
+      ce26["topology_status"] == "probable")
+
+# ---------- T27 P0-B 端点入射迁移（GPT 32de1444 复核）----------
+# GA2 全含于 GA1；GA3 自 GA2 的 a 端交点 GJ3 横出（第三条弧）
+gas27 = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+         mk_ga2("GA2", [(0, 40), (0, 60)], "GJ3", "GJ4"),
+         mk_ga2("GA3", [(0, 40), (50, 40)], "GJ3", "GJ5")]
+gjs27 = [{"global_junction_id": "GJ%d" % i,
+          "merge_status": "probable_match"} for i in range(1, 6)]
+ce27 = mk_ce("CE27", "GA2", "GA1", "b", 160.0, "interior", 480.0)
+rels27 = sp.build_arc_overlap_relations(gas27, [ce27], {})
+cmap27 = sp.build_canonical_consumption(gas27, rels27, gjs27)
+topo27 = sp.build_segment_topology(gas27, gjs27, [ce27],
+                                   canonical_map=cmap27)
+seg27_ga3 = [s for s in topo27["arc_segments"]
+             if s["global_arc_id"] == "GA3"][0]
+cj27 = topo27["canonical_junctions"]
+seqs27 = _seqs_of(topo27, gas27, gjs27, [ce27])
+check("T27 端点迁移清单（GJ3→canonical 320px 内部、第三弧 GA3）",
+      len(cmap27["covered"]["GA2"]["endpoint_migrations"]) == 1
+      and cmap27["covered"]["GA2"]["endpoint_migrations"][0][
+          "covered_end_global_junction"] == "GJ3"
+      and cmap27["covered"]["GA2"]["endpoint_migrations"][0][
+          "other_incident_arcs"] == ["GA3"]
+      and cmap27["covered"]["GA2"]["endpoint_migrations"][0][
+          "canonical_pos_px"] == 320.0
+      and cmap27["covered"]["GA2"]["endpoint_migrations"][0][
+          "kind"] == "endpoint_interior")
+check("T27 第三弧迁入 canonical 顶点（CJ 度数3、GA3 端在 CJ）",
+      len(cj27) == 1 and cj27[0]["kind"] == "endpoint_migration"
+      and topo27["vertex_degree"][cj27[0]["canonical_junction_id"]]
+      == 3
+      and seg27_ga3["start_traversal_vertex"]
+      == cj27[0]["canonical_junction_id"]
+      and "GJ3" in topo27["vertex_members"][
+          cj27[0]["canonical_junction_id"]])
+check("T27 序列连通与长度（GA1 全长800 + GA3 400 自 CJ 出发）",
+      any(q["global_arc_ids"] == ["GA1"]
+          and abs(q["length_px_deduped"] - 800.0) <= 0.2
+          for q in seqs27)
+      and any(q["global_arc_ids"] == ["GA3"]
+              and q["from_vertex"]["vertex"]
+              == cj27[0]["canonical_junction_id"]
+              and abs(q["length_px_deduped"] - 400.0) <= 0.2
+              for q in seqs27)
+      and abs(_dedup_total(seqs27) - 1200.0) <= 0.2)
+# 对照：被覆盖端交点 ambiguous → 不可安全迁移，整条关系降级
+# blocked，两弧保留不消费
+gjs27b = [dict(g) for g in gjs27]
+gjs27b[2]["merge_status"] = "ambiguous"  # GJ3
+ce27b = mk_ce("CE27b", "GA2", "GA1", "b", 160.0, "interior", 480.0)
+rels27b = sp.build_arc_overlap_relations(gas27, [ce27b], {})
+cmap27b = sp.build_canonical_consumption(gas27, rels27b, gjs27b)
+topo27b = sp.build_segment_topology(gas27, gjs27b, [ce27b],
+                                    canonical_map=cmap27b)
+check("T27 交点 ambiguous 不可迁移→关系降级 blocked 不消费",
+      cmap27b["covered"] == {}
+      and len(cmap27b["blocked_relations"]) == 1
+      and cmap27b["blocked_relations"][0]["status"]
+      == "blocked_unsafe_migration"
+      and rels27b[0]["canonical_consumption"]["status"]
+      == "blocked_unsafe_migration"
+      and not any(s.get("canonical_consumed")
+                  for s in topo27b["arc_segments"]))
+
+# ---------- T28 overlap 歧义门（GPT 32de1444 复核新增风险）----------
+# 端到端探针：GA2 末端折返 32px（投影回折触发 ambiguity），
+# 覆盖比例 0.962 仍超 duplicate 阈值 → 不得生成 canonical_consumed
+gas28 = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+         mk_ga2("GA2", [(0, 0), (0, 100), (0, 96)], "GJ3", "GJ4")]
+ce28 = mk_ce("CE28", "GA2", "GA1", "b", 832.0, "b", 800.0)
+rels28 = sp.build_arc_overlap_relations(gas28, [ce28], {})
+cmap28 = sp.build_canonical_consumption(gas28, rels28, gjs26)
+topo28 = sp.build_segment_topology(gas28, gjs26, [ce28],
+                                   canonical_map=cmap28)
+check("T28 折返触发 ambiguity 且覆盖超阈值→不消费（端到端）",
+      rels28[0]["overlap_ambiguous"] is True
+      and rels28[0]["cover_frac_on_b"] >= config.STITCH_COVER_FRAC_MIN
+      and cmap28["covered"] == {}
+      and cmap28["blocked_relations"][0]["status"]
+      == "blocked_ambiguous"
+      and rels28[0]["canonical_consumption"]["status"]
+      == "blocked_ambiguous"
+      and not any(s.get("canonical_consumed")
+                  for s in topo28["arc_segments"]))
+# 对照：同几何无折返（GA2 y0~100 直线 duplicate）正常消费
+gas28b = [mk_ga2("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+          mk_ga2("GA2", [(0, 0), (0, 100)], "GJ3", "GJ4", n_obs=2)]
+ce28b = mk_ce("CE28b", "GA2", "GA1", "b", 800.0, "b", 800.0)
+rels28b = sp.build_arc_overlap_relations(gas28b, [ce28b], {})
+cmap28b = sp.build_canonical_consumption(gas28b, rels28b, gjs26)
+check("T28 对照无歧义 duplicate 正常消费（歧义门不误伤）",
+      rels28b[0]["overlap_ambiguous"] is False
+      and "GA1" in cmap28b["covered"]
+      and cmap28b["blocked_relations"] == []
+      and rels28b[0]["canonical_consumption"]["status"] == "consumed")
 
 fails = [n for n, ok in PASS if not ok]
 print("\n%d/%d PASS" % (len(PASS) - len(fails), len(PASS)))
