@@ -16,7 +16,13 @@
 - T7 接续边位置感知去重：同弧对同位置合并、同对异位置保留两条、
   状态取弱者；
 - T8 segment 切分合成测试：虚拟节点、区间相接、总长不重复累计、
-  合并顶点度数、重叠长度。
+  合并顶点度数、重叠长度；
+- T15 跨 BX 全局冲突裁决（GPT 第三轮 P1-4）：多 BX 争抢同一端点
+  降级、不同位置真实多接入不互斥、同位置内部竞争降级、一正确
+  一错误保守全降+证据排序、降级后 segment 拓扑不消费、CZ07
+  回归（冲突组 2、降级 0、CE005/CE006 仍 probable）；
+- T16 审查 Y-1/G-1 探针：一边两端各被抢 → conflict_group_ids
+  两组齐全、global_conflict 回指同步；invalid 附着跳过不崩。
 运行：python3 code/test_stitch_continuation.py
 （本地依赖目录缺省取项目上级 .pylibs，可用环境变量
 HARNESS_LOCAL_LIBS 指定；Windows 按 requirements.txt 安装。）
@@ -122,7 +128,7 @@ bboxes = {"A": [0, 0, 200, 50], "B": [0, 40, 200, 90],
           "C": [0, 50, 200, 100], "D": [0, 0, 200, 50]}
 gap = {"GA1": arc_a["points_drawing"], "GB1": arc_b["points_drawing"],
        "GB2": arc_par["points_drawing"], "GC1": arc_c["points_drawing"]}
-edges, records = sp.bx_continuation_candidates(
+edges, records, _cg4 = sp.bx_continuation_candidates(
     all_bx, all_arcs, assoc_all, arc_to_global, bboxes, gap)
 pairs = {tuple(sorted([e["global_arc_a"], e["global_arc_b"]])): e
          for e in edges}
@@ -549,6 +555,144 @@ check("T14 附着 17.0 解析到第二簇 VJ（与 16.0 不同）",
 check("T14 附着 0.0 与 16.0 同一遍历顶点（同簇并顶点）",
       topo14["edge_vertices"]["CE14a"][1]
       == topo14["edge_vertices"]["CE14b"][1])
+
+# ---------- T15 跨 BX 全局冲突裁决（GPT 第三轮 P1-4）----------
+def mk_ce15(cid, ga, end_a, pos_a, gb, end_b, pos_b, status="probable",
+            dist=0.1, tang=0.0):
+    return {"continuation_id": cid, "status": status,
+            "status_reason": "r", "bx_a": "r:X:" + cid, "bx_b": None,
+            "kind": "through_arc", "dist_units": dist,
+            "bx_tangent_diff_deg": tang, "arc_tangent_diff_deg": tang,
+            "global_arc_a": ga, "global_arc_b": gb,
+            "attachment_a_global": {"valid": True, "end": end_a,
+                                    "arc_length_pos_px": pos_a},
+            "attachment_b_global": {"valid": True, "end": end_b,
+                                    "arc_length_pos_px": pos_b}}
+
+
+# ① 多 BX 争抢同一端点：两条 probable（各 BX 局部唯一）同抢 GA1 端 b
+es = [mk_ce15("CEa", "GA1", "b", 800.0, "GA2", "a", 0.0),
+      mk_ce15("CEb", "GA1", "b", 800.0, "GA3", "a", 0.0, dist=0.2)]
+cg = sp.adjudicate_continuation_conflicts(es)
+check("T15 同端点多 BX 竞争：1 冲突组、probable 全降 candidate",
+      len(cg) == 1 and cg[0]["attachment"]["attach_kind"] == "endpoint"
+      and cg[0]["attachment"]["global_arc_id"] == "GA1"
+      and all(e["status"] == "candidate" for e in es)
+      and all(e.get("global_conflict", {}).get("downgraded_from")
+              == "probable" for e in es)
+      and all(e.get("conflict_group_ids") == [cg[0]["conflict_group_id"]]
+              for e in es))
+check("T15 冲突组输出齐（CE 列表/排序依据/原因/阈值版本）",
+      set(cg[0]["continuation_ids"]) == {"CEa", "CEb"}
+      and "dist_units" in cg[0]["ranking_basis"]
+      and cg[0]["reason"] and cg[0]["decision"]
+      and cg[0]["threshold_version"]["interior_pos_tol_px"]
+      == config.STITCH_CONT_CONFLICT_POS_TOL_PX)
+# ② 不同位置真实多接入：同弧内部 100/400px 两接入，不互斥
+es = [mk_ce15("CEa", "GA2", "b", 160.0, "GA1", "interior", 100.0),
+      mk_ce15("CEb", "GA3", "b", 160.0, "GA1", "interior", 400.0)]
+cg = sp.adjudicate_continuation_conflicts(es)
+check("T15 不同位置真实多接入：无冲突、probable 保持",
+      cg == [] and all(e["status"] == "probable" for e in es))
+# ③ 同位置内部竞争：内部 100/110px（差 10<=tol）互斥降级
+es = [mk_ce15("CEa", "GA2", "b", 160.0, "GA1", "interior", 100.0),
+      mk_ce15("CEb", "GA3", "b", 160.0, "GA1", "interior", 110.0)]
+cg = sp.adjudicate_continuation_conflicts(es)
+check("T15 同位置内部竞争：1 冲突组（interior）、全降 candidate",
+      len(cg) == 1 and cg[0]["attachment"]["attach_kind"] == "interior"
+      and all(e["status"] == "candidate" for e in es))
+# ④ 一个正确一个错误：证据悬殊仍保守全降（无真值不强选），排序正确者在前
+es = [mk_ce15("CEbad", "GA1", "b", 800.0, "GA3", "a", 0.0, dist=1.8,
+              tang=24.0),
+      mk_ce15("CEgood", "GA1", "b", 800.0, "GA2", "a", 0.0, dist=0.05,
+              tang=0.0)]
+cg = sp.adjudicate_continuation_conflicts(es)
+check("T15 一正确一错误：保守全降、证据排序正确者在前",
+      len(cg) == 1 and all(e["status"] == "candidate" for e in es)
+      and cg[0]["evidence_ranking"][0]["continuation_id"] == "CEgood"
+      and cg[0]["evidence_ranking"][1]["continuation_id"] == "CEbad")
+# ⑤ probable 与 candidate 同抢端点：probable 降、candidate 保持
+es = [mk_ce15("CEa", "GA1", "b", 800.0, "GA2", "a", 0.0),
+      mk_ce15("CEb", "GA1", "b", 800.0, "GA3", "a", 0.0,
+              status="candidate")]
+cg = sp.adjudicate_continuation_conflicts(es)
+check("T15 probable+candidate 同端点：probable 降、candidate 保持",
+      len(cg) == 1 and es[0]["status"] == "candidate"
+      and "global_conflict" in es[0] and es[1]["status"] == "candidate"
+      and "global_conflict" not in es[1])
+# ⑥ 降级后 segment 拓扑不消费：同端点竞争降级 → 不建 VJ、不并顶点；
+#    对照组（不同位置多接入 probable）正常建 VJ
+gas15 = [mk_ga("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+         mk_ga("GA2", [(0, 40), (0, 60)], "GJ3", "GJ4"),
+         mk_ga("GA3", [(0, 80), (0, 140)], "GJ5", "GJ6")]
+gjs15 = [{"global_junction_id": "GJ%d" % i} for i in range(1, 7)]
+es = [mk_ce15("CEx", "GA2", "b", 160.0, "GA1", "interior", 320.0),
+      mk_ce15("CEy", "GA3", "b", 160.0, "GA1", "interior", 330.0)]
+sp.adjudicate_continuation_conflicts(es)
+topo15 = sp.build_segment_topology(gas15, gjs15, es)
+check("T15 降级后拓扑不消费（无 VJ、无接续并顶点）",
+      all(e["status"] == "candidate" for e in es)
+      and topo15["virtual_junctions"] == []
+      and topo15["edge_vertices"] == {})
+es = [mk_ce15("CEx", "GA2", "b", 160.0, "GA1", "interior", 320.0),
+      mk_ce15("CEy", "GA3", "b", 160.0, "GA1", "interior", 640.0)]
+sp.adjudicate_continuation_conflicts(es)
+topo15b = sp.build_segment_topology(gas15, gjs15, es)
+check("T15 对照：不同位置 probable 正常建 VJ 进拓扑",
+      all(e["status"] == "probable" for e in es)
+      and len(topo15b["virtual_junctions"]) == 2)
+# ⑦ CZ07 回归（结果 JSON）：冲突组 2（左竖线两对 candidate 竞争）、
+#    降级 0、CE005/CE006 仍 probable 且不在冲突组
+cgs = res["continuation_conflict_groups"]
+check("T15 真实数据冲突组 2、降级 0",
+      len(cgs) == 2 and res["counts"]["continuation_conflict_groups"] == 2
+      and res["counts"]["continuation_downgraded"] == 0)
+check("T15 CE005/CE006 仍 probable 且不在冲突组",
+      e_stub["status"] == "probable" and e_top["status"] == "probable"
+      and all(e_stub["continuation_id"] not in g["continuation_ids"]
+              and e_top["continuation_id"] not in g["continuation_ids"]
+              for g in cgs))
+check("T15 冲突组为左竖线两端点竞争（GA060 端 a / GA067 端 b）",
+      {(g["attachment"]["global_arc_id"], g["attachment"].get("end"))
+       for g in cgs} == {("GA060", "a"), ("GA067", "b")}
+      and all(len(g["continuation_ids"]) == 2 for g in cgs))
+
+# ---------- T16 审查 Y-1/G-1 探针（GPT P1-4 自家审查）----------
+# ① 一边两端各被抢：CE1 端 a 在 GA1 端 b 与 CE2 竞争、端 b 在
+#    GA5 端 a 与 CE3 竞争 → CE1 同时属两冲突组，回指两组齐全
+es = [mk_ce15("CE1", "GA1", "b", 800.0, "GA5", "a", 0.0),
+      mk_ce15("CE2", "GA1", "b", 800.0, "GA2", "a", 0.0, dist=0.2),
+      mk_ce15("CE3", "GA5", "a", 0.0, "GA3", "a", 0.0, dist=0.3)]
+cg = sp.adjudicate_continuation_conflicts(es)
+check("T16 一边两端各被抢：2 冲突组、三边全降 candidate",
+      len(cg) == 2
+      and {g["conflict_group_id"]: set(g["continuation_ids"])
+           for g in cg} == {"CG001": {"CE1", "CE2"},
+                            "CG002": {"CE1", "CE3"}}
+      and all(e["status"] == "candidate" for e in es))
+check("T16 CE1 conflict_group_ids 两组齐全、global_conflict 同步",
+      es[0]["conflict_group_ids"] == ["CG001", "CG002"]
+      and es[0]["global_conflict"]["group_id"] == "CG001"
+      and es[0]["global_conflict"]["group_ids"] == ["CG001", "CG002"]
+      and es[1]["conflict_group_ids"] == ["CG001"]
+      and es[2]["conflict_group_ids"] == ["CG002"])
+# ② invalid 附着防御：两条 invalid 边（end/pos 均为 None）同弧
+#    + 一条 valid 内部边 → 不崩、invalid 不建声明、无冲突组
+def mk_ce16_invalid(cid, ga, gb):
+    e = mk_ce15(cid, ga, None, None, gb, None, None)
+    e["attachment_a_global"]["valid"] = False
+    e["attachment_b_global"]["valid"] = False
+    return e
+
+
+es = [mk_ce16_invalid("CEbad1", "GA1", "GA2"),
+      mk_ce16_invalid("CEbad2", "GA1", "GA3"),
+      mk_ce15("CEok", "GA2", "b", 160.0, "GA1", "interior", 100.0)]
+cg = sp.adjudicate_continuation_conflicts(es)
+check("T16 invalid 附着跳过不崩、valid 边 probable 保持",
+      cg == [] and es[2]["status"] == "probable"
+      and "conflict_group_ids" not in es[0]
+      and "conflict_group_ids" not in es[1])
 
 fails = [n for n, ok in PASS if not ok]
 print("\n%d/%d PASS" % (len(PASS) - len(fails), len(PASS)))

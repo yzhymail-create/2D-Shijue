@@ -50,6 +50,14 @@ GPT a0cf9ff 独立复核整改（2026-12-05）：
   最终图统计并注明口径。
 
 GPT 第三轮独立复核整改（2026-12-05）：
+- P1-4 跨 BX 全局冲突裁决：全部接续边生成后按附着位置做全局
+  冲突检查（adjudicate_continuation_conflicts）——同一弧端点被
+  多条互斥接续竞争、或同一弧内部同一位置（容差
+  STITCH_CONT_CONFLICT_POS_TOL_PX 内）多接入时，组内 probable
+  全部降 candidate（不得同时 probable，无真值不强选胜者）；
+  内部附着按弧长位置区分，不同位置真实多接入不互斥；输出
+  冲突组（组内 CE/证据排序/判定原因/阈值版本）。降级后只有
+  probable 进 segment 拓扑遍历，序列随之更新。
 - P0-2 polyline_overlap 返回覆盖区间列表+真实覆盖长度（按采样
   点间弧长累计，空隙不计），overlap_span 与 overlap_length 分开。
 - P1-1 VJ 聚类改 complete-link（簇内最大位置差 <=snap），与
@@ -704,6 +712,140 @@ def _merge_continuation_edges(raw_edges):
     return merged
 
 
+def adjudicate_continuation_conflicts(edges):
+    """跨 BX 全局冲突裁决（GPT 第三轮复核 P1-4）：全部接续边生成
+    （含去重合并与编号）后做全局冲突检查，补单 BX 唯一性
+    （_bx_candidate_status）看不到的跨 BX 竞争——不同 BX 各自
+    唯一判 probable 的接续，可能在全局图抢同一附着位置。
+
+    附着竞争判定（按全局弧分别看）：
+    - 端点附着：同一 (global_arc, end) 被 >=2 条不同接续边附着
+      → 互斥竞争（一个弧端点只能接续到一处）；
+    - 内部附着：同一 global_arc 上附着弧长位置差
+      <=STITCH_CONT_CONFLICT_POS_TOL_PX（complete-link 聚类，与
+      VJ 聚类同语义）→ 同一接入位置竞争；位置分开的真实多
+      接入不互斥（不粗暴限制整弧一条）。
+    端点与内部不交叉判：内部位置经 attach_global 吸附后距两端
+    均 >STITCH_VJ_END_SNAP_PX，与端点位置天然分开。
+
+    裁决：冲突组内 probable 全部降 candidate（不得同时
+    probable；无真值验收不按证据强选胜者，证据排序只供人工
+    复核排序）。candidate 边保持 candidate。降级边 status_reason
+    追加原因并记 global_conflict 字段；全部组内边记
+    conflict_group_ids（列表：一条边两端可分别在不同附着位置
+    与不同边竞争、同时属多个冲突组，逐组 append 不覆盖；
+    global_conflict.group_ids 与之同步全量回指，group_id 为降级
+    发生组）。降级后只有 probable 进 segment 拓扑
+    遍历（build_segment_topology），序列随之更新。
+
+    invalid 附着（attach_global 的 valid=False / end=None / 弧长
+    位置 None）不建声明直接跳过：上游本已把 invalid 候选记
+    rejected 不进 edges，此处再防御一层，免得未来新调用方把
+    invalid 边喂进来在内部聚类排序上崩。
+
+    返回冲突组列表（每组：组 id、附着位置、组内 CE 列表、证据
+    排序依据、判定原因、阈值版本）；无冲突返回 []。edges 原地
+    更新 status（须已有 continuation_id）。"""
+    tol = config.STITCH_CONT_CONFLICT_POS_TOL_PX
+    # 附着声明：(gid) -> 端点声明 {(gid,end): [(edge,side)]}
+    # 与内部声明 [(pos, edge, side)]
+    endpoint_claims = {}
+    interior_claims = {}
+    for e in edges:
+        for side in ("a", "b"):
+            gid = e["global_arc_" + side]
+            att = e["attachment_%s_global" % side]
+            if att.get("valid") is False or att.get("end") is None:
+                continue  # invalid 附着不建声明（见 docstring）
+            if att["end"] in ("a", "b"):
+                endpoint_claims.setdefault((gid, att["end"]),
+                                           []).append((e, side))
+            elif att.get("arc_length_pos_px") is not None:
+                interior_claims.setdefault(gid, []).append(
+                    (att["arc_length_pos_px"], e, side))
+    # 冲突组候选：(附着描述, [(edge, side), ...])
+    raw_groups = []
+    for (gid, end), claims in sorted(endpoint_claims.items()):
+        if len({id(e) for e, _ in claims}) >= 2:
+            raw_groups.append(({"global_arc_id": gid, "attach_kind": "endpoint",
+                                "end": end}, claims))
+    for gid in sorted(interior_claims):
+        for cl in _vj_position_clusters(interior_claims[gid], tol):
+            if len({id(e) for _, e, _ in cl}) >= 2:
+                raw_groups.append((
+                    {"global_arc_id": gid, "attach_kind": "interior",
+                     "arc_length_pos_px": round(
+                         sum(p for p, _, _ in cl) / len(cl), 1),
+                     "pos_min_px": round(min(p for p, _, _ in cl), 1),
+                     "pos_max_px": round(max(p for p, _, _ in cl), 1)},
+                    [(e, side) for _, e, side in cl]))
+
+    def _rank_key(e):
+        # 证据排序：距离小、切线差小在前；只供复核排序，不强选
+        tang = max(e["bx_tangent_diff_deg"] or 0.0,
+                   e["arc_tangent_diff_deg"] or 0.0)
+        return (e["dist_units"], tang, e["continuation_id"])
+
+    groups = []
+    downgraded = set()
+    for attach, claims in raw_groups:
+        # 同一边在同组只记一次（两端同弧不可能，防御去重）
+        uniq = {}
+        for e, side in claims:
+            uniq.setdefault(e["continuation_id"], (e, side))
+        members = sorted((e for e, _ in uniq.values()), key=_rank_key)
+        gid = "CG%03d" % (len(groups) + 1)
+        n_prob = sum(1 for e in members if e["status"] == "probable")
+        reason = (
+            "同一附着位置（%s %s）被 %d 条接续边竞争（probable %d 条）："
+            "跨 BX 全局冲突，无真值验收不强选，probable 全部降 "
+            "candidate（不得同时 probable）" % (
+                attach["global_arc_id"],
+                "端点 " + attach["end"] if attach["attach_kind"] == "endpoint"
+                else "内部 %.1fpx" % attach["arc_length_pos_px"],
+                len(members), n_prob))
+        for e in members:
+            e.setdefault("conflict_group_ids", []).append(gid)
+            if e["status"] == "probable":
+                e["status"] = "candidate"
+                e["status_reason"] = e.get("status_reason", "") + \
+                    "；全局冲突裁决降级：" + reason
+                e["global_conflict"] = {"group_id": gid,
+                                        "group_ids": list(
+                                            e["conflict_group_ids"]),
+                                        "downgraded_from": "probable",
+                                        "reason": reason}
+                downgraded.add(e["continuation_id"])
+        groups.append({
+            "conflict_group_id": gid,
+            "attachment": attach,
+            "continuation_ids": [e["continuation_id"] for e in members],
+            "evidence_ranking": [
+                {"continuation_id": e["continuation_id"],
+                 "status_after": e["status"],
+                 "dist_units": e["dist_units"],
+                 "bx_tangent_diff_deg": e["bx_tangent_diff_deg"],
+                 "arc_tangent_diff_deg": e["arc_tangent_diff_deg"]}
+                for e in members],
+            "ranking_basis": "dist_units 升序 → max(bx/arc 切线差) 升序 → "
+                             "continuation_id；排序只供人工复核，不自动选胜者",
+            "decision": "probable 全部降 candidate（%d 条），candidate "
+                        "保持；无真值不强选" % n_prob,
+            "reason": reason,
+            "threshold_version": {
+                "version": "P1-4 v1 (2026-12-05)",
+                "endpoint_rule": "same (global_arc_id, end)",
+                "interior_pos_tol_px": tol,
+                "interior_cluster": "complete-link（簇内最大位置差<=tol）"}})
+    # 降级后边可能又入后续冲突组：global_conflict.group_ids 同步
+    # 全量回指（group_id 仍为降级发生组）
+    for e in edges:
+        if "global_conflict" in e:
+            e["global_conflict"]["group_ids"] = list(
+                e.get("conflict_group_ids", []))
+    return groups
+
+
 def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
                                tile_bboxes, global_arc_points):
     """BX 跨块接续候选（GPT R55 第二轮复核 P0-1，三段式
@@ -722,9 +864,11 @@ def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
     attachment_a_global/attachment_b_global：附着点映射到全局弧
     代表折线的弧长位置（px）与端点/内部判定（attach_global），
     供去重键（P1-1）与 segment 切分（P0-1）使用；global_arc_points
-    为 {global_arc_id: 代表折线 points_drawing}。返回
-    (continuation_edges, bx_pair_records)；后者含全部配对记录
-    （含 rejected/duplicate_covered/unmatched），供审计。"""
+    为 {global_arc_id: 代表折线 points_drawing}。编号后做跨 BX
+    全局冲突裁决（adjudicate_continuation_conflicts，P1-4）。
+    返回 (continuation_edges, bx_pair_records, conflict_groups)；
+    bx_pair_records 含全部配对记录（含 rejected/
+    duplicate_covered/unmatched），供审计。"""
     tol = config.STITCH_BX_ARC_ASSOC_TOL_UNITS
     by_tile_arcs = {}
     for a in arc_list:
@@ -903,7 +1047,11 @@ def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
                               e["bx_a"]))
     for i, e in enumerate(edges):
         e["continuation_id"] = "CE%03d" % (i + 1)
-    return edges, records
+    # 跨 BX 全局冲突裁决（GPT 第三轮复核 P1-4）：全部接续边生成
+    # 后按附着位置查全局竞争，冲突组内 probable 降 candidate；
+    # 降级后 segment 拓扑与序列只消费 probable，随之更新
+    conflict_groups = adjudicate_continuation_conflicts(edges)
+    return edges, records, conflict_groups
 
 
 def content_sort_key(item):
@@ -1509,9 +1657,10 @@ def main():
     tile_bboxes = {t["tile"]: t["bbox"] for t in tiles}
     global_arc_points = {g["global_arc_id"]: g["points_drawing"]
                          for g in global_arcs}
-    continuation_edges, bx_records = bx_continuation_candidates(
-        bxs, all_obs["arcs"], bx_assoc, arc_to_global, tile_bboxes,
-        global_arc_points)
+    continuation_edges, bx_records, cont_conflict_groups = \
+        bx_continuation_candidates(
+            bxs, all_obs["arcs"], bx_assoc, arc_to_global, tile_bboxes,
+            global_arc_points)
     bx_edges = bx_records  # 兼容旧输出键名：BX 配对审计记录
 
     # ---- 全局图：segment 级拓扑、路径序列、终端、未接通 ----
@@ -1831,6 +1980,9 @@ def main():
                 1 for c in continuation_edges if c["status"] == "probable"),
             "continuation_candidate": sum(
                 1 for c in continuation_edges if c["status"] == "candidate"),
+            "continuation_conflict_groups": len(cont_conflict_groups),
+            "continuation_downgraded": sum(
+                1 for c in continuation_edges if "global_conflict" in c),
             "arc_overlap_relations": len(arc_relations),
             "relation_counts": {
                 r: sum(1 for x in arc_relations if x["relation"] == r)
@@ -1853,6 +2005,15 @@ def main():
                     v["endpoint_to_bx_dist_units"],
                 "reason": v["reason"]} for k, v in bx_assoc.items()},
         "continuation_edges": continuation_edges,
+        "continuation_conflict_groups": cont_conflict_groups,
+        "conflict_caliber": "跨 BX 全局冲突裁决（GPT 第三轮复核 P1-4）："
+                            "同一 (global_arc, 端点) 或同一弧内部附着位置差 "
+                            "<=%.0fpx 被 >=2 条接续边竞争 → 冲突组，组内 "
+                            "probable 全部降 candidate（不得同时 probable，"
+                            "无真值不强选）；内部不同位置真实多接入不互斥；"
+                            "证据排序只供复核；边侧回指 conflict_group_ids "
+                            "为列表（一边可属多组），global_conflict."
+                            "group_ids 与之同步" % config.STITCH_CONT_CONFLICT_POS_TOL_PX,
         "arc_overlap_relations": arc_relations,
         "relation_caliber": "duplicate=两侧覆盖比例均>=%.2f；covered_by="
                             "短弧被长弧完全包含（covered_arc 被包含、"

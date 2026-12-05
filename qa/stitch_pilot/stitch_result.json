@@ -87,6 +87,8 @@
   "continuation_edges": 6,
   "continuation_probable": 2,
   "continuation_candidate": 4,
+  "continuation_conflict_groups": 2,
+  "continuation_downgraded": 0,
   "arc_overlap_relations": 5,
   "relation_counts": {
    "duplicate": 0,
@@ -15322,6 +15324,9 @@
    "status_reason": "存在 2 个竞争候选接续（弧对+位置），保留 ambiguous 不强选",
    "supporting": [],
    "continuation_id": "CE001",
+   "conflict_group_ids": [
+    "CG001"
+   ],
    "overlap": {
     "overlap_length_px_on_a": 420.8,
     "overlap_span_px_on_a": 420.8,
@@ -15404,6 +15409,9 @@
    "status_reason": "存在 2 个竞争候选接续（弧对+位置），保留 ambiguous 不强选",
    "supporting": [],
    "continuation_id": "CE002",
+   "conflict_group_ids": [
+    "CG001"
+   ],
    "overlap": {
     "overlap_length_px_on_a": 349.4,
     "overlap_span_px_on_a": 349.4,
@@ -15486,6 +15494,9 @@
    "status_reason": "存在 2 个竞争候选接续（弧对+位置），保留 ambiguous 不强选",
    "supporting": [],
    "continuation_id": "CE003",
+   "conflict_group_ids": [
+    "CG002"
+   ],
    "overlap": {
     "overlap_length_px_on_a": 349.4,
     "overlap_span_px_on_a": 349.5,
@@ -15568,6 +15579,9 @@
    "status_reason": "存在 2 个竞争候选接续（弧对+位置），保留 ambiguous 不强选",
    "supporting": [],
    "continuation_id": "CE004",
+   "conflict_group_ids": [
+    "CG002"
+   ],
    "overlap": {
     "overlap_length_px_on_a": 898.7,
     "overlap_span_px_on_a": 898.7,
@@ -15798,6 +15812,83 @@
    "virtual_junction_id": "VJ002"
   }
  ],
+ "continuation_conflict_groups": [
+  {
+   "conflict_group_id": "CG001",
+   "attachment": {
+    "global_arc_id": "GA060",
+    "attach_kind": "endpoint",
+    "end": "a"
+   },
+   "continuation_ids": [
+    "CE001",
+    "CE002"
+   ],
+   "evidence_ranking": [
+    {
+     "continuation_id": "CE001",
+     "status_after": "candidate",
+     "dist_units": 0.05,
+     "bx_tangent_diff_deg": 0.0,
+     "arc_tangent_diff_deg": 0.0
+    },
+    {
+     "continuation_id": "CE002",
+     "status_after": "candidate",
+     "dist_units": 0.05,
+     "bx_tangent_diff_deg": 0.0,
+     "arc_tangent_diff_deg": 0.0
+    }
+   ],
+   "ranking_basis": "dist_units 升序 → max(bx/arc 切线差) 升序 → continuation_id；排序只供人工复核，不自动选胜者",
+   "decision": "probable 全部降 candidate（0 条），candidate 保持；无真值不强选",
+   "reason": "同一附着位置（GA060 端点 a）被 2 条接续边竞争（probable 0 条）：跨 BX 全局冲突，无真值验收不强选，probable 全部降 candidate（不得同时 probable）",
+   "threshold_version": {
+    "version": "P1-4 v1 (2026-12-05)",
+    "endpoint_rule": "same (global_arc_id, end)",
+    "interior_pos_tol_px": 16,
+    "interior_cluster": "complete-link（簇内最大位置差<=tol）"
+   }
+  },
+  {
+   "conflict_group_id": "CG002",
+   "attachment": {
+    "global_arc_id": "GA067",
+    "attach_kind": "endpoint",
+    "end": "b"
+   },
+   "continuation_ids": [
+    "CE003",
+    "CE004"
+   ],
+   "evidence_ranking": [
+    {
+     "continuation_id": "CE003",
+     "status_after": "candidate",
+     "dist_units": 0.025,
+     "bx_tangent_diff_deg": 0.0,
+     "arc_tangent_diff_deg": 0.0
+    },
+    {
+     "continuation_id": "CE004",
+     "status_after": "candidate",
+     "dist_units": 0.025,
+     "bx_tangent_diff_deg": 0.0,
+     "arc_tangent_diff_deg": 0.0
+    }
+   ],
+   "ranking_basis": "dist_units 升序 → max(bx/arc 切线差) 升序 → continuation_id；排序只供人工复核，不自动选胜者",
+   "decision": "probable 全部降 candidate（0 条），candidate 保持；无真值不强选",
+   "reason": "同一附着位置（GA067 端点 b）被 2 条接续边竞争（probable 0 条）：跨 BX 全局冲突，无真值验收不强选，probable 全部降 candidate（不得同时 probable）",
+   "threshold_version": {
+    "version": "P1-4 v1 (2026-12-05)",
+    "endpoint_rule": "same (global_arc_id, end)",
+    "interior_pos_tol_px": 16,
+    "interior_cluster": "complete-link（簇内最大位置差<=tol）"
+   }
+  }
+ ],
+ "conflict_caliber": "跨 BX 全局冲突裁决（GPT 第三轮复核 P1-4）：同一 (global_arc, 端点) 或同一弧内部附着位置差 <=16px 被 >=2 条接续边竞争 → 冲突组，组内 probable 全部降 candidate（不得同时 probable，无真值不强选）；内部不同位置真实多接入不互斥；证据排序只供复核；边侧回指 conflict_group_ids 为列表（一边可属多组），global_conflict.group_ids 与之同步",
  "arc_overlap_relations": [
   {
    "relation_id": "REL001",

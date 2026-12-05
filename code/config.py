@@ -452,3 +452,6 @@ STITCH_VJ_END_SNAP_PX = 16            # through_arc 投影点距代表弧端点�
 # P1-1；试点值未标定）
 STITCH_COVER_FRAC_MIN = 0.95          # 弧重叠关系判定：被对方覆盖长度占自身
 # 几何长度比例 >=此值视为完全包含（covered-by/duplicate）；试点值未标定
+STITCH_CONT_CONFLICT_POS_TOL_PX = 16  # 跨 BX 全局冲突裁决（GPT 第三轮复核
+# P1-4）：同一全局弧内部附着位置差 <=此值视为同一接入位置竞争（端点附着
+# 按 (弧, 端) 判同，不用位置）；不同位置的真实多接入不互斥。试点值未标定
