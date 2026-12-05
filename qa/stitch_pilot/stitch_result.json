@@ -77,10 +77,10 @@
   "global_nodes": 15,
   "virtual_junctions": 2,
   "arc_segments": 248,
-  "path_sequences": 238,
-  "terminals": 45,
+  "path_sequences": 239,
+  "terminals": 169,
   "terminals_local_caliber": 47,
-  "unconnected_items": 497,
+  "unconnected_items": 498,
   "junction_candidate_edges": 157,
   "junction_edges_rejected": 30,
   "bx_associated": 17,
@@ -89,6 +89,8 @@
   "continuation_candidate": 4,
   "continuation_conflict_groups": 2,
   "continuation_downgraded": 0,
+  "continuation_topology_blocked": 1,
+  "segments_canonical_consumed": 2,
   "arc_overlap_relations": 5,
   "relation_counts": {
    "duplicate": 0,
@@ -117,7 +119,7 @@
   "sequence_status_counts": {
    "confirmed": 0,
    "probable": 40,
-   "candidate": 198
+   "candidate": 199
   }
  },
  "candidate_edges": {
@@ -17483,6 +17485,7 @@
     ],
     "tol_px": 3.0
    },
+   "topology_status": "candidate",
    "vertices": null,
    "virtual_junction_id": null
   },
@@ -17568,6 +17571,7 @@
     ],
     "tol_px": 3.0
    },
+   "topology_status": "candidate",
    "vertices": null,
    "virtual_junction_id": null
   },
@@ -17653,6 +17657,7 @@
     ],
     "tol_px": 3.0
    },
+   "topology_status": "candidate",
    "vertices": null,
    "virtual_junction_id": null
   },
@@ -17738,6 +17743,7 @@
     ],
     "tol_px": 3.0
    },
+   "topology_status": "candidate",
    "vertices": null,
    "virtual_junction_id": null
   },
@@ -17820,6 +17826,8 @@
     ],
     "tol_px": 3.0
    },
+   "topology_status": "canonical_consumed",
+   "topology_block_reason": "弧 GA165 被 canonical 消费（GA164），接续由消费映射承载，不单独 union",
    "vertices": [
     "GJ105",
     "VJ001"
@@ -17934,6 +17942,7 @@
     ],
     "tol_px": 3.0
    },
+   "topology_status": "probable",
    "vertices": [
     "GJ108",
     "VJ002"
@@ -17959,17 +17968,21 @@
      "status_after": "candidate",
      "dist_units": 0.05,
      "bx_tangent_diff_deg": 0.0,
-     "arc_tangent_diff_deg": 0.0
+     "arc_tangent_diff_deg": 0.0,
+     "evidence_completeness": "complete",
+     "missing_fields": []
     },
     {
      "continuation_id": "CE002",
      "status_after": "candidate",
      "dist_units": 0.05,
      "bx_tangent_diff_deg": 0.0,
-     "arc_tangent_diff_deg": 0.0
+     "arc_tangent_diff_deg": 0.0,
+     "evidence_completeness": "complete",
+     "missing_fields": []
     }
    ],
-   "ranking_basis": "dist_units 升序 → max(bx/arc 切线差) 升序 → continuation_id；排序只供人工复核，不自动选胜者",
+   "ranking_basis": "证据完整度（缺失切线在后，缺失不作 0°）→ dist_units 升序 → max(bx/arc 切线差) 升序 → continuation_id；排序只供人工复核，不自动选胜者",
    "decision": "probable 全部降 candidate（0 条），candidate 保持；无真值不强选",
    "reason": "同一附着位置（GA060 端点 a）被 2 条接续边竞争（probable 0 条）：跨 BX 全局冲突，无真值验收不强选，probable 全部降 candidate（不得同时 probable）",
    "threshold_version": {
@@ -17996,17 +18009,21 @@
      "status_after": "candidate",
      "dist_units": 0.025,
      "bx_tangent_diff_deg": 0.0,
-     "arc_tangent_diff_deg": 0.0
+     "arc_tangent_diff_deg": 0.0,
+     "evidence_completeness": "complete",
+     "missing_fields": []
     },
     {
      "continuation_id": "CE004",
      "status_after": "candidate",
      "dist_units": 0.025,
      "bx_tangent_diff_deg": 0.0,
-     "arc_tangent_diff_deg": 0.0
+     "arc_tangent_diff_deg": 0.0,
+     "evidence_completeness": "complete",
+     "missing_fields": []
     }
    ],
-   "ranking_basis": "dist_units 升序 → max(bx/arc 切线差) 升序 → continuation_id；排序只供人工复核，不自动选胜者",
+   "ranking_basis": "证据完整度（缺失切线在后，缺失不作 0°）→ dist_units 升序 → max(bx/arc 切线差) 升序 → continuation_id；排序只供人工复核，不自动选胜者",
    "decision": "probable 全部降 candidate（0 条），candidate 保持；无真值不强选",
    "reason": "同一附着位置（GA067 端点 b）被 2 条接续边竞争（probable 0 条）：跨 BX 全局冲突，无真值验收不强选，probable 全部降 candidate（不得同时 probable）",
    "threshold_version": {
@@ -18026,8 +18043,41 @@
    "relation": "partial_overlap",
    "covered_arc": null,
    "canonical_arc": null,
+   "canonical_selection_reason": null,
    "canonical_geometry": null,
    "continuation_id": "CE001",
+   "continuation_ids": [
+    "CE001"
+   ],
+   "continuation_attachments": [
+    {
+     "continuation_id": "CE001",
+     "global_arc_a": "GA060",
+     "global_arc_b": "GA061",
+     "attachment_a_global": {
+      "valid": true,
+      "arc_length_pos_px": 0.0,
+      "end": "a",
+      "point_drawing": [
+       26512.25,
+       593.875
+      ],
+      "proj_dist_units": 0.135,
+      "fail_reason": null
+     },
+     "attachment_b_global": {
+      "valid": true,
+      "arc_length_pos_px": 548.2,
+      "end": "interior",
+      "point_drawing": [
+       26512.25,
+       594.0
+      ],
+      "proj_dist_units": 0.0,
+      "fail_reason": null
+     }
+    }
+   ],
    "cover_frac_on_a": 0.557,
    "cover_frac_on_b": 0.434,
    "overlap_intervals_on_a_px": [
@@ -18071,8 +18121,69 @@
    "relation": "partial_overlap",
    "covered_arc": null,
    "canonical_arc": null,
+   "canonical_selection_reason": null,
    "canonical_geometry": null,
    "continuation_id": "CE002",
+   "continuation_ids": [
+    "CE002",
+    "CE003"
+   ],
+   "continuation_attachments": [
+    {
+     "continuation_id": "CE002",
+     "global_arc_a": "GA060",
+     "global_arc_b": "GA067",
+     "attachment_a_global": {
+      "valid": true,
+      "arc_length_pos_px": 0.0,
+      "end": "a",
+      "point_drawing": [
+       26512.25,
+       593.875
+      ],
+      "proj_dist_units": 0.135,
+      "fail_reason": null
+     },
+     "attachment_b_global": {
+      "valid": true,
+      "arc_length_pos_px": 548.2,
+      "end": "interior",
+      "point_drawing": [
+       26512.25,
+       594.0
+      ],
+      "proj_dist_units": 0.0,
+      "fail_reason": null
+     }
+    },
+    {
+     "continuation_id": "CE003",
+     "global_arc_a": "GA067",
+     "global_arc_b": "GA060",
+     "attachment_a_global": {
+      "valid": true,
+      "arc_length_pos_px": 898.7,
+      "end": "b",
+      "point_drawing": [
+       26512.125,
+       550.25
+      ],
+      "proj_dist_units": 0.056,
+      "fail_reason": null
+     },
+     "attachment_b_global": {
+      "valid": true,
+      "arc_length_pos_px": 349.8,
+      "end": "interior",
+      "point_drawing": [
+       26512.125,
+       550.2
+      ],
+      "proj_dist_units": 0.0,
+      "fail_reason": null
+     }
+    }
+   ],
    "cover_frac_on_a": 0.462,
    "cover_frac_on_b": 0.389,
    "overlap_intervals_on_a_px": [
@@ -18116,12 +18227,45 @@
    "relation": "covered_by",
    "covered_arc": "GA067",
    "canonical_arc": "GA061",
+   "canonical_selection_reason": "covered_by：GA067 被 GA061 完全包含（覆盖比例 1.000），canonical 取包含弧",
    "canonical_geometry": {
     "source_global_arc": "GA061",
     "rep_observation": "channel_fix_20261204_235927:T2_r02_c02:ARC109",
-    "note": "规范几何取 canonical 弧代表折线；被包含弧不再单独计长，下游按 canonical 消费"
+    "note": "规范几何取 canonical 弧代表折线；被包含弧不再单独计长，拓扑/长度按 canonical 消费映射（build_canonical_consumption）去重"
    },
    "continuation_id": "CE004",
+   "continuation_ids": [
+    "CE004"
+   ],
+   "continuation_attachments": [
+    {
+     "continuation_id": "CE004",
+     "global_arc_a": "GA067",
+     "global_arc_b": "GA061",
+     "attachment_a_global": {
+      "valid": true,
+      "arc_length_pos_px": 898.7,
+      "end": "b",
+      "point_drawing": [
+       26512.125,
+       550.25
+      ],
+      "proj_dist_units": 0.056,
+      "fail_reason": null
+     },
+     "attachment_b_global": {
+      "valid": true,
+      "arc_length_pos_px": 899.1,
+      "end": "interior",
+      "point_drawing": [
+       26512.125,
+       550.2
+      ],
+      "proj_dist_units": 0.0,
+      "fail_reason": null
+     }
+    }
+   ],
    "cover_frac_on_a": 0.926,
    "cover_frac_on_b": 1.0,
    "overlap_intervals_on_a_px": [
@@ -18160,12 +18304,45 @@
    "relation": "covered_by",
    "covered_arc": "GA165",
    "canonical_arc": "GA164",
+   "canonical_selection_reason": "covered_by：GA165 被 GA164 完全包含（覆盖比例 1.000），canonical 取包含弧",
    "canonical_geometry": {
     "source_global_arc": "GA164",
     "rep_observation": "channel_fix_20261205_000035:T2_r03_c03:ARC001",
-    "note": "规范几何取 canonical 弧代表折线；被包含弧不再单独计长，下游按 canonical 消费"
+    "note": "规范几何取 canonical 弧代表折线；被包含弧不再单独计长，拓扑/长度按 canonical 消费映射（build_canonical_consumption）去重"
    },
    "continuation_id": "CE005",
+   "continuation_ids": [
+    "CE005"
+   ],
+   "continuation_attachments": [
+    {
+     "continuation_id": "CE005",
+     "global_arc_a": "GA165",
+     "global_arc_b": "GA164",
+     "attachment_a_global": {
+      "valid": true,
+      "arc_length_pos_px": 57.0,
+      "end": "b",
+      "point_drawing": [
+       26778.125,
+       534.25
+      ],
+      "proj_dist_units": 0.056,
+      "fail_reason": null
+     },
+     "attachment_b_global": {
+      "valid": true,
+      "arc_length_pos_px": 477.4,
+      "end": "interior",
+      "point_drawing": [
+       26778.125,
+       534.2
+      ],
+      "proj_dist_units": 0.0,
+      "fail_reason": null
+     }
+    }
+   ],
    "cover_frac_on_a": 0.052,
    "cover_frac_on_b": 1.0,
    "overlap_intervals_on_a_px": [
@@ -18208,8 +18385,41 @@
    "relation": "partial_overlap",
    "covered_arc": null,
    "canonical_arc": null,
+   "canonical_selection_reason": null,
    "canonical_geometry": null,
    "continuation_id": "CE006",
+   "continuation_ids": [
+    "CE006"
+   ],
+   "continuation_attachments": [
+    {
+     "continuation_id": "CE006",
+     "global_arc_a": "GA164",
+     "global_arc_b": "GA166",
+     "attachment_a_global": {
+      "valid": true,
+      "arc_length_pos_px": 0.0,
+      "end": "a",
+      "point_drawing": [
+       26778.125,
+       593.875
+      ],
+      "proj_dist_units": 0.127,
+      "fail_reason": null
+     },
+     "attachment_b_global": {
+      "valid": true,
+      "arc_length_pos_px": 566.0,
+      "end": "interior",
+      "point_drawing": [
+       26778.125,
+       594.0
+      ],
+      "proj_dist_units": 0.0,
+      "fail_reason": null
+     }
+    }
+   ],
    "cover_frac_on_a": 0.295,
    "cover_frac_on_b": 0.361,
    "overlap_intervals_on_a_px": [
@@ -18247,7 +18457,170 @@
    }
   }
  ],
- "relation_caliber": "duplicate=两侧覆盖比例均>=0.95；covered_by=短弧被长弧完全包含（covered_arc 被包含、canonical_arc 为规范几何）；partial_overlap=双侧部分重叠（输出双侧重叠/未重叠区间与方向对应）。长度三指标：single_path_length_px=规范几何单条路径长度；geometric_union_length_px=两弧并集长度；source_observations_cumulative_length_px=来源观测累计（观测口径，不得当路径长度用）",
+ "canonical_consumption": {
+  "covered": {
+   "GA067": {
+    "covered_arc": "GA067",
+    "canonical_arc": "GA061",
+    "relation_id": "REL003",
+    "relation": "covered_by",
+    "covered_intervals_on_covered_px": [
+     [
+      0.0,
+      898.7
+     ]
+    ],
+    "covered_intervals_on_canonical_px": [
+     [
+      0.0,
+      898.7
+     ]
+    ],
+    "endpoint_map": {
+     "a": {
+      "covered_end_global_junction": "GJ051",
+      "covered_end_point_drawing": [
+       26512.625,
+       662.375
+      ],
+      "canonical_arc_length_pos_px": 0.0,
+      "canonical_vertex": "GJ051",
+      "canonical_vertex_kind": "junction",
+      "projection_dist_units": 0.0
+     },
+     "b": {
+      "covered_end_global_junction": "GJ049",
+      "covered_end_point_drawing": [
+       26512.125,
+       550.25
+      ],
+      "canonical_arc_length_pos_px": 898.7,
+      "canonical_vertex": null,
+      "canonical_vertex_kind": "interior_position",
+      "projection_dist_units": 0.0
+     }
+    },
+    "source_observations": [
+     "channel_fix_20261204_233711:tileA:ARC106"
+    ],
+    "canonical_source_observations": [
+     "channel_fix_20261204_235927:T2_r02_c02:ARC109"
+    ],
+    "note": "被覆盖弧几何由 canonical 对应区间承载：子段不进遍历、不计长；端点交点/来源经 endpoint_map 保留，不随几何去重丢失"
+   },
+   "GA165": {
+    "covered_arc": "GA165",
+    "canonical_arc": "GA164",
+    "relation_id": "REL004",
+    "relation": "covered_by",
+    "covered_intervals_on_covered_px": [
+     [
+      0.0,
+      57.0
+     ]
+    ],
+    "covered_intervals_on_canonical_px": [
+     [
+      420.0,
+      477.0
+     ]
+    ],
+    "endpoint_map": {
+     "a": {
+      "covered_end_global_junction": "GJ106",
+      "covered_end_point_drawing": [
+       26778.125,
+       541.375
+      ],
+      "canonical_arc_length_pos_px": 420.0,
+      "canonical_vertex": null,
+      "canonical_vertex_kind": "interior_position",
+      "projection_dist_units": 0.0
+     },
+     "b": {
+      "covered_end_global_junction": "GJ105",
+      "covered_end_point_drawing": [
+       26778.125,
+       534.25
+      ],
+      "canonical_arc_length_pos_px": 477.0,
+      "canonical_vertex": null,
+      "canonical_vertex_kind": "interior_position",
+      "projection_dist_units": 0.0
+     }
+    },
+    "source_observations": [
+     "channel_fix_20261204_235927:T2_r02_c02:ARC112"
+    ],
+    "canonical_source_observations": [
+     "channel_fix_20261205_000035:T2_r03_c03:ARC001"
+    ],
+    "note": "被覆盖弧几何由 canonical 对应区间承载：子段不进遍历、不计长；端点交点/来源经 endpoint_map 保留，不随几何去重丢失"
+   }
+  },
+  "covered_conflicts": [],
+  "partial_duplicate_intervals": {
+   "GA060": [
+    [
+     0.0,
+     420.8
+    ]
+   ],
+   "GA164": [
+    [
+     0.0,
+     321.0
+    ]
+   ]
+  },
+  "canonical_of": {
+   "GA067": "GA061",
+   "GA165": "GA164"
+  }
+ },
+ "topology_blocked": [
+  {
+   "continuation_id": "CE005",
+   "kind": "canonical_consumed",
+   "reason": "弧 GA165 被 canonical 消费（GA164），接续由消费映射承载，不单独 union",
+   "blocked_virtual_junction_ids": [],
+   "endpoints": [
+    {
+     "side": "a",
+     "global_arc_id": "GA165",
+     "vertex": "GJ105",
+     "attachment": {
+      "valid": true,
+      "arc_length_pos_px": 57.0,
+      "end": "b",
+      "point_drawing": [
+       26778.125,
+       534.25
+      ],
+      "proj_dist_units": 0.056,
+      "fail_reason": null
+     }
+    },
+    {
+     "side": "b",
+     "global_arc_id": "GA164",
+     "vertex": "VJ001",
+     "attachment": {
+      "valid": true,
+      "arc_length_pos_px": 477.4,
+      "end": "interior",
+      "point_drawing": [
+       26778.125,
+       534.2
+      ],
+      "proj_dist_units": 0.0,
+      "fail_reason": null
+     }
+    }
+   ]
+  }
+ ],
+ "relation_caliber": "duplicate=两侧覆盖比例均>=0.95；covered_by=短弧被长弧完全包含（covered_arc 被包含、canonical_arc 为规范几何）；partial_overlap=双侧部分重叠（输出双侧重叠/未重叠区间与方向对应）。canonical 选择：covered_by 取包含弧；duplicate 按几何质量（来源观测数→几何长度→id 小者），理由见 canonical_selection_reason。消费（P0-2）：被覆盖弧子段不进遍历不计长，端点信息经 canonical_consumption.endpoint_map 保留；partial_overlap 低质量侧重叠量计入子段 overlap_duplicate_length_px，序列长度另出 length_px_deduped。长度三指标：single_path_length_px=规范几何单条路径长度；geometric_union_length_px=两弧并集长度；source_observations_cumulative_length_px=来源观测累计（观测口径，不得当路径长度用）",
  "global_nodes": [
   {
    "global_node_id": "GN001",
@@ -18820,7 +19193,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ019",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ020",
@@ -18840,7 +19215,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ020",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ021",
@@ -18860,7 +19237,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ021",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ022",
@@ -18900,7 +19279,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ023",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ024",
@@ -18920,7 +19301,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ024",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ025",
@@ -18940,7 +19323,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ025",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ026",
@@ -18960,7 +19345,9 @@
    ],
    "local_junction_degree": 1,
    "traversal_vertex": "GJ026",
-   "global_topology_degree": 1
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ027",
@@ -18980,7 +19367,9 @@
    ],
    "local_junction_degree": 2,
    "traversal_vertex": "GJ027",
-   "global_topology_degree": 2
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ028",
@@ -19020,7 +19409,9 @@
    ],
    "local_junction_degree": 1,
    "traversal_vertex": "GJ029",
-   "global_topology_degree": 1
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ030",
@@ -19040,7 +19431,9 @@
    ],
    "local_junction_degree": 1,
    "traversal_vertex": "GJ030",
-   "global_topology_degree": 1
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ031",
@@ -19060,7 +19453,9 @@
    ],
    "local_junction_degree": 1,
    "traversal_vertex": "GJ031",
-   "global_topology_degree": 1
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ032",
@@ -19266,7 +19661,9 @@
    ],
    "local_junction_degree": 3,
    "traversal_vertex": "GJ042",
-   "global_topology_degree": 3
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ043",
@@ -19286,7 +19683,9 @@
    ],
    "local_junction_degree": 2,
    "traversal_vertex": "GJ043",
-   "global_topology_degree": 2
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ044",
@@ -19306,7 +19705,9 @@
    ],
    "local_junction_degree": 4,
    "traversal_vertex": "GJ044",
-   "global_topology_degree": 4
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ045",
@@ -19326,7 +19727,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ045",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ046",
@@ -19386,7 +19789,9 @@
    ],
    "local_junction_degree": 4,
    "traversal_vertex": "GJ048",
-   "global_topology_degree": 4
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ049",
@@ -19404,7 +19809,7 @@
    ],
    "local_junction_degree": 1,
    "traversal_vertex": "GJ049",
-   "global_topology_degree": 1
+   "global_topology_degree": 0
   },
   {
    "global_junction_id": "GJ050",
@@ -19442,7 +19847,7 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ051",
-   "global_topology_degree": 5
+   "global_topology_degree": 4
   },
   {
    "global_junction_id": "GJ052",
@@ -19462,7 +19867,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ052",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ053",
@@ -19518,7 +19925,9 @@
    ],
    "local_junction_degree": 4,
    "traversal_vertex": "GJ055",
-   "global_topology_degree": 4
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ056",
@@ -19538,7 +19947,9 @@
    ],
    "local_junction_degree": 3,
    "traversal_vertex": "GJ056",
-   "global_topology_degree": 3
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ057",
@@ -19558,7 +19969,9 @@
    ],
    "local_junction_degree": 2,
    "traversal_vertex": "GJ057",
-   "global_topology_degree": 2
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ058",
@@ -19678,7 +20091,9 @@
    ],
    "local_junction_degree": 0,
    "traversal_vertex": "GJ063",
-   "global_topology_degree": 0
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ064",
@@ -19738,7 +20153,9 @@
    ],
    "local_junction_degree": 0,
    "traversal_vertex": "GJ066",
-   "global_topology_degree": 0
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ067",
@@ -19758,7 +20175,9 @@
    ],
    "local_junction_degree": 2,
    "traversal_vertex": "GJ067",
-   "global_topology_degree": 2
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ068",
@@ -19936,7 +20355,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ076",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ077",
@@ -19956,7 +20377,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ077",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ078",
@@ -19976,7 +20399,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ078",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ079",
@@ -20016,7 +20441,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ080",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ081",
@@ -20036,7 +20463,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ081",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ082",
@@ -20056,7 +20485,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ082",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ083",
@@ -20096,7 +20527,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ084",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ085",
@@ -20116,7 +20549,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ085",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ086",
@@ -20136,7 +20571,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ086",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ087",
@@ -20176,7 +20613,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ088",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ089",
@@ -20196,7 +20635,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ089",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ090",
@@ -20216,7 +20657,9 @@
    ],
    "local_junction_degree": 5,
    "traversal_vertex": "GJ090",
-   "global_topology_degree": 5
+   "global_topology_degree": 0,
+   "traversal_blocked": true,
+   "traversal_block_reason": "ambiguous 交点竞争未裁决，不合并为正式遍历顶点；入射子段端各取独立顶点，候选关系保留在 candidate_edges.junctions"
   },
   {
    "global_junction_id": "GJ091",
@@ -20492,7 +20935,7 @@
    ],
    "local_junction_degree": 1,
    "traversal_vertex": "GJ105",
-   "global_topology_degree": 3
+   "global_topology_degree": 0
   },
   {
    "global_junction_id": "GJ106",
@@ -20510,7 +20953,7 @@
    ],
    "local_junction_degree": 1,
    "traversal_vertex": "GJ106",
-   "global_topology_degree": 1
+   "global_topology_degree": 0
   },
   {
    "global_junction_id": "GJ107",
@@ -21874,8 +22317,8 @@
    },
    "status": "probable",
    "status_reason": "through_arc 内部投影接续（未真值验收，不确认）",
-   "traversal_vertex": "GJ105",
-   "global_topology_degree": 3
+   "traversal_vertex": "VJ001",
+   "global_topology_degree": 2
   },
   {
    "virtual_junction_id": "VJ002",
@@ -179179,7 +179622,7 @@
    "start_vertex": "GJ016",
    "end_vertex": "GJ019",
    "start_traversal_vertex": "GJ016",
-   "end_traversal_vertex": "GJ019",
+   "end_traversal_vertex": "GJ019#GS020#end",
    "status": "probable_match"
   },
   {
@@ -180989,8 +181432,8 @@
    ],
    "start_vertex": "GJ019",
    "end_vertex": "GJ020",
-   "start_traversal_vertex": "GJ019",
-   "end_traversal_vertex": "GJ020",
+   "start_traversal_vertex": "GJ019#GS023#start",
+   "end_traversal_vertex": "GJ020#GS023#end",
    "status": "unmatched"
   },
   {
@@ -181042,8 +181485,8 @@
    ],
    "start_vertex": "GJ019",
    "end_vertex": "GJ020",
-   "start_traversal_vertex": "GJ019",
-   "end_traversal_vertex": "GJ020",
+   "start_traversal_vertex": "GJ019#GS024#start",
+   "end_traversal_vertex": "GJ020#GS024#end",
    "status": "unmatched"
   },
   {
@@ -181099,8 +181542,8 @@
    ],
    "start_vertex": "GJ021",
    "end_vertex": "GJ019",
-   "start_traversal_vertex": "GJ021",
-   "end_traversal_vertex": "GJ019",
+   "start_traversal_vertex": "GJ021#GS025#start",
+   "end_traversal_vertex": "GJ019#GS025#end",
    "status": "unmatched"
   },
   {
@@ -181156,8 +181599,8 @@
    ],
    "start_vertex": "GJ021",
    "end_vertex": "GJ019",
-   "start_traversal_vertex": "GJ021",
-   "end_traversal_vertex": "GJ019",
+   "start_traversal_vertex": "GJ021#GS026#start",
+   "end_traversal_vertex": "GJ019#GS026#end",
    "status": "unmatched"
   },
   {
@@ -181261,8 +181704,8 @@
    ],
    "start_vertex": "GJ023",
    "end_vertex": "GJ020",
-   "start_traversal_vertex": "GJ023",
-   "end_traversal_vertex": "GJ020",
+   "start_traversal_vertex": "GJ023#GS027#start",
+   "end_traversal_vertex": "GJ020#GS027#end",
    "status": "probable_match"
   },
   {
@@ -181319,7 +181762,7 @@
    "start_vertex": "GJ022",
    "end_vertex": "GJ020",
    "start_traversal_vertex": "GJ022",
-   "end_traversal_vertex": "GJ020",
+   "end_traversal_vertex": "GJ020#GS028#end",
    "status": "unmatched"
   },
   {
@@ -181376,7 +181819,7 @@
    "start_vertex": "GJ022",
    "end_vertex": "GJ020",
    "start_traversal_vertex": "GJ022",
-   "end_traversal_vertex": "GJ020",
+   "end_traversal_vertex": "GJ020#GS029#end",
    "status": "unmatched"
   },
   {
@@ -181432,7 +181875,7 @@
    ],
    "start_vertex": "GJ021",
    "end_vertex": "GJ022",
-   "start_traversal_vertex": "GJ021",
+   "start_traversal_vertex": "GJ021#GS030#start",
    "end_traversal_vertex": "GJ022",
    "status": "unmatched"
   },
@@ -181489,7 +181932,7 @@
    ],
    "start_vertex": "GJ021",
    "end_vertex": "GJ022",
-   "start_traversal_vertex": "GJ021",
+   "start_traversal_vertex": "GJ021#GS031#start",
    "end_traversal_vertex": "GJ022",
    "status": "unmatched"
   },
@@ -181594,8 +182037,8 @@
    ],
    "start_vertex": "GJ021",
    "end_vertex": "GJ024",
-   "start_traversal_vertex": "GJ021",
-   "end_traversal_vertex": "GJ024",
+   "start_traversal_vertex": "GJ021#GS032#start",
+   "end_traversal_vertex": "GJ024#GS032#end",
    "status": "probable_match"
   },
   {
@@ -181648,7 +182091,7 @@
    "start_vertex": "GJ022",
    "end_vertex": "GJ023",
    "start_traversal_vertex": "GJ022",
-   "end_traversal_vertex": "GJ023",
+   "end_traversal_vertex": "GJ023#GS033#end",
    "status": "unmatched"
   },
   {
@@ -181701,7 +182144,7 @@
    "start_vertex": "GJ022",
    "end_vertex": "GJ023",
    "start_traversal_vertex": "GJ022",
-   "end_traversal_vertex": "GJ023",
+   "end_traversal_vertex": "GJ023#GS034#end",
    "status": "unmatched"
   },
   {
@@ -181753,7 +182196,7 @@
    ],
    "start_vertex": "GJ024",
    "end_vertex": "GJ022",
-   "start_traversal_vertex": "GJ024",
+   "start_traversal_vertex": "GJ024#GS035#start",
    "end_traversal_vertex": "GJ022",
    "status": "unmatched"
   },
@@ -181806,7 +182249,7 @@
    ],
    "start_vertex": "GJ024",
    "end_vertex": "GJ022",
-   "start_traversal_vertex": "GJ024",
+   "start_traversal_vertex": "GJ024#GS036#start",
    "end_traversal_vertex": "GJ022",
    "status": "unmatched"
   },
@@ -181859,8 +182302,8 @@
    ],
    "start_vertex": "GJ025",
    "end_vertex": "GJ023",
-   "start_traversal_vertex": "GJ025",
-   "end_traversal_vertex": "GJ023",
+   "start_traversal_vertex": "GJ025#GS037#start",
+   "end_traversal_vertex": "GJ023#GS037#end",
    "status": "unmatched"
   },
   {
@@ -181912,8 +182355,8 @@
    ],
    "start_vertex": "GJ025",
    "end_vertex": "GJ023",
-   "start_traversal_vertex": "GJ025",
-   "end_traversal_vertex": "GJ023",
+   "start_traversal_vertex": "GJ025#GS038#start",
+   "end_traversal_vertex": "GJ023#GS038#end",
    "status": "unmatched"
   },
   {
@@ -181969,8 +182412,8 @@
    ],
    "start_vertex": "GJ024",
    "end_vertex": "GJ025",
-   "start_traversal_vertex": "GJ024",
-   "end_traversal_vertex": "GJ025",
+   "start_traversal_vertex": "GJ024#GS039#start",
+   "end_traversal_vertex": "GJ025#GS039#end",
    "status": "unmatched"
   },
   {
@@ -182026,8 +182469,8 @@
    ],
    "start_vertex": "GJ024",
    "end_vertex": "GJ025",
-   "start_traversal_vertex": "GJ024",
-   "end_traversal_vertex": "GJ025",
+   "start_traversal_vertex": "GJ024#GS040#start",
+   "end_traversal_vertex": "GJ025#GS040#end",
    "status": "unmatched"
   },
   {
@@ -183019,7 +183462,7 @@
    ],
    "start_vertex": "GJ025",
    "end_vertex": "GJ034",
-   "start_traversal_vertex": "GJ025",
+   "start_traversal_vertex": "GJ025#GS041#start",
    "end_traversal_vertex": "GJ034",
    "status": "probable_match"
   },
@@ -183220,8 +183663,8 @@
    ],
    "start_vertex": "GJ030",
    "end_vertex": "GJ026",
-   "start_traversal_vertex": "GJ030",
-   "end_traversal_vertex": "GJ026",
+   "start_traversal_vertex": "GJ030#GS042#start",
+   "end_traversal_vertex": "GJ026#GS042#end",
    "status": "probable_match"
   },
   {
@@ -183298,7 +183741,7 @@
    "start_vertex": "GJ028",
    "end_vertex": "GJ027",
    "start_traversal_vertex": "GJ028",
-   "end_traversal_vertex": "GJ027",
+   "end_traversal_vertex": "GJ027#GS043#end",
    "status": "unmatched"
   },
   {
@@ -183375,7 +183818,7 @@
    "start_vertex": "GJ028",
    "end_vertex": "GJ027",
    "start_traversal_vertex": "GJ028",
-   "end_traversal_vertex": "GJ027",
+   "end_traversal_vertex": "GJ027#GS044#end",
    "status": "unmatched"
   },
   {
@@ -183464,7 +183907,7 @@
    "start_vertex": "GJ028",
    "end_vertex": "GJ029",
    "start_traversal_vertex": "GJ028",
-   "end_traversal_vertex": "GJ029",
+   "end_traversal_vertex": "GJ029#GS045#end",
    "status": "probable_match"
   },
   {
@@ -183556,8 +183999,8 @@
    ],
    "start_vertex": "GJ031",
    "end_vertex": "GJ042",
-   "start_traversal_vertex": "GJ031",
-   "end_traversal_vertex": "GJ042",
+   "start_traversal_vertex": "GJ031#GS046#start",
+   "end_traversal_vertex": "GJ042#GS046#end",
    "status": "probable_match"
   },
   {
@@ -184938,8 +185381,8 @@
    ],
    "start_vertex": "GJ044",
    "end_vertex": "GJ043",
-   "start_traversal_vertex": "GJ044",
-   "end_traversal_vertex": "GJ043",
+   "start_traversal_vertex": "GJ044#GS052#start",
+   "end_traversal_vertex": "GJ043#GS052#end",
    "status": "probable_match"
   },
   {
@@ -185019,7 +185462,7 @@
    ],
    "start_vertex": "GJ045",
    "end_vertex": "GJ032",
-   "start_traversal_vertex": "GJ045",
+   "start_traversal_vertex": "GJ045#GS053#start",
    "end_traversal_vertex": "GJ032",
    "status": "probable_match"
   },
@@ -185318,7 +185761,7 @@
    "start_vertex": "GJ034",
    "end_vertex": "GJ048",
    "start_traversal_vertex": "GJ034",
-   "end_traversal_vertex": "GJ048",
+   "end_traversal_vertex": "GJ048#GS055#end",
    "status": "probable_match"
   },
   {
@@ -185523,7 +185966,7 @@
    "start_vertex": "GJ034",
    "end_vertex": "GJ055",
    "start_traversal_vertex": "GJ034",
-   "end_traversal_vertex": "GJ055",
+   "end_traversal_vertex": "GJ055#GS056#end",
    "status": "probable_match"
   },
   {
@@ -185815,7 +186258,7 @@
    ],
    "start_vertex": "GJ057",
    "end_vertex": "GJ051",
-   "start_traversal_vertex": "GJ057",
+   "start_traversal_vertex": "GJ057#GS057#start",
    "end_traversal_vertex": "GJ051",
    "status": "probable_match"
   },
@@ -191180,7 +191623,8 @@
    "end_vertex": "GJ039",
    "start_traversal_vertex": "GJ050",
    "end_traversal_vertex": "GJ039",
-   "status": "unmatched"
+   "status": "unmatched",
+   "overlap_duplicate_length_px": 420.8
   },
   {
    "segment_id": "GS061",
@@ -195900,7 +196344,7 @@
    ],
    "start_vertex": "GJ042",
    "end_vertex": "GJ041",
-   "start_traversal_vertex": "GJ042",
+   "start_traversal_vertex": "GJ042#GS062#start",
    "end_traversal_vertex": "GJ041",
    "status": "probable_match"
   },
@@ -195957,8 +196401,8 @@
    ],
    "start_vertex": "GJ045",
    "end_vertex": "GJ044",
-   "start_traversal_vertex": "GJ045",
-   "end_traversal_vertex": "GJ044",
+   "start_traversal_vertex": "GJ045#GS063#start",
+   "end_traversal_vertex": "GJ044#GS063#end",
    "status": "unmatched"
   },
   {
@@ -196014,8 +196458,8 @@
    ],
    "start_vertex": "GJ045",
    "end_vertex": "GJ044",
-   "start_traversal_vertex": "GJ045",
-   "end_traversal_vertex": "GJ044",
+   "start_traversal_vertex": "GJ045#GS064#start",
+   "end_traversal_vertex": "GJ044#GS064#end",
    "status": "unmatched"
   },
   {
@@ -196372,7 +196816,7 @@
    "start_vertex": "GJ046",
    "end_vertex": "GJ045",
    "start_traversal_vertex": "GJ046",
-   "end_traversal_vertex": "GJ045",
+   "end_traversal_vertex": "GJ045#GS065#end",
    "status": "probable_match"
   },
   {
@@ -196980,7 +197424,7 @@
    ],
    "start_vertex": "GJ048",
    "end_vertex": "GJ047",
-   "start_traversal_vertex": "GJ048",
+   "start_traversal_vertex": "GJ048#GS066#start",
    "end_traversal_vertex": "GJ047",
    "status": "probable_match"
   },
@@ -200591,7 +201035,13 @@
    "end_vertex": "GJ049",
    "start_traversal_vertex": "GJ051",
    "end_traversal_vertex": "GJ049",
-   "status": "unmatched"
+   "status": "unmatched",
+   "canonical_consumed": true,
+   "canonical_arc": "GA061",
+   "canonical_interval_px": [
+    0.0,
+    898.7
+   ]
   },
   {
    "segment_id": "GS068",
@@ -201306,8 +201756,8 @@
    ],
    "start_vertex": "GJ045",
    "end_vertex": "GJ042",
-   "start_traversal_vertex": "GJ045",
-   "end_traversal_vertex": "GJ042",
+   "start_traversal_vertex": "GJ045#GS072#start",
+   "end_traversal_vertex": "GJ042#GS072#end",
    "status": "probable_match"
   },
   {
@@ -201503,8 +201953,8 @@
    ],
    "start_vertex": "GJ044",
    "end_vertex": "GJ043",
-   "start_traversal_vertex": "GJ044",
-   "end_traversal_vertex": "GJ043",
+   "start_traversal_vertex": "GJ044#GS073#start",
+   "end_traversal_vertex": "GJ043#GS073#end",
    "status": "probable_match"
   },
   {
@@ -201757,8 +202207,8 @@
    ],
    "start_vertex": "GJ052",
    "end_vertex": "GJ048",
-   "start_traversal_vertex": "GJ052",
-   "end_traversal_vertex": "GJ048",
+   "start_traversal_vertex": "GJ052#GS075#start",
+   "end_traversal_vertex": "GJ048#GS075#end",
    "status": "unmatched"
   },
   {
@@ -201814,8 +202264,8 @@
    ],
    "start_vertex": "GJ052",
    "end_vertex": "GJ048",
-   "start_traversal_vertex": "GJ052",
-   "end_traversal_vertex": "GJ048",
+   "start_traversal_vertex": "GJ052#GS076#start",
+   "end_traversal_vertex": "GJ048#GS076#end",
    "status": "unmatched"
   },
   {
@@ -201883,7 +202333,7 @@
    ],
    "start_vertex": "GJ056",
    "end_vertex": "GJ051",
-   "start_traversal_vertex": "GJ056",
+   "start_traversal_vertex": "GJ056#GS077#start",
    "end_traversal_vertex": "GJ051",
    "status": "unmatched"
   },
@@ -201952,7 +202402,7 @@
    ],
    "start_vertex": "GJ056",
    "end_vertex": "GJ051",
-   "start_traversal_vertex": "GJ056",
+   "start_traversal_vertex": "GJ056#GS078#start",
    "end_traversal_vertex": "GJ051",
    "status": "unmatched"
   },
@@ -202005,8 +202455,8 @@
    ],
    "start_vertex": "GJ055",
    "end_vertex": "GJ052",
-   "start_traversal_vertex": "GJ055",
-   "end_traversal_vertex": "GJ052",
+   "start_traversal_vertex": "GJ055#GS079#start",
+   "end_traversal_vertex": "GJ052#GS079#end",
    "status": "unmatched"
   },
   {
@@ -202058,8 +202508,8 @@
    ],
    "start_vertex": "GJ055",
    "end_vertex": "GJ052",
-   "start_traversal_vertex": "GJ055",
-   "end_traversal_vertex": "GJ052",
+   "start_traversal_vertex": "GJ055#GS080#start",
+   "end_traversal_vertex": "GJ052#GS080#end",
    "status": "unmatched"
   },
   {
@@ -202703,7 +203153,7 @@
    ],
    "start_vertex": "GJ052",
    "end_vertex": "GJ058",
-   "start_traversal_vertex": "GJ052",
+   "start_traversal_vertex": "GJ052#GS081#start",
    "end_traversal_vertex": "GJ058",
    "status": "probable_match"
   },
@@ -208294,8 +208744,8 @@
    ],
    "start_vertex": "GJ055",
    "end_vertex": "GJ076",
-   "start_traversal_vertex": "GJ055",
-   "end_traversal_vertex": "GJ076",
+   "start_traversal_vertex": "GJ055#GS084#start",
+   "end_traversal_vertex": "GJ076#GS084#end",
    "status": "probable_match"
   },
   {
@@ -210159,7 +210609,7 @@
    ],
    "start_vertex": "GJ056",
    "end_vertex": "GJ083",
-   "start_traversal_vertex": "GJ056",
+   "start_traversal_vertex": "GJ056#GS085#start",
    "end_traversal_vertex": "GJ083",
    "status": "probable_match"
   },
@@ -218521,7 +218971,7 @@
    "start_vertex": "GJ098",
    "end_vertex": "GJ057",
    "start_traversal_vertex": "GJ098",
-   "end_traversal_vertex": "GJ057",
+   "end_traversal_vertex": "GJ057#GS086#end",
    "status": "probable_match"
   },
   {
@@ -219819,7 +220269,7 @@
    "start_vertex": "GJ065",
    "end_vertex": "GJ067",
    "start_traversal_vertex": "GJ065",
-   "end_traversal_vertex": "GJ067",
+   "end_traversal_vertex": "GJ067#GS092#end",
    "status": "unmatched"
   },
   {
@@ -219872,7 +220322,7 @@
    "start_vertex": "GJ065",
    "end_vertex": "GJ067",
    "start_traversal_vertex": "GJ065",
-   "end_traversal_vertex": "GJ067",
+   "end_traversal_vertex": "GJ067#GS093#end",
    "status": "unmatched"
   },
   {
@@ -221985,8 +222435,8 @@
    ],
    "start_vertex": "GJ076",
    "end_vertex": "GJ077",
-   "start_traversal_vertex": "GJ076",
-   "end_traversal_vertex": "GJ077",
+   "start_traversal_vertex": "GJ076#GS103#start",
+   "end_traversal_vertex": "GJ077#GS103#end",
    "status": "unmatched"
   },
   {
@@ -222038,8 +222488,8 @@
    ],
    "start_vertex": "GJ076",
    "end_vertex": "GJ077",
-   "start_traversal_vertex": "GJ076",
-   "end_traversal_vertex": "GJ077",
+   "start_traversal_vertex": "GJ076#GS104#start",
+   "end_traversal_vertex": "GJ077#GS104#end",
    "status": "unmatched"
   },
   {
@@ -222095,8 +222545,8 @@
    ],
    "start_vertex": "GJ078",
    "end_vertex": "GJ076",
-   "start_traversal_vertex": "GJ078",
-   "end_traversal_vertex": "GJ076",
+   "start_traversal_vertex": "GJ078#GS105#start",
+   "end_traversal_vertex": "GJ076#GS105#end",
    "status": "unmatched"
   },
   {
@@ -222152,8 +222602,8 @@
    ],
    "start_vertex": "GJ078",
    "end_vertex": "GJ076",
-   "start_traversal_vertex": "GJ078",
-   "end_traversal_vertex": "GJ076",
+   "start_traversal_vertex": "GJ078#GS106#start",
+   "end_traversal_vertex": "GJ076#GS106#end",
    "status": "unmatched"
   },
   {
@@ -222257,8 +222707,8 @@
    ],
    "start_vertex": "GJ077",
    "end_vertex": "GJ080",
-   "start_traversal_vertex": "GJ077",
-   "end_traversal_vertex": "GJ080",
+   "start_traversal_vertex": "GJ077#GS107#start",
+   "end_traversal_vertex": "GJ080#GS107#end",
    "status": "probable_match"
   },
   {
@@ -222362,8 +222812,8 @@
    ],
    "start_vertex": "GJ081",
    "end_vertex": "GJ078",
-   "start_traversal_vertex": "GJ081",
-   "end_traversal_vertex": "GJ078",
+   "start_traversal_vertex": "GJ081#GS108#start",
+   "end_traversal_vertex": "GJ078#GS108#end",
    "status": "probable_match"
   },
   {
@@ -222416,7 +222866,7 @@
    "start_vertex": "GJ079",
    "end_vertex": "GJ077",
    "start_traversal_vertex": "GJ079",
-   "end_traversal_vertex": "GJ077",
+   "end_traversal_vertex": "GJ077#GS109#end",
    "status": "unmatched"
   },
   {
@@ -222469,7 +222919,7 @@
    "start_vertex": "GJ079",
    "end_vertex": "GJ077",
    "start_traversal_vertex": "GJ079",
-   "end_traversal_vertex": "GJ077",
+   "end_traversal_vertex": "GJ077#GS110#end",
    "status": "unmatched"
   },
   {
@@ -222521,7 +222971,7 @@
    ],
    "start_vertex": "GJ078",
    "end_vertex": "GJ079",
-   "start_traversal_vertex": "GJ078",
+   "start_traversal_vertex": "GJ078#GS111#start",
    "end_traversal_vertex": "GJ079",
    "status": "unmatched"
   },
@@ -222574,7 +223024,7 @@
    ],
    "start_vertex": "GJ078",
    "end_vertex": "GJ079",
-   "start_traversal_vertex": "GJ078",
+   "start_traversal_vertex": "GJ078#GS112#start",
    "end_traversal_vertex": "GJ079",
    "status": "unmatched"
   },
@@ -222632,7 +223082,7 @@
    "start_vertex": "GJ079",
    "end_vertex": "GJ080",
    "start_traversal_vertex": "GJ079",
-   "end_traversal_vertex": "GJ080",
+   "end_traversal_vertex": "GJ080#GS113#end",
    "status": "unmatched"
   },
   {
@@ -222689,7 +223139,7 @@
    "start_vertex": "GJ079",
    "end_vertex": "GJ080",
    "start_traversal_vertex": "GJ079",
-   "end_traversal_vertex": "GJ080",
+   "end_traversal_vertex": "GJ080#GS114#end",
    "status": "unmatched"
   },
   {
@@ -222745,7 +223195,7 @@
    ],
    "start_vertex": "GJ081",
    "end_vertex": "GJ079",
-   "start_traversal_vertex": "GJ081",
+   "start_traversal_vertex": "GJ081#GS115#start",
    "end_traversal_vertex": "GJ079",
    "status": "unmatched"
   },
@@ -222802,7 +223252,7 @@
    ],
    "start_vertex": "GJ081",
    "end_vertex": "GJ079",
-   "start_traversal_vertex": "GJ081",
+   "start_traversal_vertex": "GJ081#GS116#start",
    "end_traversal_vertex": "GJ079",
    "status": "unmatched"
   },
@@ -222855,8 +223305,8 @@
    ],
    "start_vertex": "GJ082",
    "end_vertex": "GJ080",
-   "start_traversal_vertex": "GJ082",
-   "end_traversal_vertex": "GJ080",
+   "start_traversal_vertex": "GJ082#GS117#start",
+   "end_traversal_vertex": "GJ080#GS117#end",
    "status": "unmatched"
   },
   {
@@ -222908,8 +223358,8 @@
    ],
    "start_vertex": "GJ082",
    "end_vertex": "GJ080",
-   "start_traversal_vertex": "GJ082",
-   "end_traversal_vertex": "GJ080",
+   "start_traversal_vertex": "GJ082#GS118#start",
+   "end_traversal_vertex": "GJ080#GS118#end",
    "status": "unmatched"
   },
   {
@@ -222965,8 +223415,8 @@
    ],
    "start_vertex": "GJ081",
    "end_vertex": "GJ082",
-   "start_traversal_vertex": "GJ081",
-   "end_traversal_vertex": "GJ082",
+   "start_traversal_vertex": "GJ081#GS119#start",
+   "end_traversal_vertex": "GJ082#GS119#end",
    "status": "unmatched"
   },
   {
@@ -223022,8 +223472,8 @@
    ],
    "start_vertex": "GJ081",
    "end_vertex": "GJ082",
-   "start_traversal_vertex": "GJ081",
-   "end_traversal_vertex": "GJ082",
+   "start_traversal_vertex": "GJ081#GS120#start",
+   "end_traversal_vertex": "GJ082#GS120#end",
    "status": "unmatched"
   },
   {
@@ -223531,8 +223981,8 @@
    ],
    "start_vertex": "GJ082",
    "end_vertex": "GJ084",
-   "start_traversal_vertex": "GJ082",
-   "end_traversal_vertex": "GJ084",
+   "start_traversal_vertex": "GJ082#GS121#start",
+   "end_traversal_vertex": "GJ084#GS121#end",
    "status": "probable_match"
   },
   {
@@ -223977,8 +224427,8 @@
    ],
    "start_vertex": "GJ084",
    "end_vertex": "GJ085",
-   "start_traversal_vertex": "GJ084",
-   "end_traversal_vertex": "GJ085",
+   "start_traversal_vertex": "GJ084#GS123#start",
+   "end_traversal_vertex": "GJ085#GS123#end",
    "status": "unmatched"
   },
   {
@@ -224030,8 +224480,8 @@
    ],
    "start_vertex": "GJ084",
    "end_vertex": "GJ085",
-   "start_traversal_vertex": "GJ084",
-   "end_traversal_vertex": "GJ085",
+   "start_traversal_vertex": "GJ084#GS124#start",
+   "end_traversal_vertex": "GJ085#GS124#end",
    "status": "unmatched"
   },
   {
@@ -224087,8 +224537,8 @@
    ],
    "start_vertex": "GJ086",
    "end_vertex": "GJ084",
-   "start_traversal_vertex": "GJ086",
-   "end_traversal_vertex": "GJ084",
+   "start_traversal_vertex": "GJ086#GS125#start",
+   "end_traversal_vertex": "GJ084#GS125#end",
    "status": "unmatched"
   },
   {
@@ -224144,8 +224594,8 @@
    ],
    "start_vertex": "GJ086",
    "end_vertex": "GJ084",
-   "start_traversal_vertex": "GJ086",
-   "end_traversal_vertex": "GJ084",
+   "start_traversal_vertex": "GJ086#GS126#start",
+   "end_traversal_vertex": "GJ084#GS126#end",
    "status": "unmatched"
   },
   {
@@ -224249,8 +224699,8 @@
    ],
    "start_vertex": "GJ085",
    "end_vertex": "GJ088",
-   "start_traversal_vertex": "GJ085",
-   "end_traversal_vertex": "GJ088",
+   "start_traversal_vertex": "GJ085#GS127#start",
+   "end_traversal_vertex": "GJ088#GS127#end",
    "status": "probable_match"
   },
   {
@@ -224354,8 +224804,8 @@
    ],
    "start_vertex": "GJ089",
    "end_vertex": "GJ086",
-   "start_traversal_vertex": "GJ089",
-   "end_traversal_vertex": "GJ086",
+   "start_traversal_vertex": "GJ089#GS128#start",
+   "end_traversal_vertex": "GJ086#GS128#end",
    "status": "probable_match"
   },
   {
@@ -224408,7 +224858,7 @@
    "start_vertex": "GJ087",
    "end_vertex": "GJ085",
    "start_traversal_vertex": "GJ087",
-   "end_traversal_vertex": "GJ085",
+   "end_traversal_vertex": "GJ085#GS129#end",
    "status": "unmatched"
   },
   {
@@ -224461,7 +224911,7 @@
    "start_vertex": "GJ087",
    "end_vertex": "GJ085",
    "start_traversal_vertex": "GJ087",
-   "end_traversal_vertex": "GJ085",
+   "end_traversal_vertex": "GJ085#GS130#end",
    "status": "unmatched"
   },
   {
@@ -224513,7 +224963,7 @@
    ],
    "start_vertex": "GJ086",
    "end_vertex": "GJ087",
-   "start_traversal_vertex": "GJ086",
+   "start_traversal_vertex": "GJ086#GS131#start",
    "end_traversal_vertex": "GJ087",
    "status": "unmatched"
   },
@@ -224566,7 +225016,7 @@
    ],
    "start_vertex": "GJ086",
    "end_vertex": "GJ087",
-   "start_traversal_vertex": "GJ086",
+   "start_traversal_vertex": "GJ086#GS132#start",
    "end_traversal_vertex": "GJ087",
    "status": "unmatched"
   },
@@ -224624,7 +225074,7 @@
    "start_vertex": "GJ087",
    "end_vertex": "GJ088",
    "start_traversal_vertex": "GJ087",
-   "end_traversal_vertex": "GJ088",
+   "end_traversal_vertex": "GJ088#GS133#end",
    "status": "unmatched"
   },
   {
@@ -224681,7 +225131,7 @@
    "start_vertex": "GJ087",
    "end_vertex": "GJ088",
    "start_traversal_vertex": "GJ087",
-   "end_traversal_vertex": "GJ088",
+   "end_traversal_vertex": "GJ088#GS134#end",
    "status": "unmatched"
   },
   {
@@ -224737,7 +225187,7 @@
    ],
    "start_vertex": "GJ089",
    "end_vertex": "GJ087",
-   "start_traversal_vertex": "GJ089",
+   "start_traversal_vertex": "GJ089#GS135#start",
    "end_traversal_vertex": "GJ087",
    "status": "unmatched"
   },
@@ -224794,7 +225244,7 @@
    ],
    "start_vertex": "GJ089",
    "end_vertex": "GJ087",
-   "start_traversal_vertex": "GJ089",
+   "start_traversal_vertex": "GJ089#GS136#start",
    "end_traversal_vertex": "GJ087",
    "status": "unmatched"
   },
@@ -224847,8 +225297,8 @@
    ],
    "start_vertex": "GJ090",
    "end_vertex": "GJ088",
-   "start_traversal_vertex": "GJ090",
-   "end_traversal_vertex": "GJ088",
+   "start_traversal_vertex": "GJ090#GS137#start",
+   "end_traversal_vertex": "GJ088#GS137#end",
    "status": "unmatched"
   },
   {
@@ -224900,8 +225350,8 @@
    ],
    "start_vertex": "GJ090",
    "end_vertex": "GJ088",
-   "start_traversal_vertex": "GJ090",
-   "end_traversal_vertex": "GJ088",
+   "start_traversal_vertex": "GJ090#GS138#start",
+   "end_traversal_vertex": "GJ088#GS138#end",
    "status": "unmatched"
   },
   {
@@ -224957,8 +225407,8 @@
    ],
    "start_vertex": "GJ089",
    "end_vertex": "GJ090",
-   "start_traversal_vertex": "GJ089",
-   "end_traversal_vertex": "GJ090",
+   "start_traversal_vertex": "GJ089#GS139#start",
+   "end_traversal_vertex": "GJ090#GS139#end",
    "status": "unmatched"
   },
   {
@@ -225014,8 +225464,8 @@
    ],
    "start_vertex": "GJ089",
    "end_vertex": "GJ090",
-   "start_traversal_vertex": "GJ089",
-   "end_traversal_vertex": "GJ090",
+   "start_traversal_vertex": "GJ089#GS140#start",
+   "end_traversal_vertex": "GJ090#GS140#end",
    "status": "unmatched"
   },
   {
@@ -231100,7 +231550,7 @@
    "start_vertex": "GJ099",
    "end_vertex": "GJ090",
    "start_traversal_vertex": "GJ099",
-   "end_traversal_vertex": "GJ090",
+   "end_traversal_vertex": "GJ090#GS141#end",
    "status": "probable_match"
   },
   {
@@ -241455,8 +241905,9 @@
    "start_vertex": "GJ108",
    "end_vertex": "VJ001",
    "start_traversal_vertex": "GJ108",
-   "end_traversal_vertex": "GJ105",
-   "status": "unmatched"
+   "end_traversal_vertex": "VJ001",
+   "status": "unmatched",
+   "overlap_duplicate_length_px": 321.0
   },
   {
    "segment_id": "GS165",
@@ -243915,9 +244366,10 @@
    ],
    "start_vertex": "VJ001",
    "end_vertex": "GJ104",
-   "start_traversal_vertex": "GJ105",
+   "start_traversal_vertex": "VJ001",
    "end_traversal_vertex": "GJ104",
-   "status": "unmatched"
+   "status": "unmatched",
+   "overlap_duplicate_length_px": 0.0
   },
   {
    "segment_id": "GS166",
@@ -244166,7 +244618,13 @@
    "end_vertex": "GJ105",
    "start_traversal_vertex": "GJ106",
    "end_traversal_vertex": "GJ105",
-   "status": "unmatched"
+   "status": "unmatched",
+   "canonical_consumed": true,
+   "canonical_arc": "GA164",
+   "canonical_interval_px": [
+    420.0,
+    477.0
+   ]
   },
   {
    "segment_id": "GS167",
@@ -303938,6 +304396,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 321.0,
+   "length_px_deduped": 321.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -303987,6 +304446,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 321.0,
+   "length_px_deduped": 321.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304036,6 +304496,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 16.0,
+   "length_px_deduped": 16.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -304085,6 +304546,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.0,
+   "length_px_deduped": 11.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -304134,6 +304596,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 78.4,
+   "length_px_deduped": 78.4,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -304183,6 +304646,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 1283.2,
+   "length_px_deduped": 1283.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -304222,6 +304686,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 112.4,
+   "length_px_deduped": 112.4,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -304271,6 +304736,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.0,
+   "length_px_deduped": 108.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304315,6 +304781,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.7,
+   "length_px_deduped": 23.7,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304364,6 +304831,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.7,
+   "length_px_deduped": 24.7,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304413,6 +304881,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.7,
+   "length_px_deduped": 23.7,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304462,6 +304931,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 25.7,
+   "length_px_deduped": 25.7,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304511,6 +304981,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.6,
+   "length_px_deduped": 108.6,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304555,6 +305026,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 673.0,
+   "length_px_deduped": 673.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304604,6 +305076,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 263.0,
+   "length_px_deduped": 263.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304653,6 +305126,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 418.0,
+   "length_px_deduped": 418.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304702,6 +305176,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 52.3,
+   "length_px_deduped": 52.3,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304751,6 +305226,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 25.1,
+   "length_px_deduped": 25.1,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304800,6 +305276,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 22.7,
+   "length_px_deduped": 22.7,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -304841,7 +305318,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ019",
+    "vertex": "GJ019#GS020#end",
     "member_ids": [
      "GJ019"
     ]
@@ -304849,6 +305326,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 236.0,
+   "length_px_deduped": 236.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -304898,6 +305376,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.7,
+   "length_px_deduped": 108.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -304942,6 +305421,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 335.0,
+   "length_px_deduped": 335.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -304977,13 +305457,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ019",
+    "vertex": "GJ019#GS023#start",
     "member_ids": [
      "GJ019"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ020",
+    "vertex": "GJ020#GS023#end",
     "member_ids": [
      "GJ020"
     ]
@@ -304991,6 +305471,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305026,13 +305507,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ019",
+    "vertex": "GJ019#GS024#start",
     "member_ids": [
      "GJ019"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ020",
+    "vertex": "GJ020#GS024#end",
     "member_ids": [
      "GJ020"
     ]
@@ -305040,6 +305521,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305075,13 +305557,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ021",
+    "vertex": "GJ021#GS025#start",
     "member_ids": [
      "GJ021"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ019",
+    "vertex": "GJ019#GS025#end",
     "member_ids": [
      "GJ019"
     ]
@@ -305089,6 +305571,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305124,13 +305607,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ021",
+    "vertex": "GJ021#GS026#start",
     "member_ids": [
      "GJ021"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ019",
+    "vertex": "GJ019#GS026#end",
     "member_ids": [
      "GJ019"
     ]
@@ -305138,6 +305621,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305173,13 +305657,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ023",
+    "vertex": "GJ023#GS027#start",
     "member_ids": [
      "GJ023"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ020",
+    "vertex": "GJ020#GS027#end",
     "member_ids": [
      "GJ020"
     ]
@@ -305187,6 +305671,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.9,
+   "length_px_deduped": 23.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305228,7 +305713,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ020",
+    "vertex": "GJ020#GS028#end",
     "member_ids": [
      "GJ020"
     ]
@@ -305236,6 +305721,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.3,
+   "length_px_deduped": 12.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305277,7 +305763,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ020",
+    "vertex": "GJ020#GS029#end",
     "member_ids": [
      "GJ020"
     ]
@@ -305285,6 +305771,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.3,
+   "length_px_deduped": 12.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305320,7 +305807,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ021",
+    "vertex": "GJ021#GS030#start",
     "member_ids": [
      "GJ021"
     ]
@@ -305334,6 +305821,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305369,7 +305857,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ021",
+    "vertex": "GJ021#GS031#start",
     "member_ids": [
      "GJ021"
     ]
@@ -305383,6 +305871,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305418,13 +305907,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ021",
+    "vertex": "GJ021#GS032#start",
     "member_ids": [
      "GJ021"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ024",
+    "vertex": "GJ024#GS032#end",
     "member_ids": [
      "GJ024"
     ]
@@ -305432,6 +305921,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.7,
+   "length_px_deduped": 24.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305473,7 +305963,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ023",
+    "vertex": "GJ023#GS033#end",
     "member_ids": [
      "GJ023"
     ]
@@ -305481,6 +305971,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.3,
+   "length_px_deduped": 11.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305522,7 +306013,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ023",
+    "vertex": "GJ023#GS034#end",
     "member_ids": [
      "GJ023"
     ]
@@ -305530,6 +306021,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.3,
+   "length_px_deduped": 11.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305565,7 +306057,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ024",
+    "vertex": "GJ024#GS035#start",
     "member_ids": [
      "GJ024"
     ]
@@ -305579,6 +306071,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.3,
+   "length_px_deduped": 11.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305614,7 +306107,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ024",
+    "vertex": "GJ024#GS036#start",
     "member_ids": [
      "GJ024"
     ]
@@ -305628,6 +306121,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.3,
+   "length_px_deduped": 11.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305663,13 +306157,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ025",
+    "vertex": "GJ025#GS037#start",
     "member_ids": [
      "GJ025"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ023",
+    "vertex": "GJ023#GS037#end",
     "member_ids": [
      "GJ023"
     ]
@@ -305677,6 +306171,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305712,13 +306207,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ025",
+    "vertex": "GJ025#GS038#start",
     "member_ids": [
      "GJ025"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ023",
+    "vertex": "GJ023#GS038#end",
     "member_ids": [
      "GJ023"
     ]
@@ -305726,6 +306221,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305761,13 +306257,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ024",
+    "vertex": "GJ024#GS039#start",
     "member_ids": [
      "GJ024"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ025",
+    "vertex": "GJ025#GS039#end",
     "member_ids": [
      "GJ025"
     ]
@@ -305775,6 +306271,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305810,13 +306307,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ024",
+    "vertex": "GJ024#GS040#start",
     "member_ids": [
      "GJ024"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ025",
+    "vertex": "GJ025#GS040#end",
     "member_ids": [
      "GJ025"
     ]
@@ -305824,6 +306321,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305859,7 +306357,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ025",
+    "vertex": "GJ025#GS041#start",
     "member_ids": [
      "GJ025"
     ]
@@ -305873,6 +306371,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 243.0,
+   "length_px_deduped": 243.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305908,13 +306407,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ030",
+    "vertex": "GJ030#GS042#start",
     "member_ids": [
      "GJ030"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ026",
+    "vertex": "GJ026#GS042#end",
     "member_ids": [
      "GJ026"
     ]
@@ -305922,6 +306421,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 50.4,
+   "length_px_deduped": 50.4,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305950,27 +306450,12 @@
   {
    "sequence_id": "SEQ043",
    "segment_ids": [
-    "GS043",
-    "GS044"
+    "GS043"
    ],
    "global_arc_ids": [
-    "GA043",
-    "GA044"
+    "GA043"
    ],
-   "connections": [
-    {
-     "between": [
-      "GS043",
-      "GS044"
-     ],
-     "kind": "junction",
-     "id": "GJ027",
-     "member_ids": [
-      "GJ027"
-     ],
-     "continuation_ids": []
-    }
-   ],
+   "connections": [],
    "from_vertex": {
     "vertex": "GJ028",
     "member_ids": [
@@ -305978,14 +306463,15 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ028",
+    "vertex": "GJ027#GS043#end",
     "member_ids": [
-     "GJ028"
+     "GJ027"
     ]
    },
-   "n_segments": 2,
-   "n_arcs": 2,
-   "length_px": 28.0,
+   "n_segments": 1,
+   "n_arcs": 1,
+   "length_px": 14.0,
+   "length_px_deduped": 14.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -305998,6 +306484,46 @@
      ],
      "status": "unmatched"
     },
+    {
+     "type": "junction",
+     "id": "GJ027",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ028",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立子段"
+  },
+  {
+   "sequence_id": "SEQ044",
+   "segment_ids": [
+    "GS044"
+   ],
+   "global_arc_ids": [
+    "GA044"
+   ],
+   "connections": [],
+   "from_vertex": {
+    "vertex": "GJ028",
+    "member_ids": [
+     "GJ028"
+    ]
+   },
+   "to_vertex": {
+    "vertex": "GJ027#GS044#end",
+    "member_ids": [
+     "GJ027"
+    ]
+   },
+   "n_segments": 1,
+   "n_arcs": 1,
+   "length_px": 14.0,
+   "length_px_deduped": 14.0,
+   "sequence_status": "candidate",
+   "evidence_chain": [
     {
      "type": "segment",
      "id": "GS044",
@@ -306018,10 +306544,11 @@
      "id": "GJ028",
      "status": "probable_match"
     }
-   ]
+   ],
+   "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ044",
+   "sequence_id": "SEQ045",
    "segment_ids": [
     "GS045"
    ],
@@ -306036,7 +306563,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ029",
+    "vertex": "GJ029#GS045#end",
     "member_ids": [
      "GJ029"
     ]
@@ -306044,6 +306571,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 20.7,
+   "length_px_deduped": 20.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306070,7 +306598,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ045",
+   "sequence_id": "SEQ046",
    "segment_ids": [
     "GS046"
    ],
@@ -306079,13 +306607,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ031",
+    "vertex": "GJ031#GS046#start",
     "member_ids": [
      "GJ031"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ042",
+    "vertex": "GJ042#GS046#end",
     "member_ids": [
      "GJ042"
     ]
@@ -306093,6 +306621,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 20.5,
+   "length_px_deduped": 20.5,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306119,7 +306648,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ046",
+   "sequence_id": "SEQ047",
    "segment_ids": [
     "GS047"
    ],
@@ -306142,6 +306671,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.0,
+   "length_px_deduped": 108.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306163,7 +306693,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ047",
+   "sequence_id": "SEQ048",
    "segment_ids": [
     "GS048"
    ],
@@ -306186,6 +306716,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.1,
+   "length_px_deduped": 24.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306212,7 +306743,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ048",
+   "sequence_id": "SEQ049",
    "segment_ids": [
     "GS049"
    ],
@@ -306235,6 +306766,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.1,
+   "length_px_deduped": 24.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306261,7 +306793,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ049",
+   "sequence_id": "SEQ050",
    "segment_ids": [
     "GS050"
    ],
@@ -306284,6 +306816,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 52.3,
+   "length_px_deduped": 52.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306310,7 +306843,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ050",
+   "sequence_id": "SEQ051",
    "segment_ids": [
     "GS051"
    ],
@@ -306333,6 +306866,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.6,
+   "length_px_deduped": 108.6,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -306354,60 +306888,36 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ051",
+   "sequence_id": "SEQ052",
    "segment_ids": [
-    "GS052",
-    "GS073"
+    "GS052"
    ],
    "global_arc_ids": [
-    "GA052",
-    "GA073"
+    "GA052"
    ],
-   "connections": [
-    {
-     "between": [
-      "GS052",
-      "GS073"
-     ],
-     "kind": "junction",
-     "id": "GJ043",
-     "member_ids": [
-      "GJ043"
-     ],
-     "continuation_ids": []
-    }
-   ],
+   "connections": [],
    "from_vertex": {
-    "vertex": "GJ044",
+    "vertex": "GJ044#GS052#start",
     "member_ids": [
      "GJ044"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ044",
+    "vertex": "GJ043#GS052#end",
     "member_ids": [
-     "GJ044"
+     "GJ043"
     ]
    },
-   "n_segments": 2,
-   "n_arcs": 2,
-   "length_px": 103.4,
+   "n_segments": 1,
+   "n_arcs": 1,
+   "length_px": 51.7,
+   "length_px_deduped": 51.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
      "type": "segment",
      "id": "GS052",
      "global_arc_id": "GA052",
-     "interval_px": [
-      0.0,
-      51.7
-     ],
-     "status": "probable_match"
-    },
-    {
-     "type": "segment",
-     "id": "GS073",
-     "global_arc_id": "GA073",
      "interval_px": [
       0.0,
       51.7
@@ -306424,10 +306934,11 @@
      "id": "GJ044",
      "status": "ambiguous"
     }
-   ]
+   ],
+   "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ052",
+   "sequence_id": "SEQ053",
    "segment_ids": [
     "GS053"
    ],
@@ -306436,7 +306947,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ045",
+    "vertex": "GJ045#GS053#start",
     "member_ids": [
      "GJ045"
     ]
@@ -306450,6 +306961,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 16.7,
+   "length_px_deduped": 16.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306476,7 +306988,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ053",
+   "sequence_id": "SEQ054",
    "segment_ids": [
     "GS054"
    ],
@@ -306499,6 +307011,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 52.3,
+   "length_px_deduped": 52.3,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -306525,7 +307038,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ054",
+   "sequence_id": "SEQ055",
    "segment_ids": [
     "GS055"
    ],
@@ -306540,7 +307053,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ048",
+    "vertex": "GJ048#GS055#end",
     "member_ids": [
      "GJ048"
     ]
@@ -306548,6 +307061,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.1,
+   "length_px_deduped": 23.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306574,7 +307088,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ055",
+   "sequence_id": "SEQ056",
    "segment_ids": [
     "GS056"
    ],
@@ -306589,7 +307103,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ055",
+    "vertex": "GJ055#GS056#end",
     "member_ids": [
      "GJ055"
     ]
@@ -306597,6 +307111,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 53.7,
+   "length_px_deduped": 53.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306623,44 +307138,30 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ056",
+   "sequence_id": "SEQ057",
    "segment_ids": [
-    "GS057",
-    "GS086"
+    "GS057"
    ],
    "global_arc_ids": [
-    "GA057",
-    "GA086"
+    "GA057"
    ],
-   "connections": [
-    {
-     "between": [
-      "GS057",
-      "GS086"
-     ],
-     "kind": "junction",
-     "id": "GJ057",
-     "member_ids": [
-      "GJ057"
-     ],
-     "continuation_ids": []
-    }
-   ],
+   "connections": [],
    "from_vertex": {
+    "vertex": "GJ057#GS057#start",
+    "member_ids": [
+     "GJ057"
+    ]
+   },
+   "to_vertex": {
     "vertex": "GJ051",
     "member_ids": [
      "GJ051"
     ]
    },
-   "to_vertex": {
-    "vertex": "GJ098",
-    "member_ids": [
-     "GJ098"
-    ]
-   },
-   "n_segments": 2,
-   "n_arcs": 2,
-   "length_px": 2171.9,
+   "n_segments": 1,
+   "n_arcs": 1,
+   "length_px": 79.0,
+   "length_px_deduped": 79.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306674,16 +307175,6 @@
      "status": "probable_match"
     },
     {
-     "type": "segment",
-     "id": "GS086",
-     "global_arc_id": "GA086",
-     "interval_px": [
-      0.0,
-      2092.9
-     ],
-     "status": "probable_match"
-    },
-    {
      "type": "junction",
      "id": "GJ051",
      "status": "probable_match"
@@ -306692,16 +307183,12 @@
      "type": "junction",
      "id": "GJ057",
      "status": "ambiguous"
-    },
-    {
-     "type": "junction",
-     "id": "GJ098",
-     "status": "probable_match"
     }
-   ]
+   ],
+   "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ057",
+   "sequence_id": "SEQ058",
    "segment_ids": [
     "GS058"
    ],
@@ -306724,6 +307211,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 240.0,
+   "length_px_deduped": 240.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306750,7 +307238,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ058",
+   "sequence_id": "SEQ059",
    "segment_ids": [
     "GS059"
    ],
@@ -306773,6 +307261,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 330.0,
+   "length_px_deduped": 330.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306799,7 +307288,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ059",
+   "sequence_id": "SEQ060",
    "segment_ids": [
     "GS060"
    ],
@@ -306822,6 +307311,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 755.8,
+   "length_px_deduped": 335.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306848,7 +307338,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ060",
+   "sequence_id": "SEQ061",
    "segment_ids": [
     "GS061"
    ],
@@ -306871,6 +307361,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 970.1,
+   "length_px_deduped": 970.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306897,7 +307388,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ061",
+   "sequence_id": "SEQ062",
    "segment_ids": [
     "GS062"
    ],
@@ -306906,7 +307397,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ042",
+    "vertex": "GJ042#GS062#start",
     "member_ids": [
      "GJ042"
     ]
@@ -306920,6 +307411,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 202.0,
+   "length_px_deduped": 202.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306946,7 +307438,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ062",
+   "sequence_id": "SEQ063",
    "segment_ids": [
     "GS063"
    ],
@@ -306955,13 +307447,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ045",
+    "vertex": "GJ045#GS063#start",
     "member_ids": [
      "GJ045"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ044",
+    "vertex": "GJ044#GS063#end",
     "member_ids": [
      "GJ044"
     ]
@@ -306969,6 +307461,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.0,
+   "length_px_deduped": 9.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -306995,7 +307488,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ063",
+   "sequence_id": "SEQ064",
    "segment_ids": [
     "GS064"
    ],
@@ -307004,13 +307497,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ045",
+    "vertex": "GJ045#GS064#start",
     "member_ids": [
      "GJ045"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ044",
+    "vertex": "GJ044#GS064#end",
     "member_ids": [
      "GJ044"
     ]
@@ -307018,6 +307511,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.0,
+   "length_px_deduped": 9.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307044,7 +307538,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ064",
+   "sequence_id": "SEQ065",
    "segment_ids": [
     "GS065"
    ],
@@ -307059,7 +307553,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ045",
+    "vertex": "GJ045#GS065#end",
     "member_ids": [
      "GJ045"
     ]
@@ -307067,6 +307561,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 84.0,
+   "length_px_deduped": 84.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307093,7 +307588,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ065",
+   "sequence_id": "SEQ066",
    "segment_ids": [
     "GS066"
    ],
@@ -307102,7 +307597,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ048",
+    "vertex": "GJ048#GS066#start",
     "member_ids": [
      "GJ048"
     ]
@@ -307116,6 +307611,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 147.0,
+   "length_px_deduped": 147.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307137,55 +307633,6 @@
      "type": "junction",
      "id": "GJ048",
      "status": "ambiguous"
-    }
-   ],
-   "note": "环或孤立子段"
-  },
-  {
-   "sequence_id": "SEQ066",
-   "segment_ids": [
-    "GS067"
-   ],
-   "global_arc_ids": [
-    "GA067"
-   ],
-   "connections": [],
-   "from_vertex": {
-    "vertex": "GJ051",
-    "member_ids": [
-     "GJ051"
-    ]
-   },
-   "to_vertex": {
-    "vertex": "GJ049",
-    "member_ids": [
-     "GJ049"
-    ]
-   },
-   "n_segments": 1,
-   "n_arcs": 1,
-   "length_px": 898.7,
-   "sequence_status": "candidate",
-   "evidence_chain": [
-    {
-     "type": "segment",
-     "id": "GS067",
-     "global_arc_id": "GA067",
-     "interval_px": [
-      0.0,
-      898.7
-     ],
-     "status": "unmatched"
-    },
-    {
-     "type": "junction",
-     "id": "GJ049",
-     "status": "unmatched"
-    },
-    {
-     "type": "junction",
-     "id": "GJ051",
-     "status": "probable_match"
     }
    ],
    "note": "环或孤立子段"
@@ -307214,6 +307661,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.6,
+   "length_px_deduped": 23.6,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307263,6 +307711,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.1,
+   "length_px_deduped": 24.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307312,6 +307761,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.1,
+   "length_px_deduped": 23.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307361,6 +307811,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 25.1,
+   "length_px_deduped": 25.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307396,13 +307847,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ045",
+    "vertex": "GJ045#GS072#start",
     "member_ids": [
      "GJ045"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ042",
+    "vertex": "GJ042#GS072#end",
     "member_ids": [
      "GJ042"
     ]
@@ -307410,6 +307861,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 87.1,
+   "length_px_deduped": 87.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307438,6 +307890,56 @@
   {
    "sequence_id": "SEQ072",
    "segment_ids": [
+    "GS073"
+   ],
+   "global_arc_ids": [
+    "GA073"
+   ],
+   "connections": [],
+   "from_vertex": {
+    "vertex": "GJ044#GS073#start",
+    "member_ids": [
+     "GJ044"
+    ]
+   },
+   "to_vertex": {
+    "vertex": "GJ043#GS073#end",
+    "member_ids": [
+     "GJ043"
+    ]
+   },
+   "n_segments": 1,
+   "n_arcs": 1,
+   "length_px": 51.7,
+   "length_px_deduped": 51.7,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "segment",
+     "id": "GS073",
+     "global_arc_id": "GA073",
+     "interval_px": [
+      0.0,
+      51.7
+     ],
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ043",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ044",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立子段"
+  },
+  {
+   "sequence_id": "SEQ073",
+   "segment_ids": [
     "GS074"
    ],
    "global_arc_ids": [
@@ -307459,6 +307961,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 51.7,
+   "length_px_deduped": 51.7,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -307485,7 +307988,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ073",
+   "sequence_id": "SEQ074",
    "segment_ids": [
     "GS075"
    ],
@@ -307494,13 +307997,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ052",
+    "vertex": "GJ052#GS075#start",
     "member_ids": [
      "GJ052"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ048",
+    "vertex": "GJ048#GS075#end",
     "member_ids": [
      "GJ048"
     ]
@@ -307508,6 +308011,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307534,7 +308038,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ074",
+   "sequence_id": "SEQ075",
    "segment_ids": [
     "GS076"
    ],
@@ -307543,13 +308047,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ052",
+    "vertex": "GJ052#GS076#start",
     "member_ids": [
      "GJ052"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ048",
+    "vertex": "GJ048#GS076#end",
     "member_ids": [
      "GJ048"
     ]
@@ -307557,6 +308061,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307583,7 +308088,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ075",
+   "sequence_id": "SEQ076",
    "segment_ids": [
     "GS077"
    ],
@@ -307592,7 +308097,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ056",
+    "vertex": "GJ056#GS077#start",
     "member_ids": [
      "GJ056"
     ]
@@ -307606,6 +308111,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 14.9,
+   "length_px_deduped": 14.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307632,7 +308138,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ076",
+   "sequence_id": "SEQ077",
    "segment_ids": [
     "GS078"
    ],
@@ -307641,7 +308147,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ056",
+    "vertex": "GJ056#GS078#start",
     "member_ids": [
      "GJ056"
     ]
@@ -307655,6 +308161,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 14.9,
+   "length_px_deduped": 14.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307681,7 +308188,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ077",
+   "sequence_id": "SEQ078",
    "segment_ids": [
     "GS079"
    ],
@@ -307690,13 +308197,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ055",
+    "vertex": "GJ055#GS079#start",
     "member_ids": [
      "GJ055"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ052",
+    "vertex": "GJ052#GS079#end",
     "member_ids": [
      "GJ052"
     ]
@@ -307704,6 +308211,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307730,7 +308238,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ078",
+   "sequence_id": "SEQ079",
    "segment_ids": [
     "GS080"
    ],
@@ -307739,13 +308247,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ055",
+    "vertex": "GJ055#GS080#start",
     "member_ids": [
      "GJ055"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ052",
+    "vertex": "GJ052#GS080#end",
     "member_ids": [
      "GJ052"
     ]
@@ -307753,6 +308261,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307779,7 +308288,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ079",
+   "sequence_id": "SEQ080",
    "segment_ids": [
     "GS081"
    ],
@@ -307788,7 +308297,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ052",
+    "vertex": "GJ052#GS081#start",
     "member_ids": [
      "GJ052"
     ]
@@ -307802,6 +308311,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 212.7,
+   "length_px_deduped": 212.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307828,7 +308338,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ080",
+   "sequence_id": "SEQ081",
    "segment_ids": [
     "GS082"
    ],
@@ -307851,6 +308361,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 279.0,
+   "length_px_deduped": 279.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307877,7 +308388,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ081",
+   "sequence_id": "SEQ082",
    "segment_ids": [
     "GS083"
    ],
@@ -307900,6 +308411,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 727.0,
+   "length_px_deduped": 727.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307926,7 +308438,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ082",
+   "sequence_id": "SEQ083",
    "segment_ids": [
     "GS084"
    ],
@@ -307935,13 +308447,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ055",
+    "vertex": "GJ055#GS084#start",
     "member_ids": [
      "GJ055"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ076",
+    "vertex": "GJ076#GS084#end",
     "member_ids": [
      "GJ076"
     ]
@@ -307949,6 +308461,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 376.0,
+   "length_px_deduped": 376.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -307975,7 +308488,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ083",
+   "sequence_id": "SEQ084",
    "segment_ids": [
     "GS085"
    ],
@@ -307984,7 +308497,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ056",
+    "vertex": "GJ056#GS085#start",
     "member_ids": [
      "GJ056"
     ]
@@ -307998,6 +308511,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 568.7,
+   "length_px_deduped": 568.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308024,7 +308538,57 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ084",
+   "sequence_id": "SEQ085",
+   "segment_ids": [
+    "GS086"
+   ],
+   "global_arc_ids": [
+    "GA086"
+   ],
+   "connections": [],
+   "from_vertex": {
+    "vertex": "GJ098",
+    "member_ids": [
+     "GJ098"
+    ]
+   },
+   "to_vertex": {
+    "vertex": "GJ057#GS086#end",
+    "member_ids": [
+     "GJ057"
+    ]
+   },
+   "n_segments": 1,
+   "n_arcs": 1,
+   "length_px": 2092.9,
+   "length_px_deduped": 2092.9,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "segment",
+     "id": "GS086",
+     "global_arc_id": "GA086",
+     "interval_px": [
+      0.0,
+      2092.9
+     ],
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ057",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ098",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立子段"
+  },
+  {
+   "sequence_id": "SEQ086",
    "segment_ids": [
     "GS087"
    ],
@@ -308047,6 +308611,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 52.0,
+   "length_px_deduped": 52.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -308073,7 +308638,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ085",
+   "sequence_id": "SEQ087",
    "segment_ids": [
     "GS088"
    ],
@@ -308096,6 +308661,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 52.9,
+   "length_px_deduped": 52.9,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -308122,7 +308688,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ086",
+   "sequence_id": "SEQ088",
    "segment_ids": [
     "GS089"
    ],
@@ -308145,6 +308711,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 83.7,
+   "length_px_deduped": 83.7,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -308171,7 +308738,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ087",
+   "sequence_id": "SEQ089",
    "segment_ids": [
     "GS090"
    ],
@@ -308194,6 +308761,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 92.4,
+   "length_px_deduped": 92.4,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -308220,7 +308788,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ088",
+   "sequence_id": "SEQ090",
    "segment_ids": [
     "GS091"
    ],
@@ -308243,6 +308811,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 65.6,
+   "length_px_deduped": 65.6,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -308269,7 +308838,81 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ089",
+   "sequence_id": "SEQ091",
+   "segment_ids": [
+    "GS092",
+    "GS093"
+   ],
+   "global_arc_ids": [
+    "GA092",
+    "GA093"
+   ],
+   "connections": [
+    {
+     "between": [
+      "GS092",
+      "GS093"
+     ],
+     "kind": "junction",
+     "id": "GJ065",
+     "member_ids": [
+      "GJ065"
+     ],
+     "continuation_ids": []
+    }
+   ],
+   "from_vertex": {
+    "vertex": "GJ067#GS092#end",
+    "member_ids": [
+     "GJ067"
+    ]
+   },
+   "to_vertex": {
+    "vertex": "GJ067#GS093#end",
+    "member_ids": [
+     "GJ067"
+    ]
+   },
+   "n_segments": 2,
+   "n_arcs": 2,
+   "length_px": 22.6,
+   "length_px_deduped": 22.6,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "segment",
+     "id": "GS092",
+     "global_arc_id": "GA092",
+     "interval_px": [
+      0.0,
+      11.3
+     ],
+     "status": "unmatched"
+    },
+    {
+     "type": "segment",
+     "id": "GS093",
+     "global_arc_id": "GA093",
+     "interval_px": [
+      0.0,
+      11.3
+     ],
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ065",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ067",
+     "status": "ambiguous"
+    }
+   ]
+  },
+  {
+   "sequence_id": "SEQ092",
    "segment_ids": [
     "GS094",
     "GS095"
@@ -308307,6 +308950,7 @@
    "n_segments": 2,
    "n_arcs": 2,
    "length_px": 22.8,
+   "length_px_deduped": 22.8,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308342,7 +308986,7 @@
    ]
   },
   {
-   "sequence_id": "SEQ090",
+   "sequence_id": "SEQ093",
    "segment_ids": [
     "GS096"
    ],
@@ -308365,6 +309009,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 58.1,
+   "length_px_deduped": 58.1,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -308391,7 +309036,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ091",
+   "sequence_id": "SEQ094",
    "segment_ids": [
     "GS099"
    ],
@@ -308414,6 +309059,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 77.8,
+   "length_px_deduped": 77.8,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -308440,7 +309086,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ092",
+   "sequence_id": "SEQ095",
    "segment_ids": [
     "GS100"
    ],
@@ -308463,6 +309109,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 107.2,
+   "length_px_deduped": 107.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308484,7 +309131,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ093",
+   "sequence_id": "SEQ096",
    "segment_ids": [
     "GS101"
    ],
@@ -308507,6 +309154,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 65.4,
+   "length_px_deduped": 65.4,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -308533,7 +309181,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ094",
+   "sequence_id": "SEQ097",
    "segment_ids": [
     "GS102"
    ],
@@ -308556,6 +309204,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 109.7,
+   "length_px_deduped": 109.7,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -308577,7 +309226,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ095",
+   "sequence_id": "SEQ098",
    "segment_ids": [
     "GS103"
    ],
@@ -308586,13 +309235,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ076",
+    "vertex": "GJ076#GS103#start",
     "member_ids": [
      "GJ076"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ077",
+    "vertex": "GJ077#GS103#end",
     "member_ids": [
      "GJ077"
     ]
@@ -308600,6 +309249,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308626,7 +309276,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ096",
+   "sequence_id": "SEQ099",
    "segment_ids": [
     "GS104"
    ],
@@ -308635,13 +309285,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ076",
+    "vertex": "GJ076#GS104#start",
     "member_ids": [
      "GJ076"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ077",
+    "vertex": "GJ077#GS104#end",
     "member_ids": [
      "GJ077"
     ]
@@ -308649,6 +309299,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308675,7 +309326,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ097",
+   "sequence_id": "SEQ100",
    "segment_ids": [
     "GS105"
    ],
@@ -308684,13 +309335,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ078",
+    "vertex": "GJ078#GS105#start",
     "member_ids": [
      "GJ078"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ076",
+    "vertex": "GJ076#GS105#end",
     "member_ids": [
      "GJ076"
     ]
@@ -308698,6 +309349,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308724,7 +309376,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ098",
+   "sequence_id": "SEQ101",
    "segment_ids": [
     "GS106"
    ],
@@ -308733,13 +309385,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ078",
+    "vertex": "GJ078#GS106#start",
     "member_ids": [
      "GJ078"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ076",
+    "vertex": "GJ076#GS106#end",
     "member_ids": [
      "GJ076"
     ]
@@ -308747,6 +309399,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308773,7 +309426,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ099",
+   "sequence_id": "SEQ102",
    "segment_ids": [
     "GS107"
    ],
@@ -308782,13 +309435,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ077",
+    "vertex": "GJ077#GS107#start",
     "member_ids": [
      "GJ077"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ080",
+    "vertex": "GJ080#GS107#end",
     "member_ids": [
      "GJ080"
     ]
@@ -308796,6 +309449,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.9,
+   "length_px_deduped": 23.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308822,7 +309476,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ100",
+   "sequence_id": "SEQ103",
    "segment_ids": [
     "GS108"
    ],
@@ -308831,13 +309485,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ081",
+    "vertex": "GJ081#GS108#start",
     "member_ids": [
      "GJ081"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ078",
+    "vertex": "GJ078#GS108#end",
     "member_ids": [
      "GJ078"
     ]
@@ -308845,6 +309499,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.7,
+   "length_px_deduped": 24.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308871,7 +309526,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ101",
+   "sequence_id": "SEQ104",
    "segment_ids": [
     "GS109"
    ],
@@ -308886,7 +309541,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ077",
+    "vertex": "GJ077#GS109#end",
     "member_ids": [
      "GJ077"
     ]
@@ -308894,6 +309549,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.9,
+   "length_px_deduped": 10.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308920,7 +309576,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ102",
+   "sequence_id": "SEQ105",
    "segment_ids": [
     "GS110"
    ],
@@ -308935,7 +309591,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ077",
+    "vertex": "GJ077#GS110#end",
     "member_ids": [
      "GJ077"
     ]
@@ -308943,6 +309599,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.9,
+   "length_px_deduped": 10.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -308969,7 +309626,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ103",
+   "sequence_id": "SEQ106",
    "segment_ids": [
     "GS111"
    ],
@@ -308978,7 +309635,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ078",
+    "vertex": "GJ078#GS111#start",
     "member_ids": [
      "GJ078"
     ]
@@ -308992,6 +309649,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.3,
+   "length_px_deduped": 11.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309018,7 +309676,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ104",
+   "sequence_id": "SEQ107",
    "segment_ids": [
     "GS112"
    ],
@@ -309027,7 +309685,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ078",
+    "vertex": "GJ078#GS112#start",
     "member_ids": [
      "GJ078"
     ]
@@ -309041,6 +309699,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.3,
+   "length_px_deduped": 11.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309067,7 +309726,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ105",
+   "sequence_id": "SEQ108",
    "segment_ids": [
     "GS113"
    ],
@@ -309082,7 +309741,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ080",
+    "vertex": "GJ080#GS113#end",
     "member_ids": [
      "GJ080"
     ]
@@ -309090,6 +309749,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309116,7 +309776,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ106",
+   "sequence_id": "SEQ109",
    "segment_ids": [
     "GS114"
    ],
@@ -309131,7 +309791,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ080",
+    "vertex": "GJ080#GS114#end",
     "member_ids": [
      "GJ080"
     ]
@@ -309139,6 +309799,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309165,7 +309826,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ107",
+   "sequence_id": "SEQ110",
    "segment_ids": [
     "GS115"
    ],
@@ -309174,7 +309835,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ081",
+    "vertex": "GJ081#GS115#start",
     "member_ids": [
      "GJ081"
     ]
@@ -309188,6 +309849,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309214,7 +309876,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ108",
+   "sequence_id": "SEQ111",
    "segment_ids": [
     "GS116"
    ],
@@ -309223,7 +309885,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ081",
+    "vertex": "GJ081#GS116#start",
     "member_ids": [
      "GJ081"
     ]
@@ -309237,6 +309899,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309263,7 +309926,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ109",
+   "sequence_id": "SEQ112",
    "segment_ids": [
     "GS117"
    ],
@@ -309272,13 +309935,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ082",
+    "vertex": "GJ082#GS117#start",
     "member_ids": [
      "GJ082"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ080",
+    "vertex": "GJ080#GS117#end",
     "member_ids": [
      "GJ080"
     ]
@@ -309286,6 +309949,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309312,7 +309976,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ110",
+   "sequence_id": "SEQ113",
    "segment_ids": [
     "GS118"
    ],
@@ -309321,13 +309985,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ082",
+    "vertex": "GJ082#GS118#start",
     "member_ids": [
      "GJ082"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ080",
+    "vertex": "GJ080#GS118#end",
     "member_ids": [
      "GJ080"
     ]
@@ -309335,6 +309999,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309361,7 +310026,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ111",
+   "sequence_id": "SEQ114",
    "segment_ids": [
     "GS119"
    ],
@@ -309370,13 +310035,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ081",
+    "vertex": "GJ081#GS119#start",
     "member_ids": [
      "GJ081"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ082",
+    "vertex": "GJ082#GS119#end",
     "member_ids": [
      "GJ082"
     ]
@@ -309384,6 +310049,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309410,7 +310076,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ112",
+   "sequence_id": "SEQ115",
    "segment_ids": [
     "GS120"
    ],
@@ -309419,13 +310085,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ081",
+    "vertex": "GJ081#GS120#start",
     "member_ids": [
      "GJ081"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ082",
+    "vertex": "GJ082#GS120#end",
     "member_ids": [
      "GJ082"
     ]
@@ -309433,6 +310099,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309459,7 +310126,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ113",
+   "sequence_id": "SEQ116",
    "segment_ids": [
     "GS121"
    ],
@@ -309468,13 +310135,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ082",
+    "vertex": "GJ082#GS121#start",
     "member_ids": [
      "GJ082"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ084",
+    "vertex": "GJ084#GS121#end",
     "member_ids": [
      "GJ084"
     ]
@@ -309482,6 +310149,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 122.0,
+   "length_px_deduped": 122.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309508,7 +310176,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ114",
+   "sequence_id": "SEQ117",
    "segment_ids": [
     "GS122"
    ],
@@ -309531,6 +310199,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.6,
+   "length_px_deduped": 108.6,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -309552,7 +310221,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ115",
+   "sequence_id": "SEQ118",
    "segment_ids": [
     "GS123"
    ],
@@ -309561,13 +310230,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ084",
+    "vertex": "GJ084#GS123#start",
     "member_ids": [
      "GJ084"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ085",
+    "vertex": "GJ085#GS123#end",
     "member_ids": [
      "GJ085"
     ]
@@ -309575,6 +310244,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309601,7 +310271,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ116",
+   "sequence_id": "SEQ119",
    "segment_ids": [
     "GS124"
    ],
@@ -309610,13 +310280,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ084",
+    "vertex": "GJ084#GS124#start",
     "member_ids": [
      "GJ084"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ085",
+    "vertex": "GJ085#GS124#end",
     "member_ids": [
      "GJ085"
     ]
@@ -309624,6 +310294,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309650,7 +310321,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ117",
+   "sequence_id": "SEQ120",
    "segment_ids": [
     "GS125"
    ],
@@ -309659,13 +310330,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ086",
+    "vertex": "GJ086#GS125#start",
     "member_ids": [
      "GJ086"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ084",
+    "vertex": "GJ084#GS125#end",
     "member_ids": [
      "GJ084"
     ]
@@ -309673,6 +310344,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309699,7 +310371,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ118",
+   "sequence_id": "SEQ121",
    "segment_ids": [
     "GS126"
    ],
@@ -309708,13 +310380,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ086",
+    "vertex": "GJ086#GS126#start",
     "member_ids": [
      "GJ086"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ084",
+    "vertex": "GJ084#GS126#end",
     "member_ids": [
      "GJ084"
     ]
@@ -309722,6 +310394,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309748,7 +310421,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ119",
+   "sequence_id": "SEQ122",
    "segment_ids": [
     "GS127"
    ],
@@ -309757,13 +310430,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ085",
+    "vertex": "GJ085#GS127#start",
     "member_ids": [
      "GJ085"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ088",
+    "vertex": "GJ088#GS127#end",
     "member_ids": [
      "GJ088"
     ]
@@ -309771,6 +310444,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.9,
+   "length_px_deduped": 23.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309797,7 +310471,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ120",
+   "sequence_id": "SEQ123",
    "segment_ids": [
     "GS128"
    ],
@@ -309806,13 +310480,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ089",
+    "vertex": "GJ089#GS128#start",
     "member_ids": [
      "GJ089"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ086",
+    "vertex": "GJ086#GS128#end",
     "member_ids": [
      "GJ086"
     ]
@@ -309820,6 +310494,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.7,
+   "length_px_deduped": 24.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309846,7 +310521,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ121",
+   "sequence_id": "SEQ124",
    "segment_ids": [
     "GS129"
    ],
@@ -309861,7 +310536,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ085",
+    "vertex": "GJ085#GS129#end",
     "member_ids": [
      "GJ085"
     ]
@@ -309869,6 +310544,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.9,
+   "length_px_deduped": 10.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309895,7 +310571,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ122",
+   "sequence_id": "SEQ125",
    "segment_ids": [
     "GS130"
    ],
@@ -309910,7 +310586,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ085",
+    "vertex": "GJ085#GS130#end",
     "member_ids": [
      "GJ085"
     ]
@@ -309918,6 +310594,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.9,
+   "length_px_deduped": 10.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309944,7 +310621,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ123",
+   "sequence_id": "SEQ126",
    "segment_ids": [
     "GS131"
    ],
@@ -309953,7 +310630,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ086",
+    "vertex": "GJ086#GS131#start",
     "member_ids": [
      "GJ086"
     ]
@@ -309967,6 +310644,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.3,
+   "length_px_deduped": 11.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -309993,7 +310671,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ124",
+   "sequence_id": "SEQ127",
    "segment_ids": [
     "GS132"
    ],
@@ -310002,7 +310680,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ086",
+    "vertex": "GJ086#GS132#start",
     "member_ids": [
      "GJ086"
     ]
@@ -310016,6 +310694,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.3,
+   "length_px_deduped": 11.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310042,7 +310721,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ125",
+   "sequence_id": "SEQ128",
    "segment_ids": [
     "GS133"
    ],
@@ -310057,7 +310736,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ088",
+    "vertex": "GJ088#GS133#end",
     "member_ids": [
      "GJ088"
     ]
@@ -310065,6 +310744,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310091,7 +310771,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ126",
+   "sequence_id": "SEQ129",
    "segment_ids": [
     "GS134"
    ],
@@ -310106,7 +310786,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ088",
+    "vertex": "GJ088#GS134#end",
     "member_ids": [
      "GJ088"
     ]
@@ -310114,6 +310794,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310140,7 +310821,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ127",
+   "sequence_id": "SEQ130",
    "segment_ids": [
     "GS135"
    ],
@@ -310149,7 +310830,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ089",
+    "vertex": "GJ089#GS135#start",
     "member_ids": [
      "GJ089"
     ]
@@ -310163,6 +310844,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310189,7 +310871,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ128",
+   "sequence_id": "SEQ131",
    "segment_ids": [
     "GS136"
    ],
@@ -310198,7 +310880,7 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ089",
+    "vertex": "GJ089#GS136#start",
     "member_ids": [
      "GJ089"
     ]
@@ -310212,6 +310894,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310238,7 +310921,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ129",
+   "sequence_id": "SEQ132",
    "segment_ids": [
     "GS137"
    ],
@@ -310247,13 +310930,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ090",
+    "vertex": "GJ090#GS137#start",
     "member_ids": [
      "GJ090"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ088",
+    "vertex": "GJ088#GS137#end",
     "member_ids": [
      "GJ088"
     ]
@@ -310261,6 +310944,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310287,7 +310971,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ130",
+   "sequence_id": "SEQ133",
    "segment_ids": [
     "GS138"
    ],
@@ -310296,13 +310980,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ090",
+    "vertex": "GJ090#GS138#start",
     "member_ids": [
      "GJ090"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ088",
+    "vertex": "GJ088#GS138#end",
     "member_ids": [
      "GJ088"
     ]
@@ -310310,6 +310994,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310336,7 +311021,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ131",
+   "sequence_id": "SEQ134",
    "segment_ids": [
     "GS139"
    ],
@@ -310345,13 +311030,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ089",
+    "vertex": "GJ089#GS139#start",
     "member_ids": [
      "GJ089"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ090",
+    "vertex": "GJ090#GS139#end",
     "member_ids": [
      "GJ090"
     ]
@@ -310359,6 +311044,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310385,7 +311071,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ132",
+   "sequence_id": "SEQ135",
    "segment_ids": [
     "GS140"
    ],
@@ -310394,13 +311080,13 @@
    ],
    "connections": [],
    "from_vertex": {
-    "vertex": "GJ089",
+    "vertex": "GJ089#GS140#start",
     "member_ids": [
      "GJ089"
     ]
    },
    "to_vertex": {
-    "vertex": "GJ090",
+    "vertex": "GJ090#GS140#end",
     "member_ids": [
      "GJ090"
     ]
@@ -310408,6 +311094,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310434,7 +311121,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ133",
+   "sequence_id": "SEQ136",
    "segment_ids": [
     "GS141"
    ],
@@ -310449,7 +311136,7 @@
     ]
    },
    "to_vertex": {
-    "vertex": "GJ090",
+    "vertex": "GJ090#GS141#end",
     "member_ids": [
      "GJ090"
     ]
@@ -310457,6 +311144,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 1516.4,
+   "length_px_deduped": 1516.4,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310483,7 +311171,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ134",
+   "sequence_id": "SEQ137",
    "segment_ids": [
     "GS142"
    ],
@@ -310506,6 +311194,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 160.0,
+   "length_px_deduped": 160.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310532,7 +311221,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ135",
+   "sequence_id": "SEQ138",
    "segment_ids": [
     "GS143"
    ],
@@ -310555,6 +311244,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.0,
+   "length_px_deduped": 108.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310576,7 +311266,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ136",
+   "sequence_id": "SEQ139",
    "segment_ids": [
     "GS144"
    ],
@@ -310599,6 +311289,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.1,
+   "length_px_deduped": 23.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310625,7 +311316,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ137",
+   "sequence_id": "SEQ140",
    "segment_ids": [
     "GS145"
    ],
@@ -310648,6 +311339,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 53.7,
+   "length_px_deduped": 53.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310674,7 +311366,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ138",
+   "sequence_id": "SEQ141",
    "segment_ids": [
     "GS146"
    ],
@@ -310697,6 +311389,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 492.4,
+   "length_px_deduped": 492.4,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310723,7 +311416,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ139",
+   "sequence_id": "SEQ142",
    "segment_ids": [
     "GS147"
    ],
@@ -310746,6 +311439,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 22.7,
+   "length_px_deduped": 22.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310772,7 +311466,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ140",
+   "sequence_id": "SEQ143",
    "segment_ids": [
     "GS148"
    ],
@@ -310795,6 +311489,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 288.0,
+   "length_px_deduped": 288.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310821,7 +311516,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ141",
+   "sequence_id": "SEQ144",
    "segment_ids": [
     "GS149"
    ],
@@ -310844,6 +311539,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.6,
+   "length_px_deduped": 108.6,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310865,7 +311561,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ142",
+   "sequence_id": "SEQ145",
    "segment_ids": [
     "GS150"
    ],
@@ -310888,6 +311584,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 52.7,
+   "length_px_deduped": 52.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -310914,7 +311611,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ143",
+   "sequence_id": "SEQ146",
    "segment_ids": [
     "GS151"
    ],
@@ -310937,6 +311634,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.6,
+   "length_px_deduped": 24.6,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -310963,7 +311661,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ144",
+   "sequence_id": "SEQ147",
    "segment_ids": [
     "GS152"
    ],
@@ -310986,6 +311684,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 25.1,
+   "length_px_deduped": 25.1,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -311012,7 +311711,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ145",
+   "sequence_id": "SEQ148",
    "segment_ids": [
     "GS153"
    ],
@@ -311035,6 +311734,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 25.1,
+   "length_px_deduped": 25.1,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -311061,7 +311761,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ146",
+   "sequence_id": "SEQ149",
    "segment_ids": [
     "GS154"
    ],
@@ -311084,6 +311784,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.7,
+   "length_px_deduped": 24.7,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -311110,7 +311811,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ147",
+   "sequence_id": "SEQ150",
    "segment_ids": [
     "GS155"
    ],
@@ -311133,6 +311834,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.0,
+   "length_px_deduped": 108.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -311154,7 +311856,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ148",
+   "sequence_id": "SEQ151",
    "segment_ids": [
     "GS156"
    ],
@@ -311177,6 +311879,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.3,
+   "length_px_deduped": 24.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311203,7 +311906,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ149",
+   "sequence_id": "SEQ152",
    "segment_ids": [
     "GS157"
    ],
@@ -311226,6 +311929,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 52.9,
+   "length_px_deduped": 52.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311252,7 +311956,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ150",
+   "sequence_id": "SEQ153",
    "segment_ids": [
     "GS158"
    ],
@@ -311275,6 +311979,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.2,
+   "length_px_deduped": 10.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311301,7 +312006,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ151",
+   "sequence_id": "SEQ154",
    "segment_ids": [
     "GS159"
    ],
@@ -311324,6 +312029,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.3,
+   "length_px_deduped": 12.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311350,7 +312056,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ152",
+   "sequence_id": "SEQ155",
    "segment_ids": [
     "GS160"
    ],
@@ -311373,6 +312079,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311399,7 +312106,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ153",
+   "sequence_id": "SEQ156",
    "segment_ids": [
     "GS161"
    ],
@@ -311422,6 +312129,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.2,
+   "length_px_deduped": 10.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311448,7 +312156,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ154",
+   "sequence_id": "SEQ157",
    "segment_ids": [
     "GS162"
    ],
@@ -311471,6 +312179,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 287.2,
+   "length_px_deduped": 287.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311497,7 +312206,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ155",
+   "sequence_id": "SEQ158",
    "segment_ids": [
     "GS163"
    ],
@@ -311520,6 +312229,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 171.4,
+   "length_px_deduped": 171.4,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -311546,7 +312256,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ156",
+   "sequence_id": "SEQ159",
    "segment_ids": [
     "GS164",
     "GS165"
@@ -311561,14 +312271,11 @@
       "GS165"
      ],
      "kind": "virtual_junction",
-     "id": "GJ105",
+     "id": "VJ001",
      "member_ids": [
-      "GJ105",
       "VJ001"
      ],
-     "continuation_ids": [
-      "CE005"
-     ]
+     "continuation_ids": []
     }
    ],
    "from_vertex": {
@@ -311587,6 +312294,7 @@
    "n_segments": 2,
    "n_arcs": 1,
    "length_px": 1087.0,
+   "length_px_deduped": 766.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311623,66 +312331,11 @@
      "type": "virtual_junction",
      "id": "VJ001",
      "status": "probable"
-    },
-    {
-     "type": "continuation",
-     "id": "CE005",
-     "status": "probable"
     }
    ]
   },
   {
-   "sequence_id": "SEQ157",
-   "segment_ids": [
-    "GS166"
-   ],
-   "global_arc_ids": [
-    "GA165"
-   ],
-   "connections": [],
-   "from_vertex": {
-    "vertex": "GJ106",
-    "member_ids": [
-     "GJ106"
-    ]
-   },
-   "to_vertex": {
-    "vertex": "GJ105",
-    "member_ids": [
-     "GJ105",
-     "VJ001"
-    ]
-   },
-   "n_segments": 1,
-   "n_arcs": 1,
-   "length_px": 57.0,
-   "sequence_status": "candidate",
-   "evidence_chain": [
-    {
-     "type": "segment",
-     "id": "GS166",
-     "global_arc_id": "GA165",
-     "interval_px": [
-      0.0,
-      57.0
-     ],
-     "status": "unmatched"
-    },
-    {
-     "type": "junction",
-     "id": "GJ105",
-     "status": "unmatched"
-    },
-    {
-     "type": "junction",
-     "id": "GJ106",
-     "status": "unmatched"
-    }
-   ],
-   "note": "环或孤立子段"
-  },
-  {
-   "sequence_id": "SEQ158",
+   "sequence_id": "SEQ160",
    "segment_ids": [
     "GS167",
     "GS168"
@@ -311722,6 +312375,7 @@
    "n_segments": 2,
    "n_arcs": 1,
    "length_px": 888.0,
+   "length_px_deduped": 888.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -311767,7 +312421,7 @@
    ]
   },
   {
-   "sequence_id": "SEQ159",
+   "sequence_id": "SEQ161",
    "segment_ids": [
     "GS169"
    ],
@@ -311790,6 +312444,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 781.0,
+   "length_px_deduped": 781.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -311816,7 +312471,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ160",
+   "sequence_id": "SEQ162",
    "segment_ids": [
     "GS170"
    ],
@@ -311839,6 +312494,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.1,
+   "length_px_deduped": 24.1,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -311865,7 +312521,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ161",
+   "sequence_id": "SEQ163",
    "segment_ids": [
     "GS171"
    ],
@@ -311888,6 +312544,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.1,
+   "length_px_deduped": 24.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311914,7 +312571,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ162",
+   "sequence_id": "SEQ164",
    "segment_ids": [
     "GS172"
    ],
@@ -311937,6 +312594,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.1,
+   "length_px_deduped": 23.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -311963,7 +312621,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ163",
+   "sequence_id": "SEQ165",
    "segment_ids": [
     "GS173"
    ],
@@ -311986,6 +312644,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 49.3,
+   "length_px_deduped": 49.3,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -312012,7 +312671,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ164",
+   "sequence_id": "SEQ166",
    "segment_ids": [
     "GS174"
    ],
@@ -312035,6 +312694,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.1,
+   "length_px_deduped": 23.1,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -312061,7 +312721,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ165",
+   "sequence_id": "SEQ167",
    "segment_ids": [
     "GS175"
    ],
@@ -312084,6 +312744,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 678.2,
+   "length_px_deduped": 678.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312110,7 +312771,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ166",
+   "sequence_id": "SEQ168",
    "segment_ids": [
     "GS176"
    ],
@@ -312133,6 +312794,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312159,7 +312821,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ167",
+   "sequence_id": "SEQ169",
    "segment_ids": [
     "GS177"
    ],
@@ -312182,6 +312844,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312208,7 +312871,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ168",
+   "sequence_id": "SEQ170",
    "segment_ids": [
     "GS178"
    ],
@@ -312231,6 +312894,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.2,
+   "length_px_deduped": 10.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312257,7 +312921,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ169",
+   "sequence_id": "SEQ171",
    "segment_ids": [
     "GS179"
    ],
@@ -312280,6 +312944,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 15.1,
+   "length_px_deduped": 15.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312306,7 +312971,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ170",
+   "sequence_id": "SEQ172",
    "segment_ids": [
     "GS180"
    ],
@@ -312329,6 +312994,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.2,
+   "length_px_deduped": 9.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312355,7 +313021,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ171",
+   "sequence_id": "SEQ173",
    "segment_ids": [
     "GS181"
    ],
@@ -312378,6 +313044,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 185.0,
+   "length_px_deduped": 185.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312404,7 +313071,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ172",
+   "sequence_id": "SEQ174",
    "segment_ids": [
     "GS182"
    ],
@@ -312427,6 +313094,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.6,
+   "length_px_deduped": 23.6,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312453,7 +313121,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ173",
+   "sequence_id": "SEQ175",
    "segment_ids": [
     "GS183"
    ],
@@ -312476,6 +313144,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.2,
+   "length_px_deduped": 9.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312502,7 +313171,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ174",
+   "sequence_id": "SEQ176",
    "segment_ids": [
     "GS184"
    ],
@@ -312525,6 +313194,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.5,
+   "length_px_deduped": 23.5,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312551,7 +313221,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ175",
+   "sequence_id": "SEQ177",
    "segment_ids": [
     "GS185",
     "GS197",
@@ -312603,6 +313273,7 @@
    "n_segments": 3,
    "n_arcs": 3,
    "length_px": 1562.7,
+   "length_px_deduped": 1562.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312658,7 +313329,7 @@
    ]
   },
   {
-   "sequence_id": "SEQ176",
+   "sequence_id": "SEQ178",
    "segment_ids": [
     "GS186"
    ],
@@ -312681,6 +313352,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 155.0,
+   "length_px_deduped": 155.0,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -312707,7 +313379,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ177",
+   "sequence_id": "SEQ179",
    "segment_ids": [
     "GS187"
    ],
@@ -312730,6 +313402,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312756,7 +313429,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ178",
+   "sequence_id": "SEQ180",
    "segment_ids": [
     "GS188"
    ],
@@ -312779,6 +313452,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 154.3,
+   "length_px_deduped": 154.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312805,7 +313479,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ179",
+   "sequence_id": "SEQ181",
    "segment_ids": [
     "GS189"
    ],
@@ -312828,6 +313502,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 530.0,
+   "length_px_deduped": 530.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312854,7 +313529,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ180",
+   "sequence_id": "SEQ182",
    "segment_ids": [
     "GS190"
    ],
@@ -312877,6 +313552,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.7,
+   "length_px_deduped": 11.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312903,7 +313579,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ181",
+   "sequence_id": "SEQ183",
    "segment_ids": [
     "GS191"
    ],
@@ -312926,6 +313602,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -312952,7 +313629,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ182",
+   "sequence_id": "SEQ184",
    "segment_ids": [
     "GS192"
    ],
@@ -312975,6 +313652,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 668.4,
+   "length_px_deduped": 668.4,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313001,7 +313679,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ183",
+   "sequence_id": "SEQ185",
    "segment_ids": [
     "GS193"
    ],
@@ -313024,6 +313702,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.0,
+   "length_px_deduped": 108.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313045,7 +313724,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ184",
+   "sequence_id": "SEQ186",
    "segment_ids": [
     "GS194"
    ],
@@ -313068,6 +313747,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 480.8,
+   "length_px_deduped": 480.8,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313094,7 +313774,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ185",
+   "sequence_id": "SEQ187",
    "segment_ids": [
     "GS195"
    ],
@@ -313117,6 +313797,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.6,
+   "length_px_deduped": 108.6,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313138,7 +313819,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ186",
+   "sequence_id": "SEQ188",
    "segment_ids": [
     "GS196"
    ],
@@ -313161,6 +313842,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 397.2,
+   "length_px_deduped": 397.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313187,7 +313869,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ187",
+   "sequence_id": "SEQ189",
    "segment_ids": [
     "GS198"
    ],
@@ -313210,6 +313892,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.0,
+   "length_px_deduped": 108.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313231,7 +313914,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ188",
+   "sequence_id": "SEQ190",
    "segment_ids": [
     "GS199"
    ],
@@ -313254,6 +313937,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 484.0,
+   "length_px_deduped": 484.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313280,7 +313964,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ189",
+   "sequence_id": "SEQ191",
    "segment_ids": [
     "GS200"
    ],
@@ -313303,6 +313987,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 1185.9,
+   "length_px_deduped": 1185.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313329,7 +314014,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ190",
+   "sequence_id": "SEQ192",
    "segment_ids": [
     "GS201"
    ],
@@ -313352,6 +314037,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 710.4,
+   "length_px_deduped": 710.4,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313378,7 +314064,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ191",
+   "sequence_id": "SEQ193",
    "segment_ids": [
     "GS202"
    ],
@@ -313401,6 +314087,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 611.7,
+   "length_px_deduped": 611.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313427,7 +314114,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ192",
+   "sequence_id": "SEQ194",
    "segment_ids": [
     "GS204"
    ],
@@ -313450,6 +314137,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 107.7,
+   "length_px_deduped": 107.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313471,7 +314159,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ193",
+   "sequence_id": "SEQ195",
    "segment_ids": [
     "GS205"
    ],
@@ -313494,6 +314182,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 25.1,
+   "length_px_deduped": 25.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313520,7 +314209,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ194",
+   "sequence_id": "SEQ196",
    "segment_ids": [
     "GS206"
    ],
@@ -313543,6 +314232,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 52.3,
+   "length_px_deduped": 52.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313569,7 +314259,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ195",
+   "sequence_id": "SEQ197",
    "segment_ids": [
     "GS207"
    ],
@@ -313592,6 +314282,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 188.0,
+   "length_px_deduped": 188.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313618,7 +314309,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ196",
+   "sequence_id": "SEQ198",
    "segment_ids": [
     "GS208"
    ],
@@ -313641,6 +314332,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313667,7 +314359,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ197",
+   "sequence_id": "SEQ199",
    "segment_ids": [
     "GS209"
    ],
@@ -313690,6 +314382,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 8.2,
+   "length_px_deduped": 8.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313716,7 +314409,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ198",
+   "sequence_id": "SEQ200",
    "segment_ids": [
     "GS210"
    ],
@@ -313739,6 +314432,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 382.6,
+   "length_px_deduped": 382.6,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313765,7 +314459,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ199",
+   "sequence_id": "SEQ201",
    "segment_ids": [
     "GS211"
    ],
@@ -313788,6 +314482,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 850.0,
+   "length_px_deduped": 850.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313814,7 +314509,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ200",
+   "sequence_id": "SEQ202",
    "segment_ids": [
     "GS212"
    ],
@@ -313837,6 +314532,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313863,7 +314559,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ201",
+   "sequence_id": "SEQ203",
    "segment_ids": [
     "GS213"
    ],
@@ -313886,6 +314582,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313912,7 +314609,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ202",
+   "sequence_id": "SEQ204",
    "segment_ids": [
     "GS214"
    ],
@@ -313935,6 +314632,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.9,
+   "length_px_deduped": 23.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -313961,7 +314659,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ203",
+   "sequence_id": "SEQ205",
    "segment_ids": [
     "GS215"
    ],
@@ -313984,6 +314682,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.9,
+   "length_px_deduped": 23.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314010,7 +314709,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ204",
+   "sequence_id": "SEQ206",
    "segment_ids": [
     "GS216"
    ],
@@ -314033,6 +314732,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.9,
+   "length_px_deduped": 10.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314059,7 +314759,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ205",
+   "sequence_id": "SEQ207",
    "segment_ids": [
     "GS217"
    ],
@@ -314082,6 +314782,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.3,
+   "length_px_deduped": 11.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314108,7 +314809,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ206",
+   "sequence_id": "SEQ208",
    "segment_ids": [
     "GS218"
    ],
@@ -314131,6 +314832,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314157,7 +314859,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ207",
+   "sequence_id": "SEQ209",
    "segment_ids": [
     "GS219"
    ],
@@ -314180,6 +314882,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314206,7 +314909,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ208",
+   "sequence_id": "SEQ210",
    "segment_ids": [
     "GS220"
    ],
@@ -314229,6 +314932,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314255,7 +314959,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ209",
+   "sequence_id": "SEQ211",
    "segment_ids": [
     "GS221"
    ],
@@ -314278,6 +314982,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314304,7 +315009,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ210",
+   "sequence_id": "SEQ212",
    "segment_ids": [
     "GS222"
    ],
@@ -314327,6 +315032,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 241.0,
+   "length_px_deduped": 241.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314353,7 +315059,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ211",
+   "sequence_id": "SEQ213",
    "segment_ids": [
     "GS223"
    ],
@@ -314376,6 +315082,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 106.7,
+   "length_px_deduped": 106.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314397,7 +315104,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ212",
+   "sequence_id": "SEQ214",
    "segment_ids": [
     "GS224"
    ],
@@ -314420,6 +315127,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.7,
+   "length_px_deduped": 108.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314441,7 +315149,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ213",
+   "sequence_id": "SEQ215",
    "segment_ids": [
     "GS225"
    ],
@@ -314464,6 +315172,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.2,
+   "length_px_deduped": 108.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314485,7 +315194,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ214",
+   "sequence_id": "SEQ216",
    "segment_ids": [
     "GS226"
    ],
@@ -314508,6 +315217,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314534,7 +315244,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ215",
+   "sequence_id": "SEQ217",
    "segment_ids": [
     "GS227"
    ],
@@ -314557,6 +315267,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.2,
+   "length_px_deduped": 9.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314583,7 +315294,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ216",
+   "sequence_id": "SEQ218",
    "segment_ids": [
     "GS228"
    ],
@@ -314606,6 +315317,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 23.9,
+   "length_px_deduped": 23.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314632,7 +315344,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ217",
+   "sequence_id": "SEQ219",
    "segment_ids": [
     "GS229"
    ],
@@ -314655,6 +315367,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314681,7 +315394,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ218",
+   "sequence_id": "SEQ220",
    "segment_ids": [
     "GS230"
    ],
@@ -314704,6 +315417,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.3,
+   "length_px_deduped": 24.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314730,7 +315444,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ219",
+   "sequence_id": "SEQ221",
    "segment_ids": [
     "GS231"
    ],
@@ -314753,6 +315467,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.9,
+   "length_px_deduped": 10.9,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314779,7 +315494,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ220",
+   "sequence_id": "SEQ222",
    "segment_ids": [
     "GS232"
    ],
@@ -314802,6 +315517,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314828,7 +315544,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ221",
+   "sequence_id": "SEQ223",
    "segment_ids": [
     "GS233"
    ],
@@ -314851,6 +315567,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 12.7,
+   "length_px_deduped": 12.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314877,7 +315594,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ222",
+   "sequence_id": "SEQ224",
    "segment_ids": [
     "GS234"
    ],
@@ -314900,6 +315617,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 10.7,
+   "length_px_deduped": 10.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314926,7 +315644,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ223",
+   "sequence_id": "SEQ225",
    "segment_ids": [
     "GS235"
    ],
@@ -314949,6 +315667,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 9.7,
+   "length_px_deduped": 9.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -314975,7 +315694,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ224",
+   "sequence_id": "SEQ226",
    "segment_ids": [
     "GS236"
    ],
@@ -314998,6 +315717,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 714.7,
+   "length_px_deduped": 714.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315024,7 +315744,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ225",
+   "sequence_id": "SEQ227",
    "segment_ids": [
     "GS237"
    ],
@@ -315047,6 +315767,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 1169.2,
+   "length_px_deduped": 1169.2,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315063,7 +315784,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ226",
+   "sequence_id": "SEQ228",
    "segment_ids": [
     "GS238"
    ],
@@ -315086,6 +315807,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.0,
+   "length_px_deduped": 108.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315107,7 +315829,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ227",
+   "sequence_id": "SEQ229",
    "segment_ids": [
     "GS239"
    ],
@@ -315130,6 +315852,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 154.4,
+   "length_px_deduped": 154.4,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315156,7 +315879,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ228",
+   "sequence_id": "SEQ230",
    "segment_ids": [
     "GS240"
    ],
@@ -315179,6 +315902,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.6,
+   "length_px_deduped": 108.6,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315200,7 +315924,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ229",
+   "sequence_id": "SEQ231",
    "segment_ids": [
     "GS241"
    ],
@@ -315223,6 +315947,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 118.0,
+   "length_px_deduped": 118.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315249,7 +315974,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ230",
+   "sequence_id": "SEQ232",
    "segment_ids": [
     "GS242"
    ],
@@ -315272,6 +315997,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 52.3,
+   "length_px_deduped": 52.3,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315298,7 +316024,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ231",
+   "sequence_id": "SEQ233",
    "segment_ids": [
     "GS243"
    ],
@@ -315321,6 +316047,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.1,
+   "length_px_deduped": 24.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315347,7 +316074,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ232",
+   "sequence_id": "SEQ234",
    "segment_ids": [
     "GS244"
    ],
@@ -315370,6 +316097,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.6,
+   "length_px_deduped": 108.6,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315391,7 +316119,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ233",
+   "sequence_id": "SEQ235",
    "segment_ids": [
     "GS245"
    ],
@@ -315414,6 +316142,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 108.7,
+   "length_px_deduped": 108.7,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315435,7 +316164,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ234",
+   "sequence_id": "SEQ236",
    "segment_ids": [
     "GS246"
    ],
@@ -315458,6 +316187,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 261.0,
+   "length_px_deduped": 261.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315484,7 +316214,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ235",
+   "sequence_id": "SEQ237",
    "segment_ids": [
     "GS247"
    ],
@@ -315507,6 +316237,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 24.1,
+   "length_px_deduped": 24.1,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315533,7 +316264,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ236",
+   "sequence_id": "SEQ238",
    "segment_ids": [
     "GS248"
    ],
@@ -315556,6 +316287,7 @@
    "n_segments": 1,
    "n_arcs": 1,
    "length_px": 11.0,
+   "length_px_deduped": 11.0,
    "sequence_status": "candidate",
    "evidence_chain": [
     {
@@ -315582,81 +316314,7 @@
    "note": "环或孤立子段"
   },
   {
-   "sequence_id": "SEQ237",
-   "segment_ids": [
-    "GS092",
-    "GS093"
-   ],
-   "global_arc_ids": [
-    "GA092",
-    "GA093"
-   ],
-   "connections": [
-    {
-     "between": [
-      "GS092",
-      "GS093"
-     ],
-     "kind": "junction",
-     "id": "GJ065",
-     "member_ids": [
-      "GJ065"
-     ],
-     "continuation_ids": []
-    }
-   ],
-   "from_vertex": {
-    "vertex": "GJ067",
-    "member_ids": [
-     "GJ067"
-    ]
-   },
-   "to_vertex": {
-    "vertex": "GJ067",
-    "member_ids": [
-     "GJ067"
-    ]
-   },
-   "n_segments": 2,
-   "n_arcs": 2,
-   "length_px": 22.6,
-   "sequence_status": "candidate",
-   "evidence_chain": [
-    {
-     "type": "segment",
-     "id": "GS092",
-     "global_arc_id": "GA092",
-     "interval_px": [
-      0.0,
-      11.3
-     ],
-     "status": "unmatched"
-    },
-    {
-     "type": "segment",
-     "id": "GS093",
-     "global_arc_id": "GA093",
-     "interval_px": [
-      0.0,
-      11.3
-     ],
-     "status": "unmatched"
-    },
-    {
-     "type": "junction",
-     "id": "GJ065",
-     "status": "probable_match"
-    },
-    {
-     "type": "junction",
-     "id": "GJ067",
-     "status": "ambiguous"
-    }
-   ],
-   "note": "环"
-  },
-  {
-   "sequence_id": "SEQ238",
+   "sequence_id": "SEQ239",
    "segment_ids": [
     "GS097",
     "GS098"
@@ -315694,6 +316352,7 @@
    "n_segments": 2,
    "n_arcs": 2,
    "length_px": 105.3,
+   "length_px_deduped": 105.3,
    "sequence_status": "probable",
    "evidence_chain": [
     {
@@ -315809,7 +316468,337 @@
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
   {
-   "vertex": "GJ026",
+   "vertex": "GJ019#GS020#end",
+   "member_ids": [
+    "GJ019"
+   ],
+   "drawing": [
+    26474.71875,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ019#GS023#start",
+   "member_ids": [
+    "GJ019"
+   ],
+   "drawing": [
+    26474.71875,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ019#GS024#start",
+   "member_ids": [
+    "GJ019"
+   ],
+   "drawing": [
+    26474.71875,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ019#GS025#end",
+   "member_ids": [
+    "GJ019"
+   ],
+   "drawing": [
+    26474.71875,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ019#GS026#end",
+   "member_ids": [
+    "GJ019"
+   ],
+   "drawing": [
+    26474.71875,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ020#GS023#end",
+   "member_ids": [
+    "GJ020"
+   ],
+   "drawing": [
+    26475.458333333332,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ020#GS024#end",
+   "member_ids": [
+    "GJ020"
+   ],
+   "drawing": [
+    26475.458333333332,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ020#GS027#end",
+   "member_ids": [
+    "GJ020"
+   ],
+   "drawing": [
+    26475.458333333332,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ020#GS028#end",
+   "member_ids": [
+    "GJ020"
+   ],
+   "drawing": [
+    26475.458333333332,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ020#GS029#end",
+   "member_ids": [
+    "GJ020"
+   ],
+   "drawing": [
+    26475.458333333332,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ021#GS025#start",
+   "member_ids": [
+    "GJ021"
+   ],
+   "drawing": [
+    26475.458333333332,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ021#GS026#start",
+   "member_ids": [
+    "GJ021"
+   ],
+   "drawing": [
+    26475.458333333332,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ021#GS030#start",
+   "member_ids": [
+    "GJ021"
+   ],
+   "drawing": [
+    26475.458333333332,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ021#GS031#start",
+   "member_ids": [
+    "GJ021"
+   ],
+   "drawing": [
+    26475.458333333332,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ021#GS032#start",
+   "member_ids": [
+    "GJ021"
+   ],
+   "drawing": [
+    26475.458333333332,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ023#GS027#start",
+   "member_ids": [
+    "GJ023"
+   ],
+   "drawing": [
+    26478.291666666668,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ023#GS033#end",
+   "member_ids": [
+    "GJ023"
+   ],
+   "drawing": [
+    26478.291666666668,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ023#GS034#end",
+   "member_ids": [
+    "GJ023"
+   ],
+   "drawing": [
+    26478.291666666668,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ023#GS037#end",
+   "member_ids": [
+    "GJ023"
+   ],
+   "drawing": [
+    26478.291666666668,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ023#GS038#end",
+   "member_ids": [
+    "GJ023"
+   ],
+   "drawing": [
+    26478.291666666668,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ024#GS032#end",
+   "member_ids": [
+    "GJ024"
+   ],
+   "drawing": [
+    26478.291666666668,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ024#GS035#start",
+   "member_ids": [
+    "GJ024"
+   ],
+   "drawing": [
+    26478.291666666668,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ024#GS036#start",
+   "member_ids": [
+    "GJ024"
+   ],
+   "drawing": [
+    26478.291666666668,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ024#GS039#start",
+   "member_ids": [
+    "GJ024"
+   ],
+   "drawing": [
+    26478.291666666668,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ024#GS040#start",
+   "member_ids": [
+    "GJ024"
+   ],
+   "drawing": [
+    26478.291666666668,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ025#GS037#start",
+   "member_ids": [
+    "GJ025"
+   ],
+   "drawing": [
+    26479.03125,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ025#GS038#start",
+   "member_ids": [
+    "GJ025"
+   ],
+   "drawing": [
+    26479.03125,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ025#GS039#end",
+   "member_ids": [
+    "GJ025"
+   ],
+   "drawing": [
+    26479.03125,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ025#GS040#end",
+   "member_ids": [
+    "GJ025"
+   ],
+   "drawing": [
+    26479.03125,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ025#GS041#start",
+   "member_ids": [
+    "GJ025"
+   ],
+   "drawing": [
+    26479.03125,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ026#GS042#end",
    "member_ids": [
     "GJ026"
    ],
@@ -315820,7 +316809,29 @@
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
   {
-   "vertex": "GJ029",
+   "vertex": "GJ027#GS043#end",
+   "member_ids": [
+    "GJ027"
+   ],
+   "drawing": [
+    26506.125,
+    733.625
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ027#GS044#end",
+   "member_ids": [
+    "GJ027"
+   ],
+   "drawing": [
+    26506.125,
+    733.625
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ029#GS045#end",
    "member_ids": [
     "GJ029"
    ],
@@ -315831,7 +316842,7 @@
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
   {
-   "vertex": "GJ030",
+   "vertex": "GJ030#GS042#start",
    "member_ids": [
     "GJ030"
    ],
@@ -315842,7 +316853,7 @@
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
   {
-   "vertex": "GJ031",
+   "vertex": "GJ031#GS046#start",
    "member_ids": [
     "GJ031"
    ],
@@ -315875,13 +316886,200 @@
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
   {
-   "vertex": "GJ049",
+   "vertex": "GJ042#GS046#end",
    "member_ids": [
-    "GJ049"
+    "GJ042"
    ],
    "drawing": [
-    26512.125,
-    550.125
+    26512.0,
+    726.125
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ042#GS062#start",
+   "member_ids": [
+    "GJ042"
+   ],
+   "drawing": [
+    26512.0,
+    726.125
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ042#GS072#end",
+   "member_ids": [
+    "GJ042"
+   ],
+   "drawing": [
+    26512.0,
+    726.125
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ043#GS052#end",
+   "member_ids": [
+    "GJ043"
+   ],
+   "drawing": [
+    26512.0,
+    727.34375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ043#GS073#end",
+   "member_ids": [
+    "GJ043"
+   ],
+   "drawing": [
+    26512.0,
+    727.34375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ044#GS052#start",
+   "member_ids": [
+    "GJ044"
+   ],
+   "drawing": [
+    26512.0,
+    731.65625
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ044#GS063#end",
+   "member_ids": [
+    "GJ044"
+   ],
+   "drawing": [
+    26512.0,
+    731.65625
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ044#GS064#end",
+   "member_ids": [
+    "GJ044"
+   ],
+   "drawing": [
+    26512.0,
+    731.65625
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ044#GS073#start",
+   "member_ids": [
+    "GJ044"
+   ],
+   "drawing": [
+    26512.0,
+    731.65625
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ045#GS053#start",
+   "member_ids": [
+    "GJ045"
+   ],
+   "drawing": [
+    26512.0,
+    733.25
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ045#GS063#start",
+   "member_ids": [
+    "GJ045"
+   ],
+   "drawing": [
+    26512.0,
+    733.25
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ045#GS064#start",
+   "member_ids": [
+    "GJ045"
+   ],
+   "drawing": [
+    26512.0,
+    733.25
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ045#GS065#end",
+   "member_ids": [
+    "GJ045"
+   ],
+   "drawing": [
+    26512.0,
+    733.25
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ045#GS072#start",
+   "member_ids": [
+    "GJ045"
+   ],
+   "drawing": [
+    26512.0,
+    733.25
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ048#GS055#end",
+   "member_ids": [
+    "GJ048"
+   ],
+   "drawing": [
+    26512.0,
+    767.34375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ048#GS066#start",
+   "member_ids": [
+    "GJ048"
+   ],
+   "drawing": [
+    26512.0,
+    767.34375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ048#GS075#end",
+   "member_ids": [
+    "GJ048"
+   ],
+   "drawing": [
+    26512.0,
+    767.34375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ048#GS076#end",
+   "member_ids": [
+    "GJ048"
+   ],
+   "drawing": [
+    26512.0,
+    767.34375
    ],
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
@@ -315893,6 +317091,160 @@
    "drawing": [
     26512.25,
     594.0
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ052#GS075#start",
+   "member_ids": [
+    "GJ052"
+   ],
+   "drawing": [
+    26513.583333333332,
+    767.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ052#GS076#start",
+   "member_ids": [
+    "GJ052"
+   ],
+   "drawing": [
+    26513.583333333332,
+    767.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ052#GS079#end",
+   "member_ids": [
+    "GJ052"
+   ],
+   "drawing": [
+    26513.583333333332,
+    767.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ052#GS080#end",
+   "member_ids": [
+    "GJ052"
+   ],
+   "drawing": [
+    26513.583333333332,
+    767.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ052#GS081#start",
+   "member_ids": [
+    "GJ052"
+   ],
+   "drawing": [
+    26513.583333333332,
+    767.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ055#GS056#end",
+   "member_ids": [
+    "GJ055"
+   ],
+   "drawing": [
+    26514.15625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ055#GS079#start",
+   "member_ids": [
+    "GJ055"
+   ],
+   "drawing": [
+    26514.15625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ055#GS080#start",
+   "member_ids": [
+    "GJ055"
+   ],
+   "drawing": [
+    26514.15625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ055#GS084#start",
+   "member_ids": [
+    "GJ055"
+   ],
+   "drawing": [
+    26514.15625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ056#GS077#start",
+   "member_ids": [
+    "GJ056"
+   ],
+   "drawing": [
+    26514.625,
+    663.65625
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ056#GS078#start",
+   "member_ids": [
+    "GJ056"
+   ],
+   "drawing": [
+    26514.625,
+    663.65625
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ056#GS085#start",
+   "member_ids": [
+    "GJ056"
+   ],
+   "drawing": [
+    26514.625,
+    663.65625
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ057#GS057#start",
+   "member_ids": [
+    "GJ057"
+   ],
+   "drawing": [
+    26514.78125,
+    664.75
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ057#GS086#end",
+   "member_ids": [
+    "GJ057"
+   ],
+   "drawing": [
+    26514.78125,
+    664.75
    ],
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
@@ -315941,6 +317293,28 @@
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
   {
+   "vertex": "GJ067#GS092#end",
+   "member_ids": [
+    "GJ067"
+   ],
+   "drawing": [
+    26543.25,
+    734.0
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ067#GS093#end",
+   "member_ids": [
+    "GJ067"
+   ],
+   "drawing": [
+    26543.25,
+    734.0
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
    "vertex": "GJ071",
    "member_ids": [
     "GJ071"
@@ -315948,6 +317322,666 @@
    "drawing": [
     26546.125,
     732.875
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ076#GS084#end",
+   "member_ids": [
+    "GJ076"
+   ],
+   "drawing": [
+    26561.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ076#GS103#start",
+   "member_ids": [
+    "GJ076"
+   ],
+   "drawing": [
+    26561.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ076#GS104#start",
+   "member_ids": [
+    "GJ076"
+   ],
+   "drawing": [
+    26561.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ076#GS105#end",
+   "member_ids": [
+    "GJ076"
+   ],
+   "drawing": [
+    26561.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ076#GS106#end",
+   "member_ids": [
+    "GJ076"
+   ],
+   "drawing": [
+    26561.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ077#GS103#end",
+   "member_ids": [
+    "GJ077"
+   ],
+   "drawing": [
+    26562.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ077#GS104#end",
+   "member_ids": [
+    "GJ077"
+   ],
+   "drawing": [
+    26562.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ077#GS107#start",
+   "member_ids": [
+    "GJ077"
+   ],
+   "drawing": [
+    26562.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ077#GS109#end",
+   "member_ids": [
+    "GJ077"
+   ],
+   "drawing": [
+    26562.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ077#GS110#end",
+   "member_ids": [
+    "GJ077"
+   ],
+   "drawing": [
+    26562.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ078#GS105#start",
+   "member_ids": [
+    "GJ078"
+   ],
+   "drawing": [
+    26562.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ078#GS106#start",
+   "member_ids": [
+    "GJ078"
+   ],
+   "drawing": [
+    26562.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ078#GS108#end",
+   "member_ids": [
+    "GJ078"
+   ],
+   "drawing": [
+    26562.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ078#GS111#start",
+   "member_ids": [
+    "GJ078"
+   ],
+   "drawing": [
+    26562.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ078#GS112#start",
+   "member_ids": [
+    "GJ078"
+   ],
+   "drawing": [
+    26562.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ080#GS107#end",
+   "member_ids": [
+    "GJ080"
+   ],
+   "drawing": [
+    26565.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ080#GS113#end",
+   "member_ids": [
+    "GJ080"
+   ],
+   "drawing": [
+    26565.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ080#GS114#end",
+   "member_ids": [
+    "GJ080"
+   ],
+   "drawing": [
+    26565.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ080#GS117#end",
+   "member_ids": [
+    "GJ080"
+   ],
+   "drawing": [
+    26565.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ080#GS118#end",
+   "member_ids": [
+    "GJ080"
+   ],
+   "drawing": [
+    26565.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ081#GS108#start",
+   "member_ids": [
+    "GJ081"
+   ],
+   "drawing": [
+    26565.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ081#GS115#start",
+   "member_ids": [
+    "GJ081"
+   ],
+   "drawing": [
+    26565.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ081#GS116#start",
+   "member_ids": [
+    "GJ081"
+   ],
+   "drawing": [
+    26565.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ081#GS119#start",
+   "member_ids": [
+    "GJ081"
+   ],
+   "drawing": [
+    26565.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ081#GS120#start",
+   "member_ids": [
+    "GJ081"
+   ],
+   "drawing": [
+    26565.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ082#GS117#start",
+   "member_ids": [
+    "GJ082"
+   ],
+   "drawing": [
+    26565.90625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ082#GS118#start",
+   "member_ids": [
+    "GJ082"
+   ],
+   "drawing": [
+    26565.90625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ082#GS119#end",
+   "member_ids": [
+    "GJ082"
+   ],
+   "drawing": [
+    26565.90625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ082#GS120#end",
+   "member_ids": [
+    "GJ082"
+   ],
+   "drawing": [
+    26565.90625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ082#GS121#start",
+   "member_ids": [
+    "GJ082"
+   ],
+   "drawing": [
+    26565.90625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ084#GS121#end",
+   "member_ids": [
+    "GJ084"
+   ],
+   "drawing": [
+    26581.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ084#GS123#start",
+   "member_ids": [
+    "GJ084"
+   ],
+   "drawing": [
+    26581.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ084#GS124#start",
+   "member_ids": [
+    "GJ084"
+   ],
+   "drawing": [
+    26581.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ084#GS125#end",
+   "member_ids": [
+    "GJ084"
+   ],
+   "drawing": [
+    26581.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ084#GS126#end",
+   "member_ids": [
+    "GJ084"
+   ],
+   "drawing": [
+    26581.59375,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ085#GS123#end",
+   "member_ids": [
+    "GJ085"
+   ],
+   "drawing": [
+    26582.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ085#GS124#end",
+   "member_ids": [
+    "GJ085"
+   ],
+   "drawing": [
+    26582.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ085#GS127#start",
+   "member_ids": [
+    "GJ085"
+   ],
+   "drawing": [
+    26582.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ085#GS129#end",
+   "member_ids": [
+    "GJ085"
+   ],
+   "drawing": [
+    26582.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ085#GS130#end",
+   "member_ids": [
+    "GJ085"
+   ],
+   "drawing": [
+    26582.333333333332,
+    768.0833333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ086#GS125#start",
+   "member_ids": [
+    "GJ086"
+   ],
+   "drawing": [
+    26582.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ086#GS126#start",
+   "member_ids": [
+    "GJ086"
+   ],
+   "drawing": [
+    26582.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ086#GS128#end",
+   "member_ids": [
+    "GJ086"
+   ],
+   "drawing": [
+    26582.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ086#GS131#start",
+   "member_ids": [
+    "GJ086"
+   ],
+   "drawing": [
+    26582.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ086#GS132#start",
+   "member_ids": [
+    "GJ086"
+   ],
+   "drawing": [
+    26582.333333333332,
+    770.7916666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ088#GS127#end",
+   "member_ids": [
+    "GJ088"
+   ],
+   "drawing": [
+    26585.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ088#GS133#end",
+   "member_ids": [
+    "GJ088"
+   ],
+   "drawing": [
+    26585.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ088#GS134#end",
+   "member_ids": [
+    "GJ088"
+   ],
+   "drawing": [
+    26585.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ088#GS137#end",
+   "member_ids": [
+    "GJ088"
+   ],
+   "drawing": [
+    26585.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ088#GS138#end",
+   "member_ids": [
+    "GJ088"
+   ],
+   "drawing": [
+    26585.166666666668,
+    767.9583333333334
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ089#GS128#start",
+   "member_ids": [
+    "GJ089"
+   ],
+   "drawing": [
+    26585.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ089#GS135#start",
+   "member_ids": [
+    "GJ089"
+   ],
+   "drawing": [
+    26585.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ089#GS136#start",
+   "member_ids": [
+    "GJ089"
+   ],
+   "drawing": [
+    26585.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ089#GS139#start",
+   "member_ids": [
+    "GJ089"
+   ],
+   "drawing": [
+    26585.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ089#GS140#start",
+   "member_ids": [
+    "GJ089"
+   ],
+   "drawing": [
+    26585.166666666668,
+    770.9166666666666
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ090#GS137#start",
+   "member_ids": [
+    "GJ090"
+   ],
+   "drawing": [
+    26585.90625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ090#GS138#start",
+   "member_ids": [
+    "GJ090"
+   ],
+   "drawing": [
+    26585.90625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ090#GS139#end",
+   "member_ids": [
+    "GJ090"
+   ],
+   "drawing": [
+    26585.90625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ090#GS140#end",
+   "member_ids": [
+    "GJ090"
+   ],
+   "drawing": [
+    26585.90625,
+    769.375
+   ],
+   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
+  },
+  {
+   "vertex": "GJ090#GS141#end",
+   "member_ids": [
+    "GJ090"
+   ],
+   "drawing": [
+    26585.90625,
+    769.375
    ],
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
@@ -315970,17 +318004,6 @@
    "drawing": [
     26618.125,
     497.0
-   ],
-   "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
-  },
-  {
-   "vertex": "GJ106",
-   "member_ids": [
-    "GJ106"
-   ],
-   "drawing": [
-    26778.125,
-    541.5
    ],
    "degree_caliber": "global_topology_degree（segment 图，含 BX 接续并顶点后）"
   },
@@ -318772,6 +320795,47 @@
    "source_observations": [
     "channel_fix_20261204_233711:tileA:ARC106",
     "channel_fix_20261204_235927:T2_r02_c02:ARC109"
+   ]
+  },
+  {
+   "kind": "continuation_topology_blocked",
+   "id": "CE005",
+   "reason": "弧 GA165 被 canonical 消费（GA164），接续由消费映射承载，不单独 union",
+   "blocked_kind": "canonical_consumed",
+   "blocked_virtual_junction_ids": [],
+   "unconnected_endpoints": [
+    {
+     "side": "a",
+     "global_arc_id": "GA165",
+     "vertex": "GJ105",
+     "attachment": {
+      "valid": true,
+      "arc_length_pos_px": 57.0,
+      "end": "b",
+      "point_drawing": [
+       26778.125,
+       534.25
+      ],
+      "proj_dist_units": 0.056,
+      "fail_reason": null
+     }
+    },
+    {
+     "side": "b",
+     "global_arc_id": "GA164",
+     "vertex": "VJ001",
+     "attachment": {
+      "valid": true,
+      "arc_length_pos_px": 477.4,
+      "end": "interior",
+      "point_drawing": [
+       26778.125,
+       534.2
+      ],
+      "proj_dist_units": 0.0,
+      "fail_reason": null
+     }
+    }
    ]
   },
   {
