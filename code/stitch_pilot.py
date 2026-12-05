@@ -37,6 +37,18 @@ GPT R55 第二轮复核整改（2026-12-05）：
 - P1-4 路径序列状态继承组成弧/交点/接续边，输出证据链，
   未确认连接的序列不标 confirmed。
 
+GPT a0cf9ff 独立复核整改（2026-12-05）：
+- P0-1 segment 级拓扑：through_arc 内部附着处建 VirtualJunction，
+  GlobalArc 按内部接续点弧长位置排序切分为 ArcSegment；接续边
+  两侧附着顶点并为同一遍历顶点（局部弧端点↔BX↔对侧弧内部虚拟
+  节点），不再整弧 link；路径遍历基于 segment+virtual junction，
+  每子段只消费一次；接续边附两代表折线几何重叠（重复覆盖核查）。
+- P1-1 接续去重身份=全局弧对+两侧附着位置（代表弧弧长 px），
+  同对不同位置保留不同 relation。
+- P1-3 degree 口径：local_junction_degree（弧端邻接）与
+  global_topology_degree（segment 图建完后）分开，terminals 按
+  最终图统计并注明口径。
+
 产物落 qa/stitch_pilot/，原始观测不可变（本脚本只读上游 JSON/PNG）。
 用法：PYTHONPATH=<pylibs> python3 stitch_pilot.py
 """
@@ -181,6 +193,112 @@ def project_point_to_polyline(pt, pts):
 def polyline_length_px(pts):
     return sum(math.hypot(b[0] - a[0], b[1] - a[1])
                for a, b in zip(pts, pts[1:])) * PPU
+
+
+def cum_lengths_px(pts):
+    """折线各点累计弧长位置（px），与 pts 等长，首点 0。"""
+    out = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        out.append(out[-1] + math.hypot(b[0] - a[0], b[1] - a[1]) * PPU)
+    return out
+
+
+def point_at_arclength(pts, s_px):
+    """折线弧长位置 s_px（px）处的插值点（整图坐标）。"""
+    cum = cum_lengths_px(pts)
+    if s_px <= 0:
+        return list(pts[0])
+    if s_px >= cum[-1]:
+        return list(pts[-1])
+    for i in range(len(pts) - 1):
+        if cum[i] <= s_px <= cum[i + 1]:
+            seg = cum[i + 1] - cum[i]
+            t = 0.0 if seg == 0 else (s_px - cum[i]) / seg
+            return [pts[i][0] + t * (pts[i + 1][0] - pts[i][0]),
+                    pts[i][1] + t * (pts[i + 1][1] - pts[i][1])]
+    return list(pts[-1])
+
+
+def sub_polyline(pts, s0_px, s1_px):
+    """折线在弧长区间 [s0_px, s1_px] 内的子折线（端点插值）。"""
+    cum = cum_lengths_px(pts)
+    out = [point_at_arclength(pts, s0_px)]
+    for p, c in zip(pts, cum):
+        if s0_px < c < s1_px:
+            out.append(list(p))
+    out.append(point_at_arclength(pts, s1_px))
+    return out
+
+
+def _densify(pts, step_units):
+    """折线沿段加密采样（每 step_units 一个点，含端点）。"""
+    if len(pts) < 2:
+        return list(pts)
+    out = [list(pts[0])]
+    for a, b in zip(pts, pts[1:]):
+        d = math.hypot(b[0] - a[0], b[1] - a[1])
+        n = int(d / step_units)
+        for k in range(1, n + 1):
+            t = k * step_units / d if d else 0.0
+            out.append([a[0] + t * (b[0] - a[0]),
+                        a[1] + t * (b[1] - a[1])])
+        if out[-1] != list(b):
+            out.append(list(b))
+    return out
+
+
+def polyline_overlap(pa, pb, tol_px=None):
+    """两折线的几何重叠（GPT a0cf9ff 复核 P0-1/P1-4）：把 pa 采样点
+    投影到 pb，距 pb <=tol 的采样点视为覆盖，覆盖弧长区间即重叠区。
+    双向各算一次。返回 overlap_length_px_on_a/on_b（被对方覆盖的
+    弧长长度，px）与 interval_on_a_px/interval_on_b_px（覆盖区间
+    [起,止] 弧长位置，px；无覆盖为 None）。"""
+    if tol_px is None:
+        tol_px = config.STITCH_CURVE_CHAMFER_MAX_PX
+    tol_units = tol_px / PPU
+    step = config.STITCH_CURVE_SAMPLE_STEP_PX / PPU
+
+    def covered(src, dst):
+        pos = []
+        for p in _densify(src, step):
+            pr = project_point_to_polyline(p, dst)
+            if pr is not None and pr["dist_units"] <= tol_units:
+                pos.append(pr["arc_length_pos_px"])
+        if len(pos) < 2:
+            return None, 0.0
+        lo, hi = min(pos), max(pos)
+        return [round(lo, 1), round(hi, 1)], round(hi - lo, 1)
+
+    iv_b, len_b = covered(pa, pb)
+    iv_a, len_a = covered(pb, pa)
+    return {"overlap_length_px_on_a": len_a, "interval_on_a_px": iv_a,
+            "overlap_length_px_on_b": len_b, "interval_on_b_px": iv_b,
+            "tol_px": tol_px}
+
+
+def attach_global(point_drawing, rep_pts):
+    """把附着点（整图坐标）映射到全局弧代表折线的弧长坐标
+    （GPT a0cf9ff 复核 P0-1/P1-1）：投影得弧长位置（px）；距弧端
+    <=STITCH_VJ_END_SNAP_PX 吸附为端点（end="a"/"b"，位置取
+    0/全长），否则 end="interior"。方向以代表折线为准，与局部
+    观测朝向无关。"""
+    pr = project_point_to_polyline(point_drawing, rep_pts)
+    total = polyline_length_px(rep_pts)
+    if pr is None:
+        return {"arc_length_pos_px": 0.0, "end": "a",
+                "point_drawing": [round(v, 3) for v in point_drawing],
+                "proj_dist_units": None}
+    pos = pr["arc_length_pos_px"]
+    snap = config.STITCH_VJ_END_SNAP_PX
+    if pos <= snap:
+        end, pos = "a", 0.0
+    elif pos >= total - snap:
+        end, pos = "b", total
+    else:
+        end = "interior"
+    return {"arc_length_pos_px": round(pos, 1), "end": end,
+            "point_drawing": [round(v, 3) for v in pr["projection"]],
+            "proj_dist_units": round(pr["dist_units"], 3)}
 
 
 def load_tile(tile_id, rel_json):
@@ -426,59 +544,108 @@ def associate_bx(bx_list, arc_list):
     return out
 
 
+def _cont_pos_pair(e):
+    """接续边两侧附着位置（代表弧弧长 px），按全局弧 id 排序对齐：
+    返回 ((gid_lo, pos_lo), (gid_hi, pos_hi))，与边的 a/b 朝向无关。"""
+    pair = [(e["global_arc_a"], e["attachment_a_global"]["arc_length_pos_px"]),
+            (e["global_arc_b"], e["attachment_b_global"]["arc_length_pos_px"])]
+    pair.sort(key=lambda x: x[0])
+    return tuple(pair)
+
+
+def _cont_pair_clusters(edges):
+    """接续候选按（全局弧对+两侧附着位置真容差）分簇，返回
+    [(pair_key, rep_pos_pair, [edges]), ...]。
+
+    同一弧对内按附着位置（按 gid 对齐）内容规范序排序，与簇代表
+    位置双侧差均 ≤ STITCH_CONT_DEDUP_POS_TOL_PX 归同簇（真容差
+    比较，非网格分桶——分桶会把跨桶边界的同位置候选拆成竞争
+    候选）。BX 唯一性计数（_bx_candidate_status）与接续边全局
+    去重（_merge_continuation_edges）共用此身份口径（审查 Y-1）。"""
+    tol = config.STITCH_CONT_DEDUP_POS_TOL_PX
+    by_pair = {}
+    for e in edges:
+        key = tuple(sorted([e["global_arc_a"], e["global_arc_b"]]))
+        by_pair.setdefault(key, []).append(e)
+    clusters = []
+    for key in sorted(by_pair):
+        # 内容规范序：附着位置（按 gid 对齐）→距离→bx_a，与输入序无关
+        es = sorted(by_pair[key],
+                    key=lambda e: (_cont_pos_pair(e)[0][1],
+                                   _cont_pos_pair(e)[1][1],
+                                   e["dist_units"], e["bx_a"]))
+        key_clusters = []  # [(rep_positions, [edges])]
+        for e in es:
+            pos = _cont_pos_pair(e)
+            placed = None
+            for rep_pos, members in key_clusters:
+                if abs(pos[0][1] - rep_pos[0][1]) <= tol and \
+                        abs(pos[1][1] - rep_pos[1][1]) <= tol:
+                    placed = members
+                    break
+            if placed is None:
+                key_clusters.append((pos, [e]))
+            else:
+                placed.append(e)
+        clusters.extend((key, rep_pos, members)
+                        for rep_pos, members in key_clusters)
+    return clusters
+
+
 def _bx_candidate_status(cands):
-    """同一 BX_A 的候选接续定状态：全部检查过的候选若唯一（按全局
-    弧对去重后）→ probable；多个 → candidate（ambiguous，不强选）；
+    """同一 BX_A 的候选接续定状态：全部检查过的候选若唯一（按
+    全局弧对+附着位置真容差聚类后，GPT a0cf9ff 复核 P1-1、审查
+    Y-1）→ probable；多个 → candidate（ambiguous，不强选）；
     检查不过 → rejected。confirmed 永不输出（无真值验收）。"""
     passed = [c for c in cands if not c["fail_reasons"]]
-    pairs = {(c["global_arc_a"], c["global_arc_b"]) for c in passed}
+    n_clusters = len(_cont_pair_clusters(passed))
     for c in cands:
         if c["fail_reasons"]:
             c["status"] = "rejected"
             c["status_reason"] = "; ".join(c["fail_reasons"])
-        elif len(pairs) == 1:
+        elif n_clusters == 1:
             c["status"] = "probable"
             c["status_reason"] = "双方有效弧+距离/切线检查全过且唯一候选（未真值验收，不确认）"
         else:
             c["status"] = "candidate"
-            c["status_reason"] = "存在 %d 个竞争候选全局弧对，保留 ambiguous 不强选" % len(pairs)
+            c["status_reason"] = "存在 %d 个竞争候选接续（弧对+位置），保留 ambiguous 不强选" % n_clusters
 
 
 def _merge_continuation_edges(raw_edges):
-    """接续边全局去重（自家审查 Y-1，2026-12-05）：按无序全局弧对
-    合并各 BX_A 产出的边——同一弧对从两侧 BX 各生成的边只留一条，
-    距离最小者为主边，其余并入 supporting；状态不一致（probable/
-    candidate）取弱者并在 status_reason 注明，避免 arc_adj 出现
-    平行双 link 与证据重复计数。"""
+    """接续边全局去重（GPT a0cf9ff 复核 P1-1，取代只按弧对去重）：
+    去重身份=全局弧对+两侧附着位置（代表弧弧长 px）。同一弧对
+    两侧位置均在 STITCH_CONT_DEDUP_POS_TOL_PX 内才视为同一物理
+    接续合并（距离最小者为主边，其余并入 supporting，状态不一
+    致取弱者）；同弧对不同位置保留为不同 relation。避免同一
+    物理接续从两侧 BX 重复建平行 link，也避免把两个不同位置
+    的真实接续折叠成一条。"""
     strength = {"probable": 2, "candidate": 1}
-    by_pair = {}
-    for e in raw_edges:
-        key = tuple(sorted([e["global_arc_a"], e["global_arc_b"]]))
-        by_pair.setdefault(key, []).append(e)
     merged = []
-    for key, es in by_pair.items():
-        es.sort(key=lambda e: e["dist_units"])
-        main = dict(es[0])
-        supporting = list(main.get("supporting", []))
-        for e in es[1:]:
-            supporting.append(
-                {"bx_a": e["bx_a"], "bx_b": e["bx_b"], "kind": e["kind"],
-                 "dist_units": e["dist_units"]})
-            supporting.extend(e.get("supporting", []))
-        main["supporting"] = supporting
-        weakest = min(es, key=lambda e: strength.get(e["status"], 0))
-        if weakest["status"] != main["status"]:
-            main["status"] = weakest["status"]
-            main["status_reason"] = (
-                main.get("status_reason", "")
-                + "；同弧对两侧 BX 状态不一致（probable/candidate），"
-                "取弱者 " + weakest["status"])
-        merged.append(main)
+    for _key, _rep_pos, members in _cont_pair_clusters(raw_edges):
+            members.sort(key=lambda e: (e["dist_units"], e["bx_a"]))
+            main = dict(members[0])
+            supporting = list(main.get("supporting", []))
+            for e in members[1:]:
+                supporting.append(
+                    {"bx_a": e["bx_a"], "bx_b": e["bx_b"], "kind": e["kind"],
+                     "dist_units": e["dist_units"],
+                     "attachment_a_global": e["attachment_a_global"],
+                     "attachment_b_global": e["attachment_b_global"]})
+                supporting.extend(e.get("supporting", []))
+            main["supporting"] = supporting
+            weakest = min(members, key=lambda e: strength.get(e["status"], 0))
+            if weakest["status"] != main["status"]:
+                main["status"] = weakest["status"]
+                main["status_reason"] = (
+                    main.get("status_reason", "")
+                    + "；同位置两侧 BX 状态不一致（probable/candidate），"
+                    "取弱者 " + weakest["status"])
+            merged.append(main)
     return merged
 
 
 def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
-                               tile_bboxes):
+                               tile_bboxes, global_arc_points):
     """BX 跨块接续候选（GPT R55 第二轮复核 P0-1，三段式
     arc_A.end→BX_A→BX_B→arc_B.end）：
 
@@ -491,7 +658,11 @@ def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
     对侧弧与 arc_A 同一全局弧者属重复观测归并（duplicate_covered），
     不建接续边——重复归并与相邻段接续是两种关系，分开记录。
     配对双方都有有效全局弧才建 continuation edge；记录距离/切线/
-    两侧弧端切线/端点到 BX 距离/来源/判定原因。返回
+    两侧弧端切线/端点到 BX 距离/来源/判定原因。每条候选另附
+    attachment_a_global/attachment_b_global：附着点映射到全局弧
+    代表折线的弧长位置（px）与端点/内部判定（attach_global），
+    供去重键（P1-1）与 segment 切分（P0-1）使用；global_arc_points
+    为 {global_arc_id: 代表折线 points_drawing}。返回
     (continuation_edges, bx_pair_records)；后者含全部配对记录
     （含 rejected/duplicate_covered/unmatched），供审计。"""
     tol = config.STITCH_BX_ARC_ASSOC_TOL_UNITS
@@ -561,6 +732,10 @@ def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
                 "global_arc_a": ga, "global_arc_b": gb,
                 "attachment_a": {"end": assoc_a["end"]},
                 "attachment_b": {"end": assoc_b["end"]},
+                "attachment_a_global": attach_global(
+                    bx_a["drawing"], global_arc_points[ga]),
+                "attachment_b_global": attach_global(
+                    bx_b["drawing"], global_arc_points[gb]),
                 "dist_units": round(d, 3),
                 "bx_tangent_diff_deg": round(tang_bx, 1)
                 if tang_bx is not None else None,
@@ -620,6 +795,10 @@ def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
                     "global_arc_a": ga, "global_arc_b": gb,
                     "attachment_a": {"end": assoc_a["end"]},
                     "attachment_b": att_b,
+                    "attachment_a_global": attach_global(
+                        bx_a["drawing"], global_arc_points[ga]),
+                    "attachment_b_global": attach_global(
+                        proj["projection"], global_arc_points[gb]),
                     "dist_units": round(proj["dist_units"], 3),
                     "bx_tangent_diff_deg": round(tang_bx, 1)
                     if tang_bx is not None else None,
@@ -640,25 +819,19 @@ def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
             rec["reason"] = "对侧无重合 BX 且无弧穿过该点"
         elif rec["outcome"] == "unmatched":
             rec["reason"] = "对侧均为重复观测（同一全局弧）或被拒，无接续边"
-        # 同一全局弧对多候选去重：保留距离最小者为边，其余作支撑
-        by_pair = {}
+        # 非 rejected 候选全部入 raw_edges，去重统一在全局按
+        # 弧对+附着位置做（P1-1），不在单 BX 内先行折叠
         for c in cands:
-            if c["status"] == "rejected":
-                continue
-            key = tuple(sorted([c["global_arc_a"], c["global_arc_b"]]))
-            by_pair.setdefault(key, []).append(c)
-        for key, cs in by_pair.items():
-            cs.sort(key=lambda c: c["dist_units"])
-            main = dict(cs[0])
-            main["supporting"] = [
-                {"bx_a": c["bx_a"], "bx_b": c["bx_b"], "kind": c["kind"],
-                 "dist_units": c["dist_units"]} for c in cs[1:]]
-            raw_edges.append(main)
-    # 全局去重：同一无序全局弧对只留一条边（自家审查 Y-1）
+            if c["status"] != "rejected":
+                c["supporting"] = []
+                raw_edges.append(c)
+    # 全局去重：同一弧对+同附着位置只留一条边（P1-1）
     edges = _merge_continuation_edges(raw_edges)
-    # 接续边编号（内容规范序：全局弧对→BX_A）
+    # 接续边编号（内容规范序：全局弧对→附着位置→BX_A）
     edges.sort(key=lambda e: (tuple(sorted([e["global_arc_a"],
                                              e["global_arc_b"]])),
+                              _cont_pos_pair(e)[0][1],
+                              _cont_pos_pair(e)[1][1],
                               e["bx_a"]))
     for i, e in enumerate(edges):
         e["continuation_id"] = "CE%03d" % (i + 1)
@@ -716,6 +889,211 @@ def group_status(members, items, conflict_idx, competing):
     if any(i in competing for i in members):
         return "ambiguous", "成员存在竞争候选（可与组外观测 compatible）"
     return "probable_match", "两两 compatible 且无竞争候选（未真值验收，不确认）"
+
+
+def build_segment_topology(global_arcs, global_junctions, continuation_edges):
+    """segment 级拓扑（GPT a0cf9ff 复核 P0-1）：
+
+    - probable 接续边在弧内部附着处建 VirtualJunction（记录来源
+      BX、投影弧长位置、方向证据、状态）；同弧多内部接续点按
+      弧长位置排序切分。
+    - GlobalArc 切分为 ArcSegment（保留源弧 ID、原始弧长区间、
+      几何来源 rep 观测）；每子段只被路径序列消费一次。
+    - 接续关系连接"局部弧端点↔BX↔对侧弧内部虚拟节点"：probable
+      边两侧附着顶点并为同一遍历顶点，不再整弧 link。
+    - 每条接续边计算两代表折线的几何重叠（polyline_overlap），
+      供重复覆盖核查（不重复累计）。
+    返回 dict：virtual_junctions / arc_segments / seg_adj /
+    vertex_members（遍历顶点→成员 GJ/VJ id 列表）/
+    vertex_degree（遍历顶点→入射子段端数）/
+    edge_vertices（continuation_id→[vertex_a, vertex_b] 原始顶点）。"""
+    ga_by_id = {g["global_arc_id"]: g for g in global_arcs}
+    snap = config.STITCH_VJ_END_SNAP_PX
+
+    def side_vertex(ce, side):
+        """接续边一侧的原始顶点：端点附着→全局交点，内部附着→
+        待建虚拟节点（先返回 ("VJ", gid, pos) 占位）。"""
+        gid = ce["global_arc_" + side]
+        att = ce["attachment_%s_global" % side]
+        if att["end"] == "interior":
+            return ("VJ", gid, att["arc_length_pos_px"])
+        ga = ga_by_id[gid]
+        return ga["end_a_global_junction"] if att["end"] == "a" \
+            else ga["end_b_global_junction"]
+
+    # ---- VirtualJunction：同弧内部附着位置聚簇 ----
+    vj_cands = {}  # gid -> [(pos, ce, side)]
+    edge_vertices = {}
+    for ce in continuation_edges:
+        if ce["status"] != "probable":
+            continue
+        va, vb = side_vertex(ce, "a"), side_vertex(ce, "b")
+        edge_vertices[ce["continuation_id"]] = [va, vb]
+        for side, v in (("a", va), ("b", vb)):
+            if isinstance(v, tuple):
+                vj_cands.setdefault(v[1], []).append((v[2], ce, side))
+    virtual_junctions = []
+    vj_of = {}  # (gid, cluster_idx) -> vj id；另建 pos->vj 查询
+    vj_lookup = {}  # gid -> [(pos, vj_id)]
+    for gid in sorted(vj_cands):
+        lst = sorted(vj_cands[gid], key=lambda x: x[0])
+        clusters = []
+        for pos, ce, side in lst:
+            if clusters and pos - clusters[-1][0][0] <= snap:
+                clusters[-1].append((pos, ce, side))
+            else:
+                clusters.append([(pos, ce, side)])
+        rep_pts = ga_by_id[gid]["points_drawing"]
+        for cl in clusters:
+            pos = round(sum(p for p, _, _ in cl) / len(cl), 1)
+            vid = "VJ%03d" % (len(virtual_junctions) + 1)
+            ces = sorted({ce["continuation_id"] for _, ce, _ in cl})
+            bxs = sorted({ce["bx_a"] for _, ce, _ in cl})
+            ce0 = cl[0][1]
+            virtual_junctions.append({
+                "virtual_junction_id": vid, "global_arc_id": gid,
+                "arc_length_pos_px": pos,
+                "point_drawing": [round(v, 3) for v in
+                                  point_at_arclength(rep_pts, pos)],
+                "source_bx": bxs, "continuation_ids": ces,
+                "tangent_evidence": {
+                    "bx_tangent_diff_deg": ce0["bx_tangent_diff_deg"],
+                    "arc_tangent_diff_deg": ce0["arc_tangent_diff_deg"]},
+                "status": "probable",
+                "status_reason": "through_arc 内部投影接续（未真值验收，不确认）",
+            })
+            vj_lookup.setdefault(gid, []).append((pos, vid))
+    # 占位顶点解析为 VJ id
+    def resolve(v):
+        if not isinstance(v, tuple):
+            return v
+        _, gid, pos = v
+        best = min(vj_lookup[gid], key=lambda x: abs(x[0] - pos))
+        return best[1]
+
+    for cid, (va, vb) in edge_vertices.items():
+        edge_vertices[cid] = [resolve(va), resolve(vb)]
+
+    # ---- 遍历顶点：probable 接续边两侧顶点并集 ----
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(x, y):
+        rx, ry = find(x), find(y)
+        if rx != ry:
+            parent[max(rx, ry)] = min(rx, ry)
+
+    for gj in global_junctions:
+        find(gj["global_junction_id"])
+    for vj in virtual_junctions:
+        find(vj["virtual_junction_id"])
+    for va, vb in edge_vertices.values():
+        if va and vb:
+            union(va, vb)
+    vertex_members = {}
+    for x in list(parent):
+        vertex_members.setdefault(find(x), []).append(x)
+    for k in vertex_members:
+        vertex_members[k].sort()
+    cont_at_vertex = {}
+    for ce in continuation_edges:
+        if ce["status"] != "probable":
+            continue
+        va, vb = edge_vertices[ce["continuation_id"]]
+        if va:
+            cont_at_vertex.setdefault(find(va), []).append(
+                ce["continuation_id"])
+
+    # ---- ArcSegment 切分 ----
+    arc_segments = []
+    for ga in global_arcs:
+        gid = ga["global_arc_id"]
+        rep_pts = ga["points_drawing"]
+        total = polyline_length_px(rep_pts)
+        cuts = sorted(vj_lookup.get(gid, []))  # [(pos, vj_id)]
+        bounds = [(0.0, ga["end_a_global_junction"])] + \
+            [(pos, vid) for pos, vid in cuts] + \
+            [(total, ga["end_b_global_junction"])]
+        for k in range(len(bounds) - 1):
+            (s0, v0), (s1, v1) = bounds[k], bounds[k + 1]
+            arc_segments.append({
+                "segment_id": "GS%03d" % (len(arc_segments) + 1),
+                "global_arc_id": gid,
+                "rep_observation": ga["rep_observation"],
+                "interval_px": [round(s0, 1), round(s1, 1)],
+                "length_px": round(s1 - s0, 1),
+                "points_drawing": sub_polyline(rep_pts, s0, s1),
+                "start_vertex": v0, "end_vertex": v1,
+                "start_traversal_vertex": find(v0) if v0 else None,
+                "end_traversal_vertex": find(v1) if v1 else None,
+                "status": ga["merge_status"],
+            })
+
+    # ---- 子段邻接 ----
+    seg_by_id = {s["segment_id"]: s for s in arc_segments}
+    incident = {}  # traversal vertex -> [(seg_id, end)]
+    for s in arc_segments:
+        for tv, end in ((s["start_traversal_vertex"], "start"),
+                        (s["end_traversal_vertex"], "end")):
+            if tv:
+                incident.setdefault(tv, []).append((s["segment_id"], end))
+    seg_adj = {s["segment_id"]: [] for s in arc_segments}
+
+    def via_of(tv):
+        members = vertex_members.get(tv, [tv])
+        if any(m.startswith("VJ") for m in members):
+            kind = "virtual_junction"
+        elif len(members) > 1:
+            kind = "continuation"
+        else:
+            kind = "junction"
+        return {"kind": kind, "id": tv, "member_ids": members,
+                "continuation_ids": sorted(cont_at_vertex.get(tv, []))}
+
+    def link(sx, sy, via):
+        if sx == sy:
+            return
+        if any(n == sy and v["id"] == via["id"] for n, v in seg_adj[sx]):
+            return
+        seg_adj[sx].append((sy, via))
+        seg_adj[sy].append((sx, via))
+
+    # 同弧相邻子段在 VJ 处确定连续（同一条弧的相邻区间）
+    by_arc = {}
+    for s in arc_segments:
+        by_arc.setdefault(s["global_arc_id"], []).append(s)
+    for gid, segs in by_arc.items():
+        segs.sort(key=lambda s: s["interval_px"][0])
+        for s0, s1 in zip(segs, segs[1:]):
+            link(s0["segment_id"], s1["segment_id"],
+                 via_of(s0["end_traversal_vertex"]))
+    # 恰两子段端入射的遍历顶点：两段相接（端-端接续/度数2交点）
+    for tv, ends in incident.items():
+        if len(ends) == 2 and ends[0][0] != ends[1][0]:
+            link(ends[0][0], ends[1][0], via_of(tv))
+
+    # ---- 接续边几何重叠（重复覆盖核查）----
+    for ce in continuation_edges:
+        ce["overlap"] = polyline_overlap(
+            ga_by_id[ce["global_arc_a"]]["points_drawing"],
+            ga_by_id[ce["global_arc_b"]]["points_drawing"])
+        va_vb = edge_vertices.get(ce["continuation_id"])
+        ce["vertices"] = va_vb
+        ce["virtual_junction_id"] = next(
+            (v for v in (va_vb or []) if v and v.startswith("VJ")), None)
+
+    vertex_degree = {tv: len(ends) for tv, ends in incident.items()}
+    return {"virtual_junctions": virtual_junctions,
+            "arc_segments": arc_segments, "seg_adj": seg_adj,
+            "vertex_members": vertex_members,
+            "vertex_degree": vertex_degree,
+            "edge_vertices": edge_vertices}
 
 
 def main():
@@ -860,7 +1238,12 @@ def main():
             "merge_status": st, "status_reason": why,
             "rep_observation": rep["observation_id"],
             "points_drawing": rep["points_drawing"],
-            "length_px_rep": rep["length_px"],
+            # 几何长度：代表折线弧长，与 arc_segments/path_sequences
+            # 的 length_px 同口径（审查 Y-2）；骨架像素计数对斜线/
+            # 曲线系统性偏短，只作观测记录，不得当长度用。
+            "length_px_geom": round(
+                polyline_length_px(rep["points_drawing"]), 1),
+            "length_px_rep_skel_count": rep["length_px"],
             "end_a_global_junction": junc_to_global.get(rep["end_a_junction"]),
             "end_b_global_junction": junc_to_global.get(rep["end_b_junction"]),
         })
@@ -872,151 +1255,199 @@ def main():
     bxs = all_obs["bx"]
     bx_assoc = associate_bx(bxs, all_obs["arcs"])
     tile_bboxes = {t["tile"]: t["bbox"] for t in tiles}
+    global_arc_points = {g["global_arc_id"]: g["points_drawing"]
+                         for g in global_arcs}
     continuation_edges, bx_records = bx_continuation_candidates(
-        bxs, all_obs["arcs"], bx_assoc, arc_to_global, tile_bboxes)
+        bxs, all_obs["arcs"], bx_assoc, arc_to_global, tile_bboxes,
+        global_arc_points)
     bx_edges = bx_records  # 兼容旧输出键名：BX 配对审计记录
 
-    # ---- 全局图：交点-弧邻接、路径序列、终端、未接通 ----
+    # ---- 全局图：segment 级拓扑、路径序列、终端、未接通 ----
+    # 度数口径（GPT a0cf9ff 复核 P1-3）：local_junction_degree 只数
+    # 弧端交点邻接（加入 BX 接续前）；global_topology_degree 在
+    # segment 图（子段+虚拟节点+接续并顶点）建完后统一计算，
+    # terminals 按最终图度数 1 统计。
     adj = {}
     for ga in global_arcs:
         for end in ("end_a_global_junction", "end_b_global_junction"):
             gj = ga[end]
             if gj:
                 adj.setdefault(gj, []).append(ga["global_arc_id"])
-    terminals = []
+    local_terminals = 0
     for gj in global_junctions:
         deg = len(adj.get(gj["global_junction_id"], []))
-        gj["global_degree"] = deg
+        gj["local_junction_degree"] = deg
         if deg == 1:
-            terminals.append({"global_junction_id": gj["global_junction_id"],
-                              "drawing": gj["drawing"],
-                              "merge_status": gj["merge_status"],
-                              "source_observations": gj["source_observations"]})
-    # 路径序列：弧邻接图上的极大链（不算主干 R57）。弧间连接有
-    # 两种：经度数 2 交点（同块内连续）与经 probable 接续边（跨块
-    # 接续，P0-1）；candidate 接续边不进遍历（未确认不强连）。
-    # 序列状态继承组成弧/交点/接续边状态（P1-4）：任一关键连接
-    # 未确认，序列不得标 confirmed（本轮 confirmed 恒 0）。
-    ga_by_id = {g["global_arc_id"]: g for g in global_arcs}
+            local_terminals += 1
+
+    topo = build_segment_topology(global_arcs, global_junctions,
+                                  continuation_edges)
+    virtual_junctions = topo["virtual_junctions"]
+    arc_segments = topo["arc_segments"]
+    seg_adj = topo["seg_adj"]
+    vertex_members = topo["vertex_members"]
+    vertex_degree = topo["vertex_degree"]
     gj_by_id = {g["global_junction_id"]: g for g in global_junctions}
-    arc_adj = {g["global_arc_id"]: [] for g in global_arcs}
+    vj_by_id = {v["virtual_junction_id"]: v for v in virtual_junctions}
+    ga_by_id = {g["global_arc_id"]: g for g in global_arcs}
+    seg_by_id = {s["segment_id"]: s for s in arc_segments}
 
-    def _link(x, y, via):
-        arc_adj[x].append((y, via))
-        arc_adj[y].append((x, via))
+    def _tv_of(vid):
+        for tv, members in vertex_members.items():
+            if vid in members:
+                return tv
+        return vid
 
-    for gj_id, lst in adj.items():
-        if len(lst) == 2 and lst[0] != lst[1]:
-            _link(lst[0], lst[1], {"kind": "junction", "id": gj_id})
-    for ce in continuation_edges:
-        if ce["status"] == "probable":
-            _link(ce["global_arc_a"], ce["global_arc_b"],
-                  {"kind": "continuation", "id": ce["continuation_id"]})
+    for gj in global_junctions:
+        tv = _tv_of(gj["global_junction_id"])
+        gj["traversal_vertex"] = tv
+        gj["global_topology_degree"] = vertex_degree.get(tv, 0)
+    for vj in virtual_junctions:
+        tv = _tv_of(vj["virtual_junction_id"])
+        vj["traversal_vertex"] = tv
+        vj["global_topology_degree"] = vertex_degree.get(tv, 0)
 
-    def _seq_status(seq_arcs, conns):
-        rank = {"confirmed_match": 3, "probable_match": 2,
-                "confirmed": 3, "probable": 2}
-        vals = [rank.get(ga_by_id[a]["merge_status"], 1) for a in seq_arcs]
-        jids = set()
-        for a in seq_arcs:
-            for e in ("end_a_global_junction", "end_b_global_junction"):
-                if ga_by_id[a][e]:
-                    jids.add(ga_by_id[a][e])
-        vals += [rank.get(gj_by_id[j]["merge_status"], 1) for j in jids]
-        ce_by_id = {c["continuation_id"]: c for c in continuation_edges}
-        vals += [rank.get(ce_by_id[c["id"]]["status"], 1)
-                 for c in conns if c["kind"] == "continuation"]
-        m = min(vals) if vals else 1
-        return {3: "confirmed", 2: "probable", 1: "candidate"}[m], jids
-
-    def _outer_junction(ga_id, via):
-        """序列端弧的外侧交点：连接经交点时取另一端；经接续边时按
-        附着端取对侧端，附着于弧内部则 None（证据链里另有记录）。"""
-        ga = ga_by_id[ga_id]
-        if via is None:
-            return ga["end_a_global_junction"]
-        if via["kind"] == "junction":
-            return ga["end_b_global_junction"] \
-                if ga["end_a_global_junction"] == via["id"] \
-                else ga["end_a_global_junction"]
-        ce = {c["continuation_id"]: c
-              for c in continuation_edges}[via["id"]]
-        att = ce["attachment_a"] if ce["global_arc_a"] == ga_id \
-            else ce["attachment_b"]
-        if att["end"] == "a":
-            return ga["end_b_global_junction"]
-        if att["end"] == "b":
-            return ga["end_a_global_junction"]
+    def _vertex_drawing(tv):
+        for m in vertex_members.get(tv, [tv]):
+            if m in gj_by_id:
+                return gj_by_id[m]["drawing"]
+            if m in vj_by_id:
+                return vj_by_id[m]["point_drawing"]
         return None
 
-    used_arcs = set()
-    used_edges = set()
+    terminals = []
+    for tv in sorted(vertex_degree):
+        if vertex_degree[tv] == 1:
+            terminals.append({
+                "vertex": tv, "member_ids": vertex_members.get(tv, [tv]),
+                "drawing": _vertex_drawing(tv),
+                "degree_caliber": "global_topology_degree（segment 图，"
+                                  "含 BX 接续并顶点后）"})
+
+    # 路径序列：segment 邻接图上的极大链（不算主干 R57）。子段间
+    # 连接：同弧相邻子段经虚拟节点确定连续；恰两子段端入射的
+    # 遍历顶点（度数 2 交点/端-端接续并顶点）相接；candidate
+    # 接续边不进遍历（未确认不强连）。序列状态继承组成弧/交点/
+    # 虚拟节点/接续边状态（P1-4）：任一关键连接未确认，序列不得
+    # 标 confirmed（本轮 confirmed 恒 0）。
+    ce_by_id = {c["continuation_id"]: c for c in continuation_edges}
+
+    def _seq_status(seq_segs, conns):
+        rank = {"confirmed_match": 3, "probable_match": 2,
+                "confirmed": 3, "probable": 2}
+        vals = [rank.get(seg_by_id[s]["status"], 1) for s in seq_segs]
+        vids = set()
+        for s in seq_segs:
+            for k in ("start_vertex", "end_vertex"):
+                if seg_by_id[s][k]:
+                    vids.add(seg_by_id[s][k])
+        for v in vids:
+            if v in gj_by_id:
+                vals.append(rank.get(gj_by_id[v]["merge_status"], 1))
+            elif v in vj_by_id:
+                vals.append(rank.get(vj_by_id[v]["status"], 1))
+        cids = set()
+        for c in conns:
+            cids.update(c.get("continuation_ids", []))
+        vals += [rank.get(ce_by_id[c]["status"], 1) for c in cids]
+        m = min(vals) if vals else 1
+        return {3: "confirmed", 2: "probable", 1: "candidate"}[m], vids, cids
+
+    def _outer_vertex(seg_id, via):
+        """序列端子段的外侧遍历顶点：经连接顶点进入时取另一端；
+        无连接（单段序列）取起点端。"""
+        s = seg_by_id[seg_id]
+        if via is None:
+            return s["start_traversal_vertex"]
+        return s["end_traversal_vertex"] \
+            if s["start_traversal_vertex"] == via["id"] \
+            else s["start_traversal_vertex"]
+
+    used_segs = set()
+    used_links = set()
     sequences = []
 
     def _walk(start, first_nb, first_via):
         seq = [start]
         conns = []
-        used_arcs.add(start)
+        used_segs.add(start)
         prev, cur, via = start, first_nb, first_via
         while True:
             key = tuple(sorted([prev, cur])) + (via["id"],)
-            if key in used_edges or cur in used_arcs:
+            if key in used_links or cur in used_segs:
                 break
-            used_edges.add(key)
+            used_links.add(key)
             seq.append(cur)
             conns.append({"between": [prev, cur], **via})
-            used_arcs.add(cur)
-            nxts = [(n, v) for n, v in arc_adj[cur] if n != prev
+            used_segs.add(cur)
+            nxts = [(n, v) for n, v in seg_adj[cur] if n != prev
                     and tuple(sorted([cur, n])) + (v["id"],)
-                    not in used_edges]
-            if len(arc_adj[cur]) != 2 or len(nxts) != 1:
+                    not in used_links]
+            if len(seg_adj[cur]) != 2 or len(nxts) != 1:
                 break
             prev, cur, via = cur, nxts[0][0], nxts[0][1]
         return seq, conns
 
     def _emit(seq, conns, note=None):
-        st, jids = _seq_status(seq, conns)
-        ce_by_id = {c["continuation_id"]: c for c in continuation_edges}
-        chain = [{"type": "arc", "id": a,
-                  "status": ga_by_id[a]["merge_status"]} for a in seq]
-        chain += [{"type": "junction", "id": j,
-                   "status": gj_by_id[j]["merge_status"]}
-                  for j in sorted(jids)]
-        chain += [{"type": "continuation", "id": c["id"],
-                   "status": ce_by_id[c["id"]]["status"]}
-                  for c in conns if c["kind"] == "continuation"]
+        st, vids, cids = _seq_status(seq, conns)
+        arc_ids = []
+        for s in seq:
+            gid = seg_by_id[s]["global_arc_id"]
+            if not arc_ids or arc_ids[-1] != gid:
+                arc_ids.append(gid)
+        chain = [{"type": "segment", "id": s,
+                  "global_arc_id": seg_by_id[s]["global_arc_id"],
+                  "interval_px": seg_by_id[s]["interval_px"],
+                  "status": seg_by_id[s]["status"]} for s in seq]
+        chain += [{"type": "junction", "id": v,
+                   "status": gj_by_id[v]["merge_status"]}
+                  for v in sorted(vids) if v in gj_by_id]
+        chain += [{"type": "virtual_junction", "id": v,
+                   "status": vj_by_id[v]["status"]}
+                  for v in sorted(vids) if v in vj_by_id]
+        chain += [{"type": "continuation", "id": c,
+                   "status": ce_by_id[c]["status"]} for c in sorted(cids)]
+        fv = _outer_vertex(seq[0], conns[0] if conns else None)
+        tvv = _outer_vertex(seq[-1], conns[-1] if conns else None)
+        if not conns:  # 单段序列：from=起点端、to=终点端
+            fv = seg_by_id[seq[0]]["start_traversal_vertex"]
+            tvv = seg_by_id[seq[0]]["end_traversal_vertex"]
         rec = {"sequence_id": "SEQ%03d" % (len(sequences) + 1),
-               "global_arc_ids": seq, "connections": conns,
-               "from_junction": _outer_junction(
-                   seq[0], conns[0] if conns else None),
-               "to_junction": _outer_junction(
-                   seq[-1], conns[-1] if conns else None),
-               "n_arcs": len(seq), "sequence_status": st,
+               "segment_ids": seq, "global_arc_ids": arc_ids,
+               "connections": conns,
+               "from_vertex": {"vertex": fv,
+                               "member_ids": vertex_members.get(fv, [fv])},
+               "to_vertex": {"vertex": tvv,
+                             "member_ids": vertex_members.get(tvv, [tvv])},
+               "n_segments": len(seq), "n_arcs": len(arc_ids),
+               "length_px": round(sum(seg_by_id[s]["length_px"]
+                                      for s in seq), 1),
+               "sequence_status": st,
                "evidence_chain": chain}
         if note:
             rec["note"] = note
         sequences.append(rec)
 
-    starts = [g["global_arc_id"] for g in global_arcs
-              if len(arc_adj[g["global_arc_id"]]) != 2]
+    starts = [s["segment_id"] for s in arc_segments
+              if len(seg_adj[s["segment_id"]]) != 2]
     for s in starts:
-        if s in used_arcs:
+        if s in used_segs:
             continue
-        if not arc_adj[s]:
-            used_arcs.add(s)
-            _emit([s], [], note="环或孤立弧")
+        if not seg_adj[s]:
+            used_segs.add(s)
+            _emit([s], [], note="环或孤立子段")
             continue
-        for nb, via in arc_adj[s]:
-            if tuple(sorted([s, nb])) + (via["id"],) in used_edges:
+        for nb, via in seg_adj[s]:
+            if tuple(sorted([s, nb])) + (via["id"],) in used_links:
                 continue
             seq, conns = _walk(s, nb, via)
             _emit(seq, conns)
-    for ga in global_arcs:  # 纯环（邻接度全 2 的剩余连通分量）
-        gid = ga["global_arc_id"]
-        if gid in used_arcs:
+    for s in arc_segments:  # 纯环（邻接度全 2 的剩余连通分量）
+        sid = s["segment_id"]
+        if sid in used_segs:
             continue
-        nb, via = arc_adj[gid][0]
-        seq, conns = _walk(gid, nb, via)
+        nb, via = seg_adj[sid][0]
+        seq, conns = _walk(sid, nb, via)
         _emit(seq, conns, note="环")
 
     unconnected = []
@@ -1075,10 +1506,19 @@ def main():
             continue
         gid, proj = best
         attached = proj["dist_units"] <= config.STITCH_NODE_ATTACH_MAX_UNITS
+        att_seg = None
+        if attached:
+            for s in arc_segments:
+                if s["global_arc_id"] == gid and \
+                        s["interval_px"][0] <= proj["arc_length_pos_px"] \
+                        <= s["interval_px"][1]:
+                    att_seg = s["segment_id"]
+                    break
         node_attach.append({
             "global_node_id": gn["global_node_id"],
             "attach_status": "attached" if attached else "unattached",
             "attached_global_arc": gid if attached else None,
+            "attached_segment": att_seg,
             "nearest_global_arc": gid,
             "min_dist_units": round(proj["dist_units"], 3),
             "max_attach_units": config.STITCH_NODE_ATTACH_MAX_UNITS,
@@ -1099,7 +1539,17 @@ def main():
     result = {
         "kind": "R55_stitch_pilot",
         "note": "拼接为派生层，原始观测不可变；probable 不自动转 confirmed；"
-                "无真值验收前 confirmed=0；不算主干（R57）",
+                "无真值验收前 confirmed=0；不算主干（R57）；路径序列基于 "
+                "ArcSegment+VirtualJunction 遍历（GPT a0cf9ff 复核 P0-1）",
+        "degree_caliber": "local_junction_degree=弧端交点邻接数（加入 BX "
+                          "接续前）；global_topology_degree=segment 图建完后"
+                          "遍历顶点入射子段端数（含 BX 接续并顶点）；"
+                          "terminals 按 global_topology_degree==1 统计",
+        "length_caliber": "length_px_geom=代表折线几何弧长（px），与 "
+                          "arc_segments/path_sequences 的 length_px 同口径，"
+                          "长度绑定读此字段；length_px_rep_skel_count=rep "
+                          "观测骨架像素计数，对斜线/曲线系统性偏短（实测"
+                          "最大短 39%），非几何长度，不得当长度用（审查 Y-2）",
         "tiles": registry["tiles"],
         "counts": {
             "arc_observations": len(arcs), "short_arcs_excluded": len(short_arcs),
@@ -1109,7 +1559,10 @@ def main():
             "global_arcs": len(global_arcs),
             "global_junctions": len(global_junctions),
             "global_nodes": len(global_nodes),
+            "virtual_junctions": len(virtual_junctions),
+            "arc_segments": len(arc_segments),
             "path_sequences": len(sequences), "terminals": len(terminals),
+            "terminals_local_caliber": local_terminals,
             "unconnected_items": len(unconnected),
             "junction_candidate_edges": len(junction_edges),
             "junction_edges_rejected": sum(
@@ -1139,7 +1592,9 @@ def main():
                 "reason": v["reason"]} for k, v in bx_assoc.items()},
         "continuation_edges": continuation_edges,
         "global_nodes": global_nodes, "global_junctions": global_junctions,
-        "global_arcs": global_arcs, "node_attach": node_attach,
+        "virtual_junctions": virtual_junctions,
+        "global_arcs": global_arcs, "arc_segments": arc_segments,
+        "node_attach": node_attach,
         "path_sequences": sequences, "branch_terminals": terminals,
         "unconnected": unconnected,
         "status_counts": {
@@ -1151,7 +1606,7 @@ def main():
     (OUT / "stitch_result.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
-                bxs, continuation_edges)
+                bxs, continuation_edges, arc_segments, virtual_junctions)
     print(json.dumps(result["counts"], ensure_ascii=False))
     print(json.dumps(result["status_counts"], ensure_ascii=False))
 
@@ -1169,7 +1624,8 @@ COLORS = {"confirmed_match": (0, 180, 0), "probable_match": (255, 120, 0),
 
 
 def draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
-                bxs=(), continuation_edges=()):
+                bxs=(), continuation_edges=(), arc_segments=(),
+                virtual_junctions=()):
     xs = [t["bbox"][0] for t in tiles] + [t["bbox"][2] for t in tiles]
     ys = [t["bbox"][1] for t in tiles] + [t["bbox"][3] for t in tiles]
     x1, x2, y1, y2 = min(xs), max(xs), min(ys), max(ys)
@@ -1189,13 +1645,31 @@ def draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
     def to_px(p):
         return (int((p[0] - x1) * PPU), int((y2 - p[1]) * PPU))
 
-    for ga in global_arcs:
-        col = COLORS[ga["merge_status"]]
-        pts = np.array([to_px(p) for p in ga["points_drawing"]], np.int32)
-        if len(pts) >= 2:
-            cv2.polylines(canvas, [pts], False, col, 2)
+    # 子段按所属全局弧状态着色（segment 级回绘，P0-1）；无子段时
+    # 回退整弧绘制
+    if arc_segments:
+        ga_status = {g["global_arc_id"]: g["merge_status"]
+                     for g in global_arcs}
+        for s in arc_segments:
+            col = COLORS[ga_status[s["global_arc_id"]]]
+            pts = np.array([to_px(p) for p in s["points_drawing"]], np.int32)
+            if len(pts) >= 2:
+                cv2.polylines(canvas, [pts], False, col, 2)
+    else:
+        for ga in global_arcs:
+            col = COLORS[ga["merge_status"]]
+            pts = np.array([to_px(p) for p in ga["points_drawing"]], np.int32)
+            if len(pts) >= 2:
+                cv2.polylines(canvas, [pts], False, col, 2)
     for gj in global_junctions:
         cv2.circle(canvas, to_px(gj["drawing"]), 6, COLORS[gj["merge_status"]], -1)
+    # 虚拟节点（青色 X + 编号，P0-1）
+    for vj in virtual_junctions:
+        cx, cy = to_px(vj["point_drawing"])
+        cv2.drawMarker(canvas, (cx, cy), (255, 255, 0),
+                       cv2.MARKER_TILTED_CROSS, 16, 2)
+        cv2.putText(canvas, vj["virtual_junction_id"], (cx + 6, cy - 6),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (180, 180, 0), 1)
     for gn in global_nodes:
         cv2.circle(canvas, to_px(gn["drawing"]), 10, COLORS[gn["merge_status"]], 2)
     # BX 观测点（品红菱形）与接续边（品红连线+编号，P0-1）

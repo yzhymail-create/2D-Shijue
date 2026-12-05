@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""stitch_pilot BX 接续与节点整改测试（GPT R55 第二轮复核 R1+R3）。
+"""stitch_pilot BX 接续与节点整改测试（GPT R55 第二轮复核 R1+R3
++ GPT a0cf9ff 独立复核 P0-1/P1-1/P1-3）。
 
 覆盖：
 - T1 折线最近投影：段内投影/端点外投影/弧长位置/切线；
@@ -8,10 +9,14 @@
 - T3 BX 关联弧端点：端点处 BX 关联对端、远处 BX 无关联；
 - T4 BX 接续三段式 + 平行线负样本：对侧穿过弧建接续、平行邻线
   不误接、重合 BX 建接续、同全局弧记 duplicate 不建边；
-- T5 CZ07 回归（读 qa/stitch_pilot/stitch_result.json）：原三段
-  全局弧同在一条路径序列、两条接续边 probable、序列不 confirmed、
-  全局无 confirmed 序列、CZ07 弧不与平行邻线弧建接续；
-- T6 节点挂弧：超最大关联距离 unattached 不强挂（结果 JSON 核对）。
+- T5 CZ07 几何真值回归（读 qa/stitch_pilot/stitch_result.json）：
+  虚拟节点/子段切分、子段顺序与端点连续、方向一致、重叠覆盖
+  长度不重复累计、每子段只消费一次、平行邻线不混入；
+- T6 节点挂弧：超最大关联距离 unattached 不强挂（结果 JSON 核对）；
+- T7 接续边位置感知去重：同弧对同位置合并、同对异位置保留两条、
+  状态取弱者；
+- T8 segment 切分合成测试：虚拟节点、区间相接、总长不重复累计、
+  合并顶点度数、重叠长度。
 运行：python3 code/test_stitch_continuation.py
 （本地依赖目录缺省取项目上级 .pylibs，可用环境变量
 HARNESS_LOCAL_LIBS 指定；Windows 按 requirements.txt 安装。）
@@ -115,8 +120,10 @@ arc_to_global = {"r:A:ARC1": "GA1", "r:B:ARC1": "GB1", "r:B:ARC2": "GB2",
                  "r:C:ARC1": "GC1", "r:D:ARC1": "GA1"}
 bboxes = {"A": [0, 0, 200, 50], "B": [0, 40, 200, 90],
           "C": [0, 50, 200, 100], "D": [0, 0, 200, 50]}
+gap = {"GA1": arc_a["points_drawing"], "GB1": arc_b["points_drawing"],
+       "GB2": arc_par["points_drawing"], "GC1": arc_c["points_drawing"]}
 edges, records = sp.bx_continuation_candidates(
-    all_bx, all_arcs, assoc_all, arc_to_global, bboxes)
+    all_bx, all_arcs, assoc_all, arc_to_global, bboxes, gap)
 pairs = {tuple(sorted([e["global_arc_a"], e["global_arc_b"]])): e
          for e in edges}
 check("T4 穿过弧建接续", ("GA1", "GB1") in pairs)
@@ -133,37 +140,127 @@ check("T4 接续边证据齐", all(
     e["dist_units"] is not None and e["bx_tangent_diff_deg"] is not None
     and e["endpoint_a_to_bx_dist_units"] is not None for e in edges))
 
-# ---------- T5/T6 CZ07 回归（结果 JSON）----------
+# ---------- T5 CZ07 几何真值回归（结果 JSON，GPT a0cf9ff P0-1/P1-4）----------
 res = json.loads((_PROJECT_ROOT / "qa/stitch_pilot/stitch_result.json")
                  .read_text(encoding="utf-8"))
 cz_ids = set()
+cz_by_src = {}
 for ga in res["global_arcs"]:
     src = " ".join(ga["source_observations"])
-    if ("T2_r03_c03:ARC001" in src or "T2_r02_c02:ARC112" in src
-            or "tileA:ARC102" in src):
-        cz_ids.add(ga["global_arc_id"])
+    for key in ("T2_r03_c03:ARC001", "T2_r02_c02:ARC112", "tileA:ARC102"):
+        if key in src:
+            cz_ids.add(ga["global_arc_id"])
+            cz_by_src[key] = ga
 check("T5 CZ07 三段全局弧齐", len(cz_ids) == 3)
-seqs = [s for s in res["path_sequences"]
-        if cz_ids <= set(s["global_arc_ids"])]
-check("T5 三段同在一条路径序列", len(seqs) == 1)
-if seqs:
-    ce_ids = [c["id"] for c in seqs[0]["connections"]
-              if c["kind"] == "continuation"]
-    ce_by_id = {c["continuation_id"]: c
-                for c in res["continuation_edges"]}
-    check("T5 序列经两条 probable 接续边连通",
-          len(ce_ids) == 2
-          and all(ce_by_id[i]["status"] == "probable" for i in ce_ids))
-    check("T5 序列状态不 confirmed 且有证据链",
-          seqs[0]["sequence_status"] != "confirmed"
-          and len(seqs[0]["evidence_chain"]) >= 5)
+ga_long = cz_by_src["T2_r03_c03:ARC001"]   # 整段竖线（包含 GA165）
+ga_stub = cz_by_src["T2_r02_c02:ARC112"]   # 内部 58px 重复段
+ga_top = cz_by_src["tileA:ARC102"]         # 与整段部分重叠
+segs = res["arc_segments"]
+segs_of = {gid: sorted([s for s in segs if s["global_arc_id"] == gid],
+                       key=lambda s: s["interval_px"][0])
+           for gid in cz_ids}
+vjs = [v for v in res["virtual_junctions"]
+       if v["global_arc_id"] in cz_ids]
+check("T5 CZ07 虚拟节点 2 个（整段弧+上段弧各一）", len(vjs) == 2
+      and {v["global_arc_id"] for v in vjs}
+      == {ga_long["global_arc_id"], ga_top["global_arc_id"]})
+check("T5 子段切分：整段2/上段2/重复段1",
+      len(segs_of[ga_long["global_arc_id"]]) == 2
+      and len(segs_of[ga_top["global_arc_id"]]) == 2
+      and len(segs_of[ga_stub["global_arc_id"]]) == 1)
+
+
+def _pt_dist(p, q):
+    return math.hypot(p[0] - q[0], p[1] - q[1])
+
+
+# 子段顺序与端点连续：整段弧两子段区间相接、端点重合、切点=VJ 点
+s0, s1 = segs_of[ga_long["global_arc_id"]]
+vj_long = [v for v in vjs
+           if v["global_arc_id"] == ga_long["global_arc_id"]][0]
+check("T5 整段弧子段区间相接且端点连续",
+      abs(s0["interval_px"][1] - s1["interval_px"][0]) < 0.2
+      and _pt_dist(s0["points_drawing"][-1], s1["points_drawing"][0]) < 0.01
+      and _pt_dist(s0["points_drawing"][-1], vj_long["point_drawing"]) < 0.01
+      and abs(vj_long["arc_length_pos_px"] - s0["interval_px"][1]) < 0.2)
+# 重复段端点与 VJ 连续（端点连续性）
+stub_seg = segs_of[ga_stub["global_arc_id"]][0]
+stub_end = stub_seg["points_drawing"][-1] \
+    if stub_seg["end_vertex"] == vj_long["virtual_junction_id"] \
+    or _pt_dist(stub_seg["points_drawing"][-1],
+                vj_long["point_drawing"]) \
+    < _pt_dist(stub_seg["points_drawing"][0], vj_long["point_drawing"]) \
+    else stub_seg["points_drawing"][0]
+check("T5 重复段端点与虚拟节点连续（<0.1 单位）",
+      _pt_dist(stub_end, vj_long["point_drawing"]) < 0.1)
+# 方向：整段弧在 VJ 处切线与重复段方向一致
+def _dir(pts):
+    dx = pts[-1][0] - pts[0][0]
+    dy = pts[-1][1] - pts[0][1]
+    n = math.hypot(dx, dy)
+    return [dx / n, dy / n]
+
+
+ang = sp.angle_deg(_dir(s0["points_drawing"]),
+                   _dir(stub_seg["points_drawing"]))
+check("T5 子段方向一致（切线差<5度）", ang is not None and ang < 5)
+# 重叠覆盖：接续边重叠长度（重复段全含/上段部分重叠）
+ce_by_pair = {tuple(sorted([e["global_arc_a"], e["global_arc_b"]])): e
+              for e in res["continuation_edges"]}
+e_stub = ce_by_pair[tuple(sorted([ga_stub["global_arc_id"],
+                                  ga_long["global_arc_id"]]))]
+e_top = ce_by_pair[tuple(sorted([ga_long["global_arc_id"],
+                                 ga_top["global_arc_id"]]))]
+check("T5 两条 CZ07 接续边 probable",
+      e_stub["status"] == "probable" and e_top["status"] == "probable")
+check("T5 重复段重叠≈其全长（被整段弧包含，几何口径）",
+      abs(e_stub["overlap"]["overlap_length_px_on_a"]
+          - ga_stub["length_px_geom"]) <= 8
+      and abs(e_stub["overlap"]["overlap_length_px_on_b"]
+              - ga_stub["length_px_geom"]) <= 8)
+check("T5 上段重叠≈321px（y 553.75~593.875）",
+      abs(e_top["overlap"]["overlap_length_px_on_a"] - 321) <= 16
+      and abs(e_top["overlap"]["overlap_length_px_on_b"] - 321) <= 16)
+# 不重复累计：三弧并集覆盖长度 = 总长 - 重叠
+ys = []
+for ga in (ga_long, ga_stub, ga_top):
+    ys += [p[1] for p in ga["points_drawing"]]
+union_px = (max(ys) - min(ys)) * sp.PPU
+sum_len = sum(ga["length_px_geom"] for ga in (ga_long, ga_stub, ga_top))
+ovl = (e_stub["overlap"]["overlap_length_px_on_a"]
+       + e_top["overlap"]["overlap_length_px_on_a"])
+check("T5 并集覆盖不重复累计（总长-重叠≈并集）",
+      abs(sum_len - ovl - union_px) <= 24)
+# 每子段只消费一次
+all_seg_ids = [s for sq in res["path_sequences"] for s in sq["segment_ids"]]
+check("T5 每子段只消费一次",
+      len(all_seg_ids) == len(set(all_seg_ids)) == len(segs))
+# 同弧子段同序列；CZ07 序列不 confirmed；平行邻线不混入
+seq_of = {}
+for sq in res["path_sequences"]:
+    for s in sq["segment_ids"]:
+        seq_of[s] = sq
+check("T5 整段弧两子段同序列、上段弧两子段同序列",
+      seq_of[s0["segment_id"]] is seq_of[s1["segment_id"]]
+      and len({seq_of[s["segment_id"]]["sequence_id"]
+               for s in segs_of[ga_top["global_arc_id"]]}) == 1)
+check("T5 CZ07 序列不 confirmed 且有证据链", all(
+    seq_of[s["segment_id"]]["sequence_status"] != "confirmed"
+    and len(seq_of[s["segment_id"]]["evidence_chain"]) >= 3
+    for gid in cz_ids for s in segs_of[gid]))
+par_ids = {ga["global_arc_id"] for ga in res["global_arcs"]
+           if all(26510 <= p[0] <= 26514 for p in ga["points_drawing"])}
+check("T5 平行邻线（x≈26512）不与 CZ07 同序列/接续",
+      par_ids and all(
+          not (cz_ids & set(sq["global_arc_ids"])
+               and par_ids & set(sq["global_arc_ids"]))
+          for sq in res["path_sequences"])
+      and all(not (cz_ids & {e["global_arc_a"], e["global_arc_b"]}
+                   and par_ids & {e["global_arc_a"], e["global_arc_b"]})
+              for e in res["continuation_edges"]))
 check("T5 全局无 confirmed 序列",
       all(s["sequence_status"] != "confirmed"
           for s in res["path_sequences"]))
-check("T5 CZ07 弧不与组外弧建接续", all(
-    {e["global_arc_a"], e["global_arc_b"]} <= cz_ids
-    for e in res["continuation_edges"]
-    if cz_ids & {e["global_arc_a"], e["global_arc_b"]}))
 check("T5 接续边 confirmed=0",
       all(e["status"] in ("probable", "candidate")
           for e in res["continuation_edges"]))
@@ -177,29 +274,140 @@ check("T6 超限节点 unattached 不强挂", all(
         and n["attached_global_arc"] is None)
     for n in res["node_attach"]))
 
-# ---------- T7 接续边全局去重（自家审查 Y-1）----------
-def mk_edge(bx_a, ga, gb, status, dist):
-    return {"bx_a": bx_a, "bx_b": None, "kind": "coincident_bx",
+# ---------- T7 接续边位置感知去重（GPT a0cf9ff 复核 P1-1）----------
+def mk_edge(bx_a, ga, gb, status, dist, pos_a, pos_b):
+    return {"bx_a": bx_a, "bx_b": None, "kind": "through_arc",
             "global_arc_a": ga, "global_arc_b": gb, "status": status,
-            "status_reason": "r", "dist_units": dist, "supporting": []}
+            "status_reason": "r", "dist_units": dist, "supporting": [],
+            "attachment_a_global": {"arc_length_pos_px": pos_a,
+                                    "end": "b"},
+            "attachment_b_global": {"arc_length_pos_px": pos_b,
+                                    "end": "interior"}}
 
 
 merged = sp._merge_continuation_edges([
-    mk_edge("tileA:BX4", "GA060", "GA067", "candidate", 1.5),
-    mk_edge("T2:BX1", "GA067", "GA060", "candidate", 0.8),
-    mk_edge("tileA:BX9", "GA100", "GA101", "probable", 0.3),
-    mk_edge("T2:BX9", "GA101", "GA100", "candidate", 0.4),
+    mk_edge("tileA:BX4", "GA060", "GA067", "candidate", 1.5, 100.0, 200.0),
+    mk_edge("T2:BX1", "GA067", "GA060", "candidate", 0.8, 205.0, 105.0),
+    mk_edge("tileA:BX9", "GA100", "GA101", "probable", 0.3, 50.0, 60.0),
+    mk_edge("T2:BX9", "GA101", "GA100", "candidate", 0.4, 62.0, 52.0),
+    mk_edge("tileA:BX7", "GA060", "GA067", "candidate", 0.9, 500.0, 600.0),
 ])
-check("T7 同弧对两侧 BX 只出一条边", len(merged) == 2)
+check("T7 同弧对同位置合并、同对异位置保留两条", len(merged) == 3)
 m67 = [e for e in merged
-       if {e["global_arc_a"], e["global_arc_b"]} == {"GA060", "GA067"}][0]
+       if {e["global_arc_a"], e["global_arc_b"]} == {"GA060", "GA067"}]
+check("T7 同弧对两位置出两条 relation", len(m67) == 2)
+m67a = [e for e in m67 if e["dist_units"] == 0.8][0]
 check("T7 主边取距离最小、后到者入 supporting",
-      m67["dist_units"] == 0.8 and len(m67["supporting"]) == 1
-      and m67["supporting"][0]["bx_a"] == "tileA:BX4")
+      len(m67a["supporting"]) == 1
+      and m67a["supporting"][0]["bx_a"] == "tileA:BX4")
 m100 = [e for e in merged
         if {e["global_arc_a"], e["global_arc_b"]} == {"GA100", "GA101"}][0]
 check("T7 状态不一致取弱者并注明",
       m100["status"] == "candidate" and "取弱者" in m100["status_reason"])
+
+# ---------- T8 segment 切分与虚拟节点（合成，GPT a0cf9ff P0-1）----------
+def mk_ga(gid, pts, ja, jb):
+    return {"global_arc_id": gid, "points_drawing": [list(p) for p in pts],
+            "rep_observation": "r:X:" + gid,
+            "end_a_global_junction": ja, "end_b_global_junction": jb,
+            "merge_status": "probable_match"}
+
+
+def mk_ce(cid, ga, gb, end_a, pos_a, end_b, pos_b):
+    return {"continuation_id": cid, "status": "probable",
+            "global_arc_a": ga, "global_arc_b": gb, "bx_a": "r:X:BX" + cid,
+            "bx_tangent_diff_deg": 0.0, "arc_tangent_diff_deg": 0.0,
+            "attachment_a_global": {"arc_length_pos_px": pos_a,
+                                    "end": end_a},
+            "attachment_b_global": {"arc_length_pos_px": pos_b,
+                                    "end": end_b}}
+
+
+# GA1 竖线 y0~100；GA2 y40~60（全含于 GA1）；GA3 y80~140（与 GA1 重叠 20）
+gas = [mk_ga("GA1", [(0, 0), (0, 100)], "GJ1", "GJ2"),
+       mk_ga("GA2", [(0, 40), (0, 60)], "GJ3", "GJ4"),
+       mk_ga("GA3", [(0, 80), (0, 140)], "GJ5", "GJ6")]
+gjs = [{"global_junction_id": "GJ%d" % i} for i in range(1, 7)]
+ces = [mk_ce("CE1", "GA2", "GA1", "b", 160.0, "interior", 320.0),
+       mk_ce("CE2", "GA1", "GA3", "b", 800.0, "interior", 160.0)]
+topo = sp.build_segment_topology(gas, gjs, ces)
+vjs8 = topo["virtual_junctions"]
+segs8 = topo["arc_segments"]
+check("T8 虚拟节点 2 个（GA1/GA3 各一）", len(vjs8) == 2
+      and {v["global_arc_id"] for v in vjs8} == {"GA1", "GA3"})
+s_ga1 = sorted([s for s in segs8 if s["global_arc_id"] == "GA1"],
+               key=lambda s: s["interval_px"][0])
+check("T8 GA1 切两段且区间相接",
+      len(s_ga1) == 2 and s_ga1[0]["interval_px"] == [0.0, 320.0]
+      and s_ga1[1]["interval_px"] == [320.0, 800.0]
+      and s_ga1[0]["end_vertex"] == s_ga1[1]["start_vertex"]
+      and s_ga1[0]["end_vertex"].startswith("VJ"))
+check("T8 子段总长=弧长（不重复累计）", all(
+    abs(sum(s["length_px"] for s in segs8 if s["global_arc_id"] == gid)
+        - sp.polyline_length_px(
+            [g for g in gas if g["global_arc_id"] == gid][0]
+            ["points_drawing"])) < 0.2
+    for gid in ("GA1", "GA2", "GA3")))
+check("T8 合并顶点度数 3（子段前后+接入段）", all(
+    topo["vertex_degree"][v["traversal_vertex"]] == 3
+    for v in vjs8) if all("traversal_vertex" in v for v in vjs8) else
+    all(topo["vertex_degree"][tv] == 3
+        for tv, mem in topo["vertex_members"].items()
+        if any(m.startswith("VJ") for m in mem)))
+check("T8 接续边重叠：全含段 160px/部分重叠 160px",
+      abs(ces[0]["overlap"]["overlap_length_px_on_b"] - 160) <= 8
+      and abs(ces[1]["overlap"]["overlap_length_px_on_a"] - 160) <= 8)
+
+# ---------- T9 BX 唯一性计数真容差聚类（审查 Y-1）----------
+def mk_cand(bx, ga, gb, pos_a, pos_b, dist=0.1, fail=None):
+    return {"bx_a": bx, "bx_b": None, "kind": "through_arc",
+            "global_arc_a": ga, "global_arc_b": gb,
+            "dist_units": dist, "fail_reasons": fail or [],
+            "attachment_a_global": {"arc_length_pos_px": pos_a,
+                                    "end": "b"},
+            "attachment_b_global": {"arc_length_pos_px": pos_b,
+                                    "end": "interior"}}
+
+
+def _statuses(cands):
+    sp._bx_candidate_status(cands)
+    return [c["status"] for c in cands]
+
+
+check("T9 位置差10px跨桶边界判同位置（probable）",
+      _statuses([mk_cand("BX1", "GA1", "GA2", 100.0, 200.0),
+                 mk_cand("BX1", "GA1", "GA2", 110.0, 200.0)])
+      == ["probable", "probable"])
+check("T9 位置差15px判同位置（probable）",
+      _statuses([mk_cand("BX1", "GA1", "GA2", 8.0, 200.0),
+                 mk_cand("BX1", "GA1", "GA2", 23.0, 200.0)])
+      == ["probable", "probable"])
+check("T9 位置差16px（=容差）判同位置（probable）",
+      _statuses([mk_cand("BX1", "GA1", "GA2", 0.0, 200.0),
+                 mk_cand("BX1", "GA1", "GA2", 16.0, 200.0)])
+      == ["probable", "probable"])
+check("T9 位置差17px（>容差）判竞争（candidate）",
+      _statuses([mk_cand("BX1", "GA1", "GA2", 0.0, 200.0),
+                 mk_cand("BX1", "GA1", "GA2", 17.0, 200.0)])
+      == ["candidate", "candidate"])
+check("T9 位置差40px判竞争（candidate）",
+      _statuses([mk_cand("BX1", "GA1", "GA2", 0.0, 200.0),
+                 mk_cand("BX1", "GA1", "GA2", 40.0, 200.0)])
+      == ["candidate", "candidate"])
+check("T9 不同弧对判竞争（candidate）",
+      _statuses([mk_cand("BX1", "GA1", "GA2", 0.0, 200.0),
+                 mk_cand("BX1", "GA1", "GA3", 0.0, 200.0)])
+      == ["candidate", "candidate"])
+check("T9 失败候选不计入唯一性（probable+rejected）",
+      _statuses([mk_cand("BX1", "GA1", "GA2", 0.0, 200.0),
+                 mk_cand("BX1", "GA1", "GA3", 0.0, 200.0,
+                         fail=["切线差超限"])])
+      == ["probable", "rejected"])
+check("T9 三候选链式位置（0/10/20px）与代表比不链式并簇（candidate）",
+      _statuses([mk_cand("BX1", "GA1", "GA2", 0.0, 200.0),
+                 mk_cand("BX1", "GA1", "GA2", 10.0, 200.0),
+                 mk_cand("BX1", "GA1", "GA2", 20.0, 200.0)])
+      == ["candidate", "candidate", "candidate"])
 
 fails = [n for n, ok in PASS if not ok]
 print("\n%d/%d PASS" % (len(PASS) - len(fails), len(PASS)))

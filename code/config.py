@@ -442,3 +442,8 @@ STITCH_NODE_ATTACH_MAX_UNITS = 3.0    # 节点挂弧最大关联距离（图纸�
 # 到弧折线最近投影距离超此值记 unattached 不强挂（GPT R55 第二轮复核 P1-2；
 # 双环卡扣眼圈中心离骨架约 16px=2 单位，试点值未标定）
 STITCH_MIN_ARC_LEN_PX = 8             # 短于此的弧只登记不参与跨块归并（px）
+STITCH_CONT_DEDUP_POS_TOL_PX = 16     # 接续边去重附着位置容差（px，代表弧弧长坐标）：
+# 同一全局弧对在两侧弧长位置均在此容差内才视为同一物理接续合并，
+# 不同位置保留为不同 relation（GPT a0cf9ff 复核 P1-1；试点值未标定）
+STITCH_VJ_END_SNAP_PX = 16            # through_arc 投影点距代表弧端点在此 px 内
+# 吸附为端点附着、不建虚拟节点（GPT a0cf9ff 复核 P0-1；试点值未标定）
