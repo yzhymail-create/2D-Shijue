@@ -433,4 +433,12 @@ STITCH_TANGENT_MAX_DEG = 25.0         # 端点切线方向差上限（度，方�
 STITCH_MIN_OVERLAP_LEN_PX = 16        # 两弧重叠采样长度下限（px），不足不判同弧
 STITCH_BX_MATCH_TOL_UNITS = 2.0       # 边界穿越点配对距离上限（图纸单位）
 STITCH_BX_TANGENT_MAX_DEG = 25.0      # 边界穿越切线方向差上限（度）
+STITCH_BX_ARC_ASSOC_TOL_UNITS = 2.0   # BX 与局部弧端点关联距离上限（图纸单位）；
+# 亦作对侧弧穿过 BX 点的投影距离上限（GPT R55 第二轮复核 P0-1，试点值未标定）
+STITCH_NODE_COMPAT_DIST_MAX_UNITS = 2.0  # 节点 compatible 中心距离上限（图纸单位）；
+# 召回仍用 STITCH_NODE_RECALL_TOL_UNITS，compatible 须距离+半径差+coverage 差
+# 三项全过（GPT R55 第二轮复核 P1-1；本图同物对实测距离 0.0，试点值未标定）
+STITCH_NODE_ATTACH_MAX_UNITS = 3.0    # 节点挂弧最大关联距离（图纸单位）：节点中心
+# 到弧折线最近投影距离超此值记 unattached 不强挂（GPT R55 第二轮复核 P1-2；
+# 双环卡扣眼圈中心离骨架约 16px=2 单位，试点值未标定）
 STITCH_MIN_ARC_LEN_PX = 8             # 短于此的弧只登记不参与跨块归并（px）

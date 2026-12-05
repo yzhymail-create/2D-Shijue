@@ -73,110 +73,198 @@
   "global_arcs": 246,
   "global_junctions": 179,
   "global_nodes": 15,
-  "path_sequences": 240,
+  "path_sequences": 236,
   "terminals": 47,
-  "unconnected_items": 474,
+  "unconnected_items": 495,
   "junction_candidate_edges": 157,
-  "junction_edges_rejected": 30
+  "junction_edges_rejected": 30,
+  "bx_associated": 17,
+  "continuation_edges": 5,
+  "continuation_probable": 2,
+  "continuation_candidate": 3,
+  "nodes_attached": 10,
+  "nodes_unattached": 5,
+  "sequence_status_counts": {
+   "confirmed": 0,
+   "probable": 39,
+   "candidate": 197
+  }
  },
  "candidate_edges": {
   "nodes": [
    {
     "a": "channel_fix_20261204_233711:tileA:CLN01",
     "b": "channel_fix_20261204_235927:T2_r02_c02:CLN01",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.0,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.0,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261204_233711:tileA:CLN02",
     "b": "channel_fix_20261204_235927:T2_r02_c02:CLN02",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.0,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.0,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261204_233711:tileA:CLN03",
     "b": "channel_fix_20261204_235927:T2_r02_c02:CLN03",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.0,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.0,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261204_233711:tileA:CLN04",
     "b": "channel_fix_20261204_235927:T2_r02_c02:CLN04",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.0,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.0,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261204_233711:tileA:CLN05",
     "b": "channel_fix_20261204_235927:T2_r02_c02:CLN05",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.0,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.0,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261204_233711:tileA:CLN06",
     "b": "channel_fix_20261204_235927:T2_r02_c02:CLN06",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.0,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.0,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261204_235927:T2_r02_c02:CLN07",
     "b": "channel_fix_20261205_000021:T2_r03_c02:CLN01",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.0,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.0,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261204_235927:T2_r02_c02:CLN07",
     "b": "channel_fix_20261205_000035:T2_r03_c03:CLN01",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.011,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.011,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261205_000021:T2_r03_c02:CLN01",
     "b": "channel_fix_20261205_000035:T2_r03_c03:CLN01",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.011,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.011,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261205_000021:T2_r03_c02:CLN04",
     "b": "channel_fix_20261205_000035:T2_r03_c03:CLN05",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.019,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.019,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    },
    {
     "a": "channel_fix_20261205_000021:T2_r03_c02:CLN05",
     "b": "channel_fix_20261205_000035:T2_r03_c03:CLN07",
-    "dist_units": 0.0,
-    "r_diff_px": 0,
-    "coverage_diff": 0.023,
+    "evidence": {
+     "dist_units": 0.0,
+     "dist_max_units": 2.0,
+     "r_diff_px": 0,
+     "r_diff_max_px": 3,
+     "coverage_diff": 0.023,
+     "coverage_diff_max": 0.1,
+     "compatible": true,
+     "fail_reasons": []
+    },
     "compatible": true,
     "status": "candidate_match"
    }
@@ -14484,31 +14572,708 @@
   ],
   "bx": [
    {
-    "a": "channel_fix_20261204_233711:tileA:tileA-BX-001",
-    "b": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-004",
-    "dist_units": 0.0,
-    "tangent_diff_deg": 0.0,
-    "compatible": true,
-    "status": "candidate_match"
+    "bx_a": "channel_fix_20261204_233711:tileA:tileA-BX-001",
+    "tile_a": "tileA",
+    "arc_a": "channel_fix_20261204_233711:tileA:ARC027",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.127,
+    "candidates": [
+     {
+      "kind": "coincident_bx",
+      "bx_b": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-004",
+      "arc_b": "channel_fix_20261204_235927:T2_r02_c02:ARC030",
+      "global_arc_b": "GA002",
+      "dist_units": 0.0,
+      "outcome": "duplicate_covered",
+      "reason": "对侧弧与本侧弧同一全局弧（重复观测归并，非接续）"
+     }
+    ],
+    "outcome": "unmatched",
+    "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
    },
    {
-    "a": "channel_fix_20261204_233711:tileA:tileA-BX-002",
-    "b": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-005",
-    "dist_units": 0.0,
-    "tangent_diff_deg": 0.0,
-    "compatible": true,
-    "status": "candidate_match"
+    "bx_a": "channel_fix_20261204_233711:tileA:tileA-BX-002",
+    "tile_a": "tileA",
+    "arc_a": "channel_fix_20261204_233711:tileA:ARC026",
+    "arc_a_end": "b",
+    "endpoint_a_to_bx_dist_units": 0.05,
+    "candidates": [
+     {
+      "kind": "coincident_bx",
+      "bx_b": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-005",
+      "arc_b": "channel_fix_20261204_235927:T2_r02_c02:ARC029",
+      "global_arc_b": "GA184",
+      "dist_units": 0.0,
+      "outcome": "duplicate_covered",
+      "reason": "对侧弧与本侧弧同一全局弧（重复观测归并，非接续）"
+     }
+    ],
+    "outcome": "unmatched",
+    "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
    },
    {
-    "a": "channel_fix_20261204_233711:tileA:tileA-BX-003",
-    "b": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-006",
-    "dist_units": 0.0,
-    "tangent_diff_deg": 0.0,
-    "compatible": true,
-    "status": "candidate_match"
+    "bx_a": "channel_fix_20261204_233711:tileA:tileA-BX-003",
+    "tile_a": "tileA",
+    "arc_a": "channel_fix_20261204_233711:tileA:ARC078",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.127,
+    "candidates": [
+     {
+      "kind": "coincident_bx",
+      "bx_b": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-006",
+      "arc_b": "channel_fix_20261204_235927:T2_r02_c02:ARC081",
+      "global_arc_b": "GA001",
+      "dist_units": 0.0,
+      "outcome": "duplicate_covered",
+      "reason": "对侧弧与本侧弧同一全局弧（重复观测归并，非接续）"
+     }
+    ],
+    "outcome": "unmatched",
+    "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+   },
+   {
+    "bx_a": "channel_fix_20261204_233711:tileA:tileA-BX-004",
+    "tile_a": "tileA",
+    "arc_a": "channel_fix_20261204_233711:tileA:ARC106",
+    "arc_a_end": "b",
+    "endpoint_a_to_bx_dist_units": 0.056,
+    "candidates": [
+     {
+      "kind": "through_arc",
+      "bx_a": "channel_fix_20261204_233711:tileA:tileA-BX-004",
+      "bx_b": null,
+      "bx_b_virtual_point": [
+       26512.125,
+       550.2
+      ],
+      "arc_a": "channel_fix_20261204_233711:tileA:ARC106",
+      "arc_b": "channel_fix_20261204_235927:T2_r02_c02:ARC109",
+      "global_arc_a": "GA067",
+      "global_arc_b": "GA061",
+      "attachment_a": {
+       "end": "b"
+      },
+      "attachment_b": {
+       "end": "interior",
+       "arc_length_pos_px": 899.1,
+       "segment_index": 897
+      },
+      "dist_units": 0.025,
+      "bx_tangent_diff_deg": 0.0,
+      "arc_tangent_diff_deg": 0.0,
+      "endpoint_a_to_bx_dist_units": 0.056,
+      "endpoint_b_to_bx_dist_units": null,
+      "status": "candidate",
+      "status_reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选"
+     },
+     {
+      "kind": "through_arc",
+      "bx_a": "channel_fix_20261204_233711:tileA:tileA-BX-004",
+      "bx_b": null,
+      "bx_b_virtual_point": [
+       26512.125,
+       550.2
+      ],
+      "arc_a": "channel_fix_20261204_233711:tileA:ARC106",
+      "arc_b": "channel_fix_20261205_000021:T2_r03_c02:ARC001",
+      "global_arc_a": "GA067",
+      "global_arc_b": "GA060",
+      "attachment_a": {
+       "end": "b"
+      },
+      "attachment_b": {
+       "end": "interior",
+       "arc_length_pos_px": 349.8,
+       "segment_index": 349
+      },
+      "dist_units": 0.025,
+      "bx_tangent_diff_deg": 0.0,
+      "arc_tangent_diff_deg": 0.0,
+      "endpoint_a_to_bx_dist_units": 0.056,
+      "endpoint_b_to_bx_dist_units": null,
+      "status": "candidate",
+      "status_reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选"
+     }
+    ],
+    "outcome": "continuation"
+   },
+   {
+    "bx_a": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-001",
+    "tile_a": "T2_r02_c02",
+    "arc_a": "channel_fix_20261204_235927:T2_r02_c02:ARC001",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.127,
+    "candidates": [],
+    "outcome": "unmatched",
+    "reason": "对侧无重合 BX 且无弧穿过该点"
+   },
+   {
+    "bx_a": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-002",
+    "tile_a": "T2_r02_c02",
+    "arc_a": "channel_fix_20261204_235927:T2_r02_c02:ARC002",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.127,
+    "candidates": [],
+    "outcome": "unmatched",
+    "reason": "对侧无重合 BX 且无弧穿过该点"
+   },
+   {
+    "bx_a": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-003",
+    "tile_a": "T2_r02_c02",
+    "arc_a": "channel_fix_20261204_235927:T2_r02_c02:ARC003",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.135,
+    "candidates": [],
+    "outcome": "unmatched",
+    "reason": "对侧无重合 BX 且无弧穿过该点"
+   },
+   {
+    "bx_a": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-004",
+    "tile_a": "T2_r02_c02",
+    "arc_a": "channel_fix_20261204_235927:T2_r02_c02:ARC030",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.127,
+    "candidates": [
+     {
+      "kind": "coincident_bx",
+      "bx_b": "channel_fix_20261204_233711:tileA:tileA-BX-001",
+      "arc_b": "channel_fix_20261204_233711:tileA:ARC027",
+      "global_arc_b": "GA002",
+      "dist_units": 0.0,
+      "outcome": "duplicate_covered",
+      "reason": "对侧弧与本侧弧同一全局弧（重复观测归并，非接续）"
+     }
+    ],
+    "outcome": "unmatched",
+    "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+   },
+   {
+    "bx_a": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-005",
+    "tile_a": "T2_r02_c02",
+    "arc_a": "channel_fix_20261204_235927:T2_r02_c02:ARC029",
+    "arc_a_end": "b",
+    "endpoint_a_to_bx_dist_units": 0.05,
+    "candidates": [
+     {
+      "kind": "coincident_bx",
+      "bx_b": "channel_fix_20261204_233711:tileA:tileA-BX-002",
+      "arc_b": "channel_fix_20261204_233711:tileA:ARC026",
+      "global_arc_b": "GA184",
+      "dist_units": 0.0,
+      "outcome": "duplicate_covered",
+      "reason": "对侧弧与本侧弧同一全局弧（重复观测归并，非接续）"
+     }
+    ],
+    "outcome": "unmatched",
+    "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+   },
+   {
+    "bx_a": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-006",
+    "tile_a": "T2_r02_c02",
+    "arc_a": "channel_fix_20261204_235927:T2_r02_c02:ARC081",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.127,
+    "candidates": [
+     {
+      "kind": "coincident_bx",
+      "bx_b": "channel_fix_20261204_233711:tileA:tileA-BX-003",
+      "arc_b": "channel_fix_20261204_233711:tileA:ARC078",
+      "global_arc_b": "GA001",
+      "dist_units": 0.0,
+      "outcome": "duplicate_covered",
+      "reason": "对侧弧与本侧弧同一全局弧（重复观测归并，非接续）"
+     }
+    ],
+    "outcome": "unmatched",
+    "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+   },
+   {
+    "bx_a": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-007",
+    "tile_a": "T2_r02_c02",
+    "arc_a": "channel_fix_20261204_235927:T2_r02_c02:ARC112",
+    "arc_a_end": "b",
+    "endpoint_a_to_bx_dist_units": 0.056,
+    "candidates": [
+     {
+      "kind": "through_arc",
+      "bx_a": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-007",
+      "bx_b": null,
+      "bx_b_virtual_point": [
+       26778.125,
+       534.2
+      ],
+      "arc_a": "channel_fix_20261204_235927:T2_r02_c02:ARC112",
+      "arc_b": "channel_fix_20261205_000035:T2_r03_c03:ARC001",
+      "global_arc_a": "GA165",
+      "global_arc_b": "GA164",
+      "attachment_a": {
+       "end": "b"
+      },
+      "attachment_b": {
+       "end": "interior",
+       "arc_length_pos_px": 477.4,
+       "segment_index": 477
+      },
+      "dist_units": 0.025,
+      "bx_tangent_diff_deg": 0.0,
+      "arc_tangent_diff_deg": 0.0,
+      "endpoint_a_to_bx_dist_units": 0.056,
+      "endpoint_b_to_bx_dist_units": null,
+      "status": "probable",
+      "status_reason": "双方有效弧+距离/切线检查全过且唯一候选（未真值验收，不确认）"
+     }
+    ],
+    "outcome": "continuation"
+   },
+   {
+    "bx_a": "channel_fix_20261205_000021:T2_r03_c02:T2_r03_c02-BX-001",
+    "tile_a": "T2_r03_c02",
+    "arc_a": "channel_fix_20261205_000021:T2_r03_c02:ARC001",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.135,
+    "candidates": [
+     {
+      "kind": "through_arc",
+      "bx_a": "channel_fix_20261205_000021:T2_r03_c02:T2_r03_c02-BX-001",
+      "bx_b": null,
+      "bx_b_virtual_point": [
+       26512.25,
+       594.0
+      ],
+      "arc_a": "channel_fix_20261205_000021:T2_r03_c02:ARC001",
+      "arc_b": "channel_fix_20261204_233711:tileA:ARC106",
+      "global_arc_a": "GA060",
+      "global_arc_b": "GA067",
+      "attachment_a": {
+       "end": "a"
+      },
+      "attachment_b": {
+       "end": "interior",
+       "arc_length_pos_px": 548.2,
+       "segment_index": 546
+      },
+      "dist_units": 0.05,
+      "bx_tangent_diff_deg": 0.0,
+      "arc_tangent_diff_deg": 0.0,
+      "endpoint_a_to_bx_dist_units": 0.135,
+      "endpoint_b_to_bx_dist_units": null,
+      "status": "candidate",
+      "status_reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选"
+     },
+     {
+      "kind": "through_arc",
+      "bx_a": "channel_fix_20261205_000021:T2_r03_c02:T2_r03_c02-BX-001",
+      "bx_b": null,
+      "bx_b_virtual_point": [
+       26512.25,
+       594.0
+      ],
+      "arc_a": "channel_fix_20261205_000021:T2_r03_c02:ARC001",
+      "arc_b": "channel_fix_20261204_235927:T2_r02_c02:ARC109",
+      "global_arc_a": "GA060",
+      "global_arc_b": "GA061",
+      "attachment_a": {
+       "end": "a"
+      },
+      "attachment_b": {
+       "end": "interior",
+       "arc_length_pos_px": 548.2,
+       "segment_index": 546
+      },
+      "dist_units": 0.05,
+      "bx_tangent_diff_deg": 0.0,
+      "arc_tangent_diff_deg": 0.0,
+      "endpoint_a_to_bx_dist_units": 0.135,
+      "endpoint_b_to_bx_dist_units": null,
+      "status": "candidate",
+      "status_reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选"
+     }
+    ],
+    "outcome": "continuation"
+   },
+   {
+    "bx_a": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-001",
+    "tile_a": "T2_r03_c03",
+    "arc_a": "channel_fix_20261205_000035:T2_r03_c03:ARC001",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.127,
+    "candidates": [
+     {
+      "kind": "through_arc",
+      "bx_a": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-001",
+      "bx_b": null,
+      "bx_b_virtual_point": [
+       26778.125,
+       594.0
+      ],
+      "arc_a": "channel_fix_20261205_000035:T2_r03_c03:ARC001",
+      "arc_b": "channel_fix_20261204_233711:tileA:ARC102",
+      "global_arc_a": "GA164",
+      "global_arc_b": "GA166",
+      "attachment_a": {
+       "end": "a"
+      },
+      "attachment_b": {
+       "end": "interior",
+       "arc_length_pos_px": 566.0,
+       "segment_index": 565
+      },
+      "dist_units": 0.025,
+      "bx_tangent_diff_deg": 0.0,
+      "arc_tangent_diff_deg": 0.0,
+      "endpoint_a_to_bx_dist_units": 0.127,
+      "endpoint_b_to_bx_dist_units": null,
+      "status": "probable",
+      "status_reason": "双方有效弧+距离/切线检查全过且唯一候选（未真值验收，不确认）"
+     },
+     {
+      "kind": "through_arc",
+      "bx_a": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-001",
+      "bx_b": null,
+      "bx_b_virtual_point": [
+       26778.125,
+       594.0
+      ],
+      "arc_a": "channel_fix_20261205_000035:T2_r03_c03:ARC001",
+      "arc_b": "channel_fix_20261204_235927:T2_r02_c02:ARC105",
+      "global_arc_a": "GA164",
+      "global_arc_b": "GA166",
+      "attachment_a": {
+       "end": "a"
+      },
+      "attachment_b": {
+       "end": "interior",
+       "arc_length_pos_px": 566.0,
+       "segment_index": 565
+      },
+      "dist_units": 0.025,
+      "bx_tangent_diff_deg": 0.0,
+      "arc_tangent_diff_deg": 0.0,
+      "endpoint_a_to_bx_dist_units": 0.127,
+      "endpoint_b_to_bx_dist_units": null,
+      "status": "probable",
+      "status_reason": "双方有效弧+距离/切线检查全过且唯一候选（未真值验收，不确认）"
+     }
+    ],
+    "outcome": "continuation"
+   },
+   {
+    "bx_a": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-002",
+    "tile_a": "T2_r03_c03",
+    "arc_a": "channel_fix_20261205_000035:T2_r03_c03:ARC005",
+    "arc_a_end": "b",
+    "endpoint_a_to_bx_dist_units": 0.071,
+    "candidates": [],
+    "outcome": "unmatched",
+    "reason": "对侧无重合 BX 且无弧穿过该点"
+   },
+   {
+    "bx_a": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-003",
+    "tile_a": "T2_r03_c03",
+    "arc_a": "channel_fix_20261205_000035:T2_r03_c03:ARC006",
+    "arc_a_end": "a",
+    "endpoint_a_to_bx_dist_units": 0.056,
+    "candidates": [],
+    "outcome": "unmatched",
+    "reason": "关联弧为短弧（未进全局弧），不建接续"
+   },
+   {
+    "bx_a": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-004",
+    "tile_a": "T2_r03_c03",
+    "arc_a": "channel_fix_20261205_000035:T2_r03_c03:ARC058",
+    "arc_a_end": "b",
+    "endpoint_a_to_bx_dist_units": 0.056,
+    "candidates": [],
+    "outcome": "unmatched",
+    "reason": "对侧无重合 BX 且无弧穿过该点"
+   },
+   {
+    "bx_a": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-005",
+    "tile_a": "T2_r03_c03",
+    "arc_a": "channel_fix_20261205_000035:T2_r03_c03:ARC088",
+    "arc_a_end": "b",
+    "endpoint_a_to_bx_dist_units": 0.056,
+    "candidates": [],
+    "outcome": "unmatched",
+    "reason": "对侧无重合 BX 且无弧穿过该点"
    }
   ]
  },
+ "bx_associations": {
+  "channel_fix_20261204_233711:tileA:tileA-BX-001": {
+   "arc": "channel_fix_20261204_233711:tileA:ARC027",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.127,
+   "reason": null
+  },
+  "channel_fix_20261204_233711:tileA:tileA-BX-002": {
+   "arc": "channel_fix_20261204_233711:tileA:ARC026",
+   "end": "b",
+   "endpoint_to_bx_dist_units": 0.05,
+   "reason": null
+  },
+  "channel_fix_20261204_233711:tileA:tileA-BX-003": {
+   "arc": "channel_fix_20261204_233711:tileA:ARC078",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.127,
+   "reason": null
+  },
+  "channel_fix_20261204_233711:tileA:tileA-BX-004": {
+   "arc": "channel_fix_20261204_233711:tileA:ARC106",
+   "end": "b",
+   "endpoint_to_bx_dist_units": 0.056,
+   "reason": null
+  },
+  "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-001": {
+   "arc": "channel_fix_20261204_235927:T2_r02_c02:ARC001",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.127,
+   "reason": null
+  },
+  "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-002": {
+   "arc": "channel_fix_20261204_235927:T2_r02_c02:ARC002",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.127,
+   "reason": null
+  },
+  "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-003": {
+   "arc": "channel_fix_20261204_235927:T2_r02_c02:ARC003",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.135,
+   "reason": null
+  },
+  "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-004": {
+   "arc": "channel_fix_20261204_235927:T2_r02_c02:ARC030",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.127,
+   "reason": null
+  },
+  "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-005": {
+   "arc": "channel_fix_20261204_235927:T2_r02_c02:ARC029",
+   "end": "b",
+   "endpoint_to_bx_dist_units": 0.05,
+   "reason": null
+  },
+  "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-006": {
+   "arc": "channel_fix_20261204_235927:T2_r02_c02:ARC081",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.127,
+   "reason": null
+  },
+  "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-007": {
+   "arc": "channel_fix_20261204_235927:T2_r02_c02:ARC112",
+   "end": "b",
+   "endpoint_to_bx_dist_units": 0.056,
+   "reason": null
+  },
+  "channel_fix_20261205_000021:T2_r03_c02:T2_r03_c02-BX-001": {
+   "arc": "channel_fix_20261205_000021:T2_r03_c02:ARC001",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.135,
+   "reason": null
+  },
+  "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-001": {
+   "arc": "channel_fix_20261205_000035:T2_r03_c03:ARC001",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.127,
+   "reason": null
+  },
+  "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-002": {
+   "arc": "channel_fix_20261205_000035:T2_r03_c03:ARC005",
+   "end": "b",
+   "endpoint_to_bx_dist_units": 0.071,
+   "reason": null
+  },
+  "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-003": {
+   "arc": "channel_fix_20261205_000035:T2_r03_c03:ARC006",
+   "end": "a",
+   "endpoint_to_bx_dist_units": 0.056,
+   "reason": null
+  },
+  "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-004": {
+   "arc": "channel_fix_20261205_000035:T2_r03_c03:ARC058",
+   "end": "b",
+   "endpoint_to_bx_dist_units": 0.056,
+   "reason": null
+  },
+  "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-005": {
+   "arc": "channel_fix_20261205_000035:T2_r03_c03:ARC088",
+   "end": "b",
+   "endpoint_to_bx_dist_units": 0.056,
+   "reason": null
+  }
+ },
+ "continuation_edges": [
+  {
+   "kind": "through_arc",
+   "bx_a": "channel_fix_20261205_000021:T2_r03_c02:T2_r03_c02-BX-001",
+   "bx_b": null,
+   "bx_b_virtual_point": [
+    26512.25,
+    594.0
+   ],
+   "arc_a": "channel_fix_20261205_000021:T2_r03_c02:ARC001",
+   "arc_b": "channel_fix_20261204_235927:T2_r02_c02:ARC109",
+   "global_arc_a": "GA060",
+   "global_arc_b": "GA061",
+   "attachment_a": {
+    "end": "a"
+   },
+   "attachment_b": {
+    "end": "interior",
+    "arc_length_pos_px": 548.2,
+    "segment_index": 546
+   },
+   "dist_units": 0.05,
+   "bx_tangent_diff_deg": 0.0,
+   "arc_tangent_diff_deg": 0.0,
+   "endpoint_a_to_bx_dist_units": 0.135,
+   "endpoint_b_to_bx_dist_units": null,
+   "fail_reasons": [],
+   "status": "candidate",
+   "status_reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选",
+   "supporting": [],
+   "continuation_id": "CE001"
+  },
+  {
+   "kind": "through_arc",
+   "bx_a": "channel_fix_20261204_233711:tileA:tileA-BX-004",
+   "bx_b": null,
+   "bx_b_virtual_point": [
+    26512.125,
+    550.2
+   ],
+   "arc_a": "channel_fix_20261204_233711:tileA:ARC106",
+   "arc_b": "channel_fix_20261205_000021:T2_r03_c02:ARC001",
+   "global_arc_a": "GA067",
+   "global_arc_b": "GA060",
+   "attachment_a": {
+    "end": "b"
+   },
+   "attachment_b": {
+    "end": "interior",
+    "arc_length_pos_px": 349.8,
+    "segment_index": 349
+   },
+   "dist_units": 0.025,
+   "bx_tangent_diff_deg": 0.0,
+   "arc_tangent_diff_deg": 0.0,
+   "endpoint_a_to_bx_dist_units": 0.056,
+   "endpoint_b_to_bx_dist_units": null,
+   "fail_reasons": [],
+   "status": "candidate",
+   "status_reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选",
+   "supporting": [
+    {
+     "bx_a": "channel_fix_20261205_000021:T2_r03_c02:T2_r03_c02-BX-001",
+     "bx_b": null,
+     "kind": "through_arc",
+     "dist_units": 0.05
+    }
+   ],
+   "continuation_id": "CE002"
+  },
+  {
+   "kind": "through_arc",
+   "bx_a": "channel_fix_20261204_233711:tileA:tileA-BX-004",
+   "bx_b": null,
+   "bx_b_virtual_point": [
+    26512.125,
+    550.2
+   ],
+   "arc_a": "channel_fix_20261204_233711:tileA:ARC106",
+   "arc_b": "channel_fix_20261204_235927:T2_r02_c02:ARC109",
+   "global_arc_a": "GA067",
+   "global_arc_b": "GA061",
+   "attachment_a": {
+    "end": "b"
+   },
+   "attachment_b": {
+    "end": "interior",
+    "arc_length_pos_px": 899.1,
+    "segment_index": 897
+   },
+   "dist_units": 0.025,
+   "bx_tangent_diff_deg": 0.0,
+   "arc_tangent_diff_deg": 0.0,
+   "endpoint_a_to_bx_dist_units": 0.056,
+   "endpoint_b_to_bx_dist_units": null,
+   "fail_reasons": [],
+   "status": "candidate",
+   "status_reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选",
+   "supporting": [],
+   "continuation_id": "CE003"
+  },
+  {
+   "kind": "through_arc",
+   "bx_a": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-007",
+   "bx_b": null,
+   "bx_b_virtual_point": [
+    26778.125,
+    534.2
+   ],
+   "arc_a": "channel_fix_20261204_235927:T2_r02_c02:ARC112",
+   "arc_b": "channel_fix_20261205_000035:T2_r03_c03:ARC001",
+   "global_arc_a": "GA165",
+   "global_arc_b": "GA164",
+   "attachment_a": {
+    "end": "b"
+   },
+   "attachment_b": {
+    "end": "interior",
+    "arc_length_pos_px": 477.4,
+    "segment_index": 477
+   },
+   "dist_units": 0.025,
+   "bx_tangent_diff_deg": 0.0,
+   "arc_tangent_diff_deg": 0.0,
+   "endpoint_a_to_bx_dist_units": 0.056,
+   "endpoint_b_to_bx_dist_units": null,
+   "fail_reasons": [],
+   "status": "probable",
+   "status_reason": "双方有效弧+距离/切线检查全过且唯一候选（未真值验收，不确认）",
+   "supporting": [],
+   "continuation_id": "CE004"
+  },
+  {
+   "kind": "through_arc",
+   "bx_a": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-001",
+   "bx_b": null,
+   "bx_b_virtual_point": [
+    26778.125,
+    594.0
+   ],
+   "arc_a": "channel_fix_20261205_000035:T2_r03_c03:ARC001",
+   "arc_b": "channel_fix_20261204_233711:tileA:ARC102",
+   "global_arc_a": "GA164",
+   "global_arc_b": "GA166",
+   "attachment_a": {
+    "end": "a"
+   },
+   "attachment_b": {
+    "end": "interior",
+    "arc_length_pos_px": 566.0,
+    "segment_index": 565
+   },
+   "dist_units": 0.025,
+   "bx_tangent_diff_deg": 0.0,
+   "arc_tangent_diff_deg": 0.0,
+   "endpoint_a_to_bx_dist_units": 0.127,
+   "endpoint_b_to_bx_dist_units": null,
+   "fail_reasons": [],
+   "status": "probable",
+   "status_reason": "双方有效弧+距离/切线检查全过且唯一候选（未真值验收，不确认）",
+   "supporting": [
+    {
+     "bx_a": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-001",
+     "bx_b": null,
+     "kind": "through_arc",
+     "dist_units": 0.025
+    }
+   ],
+   "continuation_id": "CE005"
+  }
+ ],
  "global_nodes": [
   {
    "global_node_id": "GN001",
@@ -158013,78 +158778,288 @@
  "node_attach": [
   {
    "global_node_id": "GN001",
+   "attach_status": "attached",
+   "attached_global_arc": "GA060",
    "nearest_global_arc": "GA060",
-   "dist_units": 0.0
+   "min_dist_units": 0.0,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26512.0,
+    535.0
+   ],
+   "arc_length_pos_px": 471.8,
+   "segment_index": 470,
+   "tangent_drawing": [
+    0.0,
+    -1.0
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN002",
+   "attach_status": "attached",
+   "attached_global_arc": "GA073",
    "nearest_global_arc": "GA073",
-   "dist_units": 2.028
+   "min_dist_units": 2.028,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26513.75,
+    730.625
+   ],
+   "arc_length_pos_px": 15.9,
+   "segment_index": 12,
+   "tangent_drawing": [
+    0.0,
+    -1.0
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN003",
+   "attach_status": "attached",
+   "attached_global_arc": "GA061",
    "nearest_global_arc": "GA061",
-   "dist_units": 0.035
+   "min_dist_units": 0.0,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26512.4,
+    623.4
+   ],
+   "arc_length_pos_px": 312.5,
+   "segment_index": 311,
+   "tangent_drawing": [
+    -0.707,
+    -0.707
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN004",
+   "attach_status": "attached",
+   "attached_global_arc": "GA084",
    "nearest_global_arc": "GA084",
-   "dist_units": 0.035
+   "min_dist_units": 0.025,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26537.9,
+    769.375
+   ],
+   "arc_length_pos_px": 188.2,
+   "segment_index": 188,
+   "tangent_drawing": [
+    1.0,
+    0.0
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN005",
+   "attach_status": "attached",
+   "attached_global_arc": "GA098",
    "nearest_global_arc": "GA098",
-   "dist_units": 1.988
+   "min_dist_units": 1.988,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26547.625,
+    731.375
+   ],
+   "arc_length_pos_px": 14.1,
+   "segment_index": 11,
+   "tangent_drawing": [
+    0.707,
+    -0.707
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN006",
+   "attach_status": "attached",
+   "attached_global_arc": "GA141",
    "nearest_global_arc": "GA141",
-   "dist_units": 0.056
+   "min_dist_units": 0.025,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26609.2,
+    769.375
+   ],
+   "arc_length_pos_px": 1331.8,
+   "segment_index": 1331,
+   "tangent_drawing": [
+    -1.0,
+    0.0
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN007",
+   "attach_status": "unattached",
+   "attached_global_arc": null,
    "nearest_global_arc": "GA083",
-   "dist_units": 6.351
+   "min_dist_units": 6.351,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26605.25,
+    497.0
+   ],
+   "arc_length_pos_px": 727.0,
+   "segment_index": 726,
+   "tangent_drawing": [
+    1.0,
+    0.0
+   ],
+   "reason": "最近投影距 6.351>上限3.0单位，不强挂"
   },
   {
    "global_node_id": "GN008",
+   "attach_status": "attached",
+   "attached_global_arc": "GA164",
    "nearest_global_arc": "GA164",
-   "dist_units": 0.127
+   "min_dist_units": 0.125,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26778.125,
+    547.9
+   ],
+   "arc_length_pos_px": 367.8,
+   "segment_index": 367,
+   "tangent_drawing": [
+    0.0,
+    -1.0
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN009",
+   "attach_status": "attached",
+   "attached_global_arc": "GA166",
    "nearest_global_arc": "GA166",
-   "dist_units": 0.135
+   "min_dist_units": 0.125,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26778.125,
+    647.2
+   ],
+   "arc_length_pos_px": 140.4,
+   "segment_index": 140,
+   "tangent_drawing": [
+    0.0,
+    -1.0
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN010",
+   "attach_status": "unattached",
+   "attached_global_arc": null,
    "nearest_global_arc": "GA179",
-   "dist_units": 6.15
+   "min_dist_units": 6.15,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26778.875,
+    300.25
+   ],
+   "arc_length_pos_px": 185.0,
+   "segment_index": 184,
+   "tangent_drawing": [
+    0.0,
+    -1.0
+   ],
+   "reason": "最近投影距 6.150>上限3.0单位，不强挂"
   },
   {
    "global_node_id": "GN011",
+   "attach_status": "attached",
+   "attached_global_arc": "GA173",
    "nearest_global_arc": "GA173",
-   "dist_units": 0.152
+   "min_dist_units": 0.15,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26778.75,
+    374.6
+   ],
+   "arc_length_pos_px": 306.0,
+   "segment_index": 305,
+   "tangent_drawing": [
+    0.0,
+    -1.0
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN012",
+   "attach_status": "attached",
+   "attached_global_arc": "GA183",
    "nearest_global_arc": "GA183",
-   "dist_units": 0.035
+   "min_dist_units": 0.025,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26844.1,
+    455.625
+   ],
+   "arc_length_pos_px": 509.8,
+   "segment_index": 509,
+   "tangent_drawing": [
+    1.0,
+    0.0
+   ],
+   "reason": null
   },
   {
    "global_node_id": "GN013",
+   "attach_status": "unattached",
+   "attached_global_arc": null,
    "nearest_global_arc": "GA187",
-   "dist_units": 6.502
+   "min_dist_units": 6.502,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    26847.5,
+    325.75
+   ],
+   "arc_length_pos_px": 530.0,
+   "segment_index": 529,
+   "tangent_drawing": [
+    1.0,
+    0.0
+   ],
+   "reason": "最近投影距 6.502>上限3.0单位，不强挂"
   },
   {
    "global_node_id": "GN014",
+   "attach_status": "unattached",
+   "attached_global_arc": null,
    "nearest_global_arc": "GA234",
-   "dist_units": 3.825
+   "min_dist_units": 3.825,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    27072.4,
+    456.375
+   ],
+   "arc_length_pos_px": 476.3,
+   "segment_index": 474,
+   "tangent_drawing": [
+    1.0,
+    0.0
+   ],
+   "reason": "最近投影距 3.825>上限3.0单位，不强挂"
   },
   {
    "global_node_id": "GN015",
+   "attach_status": "unattached",
+   "attached_global_arc": null,
    "nearest_global_arc": "GA237",
-   "dist_units": 8.399
+   "min_dist_units": 8.399,
+   "max_attach_units": 3.0,
+   "projection_point": [
+    27114.375,
+    455.25
+   ],
+   "arc_length_pos_px": 0.0,
+   "segment_index": 0,
+   "tangent_drawing": [
+    1.0,
+    0.0
+   ],
+   "reason": "最近投影距 8.399>上限3.0单位，不强挂"
   }
  ],
  "path_sequences": [
@@ -158093,2173 +159068,6901 @@
    "global_arc_ids": [
     "GA001"
    ],
+   "connections": [],
    "from_junction": "GJ001",
-   "to_junction": "GJ008",
-   "n_arcs": 1
+   "to_junction": "GJ001",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA001",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ001",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ008",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ002",
    "global_arc_ids": [
     "GA002"
    ],
+   "connections": [],
    "from_junction": "GJ002",
-   "to_junction": "GJ009",
-   "n_arcs": 1
+   "to_junction": "GJ002",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA002",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ002",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ009",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ003",
    "global_arc_ids": [
     "GA003"
    ],
+   "connections": [],
    "from_junction": "GJ003",
-   "to_junction": "GJ004",
-   "n_arcs": 1
+   "to_junction": "GJ003",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA003",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ003",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ004",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ004",
    "global_arc_ids": [
     "GA004"
    ],
-   "from_junction": "GJ004",
+   "connections": [],
+   "from_junction": "GJ005",
    "to_junction": "GJ005",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA004",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ004",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ005",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ005",
    "global_arc_ids": [
     "GA005"
    ],
-   "from_junction": "GJ004",
+   "connections": [],
+   "from_junction": "GJ006",
    "to_junction": "GJ006",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA005",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ004",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ006",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ006",
    "global_arc_ids": [
-    "GA007"
+    "GA006"
    ],
-   "from_junction": "GJ007",
-   "to_junction": "GJ017",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": null,
+   "to_junction": null,
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA006",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ007",
    "global_arc_ids": [
-    "GA009"
+    "GA007"
    ],
-   "from_junction": "GJ008",
-   "to_junction": "GJ010",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ007",
+   "to_junction": "GJ007",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA007",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ007",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ017",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ008",
    "global_arc_ids": [
-    "GA010"
+    "GA008"
    ],
-   "from_junction": "GJ008",
-   "to_junction": "GJ012",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ011",
+   "to_junction": "GJ011",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA008",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ011",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ009",
    "global_arc_ids": [
-    "GA011"
+    "GA009"
    ],
-   "from_junction": "GJ009",
-   "to_junction": "GJ013",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ008",
+   "to_junction": "GJ008",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA009",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ008",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ010",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ010",
    "global_arc_ids": [
-    "GA012"
+    "GA010"
    ],
-   "from_junction": "GJ009",
-   "to_junction": "GJ014",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ012",
+   "to_junction": "GJ012",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA010",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ008",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ012",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ011",
    "global_arc_ids": [
-    "GA014"
+    "GA011"
    ],
-   "from_junction": "GJ010",
-   "to_junction": "GJ011",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ009",
+   "to_junction": "GJ009",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA011",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ009",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ013",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ012",
    "global_arc_ids": [
-    "GA017"
+    "GA012"
    ],
-   "from_junction": "GJ010",
-   "to_junction": "GJ012",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ014",
+   "to_junction": "GJ014",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA012",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ009",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ014",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ013",
    "global_arc_ids": [
-    "GA008"
+    "GA013"
    ],
-   "from_junction": "GJ011",
-   "to_junction": "GJ011",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ015",
+   "to_junction": "GJ015",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA013",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ015",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ014",
    "global_arc_ids": [
-    "GA015"
+    "GA014"
    ],
-   "from_junction": "GJ012",
-   "to_junction": "GJ013",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ010",
+   "to_junction": "GJ010",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA014",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ010",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ011",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ015",
    "global_arc_ids": [
-    "GA019"
+    "GA015"
    ],
+   "connections": [],
    "from_junction": "GJ013",
-   "to_junction": "GJ016",
-   "n_arcs": 1
+   "to_junction": "GJ013",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA015",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ012",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ013",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ016",
    "global_arc_ids": [
     "GA016"
    ],
-   "from_junction": "GJ014",
+   "connections": [],
+   "from_junction": "GJ015",
    "to_junction": "GJ015",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA016",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ014",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ015",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ017",
    "global_arc_ids": [
-    "GA018"
+    "GA017"
    ],
-   "from_junction": "GJ014",
-   "to_junction": "GJ016",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ012",
+   "to_junction": "GJ012",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA017",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ010",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ012",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ018",
    "global_arc_ids": [
-    "GA013"
+    "GA018"
    ],
-   "from_junction": "GJ015",
-   "to_junction": "GJ015",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ014",
+   "to_junction": "GJ014",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA018",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ014",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ016",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ019",
    "global_arc_ids": [
-    "GA020"
+    "GA019"
    ],
+   "connections": [],
    "from_junction": "GJ016",
-   "to_junction": "GJ019",
-   "n_arcs": 1
+   "to_junction": "GJ016",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA019",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ013",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ016",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ020",
    "global_arc_ids": [
-    "GA021"
+    "GA020"
    ],
-   "from_junction": "GJ018",
-   "to_junction": "GJ018",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ016",
+   "to_junction": "GJ016",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA020",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ016",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ019",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ021",
    "global_arc_ids": [
-    "GA022"
+    "GA021"
    ],
+   "connections": [],
    "from_junction": "GJ018",
-   "to_junction": "GJ033",
-   "n_arcs": 1
+   "to_junction": "GJ018",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA021",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ018",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ022",
    "global_arc_ids": [
-    "GA023"
+    "GA022"
    ],
-   "from_junction": "GJ019",
-   "to_junction": "GJ020",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ018",
+   "to_junction": "GJ018",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA022",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ018",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ033",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ023",
    "global_arc_ids": [
-    "GA024"
+    "GA023"
    ],
+   "connections": [],
    "from_junction": "GJ019",
-   "to_junction": "GJ020",
-   "n_arcs": 1
+   "to_junction": "GJ019",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA023",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ019",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ020",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ024",
    "global_arc_ids": [
-    "GA025"
+    "GA024"
    ],
+   "connections": [],
    "from_junction": "GJ019",
-   "to_junction": "GJ021",
-   "n_arcs": 1
+   "to_junction": "GJ019",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA024",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ019",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ020",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ025",
    "global_arc_ids": [
-    "GA026"
+    "GA025"
    ],
-   "from_junction": "GJ019",
+   "connections": [],
+   "from_junction": "GJ021",
    "to_junction": "GJ021",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA025",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ019",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ021",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ026",
    "global_arc_ids": [
-    "GA027"
+    "GA026"
    ],
-   "from_junction": "GJ020",
-   "to_junction": "GJ023",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ021",
+   "to_junction": "GJ021",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA026",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ019",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ021",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ027",
    "global_arc_ids": [
-    "GA028"
+    "GA027"
    ],
-   "from_junction": "GJ020",
-   "to_junction": "GJ022",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ023",
+   "to_junction": "GJ023",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA027",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ020",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ023",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ028",
    "global_arc_ids": [
-    "GA029"
+    "GA028"
    ],
-   "from_junction": "GJ020",
+   "connections": [],
+   "from_junction": "GJ022",
    "to_junction": "GJ022",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA028",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ020",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ022",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ029",
    "global_arc_ids": [
-    "GA030"
+    "GA029"
    ],
-   "from_junction": "GJ021",
+   "connections": [],
+   "from_junction": "GJ022",
    "to_junction": "GJ022",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA029",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ020",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ022",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ030",
    "global_arc_ids": [
-    "GA031"
+    "GA030"
    ],
+   "connections": [],
    "from_junction": "GJ021",
-   "to_junction": "GJ022",
-   "n_arcs": 1
+   "to_junction": "GJ021",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA030",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ021",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ022",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ031",
    "global_arc_ids": [
-    "GA032"
+    "GA031"
    ],
+   "connections": [],
    "from_junction": "GJ021",
-   "to_junction": "GJ024",
-   "n_arcs": 1
+   "to_junction": "GJ021",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA031",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ021",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ022",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ032",
    "global_arc_ids": [
-    "GA033"
+    "GA032"
    ],
-   "from_junction": "GJ022",
-   "to_junction": "GJ023",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ021",
+   "to_junction": "GJ021",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA032",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ021",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ024",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ033",
    "global_arc_ids": [
-    "GA034"
+    "GA033"
    ],
+   "connections": [],
    "from_junction": "GJ022",
-   "to_junction": "GJ023",
-   "n_arcs": 1
+   "to_junction": "GJ022",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA033",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ022",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ023",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ034",
    "global_arc_ids": [
-    "GA035"
+    "GA034"
    ],
+   "connections": [],
    "from_junction": "GJ022",
-   "to_junction": "GJ024",
-   "n_arcs": 1
+   "to_junction": "GJ022",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA034",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ022",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ023",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ035",
    "global_arc_ids": [
-    "GA036"
+    "GA035"
    ],
-   "from_junction": "GJ022",
+   "connections": [],
+   "from_junction": "GJ024",
    "to_junction": "GJ024",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA035",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ022",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ024",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ036",
    "global_arc_ids": [
-    "GA037"
+    "GA036"
    ],
-   "from_junction": "GJ023",
-   "to_junction": "GJ025",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ024",
+   "to_junction": "GJ024",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA036",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ022",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ024",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ037",
    "global_arc_ids": [
-    "GA038"
+    "GA037"
    ],
-   "from_junction": "GJ023",
+   "connections": [],
+   "from_junction": "GJ025",
    "to_junction": "GJ025",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA037",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ023",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ025",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ038",
    "global_arc_ids": [
-    "GA039"
+    "GA038"
    ],
-   "from_junction": "GJ024",
+   "connections": [],
+   "from_junction": "GJ025",
    "to_junction": "GJ025",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA038",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ023",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ025",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ039",
    "global_arc_ids": [
-    "GA040"
+    "GA039"
    ],
+   "connections": [],
    "from_junction": "GJ024",
-   "to_junction": "GJ025",
-   "n_arcs": 1
+   "to_junction": "GJ024",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA039",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ024",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ025",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ040",
    "global_arc_ids": [
-    "GA041"
+    "GA040"
    ],
-   "from_junction": "GJ025",
-   "to_junction": "GJ034",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ024",
+   "to_junction": "GJ024",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA040",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ024",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ025",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ041",
    "global_arc_ids": [
-    "GA042"
+    "GA041"
    ],
-   "from_junction": "GJ026",
-   "to_junction": "GJ030",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ025",
+   "to_junction": "GJ025",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA041",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ025",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ034",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ042",
    "global_arc_ids": [
-    "GA043",
-    "GA044"
+    "GA042"
    ],
-   "from_junction": "GJ028",
-   "to_junction": "GJ028",
-   "n_arcs": 2
+   "connections": [],
+   "from_junction": "GJ030",
+   "to_junction": "GJ030",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA042",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ026",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ030",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ043",
    "global_arc_ids": [
-    "GA045"
+    "GA043",
+    "GA044"
+   ],
+   "connections": [
+    {
+     "between": [
+      "GA043",
+      "GA044"
+     ],
+     "kind": "junction",
+     "id": "GJ027"
+    }
    ],
    "from_junction": "GJ028",
-   "to_junction": "GJ029",
-   "n_arcs": 1
+   "to_junction": "GJ028",
+   "n_arcs": 2,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA043",
+     "status": "unmatched"
+    },
+    {
+     "type": "arc",
+     "id": "GA044",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ027",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ028",
+     "status": "probable_match"
+    }
+   ]
   },
   {
    "sequence_id": "SEQ044",
    "global_arc_ids": [
-    "GA046"
+    "GA045"
    ],
-   "from_junction": "GJ031",
-   "to_junction": "GJ042",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ028",
+   "to_junction": "GJ028",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA045",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ028",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ029",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ045",
    "global_arc_ids": [
-    "GA053"
+    "GA046"
    ],
-   "from_junction": "GJ032",
-   "to_junction": "GJ045",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ031",
+   "to_junction": "GJ031",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA046",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ031",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ042",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ046",
    "global_arc_ids": [
-    "GA048"
+    "GA047"
    ],
-   "from_junction": "GJ033",
-   "to_junction": "GJ036",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ035",
+   "to_junction": "GJ035",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA047",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ035",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ047",
    "global_arc_ids": [
-    "GA049"
+    "GA048"
    ],
+   "connections": [],
    "from_junction": "GJ033",
-   "to_junction": "GJ037",
-   "n_arcs": 1
+   "to_junction": "GJ033",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA048",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ033",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ036",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ048",
    "global_arc_ids": [
-    "GA055"
+    "GA049"
    ],
-   "from_junction": "GJ034",
-   "to_junction": "GJ048",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ037",
+   "to_junction": "GJ037",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA049",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ033",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ037",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ049",
    "global_arc_ids": [
-    "GA056"
+    "GA050"
    ],
-   "from_junction": "GJ034",
-   "to_junction": "GJ055",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ039",
+   "to_junction": "GJ039",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA050",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ038",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ039",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ050",
    "global_arc_ids": [
-    "GA047"
+    "GA051"
    ],
-   "from_junction": "GJ035",
-   "to_junction": "GJ035",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ041",
+   "to_junction": "GJ041",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA051",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ041",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ051",
    "global_arc_ids": [
-    "GA058"
+    "GA052",
+    "GA073"
    ],
-   "from_junction": "GJ035",
-   "to_junction": "GJ036",
-   "n_arcs": 1
+   "connections": [
+    {
+     "between": [
+      "GA052",
+      "GA073"
+     ],
+     "kind": "junction",
+     "id": "GJ043"
+    }
+   ],
+   "from_junction": "GJ044",
+   "to_junction": "GJ044",
+   "n_arcs": 2,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA052",
+     "status": "probable_match"
+    },
+    {
+     "type": "arc",
+     "id": "GA073",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ043",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ044",
+     "status": "ambiguous"
+    }
+   ]
   },
   {
    "sequence_id": "SEQ052",
    "global_arc_ids": [
-    "GA068"
+    "GA053"
    ],
-   "from_junction": "GJ036",
-   "to_junction": "GJ053",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ045",
+   "to_junction": "GJ045",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA053",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ032",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ045",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ053",
    "global_arc_ids": [
-    "GA059"
+    "GA054"
    ],
-   "from_junction": "GJ037",
-   "to_junction": "GJ038",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ047",
+   "to_junction": "GJ047",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA054",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ046",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ047",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ054",
    "global_arc_ids": [
-    "GA069"
+    "GA055"
    ],
-   "from_junction": "GJ037",
-   "to_junction": "GJ053",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ034",
+   "to_junction": "GJ034",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA055",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ034",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ048",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ055",
    "global_arc_ids": [
-    "GA050"
+    "GA056"
    ],
-   "from_junction": "GJ038",
-   "to_junction": "GJ039",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ034",
+   "to_junction": "GJ034",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA056",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ034",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ055",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ056",
    "global_arc_ids": [
-    "GA070"
+    "GA057",
+    "GA086"
    ],
-   "from_junction": "GJ038",
-   "to_junction": "GJ054",
-   "n_arcs": 1
+   "connections": [
+    {
+     "between": [
+      "GA057",
+      "GA086"
+     ],
+     "kind": "junction",
+     "id": "GJ057"
+    }
+   ],
+   "from_junction": "GJ051",
+   "to_junction": "GJ098",
+   "n_arcs": 2,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA057",
+     "status": "probable_match"
+    },
+    {
+     "type": "arc",
+     "id": "GA086",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ051",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ057",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ098",
+     "status": "probable_match"
+    }
+   ]
   },
   {
    "sequence_id": "SEQ057",
    "global_arc_ids": [
-    "GA060"
+    "GA058"
    ],
-   "from_junction": "GJ039",
-   "to_junction": "GJ050",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ036",
+   "to_junction": "GJ036",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA058",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ035",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ036",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ058",
    "global_arc_ids": [
-    "GA071"
+    "GA059"
    ],
-   "from_junction": "GJ039",
-   "to_junction": "GJ054",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ038",
+   "to_junction": "GJ038",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA059",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ037",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ038",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ059",
    "global_arc_ids": [
-    "GA061"
+    "GA060"
    ],
-   "from_junction": "GJ040",
-   "to_junction": "GJ051",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ050",
+   "to_junction": "GJ050",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA060",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ039",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ050",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ060",
    "global_arc_ids": [
-    "GA051"
+    "GA061"
    ],
-   "from_junction": "GJ041",
-   "to_junction": "GJ041",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ051",
+   "to_junction": "GJ051",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA061",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ040",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ051",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ061",
    "global_arc_ids": [
     "GA062"
    ],
-   "from_junction": "GJ041",
+   "connections": [],
+   "from_junction": "GJ042",
    "to_junction": "GJ042",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA062",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ041",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ042",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ062",
    "global_arc_ids": [
-    "GA072"
+    "GA063"
    ],
-   "from_junction": "GJ042",
+   "connections": [],
+   "from_junction": "GJ045",
    "to_junction": "GJ045",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA063",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ044",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ045",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ063",
    "global_arc_ids": [
-    "GA052",
-    "GA073"
+    "GA064"
    ],
-   "from_junction": "GJ044",
-   "to_junction": "GJ044",
-   "n_arcs": 2
+   "connections": [],
+   "from_junction": "GJ045",
+   "to_junction": "GJ045",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA064",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ044",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ045",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ064",
    "global_arc_ids": [
-    "GA063"
+    "GA065"
    ],
-   "from_junction": "GJ044",
-   "to_junction": "GJ045",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ046",
+   "to_junction": "GJ046",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA065",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ045",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ046",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ065",
    "global_arc_ids": [
-    "GA064"
+    "GA066"
    ],
-   "from_junction": "GJ044",
-   "to_junction": "GJ045",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ048",
+   "to_junction": "GJ048",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA066",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ047",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ048",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ066",
    "global_arc_ids": [
-    "GA065"
+    "GA067"
    ],
-   "from_junction": "GJ045",
-   "to_junction": "GJ046",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ051",
+   "to_junction": "GJ051",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA067",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ049",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ051",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ067",
    "global_arc_ids": [
-    "GA054"
+    "GA068"
    ],
-   "from_junction": "GJ046",
-   "to_junction": "GJ047",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ053",
+   "to_junction": "GJ053",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA068",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ036",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ053",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ068",
    "global_arc_ids": [
-    "GA074"
+    "GA069"
    ],
-   "from_junction": "GJ046",
-   "to_junction": "GJ047",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ037",
+   "to_junction": "GJ037",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA069",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ037",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ053",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ069",
    "global_arc_ids": [
-    "GA066"
+    "GA070"
    ],
-   "from_junction": "GJ047",
-   "to_junction": "GJ048",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ054",
+   "to_junction": "GJ054",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA070",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ038",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ054",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ070",
    "global_arc_ids": [
-    "GA075"
+    "GA071"
    ],
-   "from_junction": "GJ048",
-   "to_junction": "GJ052",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ039",
+   "to_junction": "GJ039",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA071",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ039",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ054",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ071",
    "global_arc_ids": [
-    "GA076"
+    "GA072"
    ],
-   "from_junction": "GJ048",
-   "to_junction": "GJ052",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ045",
+   "to_junction": "GJ045",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA072",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ042",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ045",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ072",
    "global_arc_ids": [
-    "GA067"
+    "GA074"
    ],
-   "from_junction": "GJ049",
-   "to_junction": "GJ051",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ047",
+   "to_junction": "GJ047",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA074",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ046",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ047",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ073",
    "global_arc_ids": [
-    "GA057",
-    "GA086"
+    "GA075"
    ],
-   "from_junction": "GJ051",
-   "to_junction": "GJ098",
-   "n_arcs": 2
+   "connections": [],
+   "from_junction": "GJ052",
+   "to_junction": "GJ052",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA075",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ048",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ052",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ074",
    "global_arc_ids": [
-    "GA077"
+    "GA076"
    ],
-   "from_junction": "GJ051",
-   "to_junction": "GJ056",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ052",
+   "to_junction": "GJ052",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA076",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ048",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ052",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ075",
    "global_arc_ids": [
-    "GA078"
+    "GA077"
    ],
-   "from_junction": "GJ051",
+   "connections": [],
+   "from_junction": "GJ056",
    "to_junction": "GJ056",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA077",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ051",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ056",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ076",
    "global_arc_ids": [
-    "GA079"
+    "GA078"
    ],
-   "from_junction": "GJ052",
-   "to_junction": "GJ055",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ056",
+   "to_junction": "GJ056",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA078",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ051",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ056",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ077",
    "global_arc_ids": [
-    "GA080"
+    "GA079"
    ],
-   "from_junction": "GJ052",
+   "connections": [],
+   "from_junction": "GJ055",
    "to_junction": "GJ055",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA079",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ052",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ055",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ078",
    "global_arc_ids": [
-    "GA081"
+    "GA080"
    ],
-   "from_junction": "GJ052",
-   "to_junction": "GJ058",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ055",
+   "to_junction": "GJ055",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA080",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ052",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ055",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ079",
    "global_arc_ids": [
-    "GA082"
+    "GA081"
    ],
-   "from_junction": "GJ053",
-   "to_junction": "GJ073",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ052",
+   "to_junction": "GJ052",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA081",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ052",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ058",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ080",
    "global_arc_ids": [
-    "GA083"
+    "GA082"
    ],
-   "from_junction": "GJ054",
-   "to_junction": "GJ091",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ053",
+   "to_junction": "GJ053",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA082",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ053",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ073",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ081",
    "global_arc_ids": [
-    "GA084"
+    "GA083"
    ],
-   "from_junction": "GJ055",
-   "to_junction": "GJ076",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ054",
+   "to_junction": "GJ054",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA083",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ054",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ091",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ082",
    "global_arc_ids": [
-    "GA085"
+    "GA084"
    ],
-   "from_junction": "GJ056",
-   "to_junction": "GJ083",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ055",
+   "to_junction": "GJ055",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA084",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ055",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ076",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ083",
    "global_arc_ids": [
-    "GA087"
+    "GA085"
    ],
-   "from_junction": "GJ058",
-   "to_junction": "GJ059",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ056",
+   "to_junction": "GJ056",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA085",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ056",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ083",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ084",
    "global_arc_ids": [
-    "GA088"
+    "GA087"
    ],
+   "connections": [],
    "from_junction": "GJ058",
-   "to_junction": "GJ059",
-   "n_arcs": 1
+   "to_junction": "GJ058",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA087",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ058",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ059",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ085",
    "global_arc_ids": [
-    "GA090"
+    "GA088"
    ],
-   "from_junction": "GJ059",
-   "to_junction": "GJ064",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ058",
+   "to_junction": "GJ058",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA088",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ058",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ059",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ086",
    "global_arc_ids": [
     "GA089"
    ],
-   "from_junction": "GJ060",
+   "connections": [],
+   "from_junction": "GJ061",
    "to_junction": "GJ061",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA089",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ060",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ061",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ087",
    "global_arc_ids": [
-    "GA091"
+    "GA090"
    ],
-   "from_junction": "GJ062",
-   "to_junction": "GJ068",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ059",
+   "to_junction": "GJ059",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA090",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ059",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ064",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ088",
    "global_arc_ids": [
-    "GA094",
-    "GA095"
+    "GA091"
    ],
+   "connections": [],
    "from_junction": "GJ068",
    "to_junction": "GJ068",
-   "n_arcs": 2
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA091",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ062",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ068",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ089",
    "global_arc_ids": [
-    "GA096"
+    "GA094",
+    "GA095"
+   ],
+   "connections": [
+    {
+     "between": [
+      "GA094",
+      "GA095"
+     ],
+     "kind": "junction",
+     "id": "GJ069"
+    }
    ],
    "from_junction": "GJ068",
-   "to_junction": "GJ074",
-   "n_arcs": 1
+   "to_junction": "GJ068",
+   "n_arcs": 2,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA094",
+     "status": "unmatched"
+    },
+    {
+     "type": "arc",
+     "id": "GA095",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ068",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ069",
+     "status": "probable_match"
+    }
+   ]
   },
   {
    "sequence_id": "SEQ090",
    "global_arc_ids": [
-    "GA099"
+    "GA096"
    ],
-   "from_junction": "GJ071",
-   "to_junction": "GJ074",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ068",
+   "to_junction": "GJ068",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA096",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ068",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ074",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ091",
    "global_arc_ids": [
-    "GA100"
+    "GA099"
    ],
-   "from_junction": "GJ073",
-   "to_junction": "GJ073",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ071",
+   "to_junction": "GJ071",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA099",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ071",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ074",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ092",
    "global_arc_ids": [
-    "GA101"
+    "GA100"
    ],
-   "from_junction": "GJ074",
-   "to_junction": "GJ075",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ073",
+   "to_junction": "GJ073",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA100",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ073",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ093",
    "global_arc_ids": [
-    "GA102"
+    "GA101"
    ],
-   "from_junction": "GJ075",
-   "to_junction": "GJ075",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ074",
+   "to_junction": "GJ074",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA101",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ074",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ075",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ094",
    "global_arc_ids": [
-    "GA103"
+    "GA102"
    ],
-   "from_junction": "GJ076",
-   "to_junction": "GJ077",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ075",
+   "to_junction": "GJ075",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA102",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ075",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ095",
    "global_arc_ids": [
-    "GA104"
+    "GA103"
    ],
+   "connections": [],
    "from_junction": "GJ076",
-   "to_junction": "GJ077",
-   "n_arcs": 1
+   "to_junction": "GJ076",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA103",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ076",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ077",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ096",
    "global_arc_ids": [
-    "GA105"
+    "GA104"
    ],
+   "connections": [],
    "from_junction": "GJ076",
-   "to_junction": "GJ078",
-   "n_arcs": 1
+   "to_junction": "GJ076",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA104",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ076",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ077",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ097",
    "global_arc_ids": [
-    "GA106"
+    "GA105"
    ],
-   "from_junction": "GJ076",
+   "connections": [],
+   "from_junction": "GJ078",
    "to_junction": "GJ078",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA105",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ076",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ078",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ098",
    "global_arc_ids": [
-    "GA107"
+    "GA106"
    ],
-   "from_junction": "GJ077",
-   "to_junction": "GJ080",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ078",
+   "to_junction": "GJ078",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA106",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ076",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ078",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ099",
    "global_arc_ids": [
-    "GA109"
+    "GA107"
    ],
+   "connections": [],
    "from_junction": "GJ077",
-   "to_junction": "GJ079",
-   "n_arcs": 1
+   "to_junction": "GJ077",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA107",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ077",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ080",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ100",
    "global_arc_ids": [
-    "GA110"
+    "GA108"
    ],
-   "from_junction": "GJ077",
-   "to_junction": "GJ079",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ081",
+   "to_junction": "GJ081",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA108",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ078",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ081",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ101",
    "global_arc_ids": [
-    "GA108"
+    "GA109"
    ],
-   "from_junction": "GJ078",
-   "to_junction": "GJ081",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ079",
+   "to_junction": "GJ079",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA109",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ077",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ079",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ102",
    "global_arc_ids": [
-    "GA111"
+    "GA110"
    ],
-   "from_junction": "GJ078",
+   "connections": [],
+   "from_junction": "GJ079",
    "to_junction": "GJ079",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA110",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ077",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ079",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ103",
    "global_arc_ids": [
-    "GA112"
+    "GA111"
    ],
+   "connections": [],
    "from_junction": "GJ078",
-   "to_junction": "GJ079",
-   "n_arcs": 1
+   "to_junction": "GJ078",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA111",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ078",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ079",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ104",
    "global_arc_ids": [
-    "GA113"
+    "GA112"
    ],
-   "from_junction": "GJ079",
-   "to_junction": "GJ080",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ078",
+   "to_junction": "GJ078",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA112",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ078",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ079",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ105",
    "global_arc_ids": [
-    "GA114"
+    "GA113"
    ],
+   "connections": [],
    "from_junction": "GJ079",
-   "to_junction": "GJ080",
-   "n_arcs": 1
+   "to_junction": "GJ079",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA113",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ079",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ080",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ106",
    "global_arc_ids": [
-    "GA115"
+    "GA114"
    ],
+   "connections": [],
    "from_junction": "GJ079",
-   "to_junction": "GJ081",
-   "n_arcs": 1
+   "to_junction": "GJ079",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA114",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ079",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ080",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ107",
    "global_arc_ids": [
-    "GA116"
+    "GA115"
    ],
-   "from_junction": "GJ079",
+   "connections": [],
+   "from_junction": "GJ081",
    "to_junction": "GJ081",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA115",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ079",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ081",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ108",
    "global_arc_ids": [
-    "GA117"
+    "GA116"
    ],
-   "from_junction": "GJ080",
-   "to_junction": "GJ082",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ081",
+   "to_junction": "GJ081",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA116",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ079",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ081",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ109",
    "global_arc_ids": [
-    "GA118"
+    "GA117"
    ],
-   "from_junction": "GJ080",
+   "connections": [],
+   "from_junction": "GJ082",
    "to_junction": "GJ082",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA117",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ080",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ082",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ110",
    "global_arc_ids": [
-    "GA119"
+    "GA118"
    ],
-   "from_junction": "GJ081",
+   "connections": [],
+   "from_junction": "GJ082",
    "to_junction": "GJ082",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA118",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ080",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ082",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ111",
    "global_arc_ids": [
-    "GA120"
+    "GA119"
    ],
+   "connections": [],
    "from_junction": "GJ081",
-   "to_junction": "GJ082",
-   "n_arcs": 1
+   "to_junction": "GJ081",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA119",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ081",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ082",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ112",
    "global_arc_ids": [
-    "GA121"
+    "GA120"
    ],
-   "from_junction": "GJ082",
-   "to_junction": "GJ084",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ081",
+   "to_junction": "GJ081",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA120",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ081",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ082",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ113",
    "global_arc_ids": [
-    "GA122"
+    "GA121"
    ],
-   "from_junction": "GJ083",
-   "to_junction": "GJ083",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ082",
+   "to_junction": "GJ082",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA121",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ082",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ084",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ114",
    "global_arc_ids": [
-    "GA123"
+    "GA122"
    ],
-   "from_junction": "GJ084",
-   "to_junction": "GJ085",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ083",
+   "to_junction": "GJ083",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA122",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ083",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ115",
    "global_arc_ids": [
-    "GA124"
+    "GA123"
    ],
+   "connections": [],
    "from_junction": "GJ084",
-   "to_junction": "GJ085",
-   "n_arcs": 1
+   "to_junction": "GJ084",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA123",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ084",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ085",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ116",
    "global_arc_ids": [
-    "GA125"
+    "GA124"
    ],
+   "connections": [],
    "from_junction": "GJ084",
-   "to_junction": "GJ086",
-   "n_arcs": 1
+   "to_junction": "GJ084",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA124",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ084",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ085",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ117",
    "global_arc_ids": [
-    "GA126"
+    "GA125"
    ],
-   "from_junction": "GJ084",
+   "connections": [],
+   "from_junction": "GJ086",
    "to_junction": "GJ086",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA125",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ084",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ086",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ118",
    "global_arc_ids": [
-    "GA127"
+    "GA126"
    ],
-   "from_junction": "GJ085",
-   "to_junction": "GJ088",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ086",
+   "to_junction": "GJ086",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA126",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ084",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ086",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ119",
    "global_arc_ids": [
-    "GA129"
+    "GA127"
    ],
+   "connections": [],
    "from_junction": "GJ085",
-   "to_junction": "GJ087",
-   "n_arcs": 1
+   "to_junction": "GJ085",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA127",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ085",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ088",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ120",
    "global_arc_ids": [
-    "GA130"
+    "GA128"
    ],
-   "from_junction": "GJ085",
-   "to_junction": "GJ087",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ089",
+   "to_junction": "GJ089",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA128",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ086",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ089",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ121",
    "global_arc_ids": [
-    "GA128"
+    "GA129"
    ],
-   "from_junction": "GJ086",
-   "to_junction": "GJ089",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ087",
+   "to_junction": "GJ087",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA129",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ085",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ087",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ122",
    "global_arc_ids": [
-    "GA131"
+    "GA130"
    ],
-   "from_junction": "GJ086",
+   "connections": [],
+   "from_junction": "GJ087",
    "to_junction": "GJ087",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA130",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ085",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ087",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ123",
    "global_arc_ids": [
-    "GA132"
+    "GA131"
    ],
+   "connections": [],
    "from_junction": "GJ086",
-   "to_junction": "GJ087",
-   "n_arcs": 1
+   "to_junction": "GJ086",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA131",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ086",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ087",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ124",
    "global_arc_ids": [
-    "GA133"
+    "GA132"
    ],
-   "from_junction": "GJ087",
-   "to_junction": "GJ088",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ086",
+   "to_junction": "GJ086",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA132",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ086",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ087",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ125",
    "global_arc_ids": [
-    "GA134"
+    "GA133"
    ],
+   "connections": [],
    "from_junction": "GJ087",
-   "to_junction": "GJ088",
-   "n_arcs": 1
+   "to_junction": "GJ087",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA133",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ087",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ088",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ126",
    "global_arc_ids": [
-    "GA135"
+    "GA134"
    ],
+   "connections": [],
    "from_junction": "GJ087",
-   "to_junction": "GJ089",
-   "n_arcs": 1
+   "to_junction": "GJ087",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA134",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ087",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ088",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ127",
    "global_arc_ids": [
-    "GA136"
+    "GA135"
    ],
-   "from_junction": "GJ087",
+   "connections": [],
+   "from_junction": "GJ089",
    "to_junction": "GJ089",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA135",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ087",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ089",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ128",
    "global_arc_ids": [
-    "GA137"
+    "GA136"
    ],
-   "from_junction": "GJ088",
-   "to_junction": "GJ090",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ089",
+   "to_junction": "GJ089",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA136",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ087",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ089",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ129",
    "global_arc_ids": [
-    "GA138"
+    "GA137"
    ],
-   "from_junction": "GJ088",
+   "connections": [],
+   "from_junction": "GJ090",
    "to_junction": "GJ090",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA137",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ088",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ090",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ130",
    "global_arc_ids": [
-    "GA139"
+    "GA138"
    ],
-   "from_junction": "GJ089",
+   "connections": [],
+   "from_junction": "GJ090",
    "to_junction": "GJ090",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA138",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ088",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ090",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ131",
    "global_arc_ids": [
-    "GA140"
+    "GA139"
    ],
+   "connections": [],
    "from_junction": "GJ089",
-   "to_junction": "GJ090",
-   "n_arcs": 1
+   "to_junction": "GJ089",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA139",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ089",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ090",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ132",
    "global_arc_ids": [
-    "GA141"
+    "GA140"
    ],
-   "from_junction": "GJ090",
-   "to_junction": "GJ099",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ089",
+   "to_junction": "GJ089",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA140",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ089",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ090",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ133",
    "global_arc_ids": [
-    "GA142"
+    "GA141"
    ],
-   "from_junction": "GJ092",
-   "to_junction": "GJ093",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ099",
+   "to_junction": "GJ099",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA141",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ090",
+     "status": "ambiguous"
+    },
+    {
+     "type": "junction",
+     "id": "GJ099",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ134",
    "global_arc_ids": [
-    "GA144"
+    "GA142"
    ],
-   "from_junction": "GJ093",
-   "to_junction": "GJ095",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ092",
+   "to_junction": "GJ092",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA142",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ092",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ093",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ135",
    "global_arc_ids": [
-    "GA145"
+    "GA143"
    ],
-   "from_junction": "GJ093",
-   "to_junction": "GJ096",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ094",
+   "to_junction": "GJ094",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA143",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ094",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ136",
    "global_arc_ids": [
-    "GA143"
+    "GA144"
    ],
-   "from_junction": "GJ094",
-   "to_junction": "GJ094",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ093",
+   "to_junction": "GJ093",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA144",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ093",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ095",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ137",
    "global_arc_ids": [
-    "GA146"
+    "GA145"
    ],
-   "from_junction": "GJ094",
-   "to_junction": "GJ095",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ093",
+   "to_junction": "GJ093",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA145",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ093",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ096",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ138",
    "global_arc_ids": [
-    "GA147"
+    "GA146"
    ],
+   "connections": [],
    "from_junction": "GJ095",
-   "to_junction": "GJ096",
-   "n_arcs": 1
+   "to_junction": "GJ095",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA146",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ094",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ095",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ139",
    "global_arc_ids": [
-    "GA148"
+    "GA147"
    ],
+   "connections": [],
    "from_junction": "GJ096",
-   "to_junction": "GJ097",
-   "n_arcs": 1
+   "to_junction": "GJ096",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA147",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ095",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ096",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ140",
    "global_arc_ids": [
-    "GA149"
+    "GA148"
    ],
-   "from_junction": "GJ097",
-   "to_junction": "GJ097",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ096",
+   "to_junction": "GJ096",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA148",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ096",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ097",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ141",
    "global_arc_ids": [
-    "GA151"
+    "GA149"
    ],
-   "from_junction": "GJ098",
-   "to_junction": "GJ109",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ097",
+   "to_junction": "GJ097",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA149",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ097",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ142",
    "global_arc_ids": [
-    "GA152"
+    "GA150"
    ],
-   "from_junction": "GJ098",
-   "to_junction": "GJ110",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ104",
+   "to_junction": "GJ104",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA150",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ102",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ104",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ143",
    "global_arc_ids": [
-    "GA153"
+    "GA151"
    ],
-   "from_junction": "GJ099",
-   "to_junction": "GJ111",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ098",
+   "to_junction": "GJ098",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA151",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ098",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ109",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ144",
    "global_arc_ids": [
-    "GA154"
+    "GA152"
    ],
-   "from_junction": "GJ099",
-   "to_junction": "GJ103",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ110",
+   "to_junction": "GJ110",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA152",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ098",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ110",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ145",
    "global_arc_ids": [
-    "GA156"
+    "GA153"
    ],
-   "from_junction": "GJ100",
-   "to_junction": "GJ101",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ099",
+   "to_junction": "GJ099",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA153",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ099",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ111",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ146",
    "global_arc_ids": [
-    "GA158"
+    "GA154"
    ],
-   "from_junction": "GJ100",
-   "to_junction": "GJ115",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ103",
+   "to_junction": "GJ103",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA154",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ099",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ103",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ147",
    "global_arc_ids": [
-    "GA159"
+    "GA155"
    ],
-   "from_junction": "GJ100",
-   "to_junction": "GJ113",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ112",
+   "to_junction": "GJ112",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA155",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ112",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ148",
    "global_arc_ids": [
-    "GA160"
+    "GA156"
    ],
+   "connections": [],
    "from_junction": "GJ101",
-   "to_junction": "GJ113",
-   "n_arcs": 1
+   "to_junction": "GJ101",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA156",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ100",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ101",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ149",
    "global_arc_ids": [
-    "GA161"
+    "GA157"
    ],
-   "from_junction": "GJ101",
-   "to_junction": "GJ114",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ119",
+   "to_junction": "GJ119",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA157",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ118",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ119",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ150",
    "global_arc_ids": [
-    "GA150"
+    "GA158"
    ],
-   "from_junction": "GJ102",
-   "to_junction": "GJ104",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ100",
+   "to_junction": "GJ100",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA158",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ100",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ115",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ151",
    "global_arc_ids": [
-    "GA162"
+    "GA159"
    ],
-   "from_junction": "GJ102",
-   "to_junction": "GJ114",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ113",
+   "to_junction": "GJ113",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA159",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ100",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ113",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ152",
    "global_arc_ids": [
-    "GA169"
+    "GA160"
    ],
-   "from_junction": "GJ102",
-   "to_junction": "GJ122",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ101",
+   "to_junction": "GJ101",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA160",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ101",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ113",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ153",
    "global_arc_ids": [
-    "GA163"
+    "GA161"
    ],
-   "from_junction": "GJ103",
-   "to_junction": "GJ112",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ114",
+   "to_junction": "GJ114",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA161",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ101",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ114",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ154",
    "global_arc_ids": [
-    "GA168"
+    "GA162"
    ],
-   "from_junction": "GJ103",
-   "to_junction": "GJ123",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ102",
+   "to_junction": "GJ102",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA162",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ102",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ114",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ155",
    "global_arc_ids": [
-    "GA164"
+    "GA163"
    ],
-   "from_junction": "GJ104",
-   "to_junction": "GJ108",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ112",
+   "to_junction": "GJ112",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA163",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ103",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ112",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ156",
    "global_arc_ids": [
-    "GA170"
+    "GA165",
+    "GA164",
+    "GA166"
    ],
-   "from_junction": "GJ104",
-   "to_junction": "GJ122",
-   "n_arcs": 1
+   "connections": [
+    {
+     "between": [
+      "GA165",
+      "GA164"
+     ],
+     "kind": "continuation",
+     "id": "CE004"
+    },
+    {
+     "between": [
+      "GA164",
+      "GA166"
+     ],
+     "kind": "continuation",
+     "id": "CE005"
+    }
+   ],
+   "from_junction": "GJ106",
+   "to_junction": null,
+   "n_arcs": 3,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA165",
+     "status": "unmatched"
+    },
+    {
+     "type": "arc",
+     "id": "GA164",
+     "status": "unmatched"
+    },
+    {
+     "type": "arc",
+     "id": "GA166",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ104",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ105",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ106",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ107",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ108",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ109",
+     "status": "probable_match"
+    },
+    {
+     "type": "continuation",
+     "id": "CE004",
+     "status": "probable"
+    },
+    {
+     "type": "continuation",
+     "id": "CE005",
+     "status": "probable"
+    }
+   ]
   },
   {
    "sequence_id": "SEQ157",
    "global_arc_ids": [
-    "GA165"
+    "GA167"
    ],
-   "from_junction": "GJ105",
-   "to_junction": "GJ106",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ111",
+   "to_junction": "GJ111",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA167",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ110",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ111",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ158",
    "global_arc_ids": [
-    "GA166"
+    "GA168"
    ],
-   "from_junction": "GJ107",
-   "to_junction": "GJ109",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ103",
+   "to_junction": "GJ103",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA168",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ103",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ123",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ159",
    "global_arc_ids": [
-    "GA171"
+    "GA169"
    ],
-   "from_junction": "GJ109",
-   "to_junction": "GJ110",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ122",
+   "to_junction": "GJ122",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA169",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ102",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ122",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ160",
    "global_arc_ids": [
-    "GA167"
+    "GA170"
    ],
-   "from_junction": "GJ110",
-   "to_junction": "GJ111",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ104",
+   "to_junction": "GJ104",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA170",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ104",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ122",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ161",
    "global_arc_ids": [
-    "GA172"
+    "GA171"
    ],
-   "from_junction": "GJ111",
-   "to_junction": "GJ123",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ110",
+   "to_junction": "GJ110",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA171",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ109",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ110",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ162",
    "global_arc_ids": [
-    "GA155"
+    "GA172"
    ],
-   "from_junction": "GJ112",
-   "to_junction": "GJ112",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ123",
+   "to_junction": "GJ123",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA172",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ111",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ123",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ163",
    "global_arc_ids": [
-    "GA174"
+    "GA173"
    ],
-   "from_junction": "GJ113",
-   "to_junction": "GJ120",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ115",
+   "to_junction": "GJ115",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA173",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ115",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ119",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ164",
    "global_arc_ids": [
-    "GA175"
+    "GA174"
    ],
+   "connections": [],
    "from_junction": "GJ113",
-   "to_junction": "GJ121",
-   "n_arcs": 1
+   "to_junction": "GJ113",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA174",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ113",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ120",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ165",
    "global_arc_ids": [
-    "GA176"
+    "GA175"
    ],
-   "from_junction": "GJ114",
+   "connections": [],
+   "from_junction": "GJ121",
    "to_junction": "GJ121",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA175",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ113",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ121",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ166",
    "global_arc_ids": [
-    "GA173"
+    "GA176"
    ],
-   "from_junction": "GJ115",
-   "to_junction": "GJ119",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ114",
+   "to_junction": "GJ114",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA176",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ114",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ121",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ167",
    "global_arc_ids": [
-    "GA178"
+    "GA177"
    ],
-   "from_junction": "GJ115",
-   "to_junction": "GJ120",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ124",
+   "to_junction": "GJ124",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA177",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ116",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ124",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ168",
    "global_arc_ids": [
-    "GA177"
+    "GA178"
    ],
-   "from_junction": "GJ116",
-   "to_junction": "GJ124",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ120",
+   "to_junction": "GJ120",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA178",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ115",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ120",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ169",
    "global_arc_ids": [
     "GA179"
    ],
-   "from_junction": "GJ117",
+   "connections": [],
+   "from_junction": "GJ118",
    "to_junction": "GJ118",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA179",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ117",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ118",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ170",
    "global_arc_ids": [
-    "GA157"
+    "GA180"
    ],
-   "from_junction": "GJ118",
-   "to_junction": "GJ119",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ125",
+   "to_junction": "GJ125",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA180",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ118",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ125",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ171",
    "global_arc_ids": [
-    "GA180"
+    "GA181"
    ],
-   "from_junction": "GJ118",
-   "to_junction": "GJ125",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ119",
+   "to_junction": "GJ119",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA181",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ119",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ124",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ172",
    "global_arc_ids": [
-    "GA181"
+    "GA182"
    ],
-   "from_junction": "GJ119",
-   "to_junction": "GJ124",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ121",
+   "to_junction": "GJ121",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA182",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ120",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ121",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ173",
-   "global_arc_ids": [
-    "GA182"
-   ],
-   "from_junction": "GJ120",
-   "to_junction": "GJ121",
-   "n_arcs": 1
-  },
-  {
-   "sequence_id": "SEQ174",
    "global_arc_ids": [
     "GA183",
     "GA195",
     "GA201"
    ],
+   "connections": [
+    {
+     "between": [
+      "GA183",
+      "GA195"
+     ],
+     "kind": "junction",
+     "id": "GJ136"
+    },
+    {
+     "between": [
+      "GA195",
+      "GA201"
+     ],
+     "kind": "junction",
+     "id": "GJ144"
+    }
+   ],
    "from_junction": "GJ122",
    "to_junction": "GJ150",
-   "n_arcs": 3
+   "n_arcs": 3,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA183",
+     "status": "unmatched"
+    },
+    {
+     "type": "arc",
+     "id": "GA195",
+     "status": "unmatched"
+    },
+    {
+     "type": "arc",
+     "id": "GA201",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ122",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ136",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ144",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ150",
+     "status": "unmatched"
+    }
+   ]
+  },
+  {
+   "sequence_id": "SEQ174",
+   "global_arc_ids": [
+    "GA184"
+   ],
+   "connections": [],
+   "from_junction": "GJ123",
+   "to_junction": "GJ123",
+   "n_arcs": 1,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA184",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ123",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ127",
+     "status": "probable_match"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ175",
    "global_arc_ids": [
-    "GA184"
+    "GA185"
    ],
-   "from_junction": "GJ123",
-   "to_junction": "GJ127",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ124",
+   "to_junction": "GJ124",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA185",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ124",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ125",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ176",
    "global_arc_ids": [
-    "GA185"
+    "GA186"
    ],
-   "from_junction": "GJ124",
-   "to_junction": "GJ125",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ126",
+   "to_junction": "GJ126",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA186",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ124",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ126",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ177",
    "global_arc_ids": [
-    "GA186"
+    "GA187"
    ],
-   "from_junction": "GJ124",
-   "to_junction": "GJ126",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ125",
+   "to_junction": "GJ125",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA187",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ125",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ128",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ178",
    "global_arc_ids": [
-    "GA187"
+    "GA188"
    ],
-   "from_junction": "GJ125",
-   "to_junction": "GJ128",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ129",
+   "to_junction": "GJ129",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA188",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ129",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ130",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ179",
    "global_arc_ids": [
-    "GA188"
+    "GA189"
    ],
-   "from_junction": "GJ129",
-   "to_junction": "GJ130",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ132",
+   "to_junction": "GJ132",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA189",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ131",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ132",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ180",
    "global_arc_ids": [
-    "GA189"
+    "GA190"
    ],
-   "from_junction": "GJ131",
-   "to_junction": "GJ132",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ133",
+   "to_junction": "GJ133",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA190",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ133",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ145",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ181",
    "global_arc_ids": [
-    "GA190"
+    "GA191"
    ],
-   "from_junction": "GJ133",
-   "to_junction": "GJ145",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ134",
+   "to_junction": "GJ134",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA191",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ134",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ182",
    "global_arc_ids": [
-    "GA191"
+    "GA192"
    ],
+   "connections": [],
    "from_junction": "GJ134",
    "to_junction": "GJ134",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA192",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ134",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ137",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ183",
    "global_arc_ids": [
-    "GA192"
+    "GA193"
    ],
-   "from_junction": "GJ134",
-   "to_junction": "GJ137",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ135",
+   "to_junction": "GJ135",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA193",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ135",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ184",
    "global_arc_ids": [
-    "GA193"
+    "GA194"
    ],
+   "connections": [],
    "from_junction": "GJ135",
    "to_junction": "GJ135",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA194",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ135",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ138",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ185",
    "global_arc_ids": [
-    "GA194"
+    "GA196"
    ],
-   "from_junction": "GJ135",
-   "to_junction": "GJ138",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ140",
+   "to_junction": "GJ140",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA196",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ140",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ186",
    "global_arc_ids": [
     "GA197"
    ],
-   "from_junction": "GJ139",
+   "connections": [],
+   "from_junction": "GJ140",
    "to_junction": "GJ140",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA197",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ139",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ140",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ187",
    "global_arc_ids": [
-    "GA196"
+    "GA198"
    ],
-   "from_junction": "GJ140",
-   "to_junction": "GJ140",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ158",
+   "to_junction": "GJ158",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA198",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ141",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ158",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ188",
    "global_arc_ids": [
-    "GA198"
+    "GA199"
    ],
-   "from_junction": "GJ141",
-   "to_junction": "GJ158",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ159",
+   "to_junction": "GJ159",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA199",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ142",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ159",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ189",
    "global_arc_ids": [
-    "GA199"
+    "GA200"
    ],
-   "from_junction": "GJ142",
-   "to_junction": "GJ159",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ160",
+   "to_junction": "GJ160",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA200",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ143",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ160",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ190",
    "global_arc_ids": [
-    "GA200"
+    "GA202"
    ],
-   "from_junction": "GJ143",
-   "to_junction": "GJ160",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ146",
+   "to_junction": "GJ146",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA202",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ146",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ191",
    "global_arc_ids": [
     "GA203"
    ],
+   "connections": [],
    "from_junction": "GJ145",
-   "to_junction": "GJ147",
-   "n_arcs": 1
+   "to_junction": "GJ145",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA203",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ145",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ147",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ192",
    "global_arc_ids": [
     "GA204"
    ],
+   "connections": [],
    "from_junction": "GJ145",
-   "to_junction": "GJ149",
-   "n_arcs": 1
+   "to_junction": "GJ145",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA204",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ145",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ149",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ193",
    "global_arc_ids": [
-    "GA202"
+    "GA205"
    ],
-   "from_junction": "GJ146",
-   "to_junction": "GJ146",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ147",
+   "to_junction": "GJ147",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA205",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ146",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ147",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ194",
    "global_arc_ids": [
-    "GA205"
+    "GA206"
    ],
-   "from_junction": "GJ146",
-   "to_junction": "GJ147",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ148",
+   "to_junction": "GJ148",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA206",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ147",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ148",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ195",
    "global_arc_ids": [
-    "GA206"
+    "GA207"
    ],
-   "from_junction": "GJ147",
-   "to_junction": "GJ148",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ149",
+   "to_junction": "GJ149",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA207",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ148",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ149",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ196",
    "global_arc_ids": [
-    "GA207"
+    "GA208"
    ],
+   "connections": [],
    "from_junction": "GJ148",
-   "to_junction": "GJ149",
-   "n_arcs": 1
+   "to_junction": "GJ148",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA208",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ148",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ157",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ197",
    "global_arc_ids": [
-    "GA208"
+    "GA209"
    ],
-   "from_junction": "GJ148",
-   "to_junction": "GJ157",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ149",
+   "to_junction": "GJ149",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA209",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ149",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ168",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ198",
    "global_arc_ids": [
-    "GA209"
+    "GA210"
    ],
-   "from_junction": "GJ149",
-   "to_junction": "GJ168",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ150",
+   "to_junction": "GJ150",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA210",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ150",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ151",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ199",
    "global_arc_ids": [
-    "GA210"
+    "GA211"
    ],
-   "from_junction": "GJ150",
-   "to_junction": "GJ151",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ152",
+   "to_junction": "GJ152",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA211",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ150",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ152",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ200",
    "global_arc_ids": [
-    "GA211"
+    "GA212"
    ],
-   "from_junction": "GJ150",
-   "to_junction": "GJ152",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ151",
+   "to_junction": "GJ151",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA212",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ151",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ154",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ201",
    "global_arc_ids": [
-    "GA212"
+    "GA213"
    ],
-   "from_junction": "GJ151",
-   "to_junction": "GJ154",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ155",
+   "to_junction": "GJ155",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA213",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ152",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ155",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ202",
    "global_arc_ids": [
     "GA214"
    ],
-   "from_junction": "GJ151",
+   "connections": [],
+   "from_junction": "GJ153",
    "to_junction": "GJ153",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA214",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ151",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ153",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ203",
    "global_arc_ids": [
-    "GA213"
+    "GA215"
    ],
+   "connections": [],
    "from_junction": "GJ152",
-   "to_junction": "GJ155",
-   "n_arcs": 1
+   "to_junction": "GJ152",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA215",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ152",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ153",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ204",
    "global_arc_ids": [
-    "GA215"
+    "GA216"
    ],
-   "from_junction": "GJ152",
+   "connections": [],
+   "from_junction": "GJ153",
    "to_junction": "GJ153",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA216",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ153",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ154",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ205",
    "global_arc_ids": [
-    "GA216"
+    "GA217"
    ],
-   "from_junction": "GJ153",
-   "to_junction": "GJ154",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ155",
+   "to_junction": "GJ155",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA217",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ153",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ155",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ206",
    "global_arc_ids": [
-    "GA217"
+    "GA218"
    ],
-   "from_junction": "GJ153",
-   "to_junction": "GJ155",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ156",
+   "to_junction": "GJ156",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA218",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ154",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ156",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ207",
    "global_arc_ids": [
-    "GA218"
+    "GA219"
    ],
-   "from_junction": "GJ154",
-   "to_junction": "GJ156",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ155",
+   "to_junction": "GJ155",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA219",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ155",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ156",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ208",
    "global_arc_ids": [
-    "GA219"
+    "GA220"
    ],
-   "from_junction": "GJ155",
+   "connections": [],
+   "from_junction": "GJ156",
    "to_junction": "GJ156",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA220",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ156",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ161",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ209",
    "global_arc_ids": [
-    "GA220"
+    "GA221"
    ],
-   "from_junction": "GJ156",
-   "to_junction": "GJ161",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ158",
+   "to_junction": "GJ158",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA221",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ158",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ210",
    "global_arc_ids": [
-    "GA221"
+    "GA222"
    ],
-   "from_junction": "GJ158",
-   "to_junction": "GJ158",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ159",
+   "to_junction": "GJ159",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA222",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ159",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ211",
    "global_arc_ids": [
-    "GA222"
+    "GA223"
    ],
-   "from_junction": "GJ159",
-   "to_junction": "GJ159",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ160",
+   "to_junction": "GJ160",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA223",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ160",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ212",
    "global_arc_ids": [
-    "GA223"
+    "GA224"
    ],
-   "from_junction": "GJ160",
-   "to_junction": "GJ160",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ161",
+   "to_junction": "GJ161",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA224",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ161",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ163",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ213",
    "global_arc_ids": [
-    "GA224"
+    "GA225"
    ],
-   "from_junction": "GJ161",
-   "to_junction": "GJ163",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ162",
+   "to_junction": "GJ162",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA225",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ161",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ162",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ214",
    "global_arc_ids": [
-    "GA225"
+    "GA226"
    ],
-   "from_junction": "GJ161",
-   "to_junction": "GJ162",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ163",
+   "to_junction": "GJ163",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA226",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ163",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ165",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ215",
    "global_arc_ids": [
     "GA227"
    ],
+   "connections": [],
    "from_junction": "GJ162",
-   "to_junction": "GJ164",
-   "n_arcs": 1
+   "to_junction": "GJ162",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA227",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ162",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ164",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ216",
    "global_arc_ids": [
     "GA228"
    ],
+   "connections": [],
    "from_junction": "GJ162",
-   "to_junction": "GJ166",
-   "n_arcs": 1
+   "to_junction": "GJ162",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA228",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ162",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ166",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ217",
    "global_arc_ids": [
-    "GA226"
+    "GA229"
    ],
-   "from_junction": "GJ163",
-   "to_junction": "GJ165",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ164",
+   "to_junction": "GJ164",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA229",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ163",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ164",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ218",
    "global_arc_ids": [
-    "GA229"
+    "GA230"
    ],
-   "from_junction": "GJ163",
+   "connections": [],
+   "from_junction": "GJ164",
    "to_junction": "GJ164",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA230",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ164",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ165",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ219",
    "global_arc_ids": [
-    "GA230"
+    "GA231"
    ],
-   "from_junction": "GJ164",
-   "to_junction": "GJ165",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ166",
+   "to_junction": "GJ166",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA231",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ164",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ166",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ220",
    "global_arc_ids": [
-    "GA231"
+    "GA232"
    ],
-   "from_junction": "GJ164",
-   "to_junction": "GJ166",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ167",
+   "to_junction": "GJ167",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA232",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ165",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ167",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ221",
    "global_arc_ids": [
-    "GA232"
+    "GA233"
    ],
-   "from_junction": "GJ165",
-   "to_junction": "GJ167",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ166",
+   "to_junction": "GJ166",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA233",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ166",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ167",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ222",
    "global_arc_ids": [
-    "GA233"
+    "GA234"
    ],
-   "from_junction": "GJ166",
+   "connections": [],
+   "from_junction": "GJ167",
    "to_junction": "GJ167",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA234",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ167",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ169",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ223",
    "global_arc_ids": [
-    "GA234"
+    "GA235"
    ],
-   "from_junction": "GJ167",
-   "to_junction": "GJ169",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": null,
+   "to_junction": null,
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA235",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ224",
    "global_arc_ids": [
     "GA236"
    ],
+   "connections": [],
    "from_junction": "GJ168",
    "to_junction": "GJ168",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA236",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ168",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ225",
    "global_arc_ids": [
     "GA237"
    ],
+   "connections": [],
    "from_junction": "GJ170",
-   "to_junction": "GJ172",
-   "n_arcs": 1
+   "to_junction": "GJ170",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA237",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ170",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ172",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ226",
    "global_arc_ids": [
     "GA238"
    ],
+   "connections": [],
    "from_junction": "GJ171",
    "to_junction": "GJ171",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA238",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ171",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ227",
    "global_arc_ids": [
     "GA239"
    ],
+   "connections": [],
    "from_junction": "GJ171",
-   "to_junction": "GJ179",
-   "n_arcs": 1
+   "to_junction": "GJ171",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA239",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ171",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ179",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ228",
    "global_arc_ids": [
     "GA240"
    ],
+   "connections": [],
    "from_junction": "GJ172",
-   "to_junction": "GJ175",
-   "n_arcs": 1
+   "to_junction": "GJ172",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA240",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ172",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ175",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ229",
    "global_arc_ids": [
     "GA241"
    ],
-   "from_junction": "GJ172",
+   "connections": [],
+   "from_junction": "GJ173",
    "to_junction": "GJ173",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA241",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ172",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ173",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ230",
    "global_arc_ids": [
-    "GA244"
+    "GA242"
    ],
-   "from_junction": "GJ173",
+   "connections": [],
+   "from_junction": "GJ174",
    "to_junction": "GJ174",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA242",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ174",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ231",
    "global_arc_ids": [
-    "GA245"
+    "GA243"
    ],
-   "from_junction": "GJ173",
-   "to_junction": "GJ175",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ176",
+   "to_junction": "GJ176",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA243",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ176",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ232",
    "global_arc_ids": [
-    "GA242"
+    "GA244"
    ],
+   "connections": [],
    "from_junction": "GJ174",
    "to_junction": "GJ174",
-   "n_arcs": 1
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA244",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ173",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ174",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ233",
    "global_arc_ids": [
-    "GA246"
+    "GA245"
    ],
-   "from_junction": "GJ175",
-   "to_junction": "GJ177",
-   "n_arcs": 1
+   "connections": [],
+   "from_junction": "GJ173",
+   "to_junction": "GJ173",
+   "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA245",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ173",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ175",
+     "status": "unmatched"
+    }
+   ],
+   "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ234",
    "global_arc_ids": [
-    "GA006"
+    "GA246"
    ],
-   "from_junction": null,
-   "to_junction": null,
+   "connections": [],
+   "from_junction": "GJ175",
+   "to_junction": "GJ175",
    "n_arcs": 1,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA246",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ175",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ177",
+     "status": "unmatched"
+    }
+   ],
    "note": "环或孤立弧"
   },
   {
    "sequence_id": "SEQ235",
    "global_arc_ids": [
-    "GA092"
+    "GA092",
+    "GA093"
    ],
-   "from_junction": "GJ065",
+   "connections": [
+    {
+     "between": [
+      "GA092",
+      "GA093"
+     ],
+     "kind": "junction",
+     "id": "GJ065"
+    }
+   ],
+   "from_junction": "GJ067",
    "to_junction": "GJ067",
-   "n_arcs": 1,
-   "note": "环或孤立弧"
+   "n_arcs": 2,
+   "sequence_status": "candidate",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA092",
+     "status": "unmatched"
+    },
+    {
+     "type": "arc",
+     "id": "GA093",
+     "status": "unmatched"
+    },
+    {
+     "type": "junction",
+     "id": "GJ065",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ067",
+     "status": "ambiguous"
+    }
+   ],
+   "note": "环"
   },
   {
    "sequence_id": "SEQ236",
    "global_arc_ids": [
-    "GA093"
-   ],
-   "from_junction": "GJ065",
-   "to_junction": "GJ067",
-   "n_arcs": 1,
-   "note": "环或孤立弧"
-  },
-  {
-   "sequence_id": "SEQ237",
-   "global_arc_ids": [
-    "GA097"
-   ],
-   "from_junction": "GJ070",
-   "to_junction": "GJ072",
-   "n_arcs": 1,
-   "note": "环或孤立弧"
-  },
-  {
-   "sequence_id": "SEQ238",
-   "global_arc_ids": [
+    "GA097",
     "GA098"
    ],
-   "from_junction": "GJ070",
+   "connections": [
+    {
+     "between": [
+      "GA097",
+      "GA098"
+     ],
+     "kind": "junction",
+     "id": "GJ070"
+    }
+   ],
+   "from_junction": "GJ072",
    "to_junction": "GJ072",
-   "n_arcs": 1,
-   "note": "环或孤立弧"
-  },
-  {
-   "sequence_id": "SEQ239",
-   "global_arc_ids": [
-    "GA235"
+   "n_arcs": 2,
+   "sequence_status": "probable",
+   "evidence_chain": [
+    {
+     "type": "arc",
+     "id": "GA097",
+     "status": "probable_match"
+    },
+    {
+     "type": "arc",
+     "id": "GA098",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ070",
+     "status": "probable_match"
+    },
+    {
+     "type": "junction",
+     "id": "GJ072",
+     "status": "probable_match"
+    }
    ],
-   "from_junction": null,
-   "to_junction": null,
-   "n_arcs": 1,
-   "note": "环或孤立弧"
-  },
-  {
-   "sequence_id": "SEQ240",
-   "global_arc_ids": [
-    "GA243"
-   ],
-   "from_junction": "GJ176",
-   "to_junction": "GJ176",
-   "n_arcs": 1,
-   "note": "环或孤立弧"
+   "note": "环"
   }
  ],
  "branch_terminals": [
@@ -163305,6 +169008,123 @@
    "kind": "arc_candidate_rejected",
    "id": "channel_fix_20261204_233711:tileA:ARC106 <-> channel_fix_20261204_235927:T2_r02_c02:ARC109",
    "reason": "hausdorff 71.01>8.0"
+  },
+  {
+   "kind": "continuation_candidate",
+   "id": "CE001",
+   "reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选",
+   "source_observations": [
+    "channel_fix_20261205_000021:T2_r03_c02:ARC001",
+    "channel_fix_20261204_235927:T2_r02_c02:ARC109"
+   ]
+  },
+  {
+   "kind": "continuation_candidate",
+   "id": "CE002",
+   "reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选",
+   "source_observations": [
+    "channel_fix_20261204_233711:tileA:ARC106",
+    "channel_fix_20261205_000021:T2_r03_c02:ARC001"
+   ]
+  },
+  {
+   "kind": "continuation_candidate",
+   "id": "CE003",
+   "reason": "存在 2 个竞争候选全局弧对，保留 ambiguous 不强选",
+   "source_observations": [
+    "channel_fix_20261204_233711:tileA:ARC106",
+    "channel_fix_20261204_235927:T2_r02_c02:ARC109"
+   ]
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261204_233711:tileA:tileA-BX-001",
+   "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261204_233711:tileA:tileA-BX-002",
+   "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261204_233711:tileA:tileA-BX-003",
+   "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-001",
+   "reason": "对侧无重合 BX 且无弧穿过该点"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-002",
+   "reason": "对侧无重合 BX 且无弧穿过该点"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-003",
+   "reason": "对侧无重合 BX 且无弧穿过该点"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-004",
+   "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-005",
+   "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-006",
+   "reason": "对侧均为重复观测（同一全局弧）或被拒，无接续边"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-002",
+   "reason": "对侧无重合 BX 且无弧穿过该点"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-003",
+   "reason": "关联弧为短弧（未进全局弧），不建接续"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-004",
+   "reason": "对侧无重合 BX 且无弧穿过该点"
+  },
+  {
+   "kind": "bx_unmatched",
+   "id": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-005",
+   "reason": "对侧无重合 BX 且无弧穿过该点"
+  },
+  {
+   "kind": "node_unattached",
+   "id": "GN007",
+   "reason": "最近投影距 6.351>上限3.0单位，不强挂"
+  },
+  {
+   "kind": "node_unattached",
+   "id": "GN010",
+   "reason": "最近投影距 6.150>上限3.0单位，不强挂"
+  },
+  {
+   "kind": "node_unattached",
+   "id": "GN013",
+   "reason": "最近投影距 6.502>上限3.0单位，不强挂"
+  },
+  {
+   "kind": "node_unattached",
+   "id": "GN014",
+   "reason": "最近投影距 3.825>上限3.0单位，不强挂"
+  },
+  {
+   "kind": "node_unattached",
+   "id": "GN015",
+   "reason": "最近投影距 8.399>上限3.0单位，不强挂"
   }
  ],
  "status_counts": {
