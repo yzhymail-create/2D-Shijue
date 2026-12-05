@@ -83,6 +83,16 @@ def tile_spec(name):
                     "work": "work_%s" % name,
                     "geom": Path(t["images"]["geom"]).name,
                     "geom_path": t["images"]["geom"]}
+    # R54 偏移块（qa/tiles_offset/manifest.json，块号 T2_*）
+    off_path = config.QA_DIR / "tiles_offset" / "manifest.json"
+    if off_path.exists():
+        man2 = json.loads(off_path.read_text(encoding="utf-8"))
+        for t in man2["tiles"]:
+            if t["tile_id"] == name:
+                return {"bbox": tuple(t["bbox_drawing"]),
+                        "work": "work_%s" % name,
+                        "geom": Path(t["images"]["geom"]).name,
+                        "geom_path": t["images"]["geom"]}
     raise SystemExit("未知块: %s" % name)
 
 
@@ -663,7 +673,10 @@ def main():
     cv2.imwrite(str(skel_png), skel2)
     out["skeleton_final_png"] = skel_png.name
 
+    # R54 偏移块（T2_*）的接续数据以偏移 manifest 为网格口径
     man_path = config.QA_DIR / "tiles" / "manifest.json"
+    if tile_name.startswith("T2_"):
+        man_path = config.QA_DIR / "tiles_offset" / "manifest.json"
     man_tiles = []
     if man_path.exists():
         man_tiles = json.loads(

@@ -1,0 +1,711 @@
+{
+ "generated_at": "2026-12-04T23:45:51.890198",
+ "kind": "offset_pilot_R54",
+ "offset_dx_units": 170.0,
+ "offset_dy_units": 120.0,
+ "trigger": "tileA CZ07 单侧阻断待跨块（R54 触发口径）+ 人工指定试点",
+ "pilot_bbox_drawing": [
+  26400.0,
+  550.0,
+  26800.0,
+  850.0
+ ],
+ "formboard_zone_id": "Z023",
+ "formboard_bbox_drawing": [
+  25550.0,
+  -66.0,
+  29710.0,
+  1150.0
+ ],
+ "tile_w_units": 400.0,
+ "tile_h_units": 300.0,
+ "overlap_units": 60.0,
+ "px_per_unit": 8.0,
+ "n_tiles": 9,
+ "tiles": [
+  {
+   "tile_id": "T2_r01_c01",
+   "row": 1,
+   "col": 1,
+   "bbox_drawing": [
+    26060.0,
+    774.0,
+    26460.0,
+    1074.0
+   ],
+   "neighbors": {
+    "N": "T2_r00_c01",
+    "S": "T2_r02_c01",
+    "W": "T2_r01_c00",
+    "E": "T2_r01_c02"
+   },
+   "images": {
+    "full": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r01_c01/T2_r01_c01_full_8px.png",
+    "geom": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r01_c01/T2_r01_c01_geom_8px.png",
+    "rgb": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r01_c01/T2_r01_c01_rgb_8px.png"
+   },
+   "zones_overlap": [
+    {
+     "zone_id": "Z001",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 16512.0
+    },
+    {
+     "zone_id": "Z002",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 896.0
+    },
+    {
+     "zone_id": "Z023",
+     "category": "formboard",
+     "category_cn": "排板区",
+     "overlap_units2": 120000.0
+    },
+    {
+     "zone_id": "Z030",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 306.0
+    }
+   ],
+   "nonformboard_frac": 0.0,
+   "ink_ratio_overview": 0.14929,
+   "status": "rendered",
+   "stats": null,
+   "render_meta": {
+    "width_px": 3200,
+    "height_px": 2400,
+    "entities_kept_full": 4820,
+    "elapsed_s": 106.3
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_235851",
+    "json": "qa/work_T2_r01_c01/channel_fix_20261204_235851.json",
+    "skeleton_png": "qa/work_T2_r01_c01/skeleton_final_20261204_235851.png",
+    "n_crossings": 2,
+    "n_boundary_segments": 2,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 2,
+    "recorded_at": "2026-12-04T23:58:57"
+   }
+  },
+  {
+   "tile_id": "T2_r01_c02",
+   "row": 1,
+   "col": 2,
+   "bbox_drawing": [
+    26400.0,
+    774.0,
+    26800.0,
+    1074.0
+   ],
+   "neighbors": {
+    "N": "T2_r00_c02",
+    "S": "T2_r02_c02",
+    "W": "T2_r01_c01",
+    "E": "T2_r01_c03"
+   },
+   "images": {
+    "full": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r01_c02/T2_r01_c02_full_8px.png",
+    "geom": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r01_c02/T2_r01_c02_geom_8px.png",
+    "rgb": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r01_c02/T2_r01_c02_rgb_8px.png"
+   },
+   "zones_overlap": [
+    {
+     "zone_id": "Z002",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 12288.0
+    },
+    {
+     "zone_id": "Z023",
+     "category": "formboard",
+     "category_cn": "排板区",
+     "overlap_units2": 120000.0
+    },
+    {
+     "zone_id": "Z027",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1058.2
+    },
+    {
+     "zone_id": "Z028",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 3835.2
+    },
+    {
+     "zone_id": "Z029",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 3757.6
+    },
+    {
+     "zone_id": "Z030",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 306.0
+    }
+   ],
+   "nonformboard_frac": 0.0,
+   "ink_ratio_overview": 0.16738,
+   "status": "rendered",
+   "stats": null,
+   "render_meta": {
+    "width_px": 3200,
+    "height_px": 2400,
+    "entities_kept_full": 4672,
+    "elapsed_s": 85.2
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_235900",
+    "json": "qa/work_T2_r01_c02/channel_fix_20261204_235900.json",
+    "skeleton_png": "qa/work_T2_r01_c02/skeleton_final_20261204_235900.png",
+    "n_crossings": 2,
+    "n_boundary_segments": 2,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 2,
+    "recorded_at": "2026-12-04T23:59:06"
+   }
+  },
+  {
+   "tile_id": "T2_r01_c03",
+   "row": 1,
+   "col": 3,
+   "bbox_drawing": [
+    26740.0,
+    774.0,
+    27140.0,
+    1074.0
+   ],
+   "neighbors": {
+    "N": "T2_r00_c03",
+    "S": "T2_r02_c03",
+    "W": "T2_r01_c02",
+    "E": "T2_r01_c04"
+   },
+   "images": {
+    "full": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r01_c03/T2_r01_c03_full_8px.png",
+    "geom": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r01_c03/T2_r01_c03_geom_8px.png",
+    "rgb": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r01_c03/T2_r01_c03_rgb_8px.png"
+   },
+   "zones_overlap": [
+    {
+     "zone_id": "Z023",
+     "category": "formboard",
+     "category_cn": "排板区",
+     "overlap_units2": 120000.0
+    },
+    {
+     "zone_id": "Z027",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 660.0
+    },
+    {
+     "zone_id": "Z036",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1081.7
+    },
+    {
+     "zone_id": "Z037",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1698.5
+    },
+    {
+     "zone_id": "Z038",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 2363.3
+    },
+    {
+     "zone_id": "Z040",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1861.9
+    }
+   ],
+   "nonformboard_frac": 0.0,
+   "ink_ratio_overview": 0.1863,
+   "status": "rendered",
+   "stats": null,
+   "render_meta": {
+    "width_px": 3200,
+    "height_px": 2400,
+    "entities_kept_full": 5916,
+    "elapsed_s": 93.7
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_235908",
+    "json": "qa/work_T2_r01_c03/channel_fix_20261204_235908.json",
+    "skeleton_png": "qa/work_T2_r01_c03/skeleton_final_20261204_235908.png",
+    "n_crossings": 3,
+    "n_boundary_segments": 2,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 1,
+    "recorded_at": "2026-12-04T23:59:12"
+   }
+  },
+  {
+   "tile_id": "T2_r02_c01",
+   "row": 2,
+   "col": 1,
+   "bbox_drawing": [
+    26060.0,
+    534.0,
+    26460.0,
+    834.0
+   ],
+   "neighbors": {
+    "N": "T2_r01_c01",
+    "S": "T2_r03_c01",
+    "W": "T2_r02_c00",
+    "E": "T2_r02_c02"
+   },
+   "images": {
+    "full": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r02_c01/T2_r02_c01_full_8px.png",
+    "geom": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r02_c01/T2_r02_c01_geom_8px.png",
+    "rgb": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r02_c01/T2_r02_c01_rgb_8px.png"
+   },
+   "zones_overlap": [
+    {
+     "zone_id": "Z006",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 18060.0
+    },
+    {
+     "zone_id": "Z007",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 6708.0
+    },
+    {
+     "zone_id": "Z023",
+     "category": "formboard",
+     "category_cn": "排板区",
+     "overlap_units2": 120000.0
+    },
+    {
+     "zone_id": "Z030",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 306.0
+    },
+    {
+     "zone_id": "Z033",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 598.6
+    }
+   ],
+   "nonformboard_frac": 0.0,
+   "ink_ratio_overview": 0.18952,
+   "status": "rendered",
+   "stats": null,
+   "render_meta": {
+    "width_px": 3200,
+    "height_px": 2400,
+    "entities_kept_full": 17103,
+    "elapsed_s": 61.5
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_235914",
+    "json": "qa/work_T2_r02_c01/channel_fix_20261204_235914.json",
+    "skeleton_png": "qa/work_T2_r02_c01/skeleton_final_20261204_235914.png",
+    "n_crossings": 6,
+    "n_boundary_segments": 21,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 5,
+    "recorded_at": "2026-12-04T23:59:26"
+   }
+  },
+  {
+   "tile_id": "T2_r02_c02",
+   "row": 2,
+   "col": 2,
+   "bbox_drawing": [
+    26400.0,
+    534.0,
+    26800.0,
+    834.0
+   ],
+   "neighbors": {
+    "N": "T2_r01_c02",
+    "S": "T2_r03_c02",
+    "W": "T2_r02_c01",
+    "E": "T2_r02_c03"
+   },
+   "images": {
+    "full": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r02_c02/T2_r02_c02_full_8px.png",
+    "geom": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r02_c02/T2_r02_c02_geom_8px.png",
+    "rgb": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r02_c02/T2_r02_c02_rgb_8px.png"
+   },
+   "zones_overlap": [
+    {
+     "zone_id": "Z023",
+     "category": "formboard",
+     "category_cn": "排板区",
+     "overlap_units2": 120000.0
+    },
+    {
+     "zone_id": "Z028",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 3345.6
+    },
+    {
+     "zone_id": "Z029",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 3564.0
+    },
+    {
+     "zone_id": "Z030",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 306.0
+    },
+    {
+     "zone_id": "Z031",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1764.7
+    },
+    {
+     "zone_id": "Z032",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 3023.2
+    },
+    {
+     "zone_id": "Z033",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 598.6
+    },
+    {
+     "zone_id": "Z034",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 5213.1
+    },
+    {
+     "zone_id": "Z035",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 2123.5
+    }
+   ],
+   "nonformboard_frac": 0.0,
+   "ink_ratio_overview": 0.16068,
+   "status": "rendered",
+   "stats": null,
+   "render_meta": {
+    "width_px": 3200,
+    "height_px": 2400,
+    "entities_kept_full": 16106,
+    "elapsed_s": 57.0
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_235927",
+    "json": "qa/work_T2_r02_c02/channel_fix_20261204_235927.json",
+    "skeleton_png": "qa/work_T2_r02_c02/skeleton_final_20261204_235927.png",
+    "n_crossings": 7,
+    "n_boundary_segments": 7,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 14,
+    "recorded_at": "2026-12-04T23:59:45"
+   }
+  },
+  {
+   "tile_id": "T2_r02_c03",
+   "row": 2,
+   "col": 3,
+   "bbox_drawing": [
+    26740.0,
+    534.0,
+    27140.0,
+    834.0
+   ],
+   "neighbors": {
+    "N": "T2_r01_c03",
+    "S": "T2_r03_c03",
+    "W": "T2_r02_c02",
+    "E": "T2_r02_c04"
+   },
+   "images": {
+    "full": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r02_c03/T2_r02_c03_full_8px.png",
+    "geom": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r02_c03/T2_r02_c03_geom_8px.png",
+    "rgb": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r02_c03/T2_r02_c03_rgb_8px.png"
+   },
+   "zones_overlap": [
+    {
+     "zone_id": "Z023",
+     "category": "formboard",
+     "category_cn": "排板区",
+     "overlap_units2": 120000.0
+    },
+    {
+     "zone_id": "Z031",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 477.3
+    },
+    {
+     "zone_id": "Z037",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1698.5
+    },
+    {
+     "zone_id": "Z038",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 2363.3
+    },
+    {
+     "zone_id": "Z040",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1861.9
+    },
+    {
+     "zone_id": "Z041",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 542.9
+    },
+    {
+     "zone_id": "Z042",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 863.2
+    },
+    {
+     "zone_id": "Z043",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 551.6
+    },
+    {
+     "zone_id": "Z044",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1245.0
+    }
+   ],
+   "nonformboard_frac": 0.0,
+   "ink_ratio_overview": 0.14257,
+   "status": "rendered",
+   "stats": null,
+   "render_meta": {
+    "width_px": 3200,
+    "height_px": 2400,
+    "entities_kept_full": 18603,
+    "elapsed_s": 64.2
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261204_235946",
+    "json": "qa/work_T2_r02_c03/channel_fix_20261204_235946.json",
+    "skeleton_png": "qa/work_T2_r02_c03/skeleton_final_20261204_235946.png",
+    "n_crossings": 11,
+    "n_boundary_segments": 13,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 15,
+    "recorded_at": "2026-12-05T00:00:10"
+   }
+  },
+  {
+   "tile_id": "T2_r03_c01",
+   "row": 3,
+   "col": 1,
+   "bbox_drawing": [
+    26060.0,
+    294.0,
+    26460.0,
+    594.0
+   ],
+   "neighbors": {
+    "N": "T2_r02_c01",
+    "S": "T2_r04_c01",
+    "W": "T2_r03_c00",
+    "E": "T2_r03_c02"
+   },
+   "images": {
+    "full": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r03_c01/T2_r03_c01_full_8px.png",
+    "geom": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r03_c01/T2_r03_c01_geom_8px.png",
+    "rgb": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r03_c01/T2_r03_c01_rgb_8px.png"
+   },
+   "zones_overlap": [
+    {
+     "zone_id": "Z006",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 3870.0
+    },
+    {
+     "zone_id": "Z007",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 21414.0
+    },
+    {
+     "zone_id": "Z011",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 28336.0
+    },
+    {
+     "zone_id": "Z023",
+     "category": "formboard",
+     "category_cn": "排板区",
+     "overlap_units2": 120000.0
+    }
+   ],
+   "nonformboard_frac": 0.0,
+   "ink_ratio_overview": 0.20295,
+   "status": "rendered",
+   "stats": null,
+   "render_meta": {
+    "width_px": 3200,
+    "height_px": 2400,
+    "entities_kept_full": 11942,
+    "elapsed_s": 54.2
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261205_000012",
+    "json": "qa/work_T2_r03_c01/channel_fix_20261205_000012.json",
+    "skeleton_png": "qa/work_T2_r03_c01/skeleton_final_20261205_000012.png",
+    "n_crossings": 0,
+    "n_boundary_segments": 1,
+    "n_boundary_nodes": 0,
+    "n_overlap_objects": 1,
+    "recorded_at": "2026-12-05T00:00:20"
+   }
+  },
+  {
+   "tile_id": "T2_r03_c02",
+   "row": 3,
+   "col": 2,
+   "bbox_drawing": [
+    26400.0,
+    294.0,
+    26800.0,
+    594.0
+   ],
+   "neighbors": {
+    "N": "T2_r02_c02",
+    "S": "T2_r04_c02",
+    "W": "T2_r03_c01",
+    "E": "T2_r03_c03"
+   },
+   "images": {
+    "full": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r03_c02/T2_r03_c02_full_8px.png",
+    "geom": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r03_c02/T2_r03_c02_geom_8px.png",
+    "rgb": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r03_c02/T2_r03_c02_rgb_8px.png"
+   },
+   "zones_overlap": [
+    {
+     "zone_id": "Z023",
+     "category": "formboard",
+     "category_cn": "排板区",
+     "overlap_units2": 120000.0
+    },
+    {
+     "zone_id": "Z034",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1336.2
+    },
+    {
+     "zone_id": "Z035",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 2123.5
+    }
+   ],
+   "nonformboard_frac": 0.0,
+   "ink_ratio_overview": 0.12777,
+   "status": "rendered",
+   "stats": null,
+   "render_meta": {
+    "width_px": 3200,
+    "height_px": 2400,
+    "entities_kept_full": 10593,
+    "elapsed_s": 51.0
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261205_000021",
+    "json": "qa/work_T2_r03_c02/channel_fix_20261205_000021.json",
+    "skeleton_png": "qa/work_T2_r03_c02/skeleton_final_20261205_000021.png",
+    "n_crossings": 1,
+    "n_boundary_segments": 1,
+    "n_boundary_nodes": 1,
+    "n_overlap_objects": 9,
+    "recorded_at": "2026-12-05T00:00:34"
+   }
+  },
+  {
+   "tile_id": "T2_r03_c03",
+   "row": 3,
+   "col": 3,
+   "bbox_drawing": [
+    26740.0,
+    294.0,
+    27140.0,
+    594.0
+   ],
+   "neighbors": {
+    "N": "T2_r02_c03",
+    "S": "T2_r04_c03",
+    "W": "T2_r03_c02",
+    "E": "T2_r03_c04"
+   },
+   "images": {
+    "full": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r03_c03/T2_r03_c03_full_8px.png",
+    "geom": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r03_c03/T2_r03_c03_geom_8px.png",
+    "rgb": "/home/hatch/workspace/harness_2d_reverse/qa/tiles_offset/T2_r03_c03/T2_r03_c03_rgb_8px.png"
+   },
+   "zones_overlap": [
+    {
+     "zone_id": "Z023",
+     "category": "formboard",
+     "category_cn": "排板区",
+     "overlap_units2": 120000.0
+    },
+    {
+     "zone_id": "Z044",
+     "category": "cavity_table",
+     "category_cn": "孔位小表",
+     "overlap_units2": 1245.0
+    }
+   ],
+   "nonformboard_frac": 0.0,
+   "ink_ratio_overview": 0.10753,
+   "status": "rendered",
+   "stats": null,
+   "render_meta": {
+    "width_px": 3200,
+    "height_px": 2400,
+    "entities_kept_full": 10119,
+    "elapsed_s": 50.4
+   },
+   "boundary_continuation": {
+    "run_id": "channel_fix_20261205_000035",
+    "json": "qa/work_T2_r03_c03/channel_fix_20261205_000035.json",
+    "skeleton_png": "qa/work_T2_r03_c03/skeleton_final_20261205_000035.png",
+    "n_crossings": 5,
+    "n_boundary_segments": 13,
+    "n_boundary_nodes": 1,
+    "n_overlap_objects": 9,
+    "recorded_at": "2026-12-05T00:00:51"
+   }
+  }
+ ]
+}

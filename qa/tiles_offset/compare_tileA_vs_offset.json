@@ -1,0 +1,192 @@
+{
+ "tileA_run": "channel_fix_20261204_233711.json",
+ "offset_runs": {
+  "T2_r01_c01": "channel_fix_20261204_235851.json",
+  "T2_r01_c02": "channel_fix_20261204_235900.json",
+  "T2_r01_c03": "channel_fix_20261204_235908.json",
+  "T2_r02_c01": "channel_fix_20261204_235914.json",
+  "T2_r02_c02": "channel_fix_20261204_235927.json",
+  "T2_r02_c03": "channel_fix_20261204_235946.json",
+  "T2_r03_c01": "channel_fix_20261205_000012.json",
+  "T2_r03_c02": "channel_fix_20261205_000021.json",
+  "T2_r03_c03": "channel_fix_20261205_000035.json"
+ },
+ "skeleton_overlap_px": {
+  "both": 13185,
+  "only_tileA": 0,
+  "only_offset": 455,
+  "tileA_total_in_overlap": 13185,
+  "offset_total_in_overlap": 13640,
+  "cov_offset_by_tileA_2px": 0.9897,
+  "cov_tileA_by_offset_2px": 1.0
+ },
+ "nodes": {
+  "tileA": 6,
+  "offset": 28,
+  "paired": 6,
+  "pairs": [
+   {
+    "A": "CLN01",
+    "B": "T2_r02_c02/CLN01",
+    "dist_units": 0.0
+   },
+   {
+    "A": "CLN02",
+    "B": "T2_r02_c02/CLN02",
+    "dist_units": 0.0
+   },
+   {
+    "A": "CLN03",
+    "B": "T2_r02_c02/CLN03",
+    "dist_units": 0.0
+   },
+   {
+    "A": "CLN04",
+    "B": "T2_r02_c02/CLN04",
+    "dist_units": 0.0
+   },
+   {
+    "A": "CLN05",
+    "B": "T2_r02_c02/CLN05",
+    "dist_units": 0.0
+   },
+   {
+    "A": "CLN06",
+    "B": "T2_r02_c02/CLN06",
+    "dist_units": 0.0
+   }
+  ],
+  "only_tileA": [],
+  "only_offset": [
+   "T2_r02_c02/CLN07",
+   "T2_r02_c03/CLN01",
+   "T2_r02_c03/CLN02",
+   "T2_r02_c03/CLN03",
+   "T2_r02_c03/CLN04",
+   "T2_r02_c03/CLN05",
+   "T2_r02_c03/CLN06",
+   "T2_r02_c03/CLN07",
+   "T2_r02_c03/CLN08",
+   "T2_r02_c03/CLN09",
+   "T2_r03_c02/CLN01",
+   "T2_r03_c02/CLN02",
+   "T2_r03_c02/CLN03",
+   "T2_r03_c02/CLN04",
+   "T2_r03_c02/CLN05",
+   "T2_r03_c03/CLN01",
+   "T2_r03_c03/CLN02",
+   "T2_r03_c03/CLN03",
+   "T2_r03_c03/CLN04",
+   "T2_r03_c03/CLN05",
+   "T2_r03_c03/CLN06",
+   "T2_r03_c03/CLN07"
+  ]
+ },
+ "zones": {
+  "tileA": 7,
+  "offset": 31,
+  "paired": 7,
+  "pairs": [
+   {
+    "A": "CZ01",
+    "B": "T2_r02_c02/CZ01",
+    "dist_units": 0.0,
+    "status_A": "已接续",
+    "status_B": "已接续",
+    "agree": true
+   },
+   {
+    "A": "CZ02",
+    "B": "T2_r02_c02/CZ02",
+    "dist_units": 0.0,
+    "status_A": "已接续",
+    "status_B": "已接续",
+    "agree": true
+   },
+   {
+    "A": "CZ03",
+    "B": "T2_r02_c02/CZ03",
+    "dist_units": 0.0,
+    "status_A": "未切断无需接续（路径经眼圈环骨架在区外连通）",
+    "status_B": "未切断无需接续（路径经眼圈环骨架在区外连通）",
+    "agree": true
+   },
+   {
+    "A": "CZ04",
+    "B": "T2_r02_c02/CZ04",
+    "dist_units": 0.0,
+    "status_A": "未切断无需接续（路径经眼圈环骨架在区外连通）",
+    "status_B": "未切断无需接续（路径经眼圈环骨架在区外连通）",
+    "agree": true
+   },
+   {
+    "A": "CZ05",
+    "B": "T2_r02_c02/CZ05",
+    "dist_units": 0.0,
+    "status_A": "已接续",
+    "status_B": "已接续",
+    "agree": true
+   },
+   {
+    "A": "CZ06",
+    "B": "T2_r02_c02/CZ06",
+    "dist_units": 0.0,
+    "status_A": "已接续",
+    "status_B": "已接续",
+    "agree": true
+   },
+   {
+    "A": "CZ07",
+    "B": "T2_r02_c02/CZ07",
+    "dist_units": 4.04,
+    "status_A": "阻断待确认（单侧路径桩）",
+    "status_B": "阻断待确认（单侧路径桩）",
+    "agree": true
+   }
+  ],
+  "only_tileA": [],
+  "only_offset": [
+   "T2_r02_c02/CZ08",
+   "T2_r02_c03/CZ01",
+   "T2_r02_c03/CZ02",
+   "T2_r02_c03/CZ03",
+   "T2_r02_c03/CZ04",
+   "T2_r02_c03/CZ05",
+   "T2_r02_c03/CZ06",
+   "T2_r02_c03/CZ07",
+   "T2_r02_c03/CZ08",
+   "T2_r02_c03/CZ09",
+   "T2_r03_c01/CZ01",
+   "T2_r03_c02/CZ01",
+   "T2_r03_c02/CZ02",
+   "T2_r03_c02/CZ03",
+   "T2_r03_c02/CZ04",
+   "T2_r03_c02/CZ05",
+   "T2_r03_c02/CZ06",
+   "T2_r03_c03/CZ01",
+   "T2_r03_c03/CZ02",
+   "T2_r03_c03/CZ03",
+   "T2_r03_c03/CZ04",
+   "T2_r03_c03/CZ05",
+   "T2_r03_c03/CZ06",
+   "T2_r03_c03/CZ07"
+  ]
+ },
+ "CZ07": {
+  "tileA": [
+   26782.75,
+   551.625,
+   "阻断待确认（单侧路径桩）"
+  ],
+  "matched": [
+   {
+    "A": "CZ07",
+    "B": "T2_r02_c02/CZ07",
+    "dist_units": 4.04,
+    "status_A": "阻断待确认（单侧路径桩）",
+    "status_B": "阻断待确认（单侧路径桩）",
+    "agree": true
+   }
+  ]
+ }
+}
