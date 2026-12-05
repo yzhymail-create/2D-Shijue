@@ -3451,5 +3451,6 @@
    }
   },
   "wording_correction": "旧报告「CZ07 阻断解除」降级为：局部阻断在 T2_r03_c03 单块内解除（局部两桩配对成立）；全局层 tileA CZ07 仍记 conflict/待确认，不得表述为跨块身份已确认或全局接续完成（GPT R54 复审 P0-1）。"
- }
+ },
+ "_status": "SUPERSEDED 2026-12-05：v2 DSU 连通分量版（传递误合并风险，GPT 候选组传递性复审 P0-1），已被 compare_tileA_vs_offset_v3.json 取代，勿再引用其成组结论"
 }

@@ -1,0 +1,5888 @@
+{
+ "schema_version": "compare_v3_constrained_groups",
+ "generated_at": "2026-12-05T04:26:26",
+ "generator": "code/compare_offset_pilot.py",
+ "generator_code_version": "6acfa8993d925e075434d6318be5e3ccb3c6f5b3",
+ "supersedes": {
+  "file": "qa/tiles_offset/compare_tileA_vs_offset_v2.json",
+  "reason": "v2 用 DSU 连通分量成组（传递误合并风险）、同块互斥只查 tileA、分项不参与准入、状态按文案前缀比较、膨胀核写死（GPT 候选组传递性复审 P0-1/P0-2/P0-3/P1-5/P1-6），已标记过期，勿与本版混用"
+ },
+ "runs": {
+  "tileA": {
+   "run_id": "channel_fix_20261204_233711",
+   "json": "channel_fix_20261204_233711.json",
+   "code_version": "a76417b5741482ef9c614f36fdf6e518a2943cc0",
+   "started_at": "2026-12-04T23:37:12",
+   "finished_at": "2026-12-04T23:37:50",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "e8453a93ccd90ebe5705546e2a938ed1206b59db0c38e3994693032723e93ee5",
+   "command": "python3 run_channel_fix.py --tile tileA"
+  },
+  "T2_r01_c01": {
+   "run_id": "channel_fix_20261204_235851",
+   "json": "channel_fix_20261204_235851.json",
+   "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+   "started_at": "2026-12-04T23:58:51",
+   "finished_at": "2026-12-04T23:58:58",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "c1d756f1f5d429dace8d816497a816cb8c49637744ffcdd7473c244627628777",
+   "command": "python3 run_channel_fix.py --tile T2_r01_c01"
+  },
+  "T2_r01_c02": {
+   "run_id": "channel_fix_20261204_235900",
+   "json": "channel_fix_20261204_235900.json",
+   "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+   "started_at": "2026-12-04T23:59:00",
+   "finished_at": "2026-12-04T23:59:07",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "cb76bcd4c710f8bd9f28a1f59881d187054f37df9899c12e3ca78a2cb97dc4cd",
+   "command": "python3 run_channel_fix.py --tile T2_r01_c02"
+  },
+  "T2_r01_c03": {
+   "run_id": "channel_fix_20261204_235908",
+   "json": "channel_fix_20261204_235908.json",
+   "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+   "started_at": "2026-12-04T23:59:08",
+   "finished_at": "2026-12-04T23:59:13",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "59284fe44308f8d5e6514709db07cf136d63a68b77e8599b88e30f3620b14c02",
+   "command": "python3 run_channel_fix.py --tile T2_r01_c03"
+  },
+  "T2_r02_c01": {
+   "run_id": "channel_fix_20261204_235914",
+   "json": "channel_fix_20261204_235914.json",
+   "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+   "started_at": "2026-12-04T23:59:14",
+   "finished_at": "2026-12-04T23:59:27",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "77787a9ae472c48b2ea9478887b41cedd5db853baa8e511197adbd6782e36f8a",
+   "command": "python3 run_channel_fix.py --tile T2_r02_c01"
+  },
+  "T2_r02_c02": {
+   "run_id": "channel_fix_20261204_235927",
+   "json": "channel_fix_20261204_235927.json",
+   "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+   "started_at": "2026-12-04T23:59:28",
+   "finished_at": "2026-12-04T23:59:45",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "705721ca7dcf7f63db2946b9d3f2e77a434036ba1c45351fcd9e71161e5415f3",
+   "command": "python3 run_channel_fix.py --tile T2_r02_c02"
+  },
+  "T2_r02_c03": {
+   "run_id": "channel_fix_20261204_235946",
+   "json": "channel_fix_20261204_235946.json",
+   "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+   "started_at": "2026-12-04T23:59:46",
+   "finished_at": "2026-12-05T00:00:11",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "7d9b94a5c6d205cf1902f9db509f4d9aec7aed1441a326fa069c84b5ef0d41bd",
+   "command": "python3 run_channel_fix.py --tile T2_r02_c03"
+  },
+  "T2_r03_c01": {
+   "run_id": "channel_fix_20261205_000012",
+   "json": "channel_fix_20261205_000012.json",
+   "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+   "started_at": "2026-12-05T00:00:12",
+   "finished_at": "2026-12-05T00:00:20",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "150560906edbb7909c68d951638f46548db8979ab706f62acb0e9952bc094eb0",
+   "command": "python3 run_channel_fix.py --tile T2_r03_c01"
+  },
+  "T2_r03_c02": {
+   "run_id": "channel_fix_20261205_000021",
+   "json": "channel_fix_20261205_000021.json",
+   "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+   "started_at": "2026-12-05T00:00:21",
+   "finished_at": "2026-12-05T00:00:34",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "ca129b1961d12143aa3f3f8d05468ffa1d5a626f4d4103ca0078db361ec47e69",
+   "command": "python3 run_channel_fix.py --tile T2_r03_c02"
+  },
+  "T2_r03_c03": {
+   "run_id": "channel_fix_20261205_000035",
+   "json": "channel_fix_20261205_000035.json",
+   "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+   "started_at": "2026-12-05T00:00:35",
+   "finished_at": "2026-12-05T00:00:52",
+   "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+   "config_py_sha256": "d9ae8c0822665ccee64072e2b38a49a1a5727d71fcca8b3f45a8dc7f0188ff01",
+   "input_geom_sha256": "3c9d5f83dbe21373e62ba19e65b3ffa3d9aab0a05d91f35b5a294dd51ce68ae7",
+   "command": "python3 run_channel_fix.py --tile T2_r03_c03"
+  }
+ },
+ "run_consistency": {
+  "same_config_snapshot_sha256": true,
+  "config_snapshot_sha256_set": [
+   "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7"
+  ],
+  "code_versions": [
+   "4725aa8487f632384cf85513381df8d7b171eb48",
+   "a76417b5741482ef9c614f36fdf6e518a2943cc0"
+  ],
+  "note": "tileA 运行（23:37）与偏移块运行（23:59~00:00）代码版本不同、参数快照哈希相同；识别参数零改动，差异仅为两次运行间提交。"
+ },
+ "skeleton_overlap": {
+  "metric_name_cn": "交叠区骨架几何覆盖率（2px 容差）",
+  "metric_note": "像素邻近覆盖程度，不等于路径身份匹配率/接续正确率（GPT R54 复审 P1-3）",
+  "overlap_definition": "tileA 矩形 ∩ 9 个偏移块矩形并集，整图坐标画布 8px/单位",
+  "overlap_area_px": 7680000,
+  "tolerance_px": 2,
+  "kernel": {
+   "shape_px": [
+    5,
+    5
+   ],
+   "derived_from": "边长=2*tolerance_px+1，椭圆核；水平/垂直覆盖半径=tolerance_px，对角因切角略小（P1-6）"
+  },
+  "both_px": 13185,
+  "only_tileA_px": 0,
+  "only_offset_px": 455,
+  "tileA_total_in_overlap_px": 13185,
+  "offset_total_in_overlap_px": 13640,
+  "directions": {
+   "offset_covered_by_tileA": {
+    "value": 0.9897,
+    "numerator_px": 13499,
+    "denominator_px": 13640,
+    "denominator_def": "偏移骨架在交叠区内的像素数"
+   },
+   "tileA_covered_by_offset": {
+    "value": 1.0,
+    "numerator_px": 13185,
+    "denominator_px": 13185,
+    "denominator_def": "tileA 骨架在交叠区内的像素数"
+   }
+  }
+ },
+ "decision_fields": {
+  "candidate_edge_used": [
+   "整图中心距离<=容差"
+  ],
+  "compatible_edge_used_node": [
+   "半径差<=3px",
+   "coverage差<=0.10"
+  ],
+  "compatible_edge_used_zone": [
+   "bbox宽差<=10px",
+   "bbox高差<=10px",
+   "continuation_state相等",
+   "stub_count相等"
+  ],
+  "not_used_in_decision": [
+   "曲线级双向距离（未实现，仅供人工复核）",
+   "切线方向/邻接关系（未实现）",
+   "pending_reason/connectivity_evidence（已结构化记录，本版不作准入条件）"
+  ]
+ },
+ "nodes": {
+  "tolerance_units": 25.0,
+  "n_observations": 34,
+  "candidate_edges": [
+   {
+    "a": "T2_r02_c02/CLN01",
+    "b": "tileA/CLN01",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CLN02",
+    "b": "tileA/CLN02",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CLN03",
+    "b": "tileA/CLN03",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CLN04",
+    "b": "tileA/CLN04",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CLN05",
+    "b": "T2_r02_c03/CLN08",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CLN05",
+    "b": "tileA/CLN05",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CLN06",
+    "b": "tileA/CLN06",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CLN07",
+    "b": "T2_r02_c03/CLN09",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CLN07",
+    "b": "T2_r03_c02/CLN01",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CLN07",
+    "b": "T2_r03_c03/CLN01",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c03/CLN08",
+    "b": "tileA/CLN05",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c03/CLN09",
+    "b": "T2_r03_c02/CLN01",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c03/CLN09",
+    "b": "T2_r03_c03/CLN01",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r03_c02/CLN01",
+    "b": "T2_r03_c03/CLN01",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r03_c02/CLN04",
+    "b": "T2_r03_c03/CLN05",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r03_c02/CLN05",
+    "b": "T2_r03_c03/CLN07",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   }
+  ],
+  "per_observation_candidates": [
+   {
+    "obs_id": "T2_r02_c02/CLN01",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26537.9,
+     769.4
+    ],
+    "group": "NODE-G01",
+    "candidates": [
+     {
+      "candidate": "tileA/CLN01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.519,
+       0.519
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CLN04",
+     "dist_units": 41.113,
+     "dist_px": 328.9,
+     "r_px_diff": 0,
+     "coverage": [
+      0.519,
+      0.595
+     ],
+     "coverage_diff": 0.076,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 41.11 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "T2_r02_c02/CLN02",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26609.2,
+     769.4
+    ],
+    "group": "NODE-G02",
+    "candidates": [
+     {
+      "candidate": "tileA/CLN02",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.481,
+       0.481
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CLN01",
+     "dist_units": 71.3,
+     "dist_px": 570.4,
+     "r_px_diff": 0,
+     "coverage": [
+      0.481,
+      0.519
+     ],
+     "coverage_diff": 0.038,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 71.30 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "T2_r02_c02/CLN03",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26512.0,
+     729.6
+    ],
+    "group": "NODE-G03",
+    "candidates": [
+     {
+      "candidate": "tileA/CLN03",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.436,
+       0.436
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CLN04",
+     "dist_units": 35.401,
+     "dist_px": 283.2,
+     "r_px_diff": 0,
+     "coverage": [
+      0.436,
+      0.595
+     ],
+     "coverage_diff": 0.159,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "coverage差0.159>上限0.10"
+     ],
+     "exclusion_reason": "整图距离 35.40 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "T2_r02_c02/CLN04",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26547.4,
+     729.4
+    ],
+    "group": "NODE-G04",
+    "candidates": [
+     {
+      "candidate": "tileA/CLN04",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.595,
+       0.595
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CLN03",
+     "dist_units": 35.401,
+     "dist_px": 283.2,
+     "r_px_diff": 0,
+     "coverage": [
+      0.595,
+      0.436
+     ],
+     "coverage_diff": 0.159,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "coverage差0.159>上限0.10"
+     ],
+     "exclusion_reason": "整图距离 35.40 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "T2_r02_c02/CLN05",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26778.0,
+     647.2
+    ],
+    "group": "NODE-G05",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c03/CLN08",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.485,
+       0.485
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "tileA/CLN05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.485,
+       0.485
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c03/CLN09",
+     "dist_units": 99.3,
+     "dist_px": 794.4,
+     "r_px_diff": 0,
+     "coverage": [
+      0.485,
+      0.481
+     ],
+     "coverage_diff": 0.004,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 99.30 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 25
+   },
+   {
+    "obs_id": "T2_r02_c02/CLN06",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26512.4,
+     623.4
+    ],
+    "group": "NODE-G06",
+    "candidates": [
+     {
+      "candidate": "tileA/CLN06",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.492,
+       0.492
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CLN02",
+     "dist_units": 88.401,
+     "dist_px": 707.2,
+     "r_px_diff": 0,
+     "coverage": [
+      0.492,
+      0.481
+     ],
+     "coverage_diff": 0.011,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 88.40 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "T2_r02_c02/CLN07",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26778.0,
+     547.9
+    ],
+    "group": "NODE-G07",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c03/CLN09",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.481
+      ],
+      "coverage_diff": 0.011,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r03_c02/CLN01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.47
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r03_c03/CLN01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.481
+      ],
+      "coverage_diff": 0.011,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c03/CLN08",
+     "dist_units": 99.3,
+     "dist_px": 794.4,
+     "r_px_diff": 0,
+     "coverage": [
+      0.47,
+      0.485
+     ],
+     "coverage_diff": 0.015,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 99.30 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 24
+   },
+   {
+    "obs_id": "T2_r02_c03/CLN01",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26849.9,
+     769.6
+    ],
+    "group": "NODE-G08",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN05",
+     "dist_units": 141.956,
+     "dist_px": 1135.6,
+     "r_px_diff": 0,
+     "coverage": [
+      0.485,
+      0.492
+     ],
+     "coverage_diff": 0.007,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 141.96 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 25
+   },
+   {
+    "obs_id": "T2_r02_c03/CLN02",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     27125.2,
+     769.5
+    ],
+    "group": "NODE-G09",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CLN02",
+     "dist_units": 309.384,
+     "dist_px": 2475.1,
+     "r_px_diff": 5,
+     "coverage": [
+      0.542,
+      0.777
+     ],
+     "coverage_diff": 0.235,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "半径差5px>上限3px",
+      "coverage差0.235>上限0.10"
+     ],
+     "exclusion_reason": "整图距离 309.38 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 25
+   },
+   {
+    "obs_id": "T2_r02_c03/CLN03",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     27067.8,
+     742.0
+    ],
+    "group": "NODE-G10",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CLN03",
+     "dist_units": 281.838,
+     "dist_px": 2254.7,
+     "r_px_diff": 8,
+     "coverage": [
+      0.806,
+      0.798
+     ],
+     "coverage_diff": 0.008,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "半径差8px>上限3px"
+     ],
+     "exclusion_reason": "整图距离 281.84 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 25
+   },
+   {
+    "obs_id": "T2_r02_c03/CLN04",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26939.4,
+     736.1
+    ],
+    "group": "NODE-G11",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN05",
+     "dist_units": 184.264,
+     "dist_px": 1474.1,
+     "r_px_diff": 0,
+     "coverage": [
+      0.485,
+      0.462
+     ],
+     "coverage_diff": 0.023,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 184.26 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 25
+   },
+   {
+    "obs_id": "T2_r02_c03/CLN05",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26971.8,
+     730.0
+    ],
+    "group": "NODE-G12",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN05",
+     "dist_units": 210.747,
+     "dist_px": 1686.0,
+     "r_px_diff": 5,
+     "coverage": [
+      0.485,
+      0.553
+     ],
+     "coverage_diff": 0.068,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "半径差5px>上限3px"
+     ],
+     "exclusion_reason": "整图距离 210.75 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 25
+   },
+   {
+    "obs_id": "T2_r02_c03/CLN06",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     27105.2,
+     729.6
+    ],
+    "group": "NODE-G13",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CLN02",
+     "dist_units": 269.014,
+     "dist_px": 2152.1,
+     "r_px_diff": 5,
+     "coverage": [
+      0.527,
+      0.777
+     ],
+     "coverage_diff": 0.25,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "半径差5px>上限3px",
+      "coverage差0.250>上限0.10"
+     ],
+     "exclusion_reason": "整图距离 269.01 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 25
+   },
+   {
+    "obs_id": "T2_r02_c03/CLN07",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     27105.2,
+     699.6
+    ],
+    "group": "NODE-G14",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CLN02",
+     "dist_units": 239.015,
+     "dist_px": 1912.1,
+     "r_px_diff": 5,
+     "coverage": [
+      0.432,
+      0.777
+     ],
+     "coverage_diff": 0.345,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "半径差5px>上限3px",
+      "coverage差0.345>上限0.10"
+     ],
+     "exclusion_reason": "整图距离 239.01 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 25
+   },
+   {
+    "obs_id": "T2_r02_c03/CLN08",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26778.0,
+     647.2
+    ],
+    "group": "NODE-G05",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.485,
+       0.485
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "tileA/CLN05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.485,
+       0.485
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN07",
+     "dist_units": 99.3,
+     "dist_px": 794.4,
+     "r_px_diff": 0,
+     "coverage": [
+      0.47,
+      0.485
+     ],
+     "coverage_diff": 0.015,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 99.30 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 23
+   },
+   {
+    "obs_id": "T2_r02_c03/CLN09",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26778.0,
+     547.9
+    ],
+    "group": "NODE-G07",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN07",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.481
+      ],
+      "coverage_diff": 0.011,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r03_c02/CLN01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.481,
+       0.47
+      ],
+      "coverage_diff": 0.011,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r03_c03/CLN01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.481,
+       0.481
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN05",
+     "dist_units": 99.3,
+     "dist_px": 794.4,
+     "r_px_diff": 0,
+     "coverage": [
+      0.485,
+      0.481
+     ],
+     "coverage_diff": 0.004,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 99.30 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 22
+   },
+   {
+    "obs_id": "T2_r03_c02/CLN01",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26778.0,
+     547.9
+    ],
+    "group": "NODE-G07",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN07",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.47
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r02_c03/CLN09",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.481,
+       0.47
+      ],
+      "coverage_diff": 0.011,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r03_c03/CLN01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.481
+      ],
+      "coverage_diff": 0.011,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN05",
+     "dist_units": 99.3,
+     "dist_px": 794.4,
+     "r_px_diff": 0,
+     "coverage": [
+      0.485,
+      0.47
+     ],
+     "coverage_diff": 0.015,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 99.30 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "T2_r03_c02/CLN02",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26512.0,
+     535.0
+    ],
+    "group": "NODE-G15",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN06",
+     "dist_units": 88.401,
+     "dist_px": 707.2,
+     "r_px_diff": 0,
+     "coverage": [
+      0.492,
+      0.481
+     ],
+     "coverage_diff": 0.011,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 88.40 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r03_c02/CLN03",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26611.6,
+     497.1
+    ],
+    "group": "NODE-G16",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN06",
+     "dist_units": 160.6,
+     "dist_px": 1284.8,
+     "r_px_diff": 0,
+     "coverage": [
+      0.492,
+      0.489
+     ],
+     "coverage_diff": 0.003,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 160.60 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r03_c02/CLN04",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26778.9,
+     374.6
+    ],
+    "group": "NODE-G17",
+    "candidates": [
+     {
+      "candidate": "T2_r03_c03/CLN05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.489
+      ],
+      "coverage_diff": 0.019,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CLN07",
+     "dist_units": 80.5,
+     "dist_px": 644.0,
+     "r_px_diff": 1,
+     "coverage": [
+      0.47,
+      0.46
+     ],
+     "coverage_diff": 0.01,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 80.50 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 28
+   },
+   {
+    "obs_id": "T2_r03_c02/CLN05",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26778.9,
+     294.1
+    ],
+    "group": "NODE-G18",
+    "candidates": [
+     {
+      "candidate": "T2_r03_c03/CLN07",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.437,
+       0.46
+      ],
+      "coverage_diff": 0.023,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CLN05",
+     "dist_units": 80.5,
+     "dist_px": 644.0,
+     "r_px_diff": 1,
+     "coverage": [
+      0.437,
+      0.489
+     ],
+     "coverage_diff": 0.052,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 80.50 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 28
+   },
+   {
+    "obs_id": "T2_r03_c03/CLN01",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26778.0,
+     547.9
+    ],
+    "group": "NODE-G07",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN07",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.481
+      ],
+      "coverage_diff": 0.011,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r02_c03/CLN09",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.481,
+       0.481
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r03_c02/CLN01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.481
+      ],
+      "coverage_diff": 0.011,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN05",
+     "dist_units": 99.3,
+     "dist_px": 794.4,
+     "r_px_diff": 0,
+     "coverage": [
+      0.485,
+      0.481
+     ],
+     "coverage_diff": 0.004,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 99.30 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 24
+   },
+   {
+    "obs_id": "T2_r03_c03/CLN02",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     27107.9,
+     460.6
+    ],
+    "group": "NODE-G19",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c03/CLN07",
+     "dist_units": 239.015,
+     "dist_px": 1912.1,
+     "r_px_diff": 5,
+     "coverage": [
+      0.432,
+      0.777
+     ],
+     "coverage_diff": 0.345,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "半径差5px>上限3px",
+      "coverage差0.345>上限0.10"
+     ],
+     "exclusion_reason": "整图距离 239.01 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "T2_r03_c03/CLN03",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     27072.4,
+     460.2
+    ],
+    "group": "NODE-G20",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c03/CLN07",
+     "dist_units": 241.637,
+     "dist_px": 1933.1,
+     "r_px_diff": 5,
+     "coverage": [
+      0.432,
+      0.798
+     ],
+     "coverage_diff": 0.366,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "半径差5px>上限3px",
+      "coverage差0.366>上限0.10"
+     ],
+     "exclusion_reason": "整图距离 241.64 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "T2_r03_c03/CLN04",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26844.1,
+     455.6
+    ],
+    "group": "NODE-G21",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CLN04",
+     "dist_units": 103.981,
+     "dist_px": 831.8,
+     "r_px_diff": 0,
+     "coverage": [
+      0.47,
+      0.492
+     ],
+     "coverage_diff": 0.022,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 103.98 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "T2_r03_c03/CLN05",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26778.9,
+     374.6
+    ],
+    "group": "NODE-G17",
+    "candidates": [
+     {
+      "candidate": "T2_r03_c02/CLN04",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.47,
+       0.489
+      ],
+      "coverage_diff": 0.019,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CLN05",
+     "dist_units": 80.5,
+     "dist_px": 644.0,
+     "r_px_diff": 1,
+     "coverage": [
+      0.437,
+      0.489
+     ],
+     "coverage_diff": 0.052,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 80.50 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "T2_r03_c03/CLN06",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26854.0,
+     325.9
+    ],
+    "group": "NODE-G22",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CLN05",
+     "dist_units": 81.555,
+     "dist_px": 652.4,
+     "r_px_diff": 1,
+     "coverage": [
+      0.437,
+      0.481
+     ],
+     "coverage_diff": 0.044,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 81.56 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "T2_r03_c03/CLN07",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26778.9,
+     294.1
+    ],
+    "group": "NODE-G18",
+    "candidates": [
+     {
+      "candidate": "T2_r03_c02/CLN05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.437,
+       0.46
+      ],
+      "coverage_diff": 0.023,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CLN04",
+     "dist_units": 80.5,
+     "dist_px": 644.0,
+     "r_px_diff": 1,
+     "coverage": [
+      0.47,
+      0.46
+     ],
+     "coverage_diff": 0.01,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 80.50 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "tileA/CLN01",
+    "tile": "tileA",
+    "drawing": [
+     26537.9,
+     769.4
+    ],
+    "group": "NODE-G01",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.519,
+       0.519
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN04",
+     "dist_units": 41.113,
+     "dist_px": 328.9,
+     "r_px_diff": 0,
+     "coverage": [
+      0.595,
+      0.519
+     ],
+     "coverage_diff": 0.076,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 41.11 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "tileA/CLN02",
+    "tile": "tileA",
+    "drawing": [
+     26609.2,
+     769.4
+    ],
+    "group": "NODE-G02",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN02",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.481,
+       0.481
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN01",
+     "dist_units": 71.3,
+     "dist_px": 570.4,
+     "r_px_diff": 0,
+     "coverage": [
+      0.519,
+      0.481
+     ],
+     "coverage_diff": 0.038,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 71.30 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "tileA/CLN03",
+    "tile": "tileA",
+    "drawing": [
+     26512.0,
+     729.6
+    ],
+    "group": "NODE-G03",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN03",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.436,
+       0.436
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN04",
+     "dist_units": 35.401,
+     "dist_px": 283.2,
+     "r_px_diff": 0,
+     "coverage": [
+      0.595,
+      0.436
+     ],
+     "coverage_diff": 0.159,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "coverage差0.159>上限0.10"
+     ],
+     "exclusion_reason": "整图距离 35.40 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "tileA/CLN04",
+    "tile": "tileA",
+    "drawing": [
+     26547.4,
+     729.4
+    ],
+    "group": "NODE-G04",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN04",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.595,
+       0.595
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN03",
+     "dist_units": 35.401,
+     "dist_px": 283.2,
+     "r_px_diff": 0,
+     "coverage": [
+      0.436,
+      0.595
+     ],
+     "coverage_diff": 0.159,
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "coverage差0.159>上限0.10"
+     ],
+     "exclusion_reason": "整图距离 35.40 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "tileA/CLN05",
+    "tile": "tileA",
+    "drawing": [
+     26778.0,
+     647.2
+    ],
+    "group": "NODE-G05",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.485,
+       0.485
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r02_c03/CLN08",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.485,
+       0.485
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CLN07",
+     "dist_units": 99.3,
+     "dist_px": 794.4,
+     "r_px_diff": 0,
+     "coverage": [
+      0.47,
+      0.485
+     ],
+     "coverage_diff": 0.015,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 99.30 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "tileA/CLN06",
+    "tile": "tileA",
+    "drawing": [
+     26512.4,
+     623.4
+    ],
+    "group": "NODE-G06",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CLN06",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "r_px_diff": 0,
+      "coverage": [
+       0.492,
+       0.492
+      ],
+      "coverage_diff": 0.0,
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CLN02",
+     "dist_units": 88.401,
+     "dist_px": 707.2,
+     "r_px_diff": 0,
+     "coverage": [
+      0.481,
+      0.492
+     ],
+     "coverage_diff": 0.011,
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 88.40 单位 > 容差 25.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   }
+  ],
+  "global_candidate_groups": [
+   {
+    "global_candidate_id": "NODE-G01",
+    "members": [
+     "T2_r02_c02/CLN01",
+     "tileA/CLN01"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G02",
+    "members": [
+     "T2_r02_c02/CLN02",
+     "tileA/CLN02"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G03",
+    "members": [
+     "T2_r02_c02/CLN03",
+     "tileA/CLN03"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G04",
+    "members": [
+     "T2_r02_c02/CLN04",
+     "tileA/CLN04"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G05",
+    "members": [
+     "T2_r02_c02/CLN05",
+     "T2_r02_c03/CLN08",
+     "tileA/CLN05"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "T2_r02_c03",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "T2_r02_c03": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 3
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G06",
+    "members": [
+     "T2_r02_c02/CLN06",
+     "tileA/CLN06"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G07",
+    "members": [
+     "T2_r02_c02/CLN07",
+     "T2_r02_c03/CLN09",
+     "T2_r03_c02/CLN01",
+     "T2_r03_c03/CLN01"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "T2_r02_c03",
+     "T2_r03_c02",
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "T2_r02_c03": 1,
+     "T2_r03_c02": 1,
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 6
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G08",
+    "members": [
+     "T2_r02_c03/CLN01"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G09",
+    "members": [
+     "T2_r02_c03/CLN02"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G10",
+    "members": [
+     "T2_r02_c03/CLN03"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G11",
+    "members": [
+     "T2_r02_c03/CLN04"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G12",
+    "members": [
+     "T2_r02_c03/CLN05"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G13",
+    "members": [
+     "T2_r02_c03/CLN06"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G14",
+    "members": [
+     "T2_r02_c03/CLN07"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G15",
+    "members": [
+     "T2_r03_c02/CLN02"
+    ],
+    "tiles": [
+     "T2_r03_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G16",
+    "members": [
+     "T2_r03_c02/CLN03"
+    ],
+    "tiles": [
+     "T2_r03_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G17",
+    "members": [
+     "T2_r03_c02/CLN04",
+     "T2_r03_c03/CLN05"
+    ],
+    "tiles": [
+     "T2_r03_c02",
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1,
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G18",
+    "members": [
+     "T2_r03_c02/CLN05",
+     "T2_r03_c03/CLN07"
+    ],
+    "tiles": [
+     "T2_r03_c02",
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1,
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G19",
+    "members": [
+     "T2_r03_c03/CLN02"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G20",
+    "members": [
+     "T2_r03_c03/CLN03"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G21",
+    "members": [
+     "T2_r03_c03/CLN04"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "NODE-G22",
+    "members": [
+     "T2_r03_c03/CLN06"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   }
+  ],
+  "conflict_relations": []
+ },
+ "zones": {
+  "tolerance_units": 30.0,
+  "n_observations": 38,
+  "candidate_edges": [
+   {
+    "a": "T2_r02_c02/CZ01",
+    "b": "tileA/CZ01",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CZ02",
+    "b": "tileA/CZ02",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CZ03",
+    "b": "tileA/CZ03",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CZ04",
+    "b": "tileA/CZ04",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CZ05",
+    "b": "T2_r02_c03/CZ08",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CZ05",
+    "b": "tileA/CZ05",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CZ06",
+    "b": "tileA/CZ06",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "T2_r02_c03/CZ09",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "T2_r03_c02/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "stub_count不一致（1 vs 0）"
+    ]
+   },
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "T2_r03_c03/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "continuation_state不一致（blocked vs reconnected）",
+     "stub_count不一致（1 vs 2）"
+    ]
+   },
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "bbox宽差90px>上限10px",
+     "bbox高差70px>上限10px"
+    ]
+   },
+   {
+    "a": "T2_r02_c02/CZ08",
+    "b": "T2_r03_c02/CZ02",
+    "dist_units": 2.32,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "bbox高差37px>上限10px",
+     "continuation_state不一致（blocked vs reconnected）",
+     "stub_count不一致（1 vs 2）"
+    ]
+   },
+   {
+    "a": "T2_r02_c03/CZ08",
+    "b": "tileA/CZ05",
+    "dist_units": 0.0,
+    "compatible": true,
+    "compatible_fail_reasons": []
+   },
+   {
+    "a": "T2_r02_c03/CZ09",
+    "b": "T2_r03_c02/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "stub_count不一致（1 vs 0）"
+    ]
+   },
+   {
+    "a": "T2_r02_c03/CZ09",
+    "b": "T2_r03_c03/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "continuation_state不一致（blocked vs reconnected）",
+     "stub_count不一致（1 vs 2）"
+    ]
+   },
+   {
+    "a": "T2_r02_c03/CZ09",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "bbox宽差90px>上限10px",
+     "bbox高差70px>上限10px"
+    ]
+   },
+   {
+    "a": "T2_r03_c02/CZ01",
+    "b": "T2_r03_c03/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "continuation_state不一致（blocked vs reconnected）",
+     "stub_count不一致（0 vs 2）"
+    ]
+   },
+   {
+    "a": "T2_r03_c02/CZ01",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "bbox宽差90px>上限10px",
+     "bbox高差70px>上限10px",
+     "stub_count不一致（0 vs 1）"
+    ]
+   },
+   {
+    "a": "T2_r03_c02/CZ05",
+    "b": "T2_r03_c03/CZ05",
+    "dist_units": 0.0,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "continuation_state不一致（blocked vs reconnected）",
+     "stub_count不一致（0 vs 2）"
+    ]
+   },
+   {
+    "a": "T2_r03_c02/CZ06",
+    "b": "T2_r03_c03/CZ07",
+    "dist_units": 0.0,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "stub_count不一致（0 vs 1）"
+    ]
+   },
+   {
+    "a": "T2_r03_c03/CZ01",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "compatible_fail_reasons": [
+     "bbox宽差90px>上限10px",
+     "bbox高差70px>上限10px",
+     "continuation_state不一致（reconnected vs blocked）",
+     "stub_count不一致（2 vs 1）"
+    ]
+   }
+  ],
+  "per_observation_candidates": [
+   {
+    "obs_id": "T2_r02_c02/CZ01",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26537.938,
+     774.562
+    ],
+    "group": "ZONE-G01",
+    "candidates": [
+     {
+      "candidate": "tileA/CZ01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CZ04",
+     "dist_units": 44.61,
+     "dist_px": 356.9,
+     "bbox_w_diff_px": 3,
+     "bbox_h_diff_px": 73,
+     "continuation_state": [
+      "reconnected",
+      "uncut"
+     ],
+     "stub_count": [
+      2,
+      0
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox高差73px>上限10px",
+      "continuation_state不一致（reconnected vs uncut）",
+      "stub_count不一致（2 vs 0）"
+     ],
+     "exclusion_reason": "整图距离 44.61 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c02/CZ02",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26609.5,
+     774.562
+    ],
+    "group": "ZONE-G02",
+    "candidates": [
+     {
+      "candidate": "tileA/CZ02",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CZ01",
+     "dist_units": 71.562,
+     "dist_px": 572.5,
+     "bbox_w_diff_px": 1,
+     "bbox_h_diff_px": 0,
+     "continuation_state": [
+      "reconnected",
+      "reconnected"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 71.56 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c02/CZ03",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26503.062,
+     729.625
+    ],
+    "group": "ZONE-G03",
+    "candidates": [
+     {
+      "candidate": "tileA/CZ03",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "uncut",
+       "uncut"
+      ],
+      "stub_count": [
+       0,
+       0
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CZ04",
+     "dist_units": 36.94,
+     "dist_px": 295.5,
+     "bbox_w_diff_px": 7,
+     "bbox_h_diff_px": 10,
+     "continuation_state": [
+      "uncut",
+      "uncut"
+     ],
+     "stub_count": [
+      0,
+      0
+     ],
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 36.94 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c02/CZ04",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26540.0,
+     730.0
+    ],
+    "group": "ZONE-G04",
+    "candidates": [
+     {
+      "candidate": "tileA/CZ04",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "uncut",
+       "uncut"
+      ],
+      "stub_count": [
+       0,
+       0
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CZ03",
+     "dist_units": 36.94,
+     "dist_px": 295.5,
+     "bbox_w_diff_px": 7,
+     "bbox_h_diff_px": 10,
+     "continuation_state": [
+      "uncut",
+      "uncut"
+     ],
+     "stub_count": [
+      0,
+      0
+     ],
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 36.94 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c02/CZ05",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26784.25,
+     647.25
+    ],
+    "group": "ZONE-G05",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c03/CZ08",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "tileA/CZ05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CZ07",
+     "dist_units": 95.637,
+     "dist_px": 765.1,
+     "bbox_w_diff_px": 90,
+     "bbox_h_diff_px": 70,
+     "continuation_state": [
+      "reconnected",
+      "blocked"
+     ],
+     "stub_count": [
+      2,
+      1
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差90px>上限10px",
+      "bbox高差70px>上限10px",
+      "continuation_state不一致（reconnected vs blocked）",
+      "stub_count不一致（2 vs 1）"
+     ],
+     "exclusion_reason": "整图距离 95.64 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 28
+   },
+   {
+    "obs_id": "T2_r02_c02/CZ06",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26518.438,
+     623.062
+    ],
+    "group": "ZONE-G06",
+    "candidates": [
+     {
+      "candidate": "tileA/CZ06",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CZ02",
+     "dist_units": 88.13,
+     "dist_px": 705.0,
+     "bbox_w_diff_px": 12,
+     "bbox_h_diff_px": 8,
+     "continuation_state": [
+      "reconnected",
+      "reconnected"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差12px>上限10px"
+     ],
+     "exclusion_reason": "整图距离 88.13 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c02/CZ07",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26784.25,
+     547.875
+    ],
+    "group": "ZONE-G07",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c03/CZ09",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       1
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r03_c02/CZ01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       0
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "stub_count不一致（1 vs 0）"
+      ]
+     },
+     {
+      "candidate": "T2_r03_c03/CZ01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       1,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（1 vs 2）"
+      ]
+     },
+     {
+      "candidate": "tileA/CZ07",
+      "dist_units": 4.039,
+      "dist_px": 32.3,
+      "bbox_w_diff_px": 90,
+      "bbox_h_diff_px": 70,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox宽差90px>上限10px",
+       "bbox高差70px>上限10px"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c03/CZ08",
+     "dist_units": 99.375,
+     "dist_px": 795.0,
+     "bbox_w_diff_px": 0,
+     "bbox_h_diff_px": 0,
+     "continuation_state": [
+      "blocked",
+      "reconnected"
+     ],
+     "stub_count": [
+      1,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "continuation_state不一致（blocked vs reconnected）",
+      "stub_count不一致（1 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 99.38 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 26
+   },
+   {
+    "obs_id": "T2_r02_c02/CZ08",
+    "tile": "T2_r02_c02",
+    "drawing": [
+     26517.25,
+     537.25
+    ],
+    "group": "ZONE-G08",
+    "candidates": [
+     {
+      "candidate": "T2_r03_c02/CZ02",
+      "dist_units": 2.32,
+      "dist_px": 18.6,
+      "bbox_w_diff_px": 3,
+      "bbox_h_diff_px": 37,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       1,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox高差37px>上限10px",
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（1 vs 2）"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CZ06",
+     "dist_units": 85.82,
+     "dist_px": 686.6,
+     "bbox_w_diff_px": 9,
+     "bbox_h_diff_px": 45,
+     "continuation_state": [
+      "blocked",
+      "reconnected"
+     ],
+     "stub_count": [
+      1,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox高差45px>上限10px",
+      "continuation_state不一致（blocked vs reconnected）",
+      "stub_count不一致（1 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 85.82 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c03/CZ01",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26850.312,
+     775.25
+    ],
+    "group": "ZONE-G09",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ05",
+     "dist_units": 144.042,
+     "dist_px": 1152.3,
+     "bbox_w_diff_px": 53,
+     "bbox_h_diff_px": 54,
+     "continuation_state": [
+      "reconnected",
+      "reconnected"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差53px>上限10px",
+      "bbox高差54px>上限10px"
+     ],
+     "exclusion_reason": "整图距离 144.04 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c03/CZ02",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     27125.25,
+     775.062
+    ],
+    "group": "ZONE-G10",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CZ02",
+     "dist_units": 310.237,
+     "dist_px": 2481.9,
+     "bbox_w_diff_px": 12,
+     "bbox_h_diff_px": 56,
+     "continuation_state": [
+      "reconnected",
+      "blocked"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差12px>上限10px",
+      "bbox高差56px>上限10px",
+      "continuation_state不一致（reconnected vs blocked）"
+     ],
+     "exclusion_reason": "整图距离 310.24 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c03/CZ03",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     27062.25,
+     740.75
+    ],
+    "group": "ZONE-G11",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CZ03",
+     "dist_units": 275.878,
+     "dist_px": 2207.0,
+     "bbox_w_diff_px": 122,
+     "bbox_h_diff_px": 49,
+     "continuation_state": [
+      "blocked",
+      "reconnected"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差122px>上限10px",
+      "bbox高差49px>上限10px",
+      "continuation_state不一致（blocked vs reconnected）"
+     ],
+     "exclusion_reason": "整图距离 275.88 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c03/CZ04",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26977.625,
+     738.0
+    ],
+    "group": "ZONE-G12",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ05",
+     "dist_units": 213.611,
+     "dist_px": 1708.9,
+     "bbox_w_diff_px": 26,
+     "bbox_h_diff_px": 100,
+     "continuation_state": [
+      "reconnected",
+      "blocked"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差26px>上限10px",
+      "bbox高差100px>上限10px",
+      "continuation_state不一致（reconnected vs blocked）"
+     ],
+     "exclusion_reason": "整图距离 213.61 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c03/CZ05",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     27109.5,
+     730.188
+    ],
+    "group": "ZONE-G13",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CZ02",
+     "dist_units": 264.881,
+     "dist_px": 2119.0,
+     "bbox_w_diff_px": 28,
+     "bbox_h_diff_px": 114,
+     "continuation_state": [
+      "reconnected",
+      "blocked"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差28px>上限10px",
+      "bbox高差114px>上限10px",
+      "continuation_state不一致（reconnected vs blocked）"
+     ],
+     "exclusion_reason": "整图距离 264.88 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c03/CZ06",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26941.75,
+     726.438
+    ],
+    "group": "ZONE-G14",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ05",
+     "dist_units": 176.287,
+     "dist_px": 1410.3,
+     "bbox_w_diff_px": 88,
+     "bbox_h_diff_px": 31,
+     "continuation_state": [
+      "reconnected",
+      "uncut"
+     ],
+     "stub_count": [
+      2,
+      0
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差88px>上限10px",
+      "bbox高差31px>上限10px",
+      "continuation_state不一致（reconnected vs uncut）",
+      "stub_count不一致（2 vs 0）"
+     ],
+     "exclusion_reason": "整图距离 176.29 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c03/CZ07",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     27114.562,
+     699.375
+    ],
+    "group": "ZONE-G15",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CZ02",
+     "dist_units": 234.159,
+     "dist_px": 1873.3,
+     "bbox_w_diff_px": 13,
+     "bbox_h_diff_px": 119,
+     "continuation_state": [
+      "uncut",
+      "blocked"
+     ],
+     "stub_count": [
+      0,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差13px>上限10px",
+      "bbox高差119px>上限10px",
+      "continuation_state不一致（uncut vs blocked）",
+      "stub_count不一致（0 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 234.16 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "T2_r02_c03/CZ08",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26784.25,
+     647.25
+    ],
+    "group": "ZONE-G05",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "tileA/CZ05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "tileA/CZ07",
+     "dist_units": 95.637,
+     "dist_px": 765.1,
+     "bbox_w_diff_px": 90,
+     "bbox_h_diff_px": 70,
+     "continuation_state": [
+      "reconnected",
+      "blocked"
+     ],
+     "stub_count": [
+      2,
+      1
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差90px>上限10px",
+      "bbox高差70px>上限10px",
+      "continuation_state不一致（reconnected vs blocked）",
+      "stub_count不一致（2 vs 1）"
+     ],
+     "exclusion_reason": "整图距离 95.64 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "T2_r02_c03/CZ09",
+    "tile": "T2_r02_c03",
+    "drawing": [
+     26784.25,
+     547.875
+    ],
+    "group": "ZONE-G07",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ07",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       1
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r03_c02/CZ01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       0
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "stub_count不一致（1 vs 0）"
+      ]
+     },
+     {
+      "candidate": "T2_r03_c03/CZ01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       1,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（1 vs 2）"
+      ]
+     },
+     {
+      "candidate": "tileA/CZ07",
+      "dist_units": 4.039,
+      "dist_px": 32.3,
+      "bbox_w_diff_px": 90,
+      "bbox_h_diff_px": 70,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox宽差90px>上限10px",
+       "bbox高差70px>上限10px"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ05",
+     "dist_units": 99.375,
+     "dist_px": 795.0,
+     "bbox_w_diff_px": 0,
+     "bbox_h_diff_px": 0,
+     "continuation_state": [
+      "reconnected",
+      "blocked"
+     ],
+     "stub_count": [
+      2,
+      1
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "continuation_state不一致（reconnected vs blocked）",
+      "stub_count不一致（2 vs 1）"
+     ],
+     "exclusion_reason": "整图距离 99.38 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 25
+   },
+   {
+    "obs_id": "T2_r03_c01/CZ01",
+    "tile": "T2_r03_c01",
+    "drawing": [
+     26436.75,
+     426.188
+    ],
+    "group": "ZONE-G16",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CZ02",
+     "dist_units": 135.415,
+     "dist_px": 1083.3,
+     "bbox_w_diff_px": 53,
+     "bbox_h_diff_px": 34,
+     "continuation_state": [
+      "reconnected",
+      "reconnected"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差53px>上限10px",
+      "bbox高差34px>上限10px"
+     ],
+     "exclusion_reason": "整图距离 135.41 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 37
+   },
+   {
+    "obs_id": "T2_r03_c02/CZ01",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26784.25,
+     547.875
+    ],
+    "group": "ZONE-G17",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ07",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       0
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "stub_count不一致（1 vs 0）"
+      ]
+     },
+     {
+      "candidate": "T2_r02_c03/CZ09",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       0
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "stub_count不一致（1 vs 0）"
+      ]
+     },
+     {
+      "candidate": "T2_r03_c03/CZ01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       0,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（0 vs 2）"
+      ]
+     },
+     {
+      "candidate": "tileA/CZ07",
+      "dist_units": 4.039,
+      "dist_px": 32.3,
+      "bbox_w_diff_px": 90,
+      "bbox_h_diff_px": 70,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       0,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox宽差90px>上限10px",
+       "bbox高差70px>上限10px",
+       "stub_count不一致（0 vs 1）"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ05",
+     "dist_units": 99.375,
+     "dist_px": 795.0,
+     "bbox_w_diff_px": 0,
+     "bbox_h_diff_px": 0,
+     "continuation_state": [
+      "reconnected",
+      "blocked"
+     ],
+     "stub_count": [
+      2,
+      0
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "continuation_state不一致（reconnected vs blocked）",
+      "stub_count不一致（2 vs 0）"
+     ],
+     "exclusion_reason": "整图距离 99.38 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 28
+   },
+   {
+    "obs_id": "T2_r03_c02/CZ02",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26517.438,
+     534.938
+    ],
+    "group": "ZONE-G18",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ08",
+      "dist_units": 2.32,
+      "dist_px": 18.6,
+      "bbox_w_diff_px": 3,
+      "bbox_h_diff_px": 37,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       1,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox高差37px>上限10px",
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（1 vs 2）"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ06",
+     "dist_units": 88.13,
+     "dist_px": 705.0,
+     "bbox_w_diff_px": 12,
+     "bbox_h_diff_px": 8,
+     "continuation_state": [
+      "reconnected",
+      "reconnected"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差12px>上限10px"
+     ],
+     "exclusion_reason": "整图距离 88.13 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 31
+   },
+   {
+    "obs_id": "T2_r03_c02/CZ03",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26611.812,
+     502.062
+    ],
+    "group": "ZONE-G19",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ08",
+     "dist_units": 100.897,
+     "dist_px": 807.2,
+     "bbox_w_diff_px": 47,
+     "bbox_h_diff_px": 89,
+     "continuation_state": [
+      "blocked",
+      "blocked"
+     ],
+     "stub_count": [
+      1,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差47px>上限10px",
+      "bbox高差89px>上限10px",
+      "stub_count不一致（1 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 100.90 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 32
+   },
+   {
+    "obs_id": "T2_r03_c02/CZ04",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26624.312,
+     430.125
+    ],
+    "group": "ZONE-G20",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ08",
+     "dist_units": 151.453,
+     "dist_px": 1211.6,
+     "bbox_w_diff_px": 111,
+     "bbox_h_diff_px": 2,
+     "continuation_state": [
+      "blocked",
+      "blocked"
+     ],
+     "stub_count": [
+      1,
+      0
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差111px>上限10px",
+      "stub_count不一致（1 vs 0）"
+     ],
+     "exclusion_reason": "整图距离 151.45 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 32
+   },
+   {
+    "obs_id": "T2_r03_c02/CZ05",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26784.375,
+     374.562
+    ],
+    "group": "ZONE-G21",
+    "candidates": [
+     {
+      "candidate": "T2_r03_c03/CZ05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       0,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（0 vs 2）"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CZ07",
+     "dist_units": 77.564,
+     "dist_px": 620.5,
+     "bbox_w_diff_px": 13,
+     "bbox_h_diff_px": 41,
+     "continuation_state": [
+      "blocked",
+      "blocked"
+     ],
+     "stub_count": [
+      0,
+      1
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差13px>上限10px",
+      "bbox高差41px>上限10px",
+      "stub_count不一致（0 vs 1）"
+     ],
+     "exclusion_reason": "整图距离 77.56 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 31
+   },
+   {
+    "obs_id": "T2_r03_c02/CZ06",
+    "tile": "T2_r03_c02",
+    "drawing": [
+     26784.938,
+     297.0
+    ],
+    "group": "ZONE-G22",
+    "candidates": [
+     {
+      "candidate": "T2_r03_c03/CZ07",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       0,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "stub_count不一致（0 vs 1）"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c03/CZ06",
+     "dist_units": 77.397,
+     "dist_px": 619.2,
+     "bbox_w_diff_px": 53,
+     "bbox_h_diff_px": 99,
+     "continuation_state": [
+      "blocked",
+      "blocked"
+     ],
+     "stub_count": [
+      0,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差53px>上限10px",
+      "bbox高差99px>上限10px",
+      "stub_count不一致（0 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 77.40 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 31
+   },
+   {
+    "obs_id": "T2_r03_c03/CZ01",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26784.25,
+     547.875
+    ],
+    "group": "ZONE-G23",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ07",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       1,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（1 vs 2）"
+      ]
+     },
+     {
+      "candidate": "T2_r02_c03/CZ09",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       1,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（1 vs 2）"
+      ]
+     },
+     {
+      "candidate": "T2_r03_c02/CZ01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       0,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（0 vs 2）"
+      ]
+     },
+     {
+      "candidate": "tileA/CZ07",
+      "dist_units": 4.039,
+      "dist_px": 32.3,
+      "bbox_w_diff_px": 90,
+      "bbox_h_diff_px": 70,
+      "continuation_state": [
+       "reconnected",
+       "blocked"
+      ],
+      "stub_count": [
+       2,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox宽差90px>上限10px",
+       "bbox高差70px>上限10px",
+       "continuation_state不一致（reconnected vs blocked）",
+       "stub_count不一致（2 vs 1）"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ05",
+     "dist_units": 99.375,
+     "dist_px": 795.0,
+     "bbox_w_diff_px": 0,
+     "bbox_h_diff_px": 0,
+     "continuation_state": [
+      "reconnected",
+      "reconnected"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 99.38 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   },
+   {
+    "obs_id": "T2_r03_c03/CZ02",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     27107.875,
+     465.312
+    ],
+    "group": "ZONE-G24",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c03/CZ07",
+     "dist_units": 234.159,
+     "dist_px": 1873.3,
+     "bbox_w_diff_px": 13,
+     "bbox_h_diff_px": 119,
+     "continuation_state": [
+      "uncut",
+      "blocked"
+     ],
+     "stub_count": [
+      0,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差13px>上限10px",
+      "bbox高差119px>上限10px",
+      "continuation_state不一致（uncut vs blocked）",
+      "stub_count不一致（0 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 234.16 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 31
+   },
+   {
+    "obs_id": "T2_r03_c03/CZ03",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     27072.5,
+     465.062
+    ],
+    "group": "ZONE-G25",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c03/CZ07",
+     "dist_units": 238.058,
+     "dist_px": 1904.5,
+     "bbox_w_diff_px": 17,
+     "bbox_h_diff_px": 119,
+     "continuation_state": [
+      "uncut",
+      "reconnected"
+     ],
+     "stub_count": [
+      0,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差17px>上限10px",
+      "bbox高差119px>上限10px",
+      "continuation_state不一致（uncut vs reconnected）",
+      "stub_count不一致（0 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 238.06 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 31
+   },
+   {
+    "obs_id": "T2_r03_c03/CZ04",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26844.312,
+     461.562
+    ],
+    "group": "ZONE-G26",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ07",
+     "dist_units": 105.154,
+     "dist_px": 841.2,
+     "bbox_w_diff_px": 61,
+     "bbox_h_diff_px": 51,
+     "continuation_state": [
+      "blocked",
+      "reconnected"
+     ],
+     "stub_count": [
+      1,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差61px>上限10px",
+      "bbox高差51px>上限10px",
+      "continuation_state不一致（blocked vs reconnected）",
+      "stub_count不一致（1 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 105.15 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 31
+   },
+   {
+    "obs_id": "T2_r03_c03/CZ05",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26784.375,
+     374.562
+    ],
+    "group": "ZONE-G27",
+    "candidates": [
+     {
+      "candidate": "T2_r03_c02/CZ05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "reconnected"
+      ],
+      "stub_count": [
+       0,
+       2
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "continuation_state不一致（blocked vs reconnected）",
+       "stub_count不一致（0 vs 2）"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CZ06",
+     "dist_units": 77.564,
+     "dist_px": 620.5,
+     "bbox_w_diff_px": 13,
+     "bbox_h_diff_px": 41,
+     "continuation_state": [
+      "blocked",
+      "reconnected"
+     ],
+     "stub_count": [
+      0,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差13px>上限10px",
+      "bbox高差41px>上限10px",
+      "continuation_state不一致（blocked vs reconnected）",
+      "stub_count不一致（0 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 77.56 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 30
+   },
+   {
+    "obs_id": "T2_r03_c03/CZ06",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26854.375,
+     331.188
+    ],
+    "group": "ZONE-G28",
+    "candidates": [],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CZ06",
+     "dist_units": 77.397,
+     "dist_px": 619.2,
+     "bbox_w_diff_px": 53,
+     "bbox_h_diff_px": 99,
+     "continuation_state": [
+      "blocked",
+      "blocked"
+     ],
+     "stub_count": [
+      0,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差53px>上限10px",
+      "bbox高差99px>上限10px",
+      "stub_count不一致（0 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 77.40 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 31
+   },
+   {
+    "obs_id": "T2_r03_c03/CZ07",
+    "tile": "T2_r03_c03",
+    "drawing": [
+     26784.938,
+     297.0
+    ],
+    "group": "ZONE-G29",
+    "candidates": [
+     {
+      "candidate": "T2_r03_c02/CZ06",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       0,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "stub_count不一致（0 vs 1）"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r03_c02/CZ05",
+     "dist_units": 77.564,
+     "dist_px": 620.5,
+     "bbox_w_diff_px": 13,
+     "bbox_h_diff_px": 41,
+     "continuation_state": [
+      "blocked",
+      "blocked"
+     ],
+     "stub_count": [
+      0,
+      1
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差13px>上限10px",
+      "bbox高差41px>上限10px",
+      "stub_count不一致（0 vs 1）"
+     ],
+     "exclusion_reason": "整图距离 77.56 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 30
+   },
+   {
+    "obs_id": "tileA/CZ01",
+    "tile": "tileA",
+    "drawing": [
+     26537.938,
+     774.562
+    ],
+    "group": "ZONE-G01",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ01",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ04",
+     "dist_units": 44.61,
+     "dist_px": 356.9,
+     "bbox_w_diff_px": 3,
+     "bbox_h_diff_px": 73,
+     "continuation_state": [
+      "uncut",
+      "reconnected"
+     ],
+     "stub_count": [
+      0,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox高差73px>上限10px",
+      "continuation_state不一致（uncut vs reconnected）",
+      "stub_count不一致（0 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 44.61 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 30
+   },
+   {
+    "obs_id": "tileA/CZ02",
+    "tile": "tileA",
+    "drawing": [
+     26609.5,
+     774.562
+    ],
+    "group": "ZONE-G02",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ02",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ01",
+     "dist_units": 71.562,
+     "dist_px": 572.5,
+     "bbox_w_diff_px": 1,
+     "bbox_h_diff_px": 0,
+     "continuation_state": [
+      "reconnected",
+      "reconnected"
+     ],
+     "stub_count": [
+      2,
+      2
+     ],
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 71.56 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 30
+   },
+   {
+    "obs_id": "tileA/CZ03",
+    "tile": "tileA",
+    "drawing": [
+     26503.062,
+     729.625
+    ],
+    "group": "ZONE-G03",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ03",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "uncut",
+       "uncut"
+      ],
+      "stub_count": [
+       0,
+       0
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ04",
+     "dist_units": 36.94,
+     "dist_px": 295.5,
+     "bbox_w_diff_px": 7,
+     "bbox_h_diff_px": 10,
+     "continuation_state": [
+      "uncut",
+      "uncut"
+     ],
+     "stub_count": [
+      0,
+      0
+     ],
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 36.94 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 30
+   },
+   {
+    "obs_id": "tileA/CZ04",
+    "tile": "tileA",
+    "drawing": [
+     26540.0,
+     730.0
+    ],
+    "group": "ZONE-G04",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ04",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "uncut",
+       "uncut"
+      ],
+      "stub_count": [
+       0,
+       0
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ03",
+     "dist_units": 36.94,
+     "dist_px": 295.5,
+     "bbox_w_diff_px": 7,
+     "bbox_h_diff_px": 10,
+     "continuation_state": [
+      "uncut",
+      "uncut"
+     ],
+     "stub_count": [
+      0,
+      0
+     ],
+     "compatible": true,
+     "compatible_fail_reasons": [],
+     "exclusion_reason": "整图距离 36.94 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 30
+   },
+   {
+    "obs_id": "tileA/CZ05",
+    "tile": "tileA",
+    "drawing": [
+     26784.25,
+     647.25
+    ],
+    "group": "ZONE-G05",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ05",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     },
+     {
+      "candidate": "T2_r02_c03/CZ08",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ07",
+     "dist_units": 99.375,
+     "dist_px": 795.0,
+     "bbox_w_diff_px": 0,
+     "bbox_h_diff_px": 0,
+     "continuation_state": [
+      "blocked",
+      "reconnected"
+     ],
+     "stub_count": [
+      1,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "continuation_state不一致（blocked vs reconnected）",
+      "stub_count不一致（1 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 99.38 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 29
+   },
+   {
+    "obs_id": "tileA/CZ06",
+    "tile": "tileA",
+    "drawing": [
+     26518.438,
+     623.062
+    ],
+    "group": "ZONE-G06",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ06",
+      "dist_units": 0.0,
+      "dist_px": 0.0,
+      "bbox_w_diff_px": 0,
+      "bbox_h_diff_px": 0,
+      "continuation_state": [
+       "reconnected",
+       "reconnected"
+      ],
+      "stub_count": [
+       2,
+       2
+      ],
+      "compatible": true,
+      "compatible_fail_reasons": []
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ08",
+     "dist_units": 85.82,
+     "dist_px": 686.6,
+     "bbox_w_diff_px": 9,
+     "bbox_h_diff_px": 45,
+     "continuation_state": [
+      "blocked",
+      "reconnected"
+     ],
+     "stub_count": [
+      1,
+      2
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox高差45px>上限10px",
+      "continuation_state不一致（blocked vs reconnected）",
+      "stub_count不一致（1 vs 2）"
+     ],
+     "exclusion_reason": "整图距离 85.82 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 30
+   },
+   {
+    "obs_id": "tileA/CZ07",
+    "tile": "tileA",
+    "drawing": [
+     26782.75,
+     551.625
+    ],
+    "group": "ZONE-G30",
+    "candidates": [
+     {
+      "candidate": "T2_r02_c02/CZ07",
+      "dist_units": 4.039,
+      "dist_px": 32.3,
+      "bbox_w_diff_px": 90,
+      "bbox_h_diff_px": 70,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox宽差90px>上限10px",
+       "bbox高差70px>上限10px"
+      ]
+     },
+     {
+      "candidate": "T2_r02_c03/CZ09",
+      "dist_units": 4.039,
+      "dist_px": 32.3,
+      "bbox_w_diff_px": 90,
+      "bbox_h_diff_px": 70,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       1,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox宽差90px>上限10px",
+       "bbox高差70px>上限10px"
+      ]
+     },
+     {
+      "candidate": "T2_r03_c02/CZ01",
+      "dist_units": 4.039,
+      "dist_px": 32.3,
+      "bbox_w_diff_px": 90,
+      "bbox_h_diff_px": 70,
+      "continuation_state": [
+       "blocked",
+       "blocked"
+      ],
+      "stub_count": [
+       0,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox宽差90px>上限10px",
+       "bbox高差70px>上限10px",
+       "stub_count不一致（0 vs 1）"
+      ]
+     },
+     {
+      "candidate": "T2_r03_c03/CZ01",
+      "dist_units": 4.039,
+      "dist_px": 32.3,
+      "bbox_w_diff_px": 90,
+      "bbox_h_diff_px": 70,
+      "continuation_state": [
+       "reconnected",
+       "blocked"
+      ],
+      "stub_count": [
+       2,
+       1
+      ],
+      "compatible": false,
+      "compatible_fail_reasons": [
+       "bbox宽差90px>上限10px",
+       "bbox高差70px>上限10px",
+       "continuation_state不一致（reconnected vs blocked）",
+       "stub_count不一致（2 vs 1）"
+      ]
+     }
+    ],
+    "nearest_excluded": {
+     "candidate": "T2_r02_c02/CZ05",
+     "dist_units": 95.637,
+     "dist_px": 765.1,
+     "bbox_w_diff_px": 90,
+     "bbox_h_diff_px": 70,
+     "continuation_state": [
+      "reconnected",
+      "blocked"
+     ],
+     "stub_count": [
+      2,
+      1
+     ],
+     "compatible": false,
+     "compatible_fail_reasons": [
+      "bbox宽差90px>上限10px",
+      "bbox高差70px>上限10px",
+      "continuation_state不一致（reconnected vs blocked）",
+      "stub_count不一致（2 vs 1）"
+     ],
+     "exclusion_reason": "整图距离 95.64 单位 > 容差 30.0 单位"
+    },
+    "n_excluded_beyond_tol": 27
+   }
+  ],
+  "global_candidate_groups": [
+   {
+    "global_candidate_id": "ZONE-G01",
+    "members": [
+     "T2_r02_c02/CZ01",
+     "tileA/CZ01"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G02",
+    "members": [
+     "T2_r02_c02/CZ02",
+     "tileA/CZ02"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G03",
+    "members": [
+     "T2_r02_c02/CZ03",
+     "tileA/CZ03"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G04",
+    "members": [
+     "T2_r02_c02/CZ04",
+     "tileA/CZ04"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G05",
+    "members": [
+     "T2_r02_c02/CZ05",
+     "T2_r02_c03/CZ08",
+     "tileA/CZ05"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "T2_r02_c03",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "T2_r02_c03": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 3
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G06",
+    "members": [
+     "T2_r02_c02/CZ06",
+     "tileA/CZ06"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G07",
+    "members": [
+     "T2_r02_c02/CZ07",
+     "T2_r02_c03/CZ09"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G08",
+    "members": [
+     "T2_r02_c02/CZ08"
+    ],
+    "tiles": [
+     "T2_r02_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G09",
+    "members": [
+     "T2_r02_c03/CZ01"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G10",
+    "members": [
+     "T2_r02_c03/CZ02"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G11",
+    "members": [
+     "T2_r02_c03/CZ03"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G12",
+    "members": [
+     "T2_r02_c03/CZ04"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G13",
+    "members": [
+     "T2_r02_c03/CZ05"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G14",
+    "members": [
+     "T2_r02_c03/CZ06"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G15",
+    "members": [
+     "T2_r02_c03/CZ07"
+    ],
+    "tiles": [
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G16",
+    "members": [
+     "T2_r03_c01/CZ01"
+    ],
+    "tiles": [
+     "T2_r03_c01"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c01": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G17",
+    "members": [
+     "T2_r03_c02/CZ01"
+    ],
+    "tiles": [
+     "T2_r03_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G18",
+    "members": [
+     "T2_r03_c02/CZ02"
+    ],
+    "tiles": [
+     "T2_r03_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G19",
+    "members": [
+     "T2_r03_c02/CZ03"
+    ],
+    "tiles": [
+     "T2_r03_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G20",
+    "members": [
+     "T2_r03_c02/CZ04"
+    ],
+    "tiles": [
+     "T2_r03_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G21",
+    "members": [
+     "T2_r03_c02/CZ05"
+    ],
+    "tiles": [
+     "T2_r03_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G22",
+    "members": [
+     "T2_r03_c02/CZ06"
+    ],
+    "tiles": [
+     "T2_r03_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G23",
+    "members": [
+     "T2_r03_c03/CZ01"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G24",
+    "members": [
+     "T2_r03_c03/CZ02"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G25",
+    "members": [
+     "T2_r03_c03/CZ03"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G26",
+    "members": [
+     "T2_r03_c03/CZ04"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G27",
+    "members": [
+     "T2_r03_c03/CZ05"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G28",
+    "members": [
+     "T2_r03_c03/CZ06"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无其他块观测在容差内",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G29",
+    "members": [
+     "T2_r03_c03/CZ07"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G30",
+    "members": [
+     "tileA/CZ07"
+    ],
+    "tiles": [
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   }
+  ],
+  "conflict_relations": [
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "T2_r03_c02/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：stub_count不一致（1 vs 0）"
+   },
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "T2_r03_c03/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：continuation_state不一致（blocked vs reconnected）；stub_count不一致（1 vs 2）"
+   },
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：bbox宽差90px>上限10px；bbox高差70px>上限10px"
+   },
+   {
+    "a": "T2_r02_c02/CZ08",
+    "b": "T2_r03_c02/CZ02",
+    "dist_units": 2.32,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：bbox高差37px>上限10px；continuation_state不一致（blocked vs reconnected）；stub_count不一致（1 vs 2）"
+   },
+   {
+    "a": "T2_r02_c03/CZ09",
+    "b": "T2_r03_c02/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：stub_count不一致（1 vs 0）"
+   },
+   {
+    "a": "T2_r02_c03/CZ09",
+    "b": "T2_r03_c03/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：continuation_state不一致（blocked vs reconnected）；stub_count不一致（1 vs 2）"
+   },
+   {
+    "a": "T2_r02_c03/CZ09",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：bbox宽差90px>上限10px；bbox高差70px>上限10px"
+   },
+   {
+    "a": "T2_r03_c02/CZ01",
+    "b": "T2_r03_c03/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：continuation_state不一致（blocked vs reconnected）；stub_count不一致（0 vs 2）"
+   },
+   {
+    "a": "T2_r03_c02/CZ01",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：bbox宽差90px>上限10px；bbox高差70px>上限10px；stub_count不一致（0 vs 1）"
+   },
+   {
+    "a": "T2_r03_c02/CZ05",
+    "b": "T2_r03_c03/CZ05",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：continuation_state不一致（blocked vs reconnected）；stub_count不一致（0 vs 2）"
+   },
+   {
+    "a": "T2_r03_c02/CZ06",
+    "b": "T2_r03_c03/CZ07",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：stub_count不一致（0 vs 1）"
+   },
+   {
+    "a": "T2_r03_c03/CZ01",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：bbox宽差90px>上限10px；bbox高差70px>上限10px；continuation_state不一致（reconnected vs blocked）；stub_count不一致（2 vs 1）"
+   }
+  ]
+ },
+ "CZ07_evidence": {
+  "observations": [
+   {
+    "tile": "tileA",
+    "zone_id": "CZ07",
+    "obs_id": "tileA/CZ07",
+    "run_id": "channel_fix_20261204_233711",
+    "code_version": "a76417b5741482ef9c614f36fdf6e518a2943cc0",
+    "started_at": "2026-12-04T23:37:12",
+    "finished_at": "2026-12-04T23:37:50",
+    "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+    "tile_bbox_drawing": [
+     26400.0,
+     550.0,
+     26800.0,
+     850.0
+    ],
+    "zone_bbox_px": [
+     3033,
+     2374,
+     58,
+     26
+    ],
+    "zone_center_drawing": [
+     26782.75,
+     551.625
+    ],
+    "zone_size_px": [
+     58,
+     26
+    ],
+    "status": "阻断待确认（单侧路径桩）",
+    "status_structured": {
+     "continuation_state": "blocked",
+     "stub_count": 1,
+     "pending_stub_count": 0,
+     "pending_reason": "single_side_stub",
+     "pending_reasons_raw": [
+      "单侧路径桩，区内/图内无对应桩"
+     ],
+     "connectivity_evidence": "none",
+     "status_text": "阻断待确认（单侧路径桩）"
+    },
+    "path_stubs": [
+     "CZ07-X01"
+    ],
+    "pending_stubs": [],
+    "pending": [
+     {
+      "id": "CZ07-X01",
+      "reason": "单侧路径桩，区内/图内无对应桩"
+     }
+    ],
+    "pairs_drawn": [],
+    "eyelet_node": null,
+    "entry_exit_path_drawing": [
+     [
+      3025.0,
+      2369.0
+     ]
+    ],
+    "window_before": {
+     "components": 1,
+     "endpoints": 1
+    },
+    "window_after": {
+     "components": 1,
+     "endpoints": 1
+    }
+   },
+   {
+    "tile": "T2_r02_c02",
+    "zone_id": "CZ07",
+    "obs_id": "T2_r02_c02/CZ07",
+    "run_id": "channel_fix_20261204_235927",
+    "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+    "started_at": "2026-12-04T23:59:28",
+    "finished_at": "2026-12-04T23:59:45",
+    "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+    "tile_bbox_drawing": [
+     26400.0,
+     534.0,
+     26800.0,
+     834.0
+    ],
+    "zone_bbox_px": [
+     3000,
+     2241,
+     148,
+     96
+    ],
+    "zone_center_drawing": [
+     26784.25,
+     547.875
+    ],
+    "zone_size_px": [
+     148,
+     96
+    ],
+    "status": "阻断待确认（单侧路径桩）",
+    "status_structured": {
+     "continuation_state": "blocked",
+     "stub_count": 1,
+     "pending_stub_count": 1,
+     "pending_reason": "single_side_stub",
+     "pending_reasons_raw": [
+      "单侧路径桩，区内/图内无对应桩",
+      "桩分类待定（临界带），不配对、不排除"
+     ],
+     "connectivity_evidence": "none",
+     "status_text": "阻断待确认（单侧路径桩）"
+    },
+    "path_stubs": [
+     "CZ07-X01"
+    ],
+    "pending_stubs": [
+     "CZ07-X02"
+    ],
+    "pending": [
+     {
+      "id": "CZ07-X01",
+      "reason": "单侧路径桩，区内/图内无对应桩"
+     },
+     {
+      "id": "CZ07-X02",
+      "reason": "桩分类待定（临界带），不配对、不排除"
+     }
+    ],
+    "pairs_drawn": [],
+    "eyelet_node": {
+     "node_id": "CLN07",
+     "entity_center": {
+      "cx": 3024,
+      "cy": 2289,
+      "x": 26778.0,
+      "y": 547.9,
+      "r_px": 17,
+      "note": "节点坐标取中心小圆圆心（用户2026-12-03定）"
+     },
+     "coverage": 0.47
+    },
+    "entry_exit_path_drawing": [
+     [
+      3025.0,
+      2238.0
+     ]
+    ],
+    "window_before": {
+     "components": 2,
+     "endpoints": 3
+    },
+    "window_after": {
+     "components": 2,
+     "endpoints": 3
+    }
+   },
+   {
+    "tile": "T2_r02_c03",
+    "zone_id": "CZ09",
+    "obs_id": "T2_r02_c03/CZ09",
+    "run_id": "channel_fix_20261204_235946",
+    "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+    "started_at": "2026-12-04T23:59:46",
+    "finished_at": "2026-12-05T00:00:11",
+    "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+    "tile_bbox_drawing": [
+     26740.0,
+     534.0,
+     27140.0,
+     834.0
+    ],
+    "zone_bbox_px": [
+     280,
+     2241,
+     148,
+     96
+    ],
+    "zone_center_drawing": [
+     26784.25,
+     547.875
+    ],
+    "zone_size_px": [
+     148,
+     96
+    ],
+    "status": "阻断待确认（单侧路径桩）",
+    "status_structured": {
+     "continuation_state": "blocked",
+     "stub_count": 1,
+     "pending_stub_count": 1,
+     "pending_reason": "single_side_stub",
+     "pending_reasons_raw": [
+      "单侧路径桩，区内/图内无对应桩",
+      "桩分类待定（临界带），不配对、不排除"
+     ],
+     "connectivity_evidence": "none",
+     "status_text": "阻断待确认（单侧路径桩）"
+    },
+    "path_stubs": [
+     "CZ09-X01"
+    ],
+    "pending_stubs": [
+     "CZ09-X02"
+    ],
+    "pending": [
+     {
+      "id": "CZ09-X01",
+      "reason": "单侧路径桩，区内/图内无对应桩"
+     },
+     {
+      "id": "CZ09-X02",
+      "reason": "桩分类待定（临界带），不配对、不排除"
+     }
+    ],
+    "pairs_drawn": [],
+    "eyelet_node": {
+     "node_id": "CLN09",
+     "entity_center": {
+      "cx": 304,
+      "cy": 2289,
+      "x": 26778.0,
+      "y": 547.9,
+      "r_px": 17,
+      "note": "节点坐标取中心小圆圆心（用户2026-12-03定）"
+     },
+     "coverage": 0.481
+    },
+    "entry_exit_path_drawing": [
+     [
+      305.0,
+      2238.0
+     ]
+    ],
+    "window_before": {
+     "components": 2,
+     "endpoints": 3
+    },
+    "window_after": {
+     "components": 2,
+     "endpoints": 3
+    }
+   },
+   {
+    "tile": "T2_r03_c02",
+    "zone_id": "CZ01",
+    "obs_id": "T2_r03_c02/CZ01",
+    "run_id": "channel_fix_20261205_000021",
+    "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+    "started_at": "2026-12-05T00:00:21",
+    "finished_at": "2026-12-05T00:00:34",
+    "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+    "tile_bbox_drawing": [
+     26400.0,
+     294.0,
+     26800.0,
+     594.0
+    ],
+    "zone_bbox_px": [
+     3000,
+     321,
+     148,
+     96
+    ],
+    "zone_center_drawing": [
+     26784.25,
+     547.875
+    ],
+    "zone_size_px": [
+     148,
+     96
+    ],
+    "status": "阻断待确认（无路径桩且连通性未证）",
+    "status_structured": {
+     "continuation_state": "blocked",
+     "stub_count": 0,
+     "pending_stub_count": 0,
+     "pending_reason": "no_path_stub_connectivity_unproven",
+     "pending_reasons_raw": [],
+     "connectivity_evidence": "none",
+     "status_text": "阻断待确认（无路径桩且连通性未证）"
+    },
+    "path_stubs": [],
+    "pending_stubs": [],
+    "pending": [],
+    "pairs_drawn": [],
+    "eyelet_node": {
+     "node_id": "CLN01",
+     "entity_center": {
+      "cx": 3024,
+      "cy": 369,
+      "x": 26778.0,
+      "y": 547.9,
+      "r_px": 17,
+      "note": "节点坐标取中心小圆圆心（用户2026-12-03定）"
+     },
+     "coverage": 0.47
+    },
+    "entry_exit_path_drawing": [
+     [
+      3025.0,
+      318.0
+     ],
+     [
+      3025.0,
+      421.0
+     ]
+    ],
+    "window_before": {
+     "components": 0,
+     "endpoints": 0
+    },
+    "window_after": {
+     "components": 0,
+     "endpoints": 0
+    }
+   },
+   {
+    "tile": "T2_r03_c03",
+    "zone_id": "CZ01",
+    "obs_id": "T2_r03_c03/CZ01",
+    "run_id": "channel_fix_20261205_000035",
+    "code_version": "4725aa8487f632384cf85513381df8d7b171eb48",
+    "started_at": "2026-12-05T00:00:35",
+    "finished_at": "2026-12-05T00:00:52",
+    "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+    "tile_bbox_drawing": [
+     26740.0,
+     294.0,
+     27140.0,
+     594.0
+    ],
+    "zone_bbox_px": [
+     280,
+     321,
+     148,
+     96
+    ],
+    "zone_center_drawing": [
+     26784.25,
+     547.875
+    ],
+    "zone_size_px": [
+     148,
+     96
+    ],
+    "status": "已接续",
+    "status_structured": {
+     "continuation_state": "reconnected",
+     "stub_count": 2,
+     "pending_stub_count": 0,
+     "pending_reason": null,
+     "pending_reasons_raw": [],
+     "connectivity_evidence": "pairs_drawn:1",
+     "status_text": "已接续"
+    },
+    "path_stubs": [
+     "CZ01-X01",
+     "CZ01-X02"
+    ],
+    "pending_stubs": [],
+    "pending": [],
+    "pairs_drawn": [
+     {
+      "from": "CZ01-X01",
+      "to": "CZ01-X02",
+      "status": "已接续",
+      "orig_arc_id": 1,
+      "orig_arc_id_b": 91,
+      "path_len_px": 102,
+      "path_arc_ids": [
+       1,
+       28,
+       35,
+       46,
+       72,
+       85,
+       91
+      ],
+      "max_dev_px": 1.0,
+      "len_ratio": 1.016,
+      "proj_backtrack_px": 0.0,
+      "draw_reason": "三判据达标，可弦线简化",
+      "draw_mode": "chord",
+      "score": 1.0,
+      "angle_dev_deg": 0.0,
+      "perp_px": 0.0
+     }
+    ],
+    "eyelet_node": {
+     "node_id": "CLN01",
+     "entity_center": {
+      "cx": 304,
+      "cy": 369,
+      "x": 26778.0,
+      "y": 547.9,
+      "r_px": 17,
+      "note": "节点坐标取中心小圆圆心（用户2026-12-03定）"
+     },
+     "coverage": 0.481
+    },
+    "entry_exit_path_drawing": [
+     [
+      305.0,
+      318.0
+     ],
+     [
+      305.0,
+      421.0
+     ]
+    ],
+    "window_before": {
+     "components": 2,
+     "endpoints": 2
+    },
+    "window_after": {
+     "components": 1,
+     "endpoints": 0
+    }
+   }
+  ],
+  "zone_candidate_groups": [
+   {
+    "global_candidate_id": "ZONE-G07",
+    "members": [
+     "T2_r02_c02/CZ07",
+     "T2_r02_c03/CZ09"
+    ],
+    "tiles": [
+     "T2_r02_c02",
+     "T2_r02_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r02_c02": 1,
+     "T2_r02_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": 0.0,
+     "max": 0.0,
+     "n_pairs": 1
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "probable_match",
+    "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G17",
+    "members": [
+     "T2_r03_c02/CZ01"
+    ],
+    "tiles": [
+     "T2_r03_c02"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c02": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G23",
+    "members": [
+     "T2_r03_c03/CZ01"
+    ],
+    "tiles": [
+     "T2_r03_c03"
+    ],
+    "per_tile_member_counts": {
+     "T2_r03_c03": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   },
+   {
+    "global_candidate_id": "ZONE-G30",
+    "members": [
+     "tileA/CZ07"
+    ],
+    "tiles": [
+     "tileA"
+    ],
+    "per_tile_member_counts": {
+     "tileA": 1
+    },
+    "pairwise_dist_units": {
+     "min": null,
+     "max": null,
+     "n_pairs": 0
+    },
+    "constraint_check": {
+     "pairwise_compatible_all": true,
+     "violations": []
+    },
+    "final_status": "unmatched",
+    "status_reason": "无两两相容的其他块观测（有候选边但未满足可归并/组级约束，见 conflict_relations）",
+    "note": "候选组≠身份确认；confirmed_match 须真值验收"
+   }
+  ],
+  "zone_conflict_relations": [
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "T2_r03_c02/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：stub_count不一致（1 vs 0）"
+   },
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "T2_r03_c03/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：continuation_state不一致（blocked vs reconnected）；stub_count不一致（1 vs 2）"
+   },
+   {
+    "a": "T2_r02_c02/CZ07",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：bbox宽差90px>上限10px；bbox高差70px>上限10px"
+   },
+   {
+    "a": "T2_r02_c03/CZ09",
+    "b": "T2_r03_c02/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：stub_count不一致（1 vs 0）"
+   },
+   {
+    "a": "T2_r02_c03/CZ09",
+    "b": "T2_r03_c03/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：continuation_state不一致（blocked vs reconnected）；stub_count不一致（1 vs 2）"
+   },
+   {
+    "a": "T2_r02_c03/CZ09",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：bbox宽差90px>上限10px；bbox高差70px>上限10px"
+   },
+   {
+    "a": "T2_r03_c02/CZ01",
+    "b": "T2_r03_c03/CZ01",
+    "dist_units": 0.0,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：continuation_state不一致（blocked vs reconnected）；stub_count不一致（0 vs 2）"
+   },
+   {
+    "a": "T2_r03_c02/CZ01",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：bbox宽差90px>上限10px；bbox高差70px>上限10px；stub_count不一致（0 vs 1）"
+   },
+   {
+    "a": "T2_r03_c03/CZ01",
+    "b": "tileA/CZ07",
+    "dist_units": 4.039,
+    "compatible": false,
+    "reason": "候选边不满足可归并约束：bbox宽差90px>上限10px；bbox高差70px>上限10px；continuation_state不一致（reconnected vs blocked）；stub_count不一致（2 vs 1）"
+   }
+  ],
+  "node_candidate_group": {
+   "global_candidate_id": "NODE-G07",
+   "members": [
+    "T2_r02_c02/CLN07",
+    "T2_r02_c03/CLN09",
+    "T2_r03_c02/CLN01",
+    "T2_r03_c03/CLN01"
+   ],
+   "tiles": [
+    "T2_r02_c02",
+    "T2_r02_c03",
+    "T2_r03_c02",
+    "T2_r03_c03"
+   ],
+   "per_tile_member_counts": {
+    "T2_r02_c02": 1,
+    "T2_r02_c03": 1,
+    "T2_r03_c02": 1,
+    "T2_r03_c03": 1
+   },
+   "pairwise_dist_units": {
+    "min": 0.0,
+    "max": 0.0,
+    "n_pairs": 6
+   },
+   "constraint_check": {
+    "pairwise_compatible_all": true,
+    "violations": []
+   },
+   "final_status": "probable_match",
+   "status_reason": "组内两两相容（距离+尺寸/状态约束全过）；无真值集，不确认身份",
+   "note": "候选组≠身份确认；confirmed_match 须真值验收"
+  },
+  "score_field_note": "P1-7：五份历史运行 JSON 的 pairs_drawn 字段名为 score（T2_r03_c03 CZ01 的 score=1.0），产物本身无 local_pair_score 字段；本版按 2026-12-03 定义的 local_pair_score 公式（0.5 角度项+0.5 垂距项，阈值 30°/24px）回溯解释该数值，属局部两桩几何分，非跨块身份置信度。",
+  "conclusions_4level": {
+   "1_发现更完整观测": {
+    "verdict": "成立",
+    "basis": "4 个偏移块均检出完整区 148×96px（tileA 仅 58×26px 残片）且同坐标眼圈节点 (26778.0, 547.9)"
+   },
+   "2_局部两桩配对": {
+    "verdict": "成立（仅 T2_r03_c03 单块内）",
+    "basis": "CZ01-X01↔X02 配对已接续，历史字段 score=1.0（按 local_pair_score 公式回溯解释，见 score_field_note）；T2_r02_c02/T2_r02_c03 第二桩为 pending 临界带未配对，T2_r03_c02 无桩未证"
+   },
+   "3_跨块身份确认": {
+    "verdict": "未确认",
+    "basis": "受约束成组后五份区观测分入 4 个候选组（尺寸/状态/桩数约束不全过），组间记 conflict_relations；无真值集与全局约束验证，不确认同一实体"
+   },
+   "4_全局通道接续": {
+    "verdict": "未完成",
+    "basis": "无全局图构建；正式拓扑仍受 Q5~Q11 门控"
+   }
+  },
+  "wording_correction": "旧报告「CZ07 阻断解除」降级为：局部阻断在 T2_r03_c03 单块内解除（局部两桩配对成立）；全局层 tileA CZ07 仍记待确认，不得表述为跨块身份已确认或全局接续完成（GPT R54 复审 P0-1）。",
+  "evidence_figure": "qa/tiles_offset/cz07_5obs_evidence.png（P1-4，code/cz07_evidence_fig.py 生成）"
+ }
+}

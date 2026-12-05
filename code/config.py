@@ -359,9 +359,22 @@ LOCAL_PAIR_SCORE_SCOPE = "local_stub_pair_only_not_cross_tile_confidence"
 # 复审 P0-2：只生成候选组，不做最近邻贪心一对一身份判定）：
 COMPARE_NODE_TOL_UNITS = 25.0   # 眼圈节点候选整图坐标距离上限（图纸单位）
 COMPARE_ZONE_TOL_UNITS = 30.0   # 卡扣区候选中心整图坐标距离上限（图纸单位）
+# 可归并边（compatible_edge）准入（GPT 候选组传递性复审 P0-3：
+# 候选边只按中心距离宽松召回，可归并边须叠加尺寸/状态约束；
+# 阈值按 2026-12-05 实测同物对分布定：节点对 16 个 r 差全 0、
+# coverage 差 <=0.023；区对 21 个尺寸差 16 个为 0，tileA CZ07
+# 残片对差 90/70px 须被拒）：
+COMPARE_COMPAT_NODE_R_DIFF_MAX_PX = 3      # 节点半径差上限（px）
+COMPARE_COMPAT_NODE_COV_DIFF_MAX = 0.10    # 节点 coverage 差上限
+COMPARE_COMPAT_ZONE_W_DIFF_MAX_PX = 10     # 区 bbox 宽差上限（px）
+COMPARE_COMPAT_ZONE_H_DIFF_MAX_PX = 10     # 区 bbox 高差上限（px）
 # 交叠区骨架几何覆盖率容差（GPT R54 复审 P1-3：指标名固定为
 # 「交叠区骨架几何覆盖率（2px 容差）」，不得称接续/拼接正确率）
-COMPARE_SKEL_TOL_PX = 2         # 膨胀核半径口径：5x5 椭圆核 ≈ 2px
+COMPARE_SKEL_TOL_PX = 2         # 骨架覆盖率容差半径（px）；膨胀核
+                                # 由此推导：核边长=2*容差+1（容差2→5x5
+                                # 椭圆核），见 compare_offset_pilot
+                                # .skel_tol_kernel（GPT 候选组传递性
+                                # 复审 P1-6，禁止核尺寸写死）
 CHANNEL_VERIFY_PAD_PX = 80      # 连通性核对窗口：区bbox外扩（px）
 CHANNEL_WALK_CAP_PX = 4000      # walk_arc 区外弧长计算上限（px）
 CHANNEL_CROSS_SEARCH_PX = 6     # 穿界点附近找原骨架像素的搜索半径上限（px）
