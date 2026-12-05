@@ -228,11 +228,11 @@
   "virtual_junctions": 22,
   "canonical_junctions": 1,
   "canonical_relations_blocked": 0,
-  "arc_segments": 615,
+  "arc_segments": 627,
   "path_sequences": 540,
   "terminals": 503,
   "terminals_local_caliber": 115,
-  "unconnected_items": 2706,
+  "unconnected_items": 2710,
   "junction_candidate_edges": 923,
   "junction_edges_rejected": 141,
   "bx_associated": 77,
@@ -242,7 +242,7 @@
   "continuation_conflict_groups": 14,
   "continuation_downgraded": 0,
   "continuation_topology_blocked": 23,
-  "segments_canonical_consumed": 37,
+  "segments_canonical_consumed": 40,
   "arc_overlap_relations": 51,
   "relation_counts": {
    "duplicate": 1,
@@ -125006,6 +125006,92 @@
    "global_topology_degree": 1
   }
  ],
+ "node_cut_vertices": [
+  {
+   "global_node_id": "GN001",
+   "global_arc_id": "GA214",
+   "arc_length_pos_px": 471.8,
+   "cut_vertex": "GN001",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN003",
+   "global_arc_id": "GA215",
+   "arc_length_pos_px": 312.5,
+   "cut_vertex": "GN003",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN004",
+   "global_arc_id": "GA246",
+   "arc_length_pos_px": 188.2,
+   "cut_vertex": "GN004",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN010",
+   "global_arc_id": "GA296",
+   "arc_length_pos_px": 331.8,
+   "cut_vertex": "GN010",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN009",
+   "global_arc_id": "GA335",
+   "arc_length_pos_px": 184.6,
+   "cut_vertex": "GN009",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN011",
+   "global_arc_id": "GA368",
+   "arc_length_pos_px": 367.8,
+   "cut_vertex": "GN011",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN012",
+   "global_arc_id": "GA369",
+   "arc_length_pos_px": 140.4,
+   "cut_vertex": "GN012",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN014",
+   "global_arc_id": "GA380",
+   "arc_length_pos_px": 306.0,
+   "cut_vertex": "GN014",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN015",
+   "global_arc_id": "GA392",
+   "arc_length_pos_px": 509.8,
+   "cut_vertex": "GN015",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN016",
+   "global_arc_id": "GA400",
+   "arc_length_pos_px": 147.8,
+   "cut_vertex": "GN016",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN025",
+   "global_arc_id": "GA569",
+   "arc_length_pos_px": 300.6,
+   "cut_vertex": "GN025",
+   "merged_with_existing": false
+  },
+  {
+   "global_node_id": "GN027",
+   "global_arc_id": "GA576",
+   "arc_length_pos_px": 140.6,
+   "cut_vertex": "GN027",
+   "merged_with_existing": false
+  }
+ ],
  "virtual_junctions": [
   {
    "virtual_junction_id": "VJ001",
@@ -155543,4 +155629,324 @@
      573.375
     ],
     [
-     2631
+     26311.625,
+     573.25
+    ],
+    [
+     26311.625,
+     573.125
+    ],
+    [
+     26311.625,
+     573.0
+    ],
+    [
+     26311.625,
+     572.875
+    ],
+    [
+     26311.625,
+     572.75
+    ],
+    [
+     26311.625,
+     572.625
+    ],
+    [
+     26311.625,
+     572.5
+    ],
+    [
+     26311.625,
+     572.375
+    ],
+    [
+     26311.625,
+     572.25
+    ],
+    [
+     26311.625,
+     572.125
+    ],
+    [
+     26311.625,
+     572.0
+    ],
+    [
+     26311.625,
+     571.875
+    ],
+    [
+     26311.625,
+     571.75
+    ],
+    [
+     26311.625,
+     571.625
+    ],
+    [
+     26311.625,
+     571.5
+    ],
+    [
+     26311.625,
+     571.375
+    ],
+    [
+     26311.625,
+     571.25
+    ],
+    [
+     26311.625,
+     571.125
+    ],
+    [
+     26311.625,
+     571.0
+    ],
+    [
+     26311.625,
+     570.875
+    ],
+    [
+     26311.625,
+     570.75
+    ],
+    [
+     26311.625,
+     570.625
+    ],
+    [
+     26311.625,
+     570.5
+    ],
+    [
+     26311.625,
+     570.375
+    ],
+    [
+     26311.625,
+     570.25
+    ],
+    [
+     26311.625,
+     570.125
+    ],
+    [
+     26311.625,
+     570.0
+    ],
+    [
+     26311.625,
+     569.875
+    ],
+    [
+     26311.625,
+     569.75
+    ],
+    [
+     26311.625,
+     569.625
+    ],
+    [
+     26311.625,
+     569.5
+    ],
+    [
+     26311.625,
+     569.375
+    ],
+    [
+     26311.625,
+     569.25
+    ],
+    [
+     26311.625,
+     569.125
+    ],
+    [
+     26311.625,
+     569.0
+    ],
+    [
+     26311.625,
+     568.875
+    ],
+    [
+     26311.625,
+     568.75
+    ],
+    [
+     26311.625,
+     568.625
+    ],
+    [
+     26311.625,
+     568.5
+    ],
+    [
+     26311.625,
+     568.375
+    ],
+    [
+     26311.625,
+     568.25
+    ],
+    [
+     26311.625,
+     568.125
+    ],
+    [
+     26311.625,
+     568.0
+    ],
+    [
+     26311.625,
+     567.875
+    ],
+    [
+     26311.625,
+     567.75
+    ],
+    [
+     26311.625,
+     567.625
+    ],
+    [
+     26311.625,
+     567.5
+    ],
+    [
+     26311.625,
+     567.375
+    ],
+    [
+     26311.625,
+     567.25
+    ],
+    [
+     26311.625,
+     567.125
+    ],
+    [
+     26311.625,
+     567.0
+    ],
+    [
+     26311.625,
+     566.875
+    ],
+    [
+     26311.625,
+     566.75
+    ],
+    [
+     26311.625,
+     566.625
+    ],
+    [
+     26311.625,
+     566.5
+    ],
+    [
+     26311.625,
+     566.375
+    ],
+    [
+     26311.625,
+     566.25
+    ],
+    [
+     26311.625,
+     566.125
+    ],
+    [
+     26311.625,
+     566.0
+    ],
+    [
+     26311.625,
+     565.875
+    ],
+    [
+     26311.625,
+     565.75
+    ],
+    [
+     26311.625,
+     565.625
+    ],
+    [
+     26311.625,
+     565.5
+    ],
+    [
+     26311.625,
+     565.375
+    ],
+    [
+     26311.625,
+     565.25
+    ],
+    [
+     26311.625,
+     565.125
+    ],
+    [
+     26311.625,
+     565.0
+    ],
+    [
+     26311.625,
+     564.875
+    ],
+    [
+     26311.625,
+     564.75
+    ],
+    [
+     26311.625,
+     564.625
+    ],
+    [
+     26311.625,
+     564.5
+    ],
+    [
+     26311.625,
+     564.375
+    ],
+    [
+     26311.625,
+     564.25
+    ],
+    [
+     26311.625,
+     564.125
+    ],
+    [
+     26311.625,
+     564.0
+    ],
+    [
+     26311.625,
+     563.875
+    ],
+    [
+     26311.625,
+     563.75
+    ],
+    [
+     26311.625,
+     563.625
+    ],
+    [
+     26311.625,
+     563.5
+    ],
+    [
+     26311.625,
+     563.375
+    ],
+    [
+     26311.625
