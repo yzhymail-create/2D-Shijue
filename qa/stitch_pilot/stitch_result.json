@@ -80,7 +80,7 @@
   "path_sequences": 238,
   "terminals": 45,
   "terminals_local_caliber": 47,
-  "unconnected_items": 496,
+  "unconnected_items": 497,
   "junction_candidate_edges": 157,
   "junction_edges_rejected": 30,
   "bx_associated": 17,
@@ -96,6 +96,22 @@
    "partial_overlap": 3,
    "none": 0
   },
+  "global_zones": 16,
+  "zones_excluded_non_path": 1,
+  "zone_candidate_edges": 15,
+  "zone_edges_rejected": 0,
+  "zone_arc_relations": 38,
+  "zone_relation_counts": {
+   "passes_through": 11,
+   "enters": 5,
+   "leaves": 3,
+   "inside_zone": 3,
+   "near_only": 16,
+   "none": 3898
+  },
+  "zone_continuations": 0,
+  "zone_continuation_probable": 0,
+  "zone_continuation_candidate": 0,
   "nodes_attached": 10,
   "nodes_unattached": 5,
   "sequence_status_counts": {
@@ -15165,8 +15181,2121 @@
     "outcome": "unmatched",
     "reason": "对侧无重合 BX 且无弧穿过该点"
    }
+  ],
+  "zones": [
+   {
+    "a": "channel_fix_20261204_233711:tileA:CZ01",
+    "b": "channel_fix_20261204_235927:T2_r02_c02:CZ01",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": 0.0,
+     "state_a": "reconnected",
+     "state_b": "reconnected",
+     "stub_count_a": 2,
+     "stub_count_b": 2,
+     "stub_count_diff": 0,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_233711:tileA:CZ02",
+    "b": "channel_fix_20261204_235927:T2_r02_c02:CZ02",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": 0.0,
+     "state_a": "reconnected",
+     "state_b": "reconnected",
+     "stub_count_a": 2,
+     "stub_count_b": 2,
+     "stub_count_diff": 0,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_233711:tileA:CZ03",
+    "b": "channel_fix_20261204_235927:T2_r02_c02:CZ03",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": null,
+     "state_a": "uncut",
+     "state_b": "uncut",
+     "stub_count_a": 0,
+     "stub_count_b": 0,
+     "stub_count_diff": 0,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_233711:tileA:CZ04",
+    "b": "channel_fix_20261204_235927:T2_r02_c02:CZ04",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": null,
+     "state_a": "uncut",
+     "state_b": "uncut",
+     "stub_count_a": 0,
+     "stub_count_b": 0,
+     "stub_count_diff": 0,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_233711:tileA:CZ05",
+    "b": "channel_fix_20261204_235927:T2_r02_c02:CZ05",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": 0.0,
+     "state_a": "reconnected",
+     "state_b": "reconnected",
+     "stub_count_a": 2,
+     "stub_count_b": 2,
+     "stub_count_diff": 0,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_233711:tileA:CZ06",
+    "b": "channel_fix_20261204_235927:T2_r02_c02:CZ06",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": 0.0,
+     "state_a": "reconnected",
+     "state_b": "reconnected",
+     "stub_count_a": 2,
+     "stub_count_b": 2,
+     "stub_count_diff": 0,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_233711:tileA:CZ07",
+    "b": "channel_fix_20261204_235927:T2_r02_c02:CZ07",
+    "evidence": {
+     "center_dist_units": 4.039,
+     "bbox_iou": 0.106,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 90,
+     "h_diff_px": 70,
+     "either_fragment": true,
+     "stub_tangent_min_angle_deg": 0.0,
+     "state_a": "blocked",
+     "state_b": "blocked",
+     "stub_count_a": 1,
+     "stub_count_b": 1,
+     "stub_count_diff": 0,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_233711:tileA:CZ07",
+    "b": "channel_fix_20261205_000021:T2_r03_c02:CZ01",
+    "evidence": {
+     "center_dist_units": 4.039,
+     "bbox_iou": 0.106,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 90,
+     "h_diff_px": 70,
+     "either_fragment": true,
+     "stub_tangent_min_angle_deg": null,
+     "state_a": "blocked",
+     "state_b": "blocked",
+     "stub_count_a": 1,
+     "stub_count_b": 0,
+     "stub_count_diff": 1,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_233711:tileA:CZ07",
+    "b": "channel_fix_20261205_000035:T2_r03_c03:CZ01",
+    "evidence": {
+     "center_dist_units": 4.039,
+     "bbox_iou": 0.106,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 90,
+     "h_diff_px": 70,
+     "either_fragment": true,
+     "stub_tangent_min_angle_deg": 0.0,
+     "state_a": "blocked",
+     "state_b": "reconnected",
+     "stub_count_a": 1,
+     "stub_count_b": 2,
+     "stub_count_diff": 1,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_235927:T2_r02_c02:CZ07",
+    "b": "channel_fix_20261205_000021:T2_r03_c02:CZ01",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": null,
+     "state_a": "blocked",
+     "state_b": "blocked",
+     "stub_count_a": 1,
+     "stub_count_b": 0,
+     "stub_count_diff": 1,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_235927:T2_r02_c02:CZ07",
+    "b": "channel_fix_20261205_000035:T2_r03_c03:CZ01",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": 0.0,
+     "state_a": "blocked",
+     "state_b": "reconnected",
+     "stub_count_a": 1,
+     "stub_count_b": 2,
+     "stub_count_diff": 1,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261204_235927:T2_r02_c02:CZ08",
+    "b": "channel_fix_20261205_000021:T2_r03_c02:CZ02",
+    "evidence": {
+     "center_dist_units": 2.32,
+     "bbox_iou": 0.577,
+     "bbox_contain_frac_smaller": 0.978,
+     "w_diff_px": 3,
+     "h_diff_px": 37,
+     "either_fragment": true,
+     "stub_tangent_min_angle_deg": 0.0,
+     "state_a": "blocked",
+     "state_b": "reconnected",
+     "stub_count_a": 1,
+     "stub_count_b": 2,
+     "stub_count_diff": 1,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261205_000021:T2_r03_c02:CZ01",
+    "b": "channel_fix_20261205_000035:T2_r03_c03:CZ01",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": null,
+     "state_a": "blocked",
+     "state_b": "reconnected",
+     "stub_count_a": 0,
+     "stub_count_b": 2,
+     "stub_count_diff": 2,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261205_000021:T2_r03_c02:CZ05",
+    "b": "channel_fix_20261205_000035:T2_r03_c03:CZ05",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": false,
+     "stub_tangent_min_angle_deg": null,
+     "state_a": "blocked",
+     "state_b": "reconnected",
+     "stub_count_a": 0,
+     "stub_count_b": 2,
+     "stub_count_diff": 2,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   },
+   {
+    "a": "channel_fix_20261205_000021:T2_r03_c02:CZ06",
+    "b": "channel_fix_20261205_000035:T2_r03_c03:CZ07",
+    "evidence": {
+     "center_dist_units": 0.0,
+     "bbox_iou": 1.0,
+     "bbox_contain_frac_smaller": 1.0,
+     "w_diff_px": 0,
+     "h_diff_px": 0,
+     "either_fragment": true,
+     "stub_tangent_min_angle_deg": null,
+     "state_a": "blocked",
+     "state_b": "blocked",
+     "stub_count_a": 0,
+     "stub_count_b": 1,
+     "stub_count_diff": 1,
+     "overlap_ok": true,
+     "size_ok": true,
+     "state_ok": true,
+     "tangent_ok": true,
+     "compatible": true,
+     "fail_reasons": []
+    },
+    "compatible": true,
+    "status": "candidate_match"
+   }
   ]
  },
+ "global_zones": [
+  {
+   "global_zone_id": "GZ001",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261204_235927:T2_r02_c02:CZ03",
+    "channel_fix_20261204_233711:tileA:CZ03"
+   ],
+   "source_tiles": [
+    "T2_r02_c02",
+    "tileA"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261204_235927:T2_r02_c02:CZ03",
+   "bbox_drawing": [
+    26497.25,
+    725.125,
+    26508.875,
+    734.125
+   ],
+   "center_drawing": [
+    26503.0625,
+    729.625
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": false,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN002"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ03",
+     "tile": "T2_r02_c02",
+     "local_id": "CZ03",
+     "bbox_drawing": [
+      26497.25,
+      725.125,
+      26508.875,
+      734.125
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "uncut",
+      "stub_count": 0,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "ring_skeleton_outside_zone",
+      "status_text": "未切断无需接续（路径经眼圈环骨架在区外连通）"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261204_233711:tileA:CZ03",
+     "tile": "tileA",
+     "local_id": "CZ03",
+     "bbox_drawing": [
+      26497.25,
+      725.125,
+      26508.875,
+      734.125
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "uncut",
+      "stub_count": 0,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "ring_skeleton_outside_zone",
+      "status_text": "未切断无需接续（路径经眼圈环骨架在区外连通）"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ002",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261204_235927:T2_r02_c02:CZ08",
+    "channel_fix_20261205_000021:T2_r03_c02:CZ02"
+   ],
+   "source_tiles": [
+    "T2_r02_c02",
+    "T2_r03_c02"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261205_000021:T2_r03_c02:CZ02",
+   "bbox_drawing": [
+    26509.0,
+    529.375,
+    26525.875,
+    540.5
+   ],
+   "center_drawing": [
+    26517.4375,
+    534.9375
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN001"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ08",
+     "tile": "T2_r02_c02",
+     "local_id": "CZ08",
+     "bbox_drawing": [
+      26508.625,
+      534.0,
+      26525.875,
+      540.5
+     ],
+     "is_fragment": true,
+     "has_eyelet_node": false,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 1,
+      "pending_stub_count": 0,
+      "pending_reason": "single_side_stub",
+      "pending_reasons_raw": [
+       "单侧路径桩，区内/图内无对应桩"
+      ],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（单侧路径桩）"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ02",
+     "tile": "T2_r03_c02",
+     "local_id": "CZ02",
+     "bbox_drawing": [
+      26509.0,
+      529.375,
+      26525.875,
+      540.5
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ003",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261204_235927:T2_r02_c02:CZ06",
+    "channel_fix_20261204_233711:tileA:CZ06"
+   ],
+   "source_tiles": [
+    "T2_r02_c02",
+    "tileA"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261204_235927:T2_r02_c02:CZ06",
+   "bbox_drawing": [
+    26509.25,
+    617.0,
+    26527.625,
+    629.125
+   ],
+   "center_drawing": [
+    26518.4375,
+    623.0625
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN003"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ06",
+     "tile": "T2_r02_c02",
+     "local_id": "CZ06",
+     "bbox_drawing": [
+      26509.25,
+      617.0,
+      26527.625,
+      629.125
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261204_233711:tileA:CZ06",
+     "tile": "tileA",
+     "local_id": "CZ06",
+     "bbox_drawing": [
+      26509.25,
+      617.0,
+      26527.625,
+      629.125
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ004",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261204_235927:T2_r02_c02:CZ01",
+    "channel_fix_20261204_233711:tileA:CZ01"
+   ],
+   "source_tiles": [
+    "T2_r02_c02",
+    "tileA"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261204_235927:T2_r02_c02:CZ01",
+   "bbox_drawing": [
+    26532.375,
+    766.125,
+    26543.5,
+    783.0
+   ],
+   "center_drawing": [
+    26537.9375,
+    774.5625
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN004"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ01",
+     "tile": "T2_r02_c02",
+     "local_id": "CZ01",
+     "bbox_drawing": [
+      26532.375,
+      766.125,
+      26543.5,
+      783.0
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261204_233711:tileA:CZ01",
+     "tile": "tileA",
+     "local_id": "CZ01",
+     "bbox_drawing": [
+      26532.375,
+      766.125,
+      26543.5,
+      783.0
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ005",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261204_235927:T2_r02_c02:CZ04",
+    "channel_fix_20261204_233711:tileA:CZ04"
+   ],
+   "source_tiles": [
+    "T2_r02_c02",
+    "tileA"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261204_235927:T2_r02_c02:CZ04",
+   "bbox_drawing": [
+    26534.625,
+    726.125,
+    26545.375,
+    733.875
+   ],
+   "center_drawing": [
+    26540.0,
+    730.0
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": false,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN005"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ04",
+     "tile": "T2_r02_c02",
+     "local_id": "CZ04",
+     "bbox_drawing": [
+      26534.625,
+      726.125,
+      26545.375,
+      733.875
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "uncut",
+      "stub_count": 0,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "ring_skeleton_outside_zone",
+      "status_text": "未切断无需接续（路径经眼圈环骨架在区外连通）"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261204_233711:tileA:CZ04",
+     "tile": "tileA",
+     "local_id": "CZ04",
+     "bbox_drawing": [
+      26534.625,
+      726.125,
+      26545.375,
+      733.875
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "uncut",
+      "stub_count": 0,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "ring_skeleton_outside_zone",
+      "status_text": "未切断无需接续（路径经眼圈环骨架在区外连通）"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ006",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261204_235927:T2_r02_c02:CZ02",
+    "channel_fix_20261204_233711:tileA:CZ02"
+   ],
+   "source_tiles": [
+    "T2_r02_c02",
+    "tileA"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261204_235927:T2_r02_c02:CZ02",
+   "bbox_drawing": [
+    26603.875,
+    766.125,
+    26615.125,
+    783.0
+   ],
+   "center_drawing": [
+    26609.5,
+    774.5625
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN006"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ02",
+     "tile": "T2_r02_c02",
+     "local_id": "CZ02",
+     "bbox_drawing": [
+      26603.875,
+      766.125,
+      26615.125,
+      783.0
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261204_233711:tileA:CZ02",
+     "tile": "tileA",
+     "local_id": "CZ02",
+     "bbox_drawing": [
+      26603.875,
+      766.125,
+      26615.125,
+      783.0
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ007",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261205_000021:T2_r03_c02:CZ03"
+   ],
+   "source_tiles": [
+    "T2_r03_c02"
+   ],
+   "merge_status": "unmatched",
+   "status_reason": "无跨块对应观测",
+   "rep_observation": "channel_fix_20261205_000021:T2_r03_c02:CZ03",
+   "bbox_drawing": [
+    26606.125,
+    493.25,
+    26617.5,
+    510.875
+   ],
+   "center_drawing": [
+    26611.8125,
+    502.0625
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": false
+   },
+   "associated_global_nodes": [
+    "GN007"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ03",
+     "tile": "T2_r03_c02",
+     "local_id": "CZ03",
+     "bbox_drawing": [
+      26606.125,
+      493.25,
+      26617.5,
+      510.875
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": "pairing_below_threshold",
+      "pending_reasons_raw": [
+       "无同路且方向/共线达标的配对（弧ID硬约束）"
+      ],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（配对未达标）"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ008",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261205_000021:T2_r03_c02:CZ04"
+   ],
+   "source_tiles": [
+    "T2_r03_c02"
+   ],
+   "merge_status": "unmatched",
+   "status_reason": "无跨块对应观测",
+   "rep_observation": "channel_fix_20261205_000021:T2_r03_c02:CZ04",
+   "bbox_drawing": [
+    26622.625,
+    427.0,
+    26626.0,
+    433.25
+   ],
+   "center_drawing": [
+    26624.3125,
+    430.125
+   ],
+   "type_candidate": "non_path_region_suspected",
+   "type_evidence": {
+    "any_eyelet_node": false,
+    "any_path_stub": false,
+    "any_reconnected_or_uncut": false
+   },
+   "associated_global_nodes": [],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ04",
+     "tile": "T2_r03_c02",
+     "local_id": "CZ04",
+     "bbox_drawing": [
+      26622.625,
+      427.0,
+      26626.0,
+      433.25
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": false,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 0,
+      "pending_stub_count": 0,
+      "pending_reason": "no_path_stub_connectivity_unproven",
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（无路径桩且连通性未证）"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ009",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261204_233711:tileA:CZ07",
+    "channel_fix_20261204_235927:T2_r02_c02:CZ07",
+    "channel_fix_20261205_000021:T2_r03_c02:CZ01",
+    "channel_fix_20261205_000035:T2_r03_c03:CZ01"
+   ],
+   "source_tiles": [
+    "T2_r02_c02",
+    "T2_r03_c02",
+    "T2_r03_c03",
+    "tileA"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261204_235927:T2_r02_c02:CZ07",
+   "bbox_drawing": [
+    26775.0,
+    541.875,
+    26793.5,
+    553.875
+   ],
+   "center_drawing": [
+    26784.25,
+    547.875
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN008"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261204_233711:tileA:CZ07",
+     "tile": "tileA",
+     "local_id": "CZ07",
+     "bbox_drawing": [
+      26779.125,
+      550.0,
+      26786.375,
+      553.25
+     ],
+     "is_fragment": true,
+     "has_eyelet_node": false,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 1,
+      "pending_stub_count": 0,
+      "pending_reason": "single_side_stub",
+      "pending_reasons_raw": [
+       "单侧路径桩，区内/图内无对应桩"
+      ],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（单侧路径桩）"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ07",
+     "tile": "T2_r02_c02",
+     "local_id": "CZ07",
+     "bbox_drawing": [
+      26775.0,
+      541.875,
+      26793.5,
+      553.875
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 1,
+      "pending_stub_count": 1,
+      "pending_reason": "single_side_stub",
+      "pending_reasons_raw": [
+       "单侧路径桩，区内/图内无对应桩",
+       "桩分类待定（临界带），不配对、不排除"
+      ],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（单侧路径桩）"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ01",
+     "tile": "T2_r03_c02",
+     "local_id": "CZ01",
+     "bbox_drawing": [
+      26775.0,
+      541.875,
+      26793.5,
+      553.875
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 0,
+      "pending_stub_count": 0,
+      "pending_reason": "no_path_stub_connectivity_unproven",
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（无路径桩且连通性未证）"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ01",
+     "tile": "T2_r03_c03",
+     "local_id": "CZ01",
+     "bbox_drawing": [
+      26775.0,
+      541.875,
+      26793.5,
+      553.875
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ010",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261204_235927:T2_r02_c02:CZ05",
+    "channel_fix_20261204_233711:tileA:CZ05"
+   ],
+   "source_tiles": [
+    "T2_r02_c02",
+    "tileA"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261204_235927:T2_r02_c02:CZ05",
+   "bbox_drawing": [
+    26775.0,
+    641.25,
+    26793.5,
+    653.25
+   ],
+   "center_drawing": [
+    26784.25,
+    647.25
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN009"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ05",
+     "tile": "T2_r02_c02",
+     "local_id": "CZ05",
+     "bbox_drawing": [
+      26775.0,
+      641.25,
+      26793.5,
+      653.25
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261204_233711:tileA:CZ05",
+     "tile": "tileA",
+     "local_id": "CZ05",
+     "bbox_drawing": [
+      26775.0,
+      641.25,
+      26793.5,
+      653.25
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ011",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261205_000021:T2_r03_c02:CZ05",
+    "channel_fix_20261205_000035:T2_r03_c03:CZ05"
+   ],
+   "source_tiles": [
+    "T2_r03_c02",
+    "T2_r03_c03"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261205_000021:T2_r03_c02:CZ05",
+   "bbox_drawing": [
+    26776.0,
+    369.0,
+    26792.75,
+    380.125
+   ],
+   "center_drawing": [
+    26784.375,
+    374.5625
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN011"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ05",
+     "tile": "T2_r03_c02",
+     "local_id": "CZ05",
+     "bbox_drawing": [
+      26776.0,
+      369.0,
+      26792.75,
+      380.125
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 0,
+      "pending_stub_count": 0,
+      "pending_reason": "no_path_stub_connectivity_unproven",
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（无路径桩且连通性未证）"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ05",
+     "tile": "T2_r03_c03",
+     "local_id": "CZ05",
+     "bbox_drawing": [
+      26776.0,
+      369.0,
+      26792.75,
+      380.125
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ012",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261205_000021:T2_r03_c02:CZ06",
+    "channel_fix_20261205_000035:T2_r03_c03:CZ07"
+   ],
+   "source_tiles": [
+    "T2_r03_c02",
+    "T2_r03_c03"
+   ],
+   "merge_status": "probable_match",
+   "status_reason": "两两 compatible 且无竞争候选（未真值验收，不确认）",
+   "rep_observation": "channel_fix_20261205_000021:T2_r03_c02:CZ06",
+   "bbox_drawing": [
+    26775.75,
+    294.0,
+    26794.125,
+    300.0
+   ],
+   "center_drawing": [
+    26784.9375,
+    297.0
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": false
+   },
+   "associated_global_nodes": [
+    "GN010"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ06",
+     "tile": "T2_r03_c02",
+     "local_id": "CZ06",
+     "bbox_drawing": [
+      26775.75,
+      294.0,
+      26794.125,
+      300.0
+     ],
+     "is_fragment": true,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 0,
+      "pending_stub_count": 0,
+      "pending_reason": "no_path_stub_connectivity_unproven",
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（无路径桩且连通性未证）"
+     }
+    },
+    {
+     "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ07",
+     "tile": "T2_r03_c03",
+     "local_id": "CZ07",
+     "bbox_drawing": [
+      26775.75,
+      294.0,
+      26794.125,
+      300.0
+     ],
+     "is_fragment": true,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 1,
+      "pending_stub_count": 0,
+      "pending_reason": "single_side_stub",
+      "pending_reasons_raw": [
+       "单侧路径桩，区内/图内无对应桩"
+      ],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（单侧路径桩）"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ013",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261205_000035:T2_r03_c03:CZ04"
+   ],
+   "source_tiles": [
+    "T2_r03_c03"
+   ],
+   "merge_status": "unmatched",
+   "status_reason": "无跨块对应观测",
+   "rep_observation": "channel_fix_20261205_000035:T2_r03_c03:CZ04",
+   "bbox_drawing": [
+    26838.875,
+    452.375,
+    26849.75,
+    470.75
+   ],
+   "center_drawing": [
+    26844.3125,
+    461.5625
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN012"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ04",
+     "tile": "T2_r03_c03",
+     "local_id": "CZ04",
+     "bbox_drawing": [
+      26838.875,
+      452.375,
+      26849.75,
+      470.75
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ014",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261205_000035:T2_r03_c03:CZ06"
+   ],
+   "source_tiles": [
+    "T2_r03_c03"
+   ],
+   "merge_status": "unmatched",
+   "status_reason": "无跨块对应观测",
+   "rep_observation": "channel_fix_20261205_000035:T2_r03_c03:CZ06",
+   "bbox_drawing": [
+    26848.5,
+    322.0,
+    26860.25,
+    340.375
+   ],
+   "center_drawing": [
+    26854.375,
+    331.1875
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": false
+   },
+   "associated_global_nodes": [
+    "GN013"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ06",
+     "tile": "T2_r03_c03",
+     "local_id": "CZ06",
+     "bbox_drawing": [
+      26848.5,
+      322.0,
+      26860.25,
+      340.375
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": "pairing_below_threshold",
+      "pending_reasons_raw": [
+       "无同路且方向/共线达标的配对（弧ID硬约束）"
+      ],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（配对未达标）"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ015",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261205_000035:T2_r03_c03:CZ03"
+   ],
+   "source_tiles": [
+    "T2_r03_c03"
+   ],
+   "merge_status": "unmatched",
+   "status_reason": "无跨块对应观测",
+   "rep_observation": "channel_fix_20261205_000035:T2_r03_c03:CZ03",
+   "bbox_drawing": [
+    27065.75,
+    452.375,
+    27079.25,
+    477.75
+   ],
+   "center_drawing": [
+    27072.5,
+    465.0625
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": true
+   },
+   "associated_global_nodes": [
+    "GN014"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ03",
+     "tile": "T2_r03_c03",
+     "local_id": "CZ03",
+     "bbox_drawing": [
+      27065.75,
+      452.375,
+      27079.25,
+      477.75
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "reconnected",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": null,
+      "pending_reasons_raw": [],
+      "connectivity_evidence": "pairs_drawn:1",
+      "status_text": "已接续"
+     }
+    }
+   ]
+  },
+  {
+   "global_zone_id": "GZ016",
+   "kind": "clip_zone",
+   "source_observations": [
+    "channel_fix_20261205_000035:T2_r03_c03:CZ02"
+   ],
+   "source_tiles": [
+    "T2_r03_c03"
+   ],
+   "merge_status": "unmatched",
+   "status_reason": "无跨块对应观测",
+   "rep_observation": "channel_fix_20261205_000035:T2_r03_c03:CZ02",
+   "bbox_drawing": [
+    27101.375,
+    452.625,
+    27114.375,
+    478.0
+   ],
+   "center_drawing": [
+    27107.875,
+    465.3125
+   ],
+   "type_candidate": "clip_zone",
+   "type_evidence": {
+    "any_eyelet_node": true,
+    "any_path_stub": true,
+    "any_reconnected_or_uncut": false
+   },
+   "associated_global_nodes": [
+    "GN015"
+   ],
+   "members": [
+    {
+     "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ02",
+     "tile": "T2_r03_c03",
+     "local_id": "CZ02",
+     "bbox_drawing": [
+      27101.375,
+      452.625,
+      27114.375,
+      478.0
+     ],
+     "is_fragment": false,
+     "has_eyelet_node": true,
+     "status_structured": {
+      "continuation_state": "blocked",
+      "stub_count": 2,
+      "pending_stub_count": 0,
+      "pending_reason": "pairing_below_threshold",
+      "pending_reasons_raw": [
+       "无同路且方向/共线达标的配对（弧ID硬约束）"
+      ],
+      "connectivity_evidence": "none",
+      "status_text": "阻断待确认（配对未达标）"
+     }
+    }
+   ]
+  }
+ ],
+ "zone_arc_relations": [
+  {
+   "global_zone_id": "GZ001",
+   "global_arc_id": "GA042",
+   "relation": "inside_zone",
+   "evidence": {
+    "n_inside_points": 23,
+    "first_inside_point": [
+     26507.75,
+     726.75
+    ],
+    "last_inside_point": [
+     26506.125,
+     726.125
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ001",
+   "global_arc_id": "GA043",
+   "relation": "enters",
+   "evidence": {
+    "n_inside_points": 4,
+    "first_inside_point": [
+     26506.125,
+     734.125
+    ],
+    "last_inside_point": [
+     26506.125,
+     733.75
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ001",
+   "global_arc_id": "GA044",
+   "relation": "enters",
+   "evidence": {
+    "n_inside_points": 4,
+    "first_inside_point": [
+     26506.125,
+     734.125
+    ],
+    "last_inside_point": [
+     26506.125,
+     733.75
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ001",
+   "global_arc_id": "GA045",
+   "relation": "enters",
+   "evidence": {
+    "n_inside_points": 6,
+    "first_inside_point": [
+     26507.25,
+     734.125
+    ],
+    "last_inside_point": [
+     26507.5,
+     733.5
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ001",
+   "global_arc_id": "GA046",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.625
+   }
+  },
+  {
+   "global_zone_id": "GZ001",
+   "global_arc_id": "GA052",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 1.0
+   }
+  },
+  {
+   "global_zone_id": "GZ001",
+   "global_arc_id": "GA053",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 1.0
+   }
+  },
+  {
+   "global_zone_id": "GZ002",
+   "global_arc_id": "GA060",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 90,
+    "first_inside_point": [
+     26512.0,
+     540.5
+    ],
+    "last_inside_point": [
+     26512.0,
+     529.375
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ002",
+   "global_arc_id": "GA061",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.875
+   }
+  },
+  {
+   "global_zone_id": "GZ003",
+   "global_arc_id": "GA061",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 98,
+    "first_inside_point": [
+     26512.5,
+     629.125
+    ],
+    "last_inside_point": [
+     26512.375,
+     617.0
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ003",
+   "global_arc_id": "GA067",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 98,
+    "first_inside_point": [
+     26512.5,
+     629.125
+    ],
+    "last_inside_point": [
+     26512.375,
+     617.0
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ004",
+   "global_arc_id": "GA084",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 90,
+    "first_inside_point": [
+     26532.375,
+     769.375
+    ],
+    "last_inside_point": [
+     26543.5,
+     769.375
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA089",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.125
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA090",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 2.125
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA091",
+   "relation": "leaves",
+   "evidence": {
+    "n_inside_points": 18,
+    "first_inside_point": [
+     26543.5,
+     728.25
+    ],
+    "last_inside_point": [
+     26543.0,
+     726.125
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA092",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.25
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA093",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.25
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA094",
+   "relation": "inside_zone",
+   "evidence": {
+    "n_inside_points": 12,
+    "first_inside_point": [
+     26543.625,
+     730.125
+    ],
+    "last_inside_point": [
+     26543.5,
+     728.75
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA095",
+   "relation": "inside_zone",
+   "evidence": {
+    "n_inside_points": 12,
+    "first_inside_point": [
+     26543.625,
+     730.125
+    ],
+    "last_inside_point": [
+     26543.5,
+     728.75
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA096",
+   "relation": "leaves",
+   "evidence": {
+    "n_inside_points": 18,
+    "first_inside_point": [
+     26543.75,
+     728.375
+    ],
+    "last_inside_point": [
+     26545.375,
+     726.375
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA097",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 14,
+    "first_inside_point": [
+     26545.375,
+     730.125
+    ],
+    "last_inside_point": [
+     26545.375,
+     728.5
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA098",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.75
+   }
+  },
+  {
+   "global_zone_id": "GZ005",
+   "global_arc_id": "GA099",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.875
+   }
+  },
+  {
+   "global_zone_id": "GZ006",
+   "global_arc_id": "GA141",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 91,
+    "first_inside_point": [
+     26615.125,
+     769.5
+    ],
+    "last_inside_point": [
+     26603.875,
+     769.375
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ007",
+   "global_arc_id": "GA083",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.875
+   }
+  },
+  {
+   "global_zone_id": "GZ007",
+   "global_arc_id": "GA142",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.75
+   }
+  },
+  {
+   "global_zone_id": "GZ009",
+   "global_arc_id": "GA164",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 97,
+    "first_inside_point": [
+     26778.125,
+     553.875
+    ],
+    "last_inside_point": [
+     26778.125,
+     541.875
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ009",
+   "global_arc_id": "GA165",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.5
+   }
+  },
+  {
+   "global_zone_id": "GZ009",
+   "global_arc_id": "GA166",
+   "relation": "enters",
+   "evidence": {
+    "n_inside_points": 2,
+    "first_inside_point": [
+     26778.125,
+     553.875
+    ],
+    "last_inside_point": [
+     26778.125,
+     553.75
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ010",
+   "global_arc_id": "GA166",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 97,
+    "first_inside_point": [
+     26778.125,
+     653.25
+    ],
+    "last_inside_point": [
+     26778.125,
+     641.25
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ011",
+   "global_arc_id": "GA173",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 90,
+    "first_inside_point": [
+     26778.75,
+     380.125
+    ],
+    "last_inside_point": [
+     26778.875,
+     369.0
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ012",
+   "global_arc_id": "GA179",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.25
+   }
+  },
+  {
+   "global_zone_id": "GZ013",
+   "global_arc_id": "GA183",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 88,
+    "first_inside_point": [
+     26838.875,
+     455.625
+    ],
+    "last_inside_point": [
+     26849.75,
+     455.625
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ014",
+   "global_arc_id": "GA187",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 1.0
+   }
+  },
+  {
+   "global_zone_id": "GZ014",
+   "global_arc_id": "GA190",
+   "relation": "near_only",
+   "evidence": {
+    "n_inside_points": 0,
+    "min_dist_units": 0.25
+   }
+  },
+  {
+   "global_zone_id": "GZ015",
+   "global_arc_id": "GA234",
+   "relation": "passes_through",
+   "evidence": {
+    "n_inside_points": 118,
+    "first_inside_point": [
+     27065.75,
+     455.375
+    ],
+    "last_inside_point": [
+     27079.25,
+     455.25
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ016",
+   "global_arc_id": "GA234",
+   "relation": "enters",
+   "evidence": {
+    "n_inside_points": 1,
+    "first_inside_point": [
+     27101.375,
+     455.25
+    ],
+    "last_inside_point": [
+     27101.375,
+     455.25
+    ],
+    "min_dist_units": 0.0
+   }
+  },
+  {
+   "global_zone_id": "GZ016",
+   "global_arc_id": "GA237",
+   "relation": "leaves",
+   "evidence": {
+    "n_inside_points": 1,
+    "first_inside_point": [
+     27114.375,
+     455.25
+    ],
+    "last_inside_point": [
+     27114.375,
+     455.25
+    ],
+    "min_dist_units": 0.0
+   }
+  }
+ ],
+ "zone_continuations": [],
+ "zone_caliber": "全局卡扣区（R2，GPT R55 第二轮复核 P0-2）：对应召回=中心距<=25 单位或 bbox 重叠；compatible=bbox IoU>=0.50 或较小者包含>=0.80、尺寸差<=10px（碎片豁免）、邻近路径方向一致（两侧有路径桩切线时任一对方向差<=25°）、结构化状态不矛盾（blocked=未证不是反证，仅 reconnected 与 uncut 阳性机制互斥才拒；stub_count 只作证据不作硬门）；类型候选 clip_zone=任一成员有眼圈节点/路径桩/接续证据，non_path_region_suspected=全无（排除/待确认，不建区节点与经区接续）；区-弧关系按代表折线相对区 bbox 几何分五类（passes_through/enters/leaves/near_only/none，另 inside_zone=整弧在区内；enters/leaves 以折线点序为参照）；经区接续与 BX 接续同状态体系（candidate/probable/confirmed，confirmed 恒 0），区内几何未观测，本轮不进遍历",
  "bx_associations": {
   "channel_fix_20261204_233711:tileA:tileA-BX-001": {
    "arc": "channel_fix_20261204_233711:tileA:ARC027",
@@ -316734,6 +318863,14 @@
    "kind": "node_unattached",
    "id": "GN015",
    "reason": "最近投影距 8.399>上限3.0单位，不强挂"
+  },
+  {
+   "kind": "zone_excluded_non_path",
+   "id": "GZ008",
+   "reason": "成员观测全无眼圈节点/路径桩/接续证据，疑似连接器详图等非路径区误报，标排除/待确认，不建区节点与经区接续",
+   "source_observations": [
+    "channel_fix_20261205_000021:T2_r03_c02:CZ04"
+   ]
   }
  ],
  "status_counts": {
@@ -316749,6 +318886,10 @@
   "nodes": {
    "unmatched": 6,
    "probable_match": 9
+  },
+  "zones": {
+   "probable_match": 10,
+   "unmatched": 6
   }
  }
 }
