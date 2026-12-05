@@ -4251,9 +4251,42 @@
     89,
     135
    ],
+   "bbox_drawing": [
+    26532.375,
+    766.125,
+    26543.5,
+    783.0
+   ],
+   "w_px": 89,
+   "h_px": 135,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ01-X01",
+    "CZ01-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     -1.0,
+     -0.0
+    ],
+    [
+     1.0,
+     -0.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_233711:tileA:CZ02",
@@ -4271,9 +4304,42 @@
     90,
     135
    ],
+   "bbox_drawing": [
+    26603.875,
+    766.125,
+    26615.125,
+    783.0
+   ],
+   "w_px": 90,
+   "h_px": 135,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ02-X01",
+    "CZ02-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     1.0,
+     -0.0
+    ],
+    [
+     -1.0,
+     -0.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_233711:tileA:CZ03",
@@ -4291,9 +4357,30 @@
     93,
     72
    ],
+   "bbox_drawing": [
+    26497.25,
+    725.125,
+    26508.875,
+    734.125
+   ],
+   "w_px": 93,
+   "h_px": 72,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "未切断无需接续（路径经眼圈环骨架在区外连通）",
+   "status_structured": {
+    "continuation_state": "uncut",
+    "stub_count": 0,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "ring_skeleton_outside_zone",
+    "status_text": "未切断无需接续（路径经眼圈环骨架在区外连通）"
+   },
    "n_path_stubs": 0,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [],
+   "stub_tangents_drawing": []
   },
   {
    "observation_id": "channel_fix_20261204_233711:tileA:CZ04",
@@ -4311,9 +4398,30 @@
     86,
     62
    ],
+   "bbox_drawing": [
+    26534.625,
+    726.125,
+    26545.375,
+    733.875
+   ],
+   "w_px": 86,
+   "h_px": 62,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "未切断无需接续（路径经眼圈环骨架在区外连通）",
+   "status_structured": {
+    "continuation_state": "uncut",
+    "stub_count": 0,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "ring_skeleton_outside_zone",
+    "status_text": "未切断无需接续（路径经眼圈环骨架在区外连通）"
+   },
    "n_path_stubs": 0,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [],
+   "stub_tangents_drawing": []
   },
   {
    "observation_id": "channel_fix_20261204_233711:tileA:CZ05",
@@ -4331,9 +4439,42 @@
     148,
     96
    ],
+   "bbox_drawing": [
+    26775.0,
+    641.25,
+    26793.5,
+    653.25
+   ],
+   "w_px": 148,
+   "h_px": 96,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ05-X01",
+    "CZ05-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     -1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_233711:tileA:CZ06",
@@ -4351,9 +4492,42 @@
     147,
     97
    ],
+   "bbox_drawing": [
+    26509.25,
+    617.0,
+    26527.625,
+    629.125
+   ],
+   "w_px": 147,
+   "h_px": 97,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ06-X01",
+    "CZ06-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     -1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_233711:tileA:CZ07",
@@ -4371,9 +4545,39 @@
     58,
     26
    ],
+   "bbox_drawing": [
+    26779.125,
+    550.0,
+    26786.375,
+    553.25
+   ],
+   "w_px": 58,
+   "h_px": 26,
+   "is_fragment": true,
+   "has_eyelet_node": false,
    "status": "阻断待确认（单侧路径桩）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 1,
+    "pending_stub_count": 0,
+    "pending_reason": "single_side_stub",
+    "pending_reasons_raw": [
+     "单侧路径桩，区内/图内无对应桩"
+    ],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（单侧路径桩）"
+   },
    "n_path_stubs": 1,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [
+    "CZ07-X01"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_233711:tileA:tileA-BX-001",
@@ -8857,9 +9061,42 @@
     89,
     135
    ],
+   "bbox_drawing": [
+    26532.375,
+    766.125,
+    26543.5,
+    783.0
+   ],
+   "w_px": 89,
+   "h_px": 135,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ01-X01",
+    "CZ01-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     -1.0,
+     -0.0
+    ],
+    [
+     1.0,
+     -0.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ02",
@@ -8877,9 +9114,42 @@
     90,
     135
    ],
+   "bbox_drawing": [
+    26603.875,
+    766.125,
+    26615.125,
+    783.0
+   ],
+   "w_px": 90,
+   "h_px": 135,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ02-X01",
+    "CZ02-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     1.0,
+     -0.0
+    ],
+    [
+     -1.0,
+     -0.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ03",
@@ -8897,9 +9167,30 @@
     93,
     72
    ],
+   "bbox_drawing": [
+    26497.25,
+    725.125,
+    26508.875,
+    734.125
+   ],
+   "w_px": 93,
+   "h_px": 72,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "未切断无需接续（路径经眼圈环骨架在区外连通）",
+   "status_structured": {
+    "continuation_state": "uncut",
+    "stub_count": 0,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "ring_skeleton_outside_zone",
+    "status_text": "未切断无需接续（路径经眼圈环骨架在区外连通）"
+   },
    "n_path_stubs": 0,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [],
+   "stub_tangents_drawing": []
   },
   {
    "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ04",
@@ -8917,9 +9208,30 @@
     86,
     62
    ],
+   "bbox_drawing": [
+    26534.625,
+    726.125,
+    26545.375,
+    733.875
+   ],
+   "w_px": 86,
+   "h_px": 62,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "未切断无需接续（路径经眼圈环骨架在区外连通）",
+   "status_structured": {
+    "continuation_state": "uncut",
+    "stub_count": 0,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "ring_skeleton_outside_zone",
+    "status_text": "未切断无需接续（路径经眼圈环骨架在区外连通）"
+   },
    "n_path_stubs": 0,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [],
+   "stub_tangents_drawing": []
   },
   {
    "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ05",
@@ -8937,9 +9249,42 @@
     148,
     96
    ],
+   "bbox_drawing": [
+    26775.0,
+    641.25,
+    26793.5,
+    653.25
+   ],
+   "w_px": 148,
+   "h_px": 96,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ05-X01",
+    "CZ05-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     -1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ06",
@@ -8957,9 +9302,42 @@
     147,
     97
    ],
+   "bbox_drawing": [
+    26509.25,
+    617.0,
+    26527.625,
+    629.125
+   ],
+   "w_px": 147,
+   "h_px": 97,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ06-X01",
+    "CZ06-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     -1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ07",
@@ -8977,9 +9355,40 @@
     148,
     96
    ],
+   "bbox_drawing": [
+    26775.0,
+    541.875,
+    26793.5,
+    553.875
+   ],
+   "w_px": 148,
+   "h_px": 96,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "阻断待确认（单侧路径桩）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 1,
+    "pending_stub_count": 1,
+    "pending_reason": "single_side_stub",
+    "pending_reasons_raw": [
+     "单侧路径桩，区内/图内无对应桩",
+     "桩分类待定（临界带），不配对、不排除"
+    ],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（单侧路径桩）"
+   },
    "n_path_stubs": 1,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [
+    "CZ07-X01"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_235927:T2_r02_c02:CZ08",
@@ -8997,9 +9406,39 @@
     138,
     52
    ],
+   "bbox_drawing": [
+    26508.625,
+    534.0,
+    26525.875,
+    540.5
+   ],
+   "w_px": 138,
+   "h_px": 52,
+   "is_fragment": true,
+   "has_eyelet_node": false,
    "status": "阻断待确认（单侧路径桩）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 1,
+    "pending_stub_count": 0,
+    "pending_reason": "single_side_stub",
+    "pending_reasons_raw": [
+     "单侧路径桩，区内/图内无对应桩"
+    ],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（单侧路径桩）"
+   },
    "n_path_stubs": 1,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [
+    "CZ08-X01"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261204_235927:T2_r02_c02:T2_r02_c02-BX-001",
@@ -10239,9 +10678,30 @@
     148,
     96
    ],
+   "bbox_drawing": [
+    26775.0,
+    541.875,
+    26793.5,
+    553.875
+   ],
+   "w_px": 148,
+   "h_px": 96,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "阻断待确认（无路径桩且连通性未证）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 0,
+    "pending_stub_count": 0,
+    "pending_reason": "no_path_stub_connectivity_unproven",
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（无路径桩且连通性未证）"
+   },
    "n_path_stubs": 0,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [],
+   "stub_tangents_drawing": []
   },
   {
    "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ02",
@@ -10259,9 +10719,42 @@
     135,
     89
    ],
+   "bbox_drawing": [
+    26509.0,
+    529.375,
+    26525.875,
+    540.5
+   ],
+   "w_px": 135,
+   "h_px": 89,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ02-X01",
+    "CZ02-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     -1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ03",
@@ -10279,9 +10772,44 @@
     91,
     141
    ],
+   "bbox_drawing": [
+    26606.125,
+    493.25,
+    26617.5,
+    510.875
+   ],
+   "w_px": 91,
+   "h_px": 141,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "阻断待确认（配对未达标）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": "pairing_below_threshold",
+    "pending_reasons_raw": [
+     "无同路且方向/共线达标的配对（弧ID硬约束）"
+    ],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（配对未达标）"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [
+    "CZ03-X01",
+    "CZ03-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     -1.0,
+     -0.0
+    ],
+    [
+     1.0,
+     -0.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ04",
@@ -10299,9 +10827,30 @@
     27,
     50
    ],
+   "bbox_drawing": [
+    26622.625,
+    427.0,
+    26626.0,
+    433.25
+   ],
+   "w_px": 27,
+   "h_px": 50,
+   "is_fragment": false,
+   "has_eyelet_node": false,
    "status": "阻断待确认（无路径桩且连通性未证）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 0,
+    "pending_stub_count": 0,
+    "pending_reason": "no_path_stub_connectivity_unproven",
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（无路径桩且连通性未证）"
+   },
    "n_path_stubs": 0,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [],
+   "stub_tangents_drawing": []
   },
   {
    "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ05",
@@ -10319,9 +10868,30 @@
     134,
     89
    ],
+   "bbox_drawing": [
+    26776.0,
+    369.0,
+    26792.75,
+    380.125
+   ],
+   "w_px": 134,
+   "h_px": 89,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "阻断待确认（无路径桩且连通性未证）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 0,
+    "pending_stub_count": 0,
+    "pending_reason": "no_path_stub_connectivity_unproven",
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（无路径桩且连通性未证）"
+   },
    "n_path_stubs": 0,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [],
+   "stub_tangents_drawing": []
   },
   {
    "observation_id": "channel_fix_20261205_000021:T2_r03_c02:CZ06",
@@ -10339,9 +10909,30 @@
     147,
     48
    ],
+   "bbox_drawing": [
+    26775.75,
+    294.0,
+    26794.125,
+    300.0
+   ],
+   "w_px": 147,
+   "h_px": 48,
+   "is_fragment": true,
+   "has_eyelet_node": true,
    "status": "阻断待确认（无路径桩且连通性未证）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 0,
+    "pending_stub_count": 0,
+    "pending_reason": "no_path_stub_connectivity_unproven",
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（无路径桩且连通性未证）"
+   },
    "n_path_stubs": 0,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [],
+   "stub_tangents_drawing": []
   },
   {
    "observation_id": "channel_fix_20261205_000021:T2_r03_c02:T2_r03_c02-BX-001",
@@ -13999,9 +14590,42 @@
     148,
     96
    ],
+   "bbox_drawing": [
+    26775.0,
+    541.875,
+    26793.5,
+    553.875
+   ],
+   "w_px": 148,
+   "h_px": 96,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ01-X01",
+    "CZ01-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     -1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ02",
@@ -14019,9 +14643,44 @@
     104,
     203
    ],
+   "bbox_drawing": [
+    27101.375,
+    452.625,
+    27114.375,
+    478.0
+   ],
+   "w_px": 104,
+   "h_px": 203,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "阻断待确认（配对未达标）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": "pairing_below_threshold",
+    "pending_reasons_raw": [
+     "无同路且方向/共线达标的配对（弧ID硬约束）"
+    ],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（配对未达标）"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [
+    "CZ02-X01",
+    "CZ02-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     -1.0,
+     -0.0
+    ],
+    [
+     1.0,
+     -0.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ03",
@@ -14039,9 +14698,42 @@
     108,
     203
    ],
+   "bbox_drawing": [
+    27065.75,
+    452.375,
+    27079.25,
+    477.75
+   ],
+   "w_px": 108,
+   "h_px": 203,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ03-X01",
+    "CZ03-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     -1.0,
+     -0.0
+    ],
+    [
+     1.0,
+     -0.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ04",
@@ -14059,9 +14751,42 @@
     87,
     147
    ],
+   "bbox_drawing": [
+    26838.875,
+    452.375,
+    26849.75,
+    470.75
+   ],
+   "w_px": 87,
+   "h_px": 147,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ04-X01",
+    "CZ04-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     -1.0,
+     -0.0
+    ],
+    [
+     1.0,
+     -0.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ05",
@@ -14079,9 +14804,42 @@
     134,
     89
    ],
+   "bbox_drawing": [
+    26776.0,
+    369.0,
+    26792.75,
+    380.125
+   ],
+   "w_px": 134,
+   "h_px": 89,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "已接续",
+   "status_structured": {
+    "continuation_state": "reconnected",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": null,
+    "pending_reasons_raw": [],
+    "connectivity_evidence": "pairs_drawn:1",
+    "status_text": "已接续"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 1
+   "n_pairs_drawn": 1,
+   "path_stub_ids": [
+    "CZ05-X01",
+    "CZ05-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     -1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ06",
@@ -14099,9 +14857,44 @@
     94,
     147
    ],
+   "bbox_drawing": [
+    26848.5,
+    322.0,
+    26860.25,
+    340.375
+   ],
+   "w_px": 94,
+   "h_px": 147,
+   "is_fragment": false,
+   "has_eyelet_node": true,
    "status": "阻断待确认（配对未达标）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 2,
+    "pending_stub_count": 0,
+    "pending_reason": "pairing_below_threshold",
+    "pending_reasons_raw": [
+     "无同路且方向/共线达标的配对（弧ID硬约束）"
+    ],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（配对未达标）"
+   },
    "n_path_stubs": 2,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [
+    "CZ06-X01",
+    "CZ06-X02"
+   ],
+   "stub_tangents_drawing": [
+    [
+     -1.0,
+     -0.0
+    ],
+    [
+     1.0,
+     -0.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261205_000035:T2_r03_c03:CZ07",
@@ -14119,9 +14912,39 @@
     147,
     48
    ],
+   "bbox_drawing": [
+    26775.75,
+    294.0,
+    26794.125,
+    300.0
+   ],
+   "w_px": 147,
+   "h_px": 48,
+   "is_fragment": true,
+   "has_eyelet_node": true,
    "status": "阻断待确认（单侧路径桩）",
+   "status_structured": {
+    "continuation_state": "blocked",
+    "stub_count": 1,
+    "pending_stub_count": 0,
+    "pending_reason": "single_side_stub",
+    "pending_reasons_raw": [
+     "单侧路径桩，区内/图内无对应桩"
+    ],
+    "connectivity_evidence": "none",
+    "status_text": "阻断待确认（单侧路径桩）"
+   },
    "n_path_stubs": 1,
-   "n_pairs_drawn": 0
+   "n_pairs_drawn": 0,
+   "path_stub_ids": [
+    "CZ07-X01"
+   ],
+   "stub_tangents_drawing": [
+    [
+     0.0,
+     1.0
+    ]
+   ]
   },
   {
    "observation_id": "channel_fix_20261205_000035:T2_r03_c03:T2_r03_c03-BX-001",

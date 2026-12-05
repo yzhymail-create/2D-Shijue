@@ -452,6 +452,20 @@ STITCH_VJ_END_SNAP_PX = 16            # through_arc 投影点距代表弧端点�
 # P1-1；试点值未标定）
 STITCH_COVER_FRAC_MIN = 0.95          # 弧重叠关系判定：被对方覆盖长度占自身
 # 几何长度比例 >=此值视为完全包含（covered-by/duplicate）；试点值未标定
+STITCH_ZONE_RECALL_TOL_UNITS = 25.0   # 卡扣区观测候选召回：中心距离上限
+# （图纸单位；与节点召回同量级。R2 全局卡扣区，GPT R55 第二轮复核
+# P0-2；试点值未标定）
+STITCH_ZONE_IOU_MIN = 0.5             # 区对应 compatible：两区整图 bbox
+# 交并比下限（完整观测间实测同物 IoU=1.0；试点值未标定）
+STITCH_ZONE_CONTAIN_MIN = 0.8         # 区对应 compatible（碎片对完整）：
+# 交集占较小 bbox 面积比例下限（碎片被完整区包含实测 1.0；试点值未标定）
+STITCH_ZONE_SIZE_DIFF_MAX_PX = 10     # 区对应 compatible：bbox 宽/高差
+# 上限（px；任一侧为贴 tile 边碎片时豁免。沿用 compare 实测同物
+# 尺寸差多为 0 的量级；试点值未标定）
+STITCH_ZONE_NEAR_TOL_UNITS = 3.0      # 区-弧关系「仅靠近」：弧折线到区
+# bbox 最小距离上限（图纸单位；与节点挂弧上限同量级；试点值未标定）
+STITCH_ZONE_CONT_TANGENT_MAX_DEG = 25.0  # 经区候选接续：两侧弧端切线
+# 方向差上限（度，方向无关取锐角；试点值未标定）
 STITCH_CONT_CONFLICT_POS_TOL_PX = 16  # 跨 BX 全局冲突裁决（GPT 第三轮复核
 # P1-4）：同一全局弧内部附着位置差 <=此值视为同一接入位置竞争（端点附着
 # 按 (弧, 端) 判同，不用位置）；不同位置的真实多接入不互斥。试点值未标定

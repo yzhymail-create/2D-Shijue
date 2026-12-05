@@ -71,6 +71,28 @@ GPT 第三轮独立复核整改（2026-12-05）：
   对应+未重叠区间）；长度三指标（单路径/几何并集/来源观测
   累计）字段分开。
 
+R2 全局卡扣区（2026-12-05，GPT R55 第二轮复核 P0-2）：
+- global_zones：区几何范围（整图 bbox）/中心/类型候选/来源 tile
+  与观测/原始证据（zone 结构化状态：continuation_state/stub_count
+  等，与 compare_offset_pilot 同口径派生）；跨块对应先按中心距离/
+  bbox 重叠召回，再以 IoU/包含比例+尺寸差+结构化状态一致性判
+  compatible（候选/兼容边分开，同 tile 互斥，complete-link 成组，
+  confirmed 恒 0；stub_count 只作证据不作硬门——完整方案复审
+  P0-5：桩数对裁切敏感，硬等值会拆真同物）。
+- 区类型候选：任一成员有眼圈节点候选或路径桩或已接续/未切断
+  → clip_zone；全无 → non_path_region_suspected（连接器详图等
+  非路径区误报，标排除/待确认，不建区节点、不建经区接续；
+  不凭骨架复杂度建节点）。
+- 区-弧关系五分类（+整弧在区内 inside_zone）：穿过/进入/离开/
+  仅靠近/无关联，按全局弧代表折线相对区 bbox 的几何判定，
+  enters/leaves 以折线存储点序为参照（方向证据另存）。
+- 经区候选接续：真实卡扣遮挡路径时，两弧各一端终止于同一
+  全局区且位于中心对侧、端切线对齐 → 「入口弧—卡扣节点—
+  出口弧」候选（与 BX 接续同状态体系 candidate/probable/
+  confirmed，confirmed 恒 0；区内几何未观测，本轮不进遍历，
+  只登记关系与证据）。
+- 眼圈节点经 zone_id 关联到全局区（associated_global_nodes）。
+
 产物落 qa/stitch_pilot/，原始观测不可变（本脚本只读上游 JSON/PNG）。
 用法：PYTHONPATH=<pylibs> python3 stitch_pilot.py
 """
@@ -389,6 +411,91 @@ def load_tile(tile_id, rel_json):
     }
 
 
+def zone_status_structured(c):
+    """区状态结构化：由 channel_fix 运行数据字段推导，不用文案
+    前缀比较（与 compare_offset_pilot.zone_status_structured 同
+    口径，名称只在一处定义——口径一致，派生规则以 compare 为准
+    本处复刻同一规则供拼接层使用）。
+
+    continuation_state: reconnected（有 pairs_drawn）/ uncut
+    （状态文案以「未切断」开头，路径经眼圈环在区外连通）/
+    blocked（其余，含单侧桩/无桩未证/配对未达标）。
+    pending_reason: blocked 时按桩数推导代码。
+    """
+    pairs = c.get("pairs_drawn") or []
+    stubs = c.get("path_stubs") or []
+    pend = c.get("pending") or []
+    if pairs:
+        state, evid = "reconnected", "pairs_drawn:%d" % len(pairs)
+    elif (c.get("status") or "").startswith("未切断"):
+        state, evid = "uncut", "ring_skeleton_outside_zone"
+    else:
+        state, evid = "blocked", "none"
+    if state != "blocked":
+        reason = None
+    elif len(stubs) == 0:
+        reason = "no_path_stub_connectivity_unproven"
+    elif len(stubs) == 1:
+        reason = "single_side_stub"
+    else:
+        reason = "pairing_below_threshold"
+    return {
+        "continuation_state": state,
+        "stub_count": len(stubs),
+        "pending_stub_count": len(c.get("pending_stubs") or []),
+        "pending_reason": reason,
+        "pending_reasons_raw": sorted(
+            {p.get("reason", "") for p in pend if p.get("reason")}),
+        "connectivity_evidence": evid,
+        "status_text": c.get("status"),
+    }
+
+
+def make_zone_observation(run, tile, tile_bbox, channel, node_zone_ids):
+    """由 channel_fix 的一条 channel 记录建卡扣区观测（整图坐标）。
+
+    bbox_drawing 由 bbox_px + tile 整图 bbox 换算（y 翻转）；
+    is_fragment=区 bbox 贴 tile 像素边（区被 tile 边界截断，
+    只观测到一部分，尺寸/中心与完整观测不可直接比）。
+    """
+    bx, by, bw, bh = channel["bbox_px"]
+    x1, y1, x2, y2 = tile_bbox
+    zd = [x1 + bx / PPU, y2 - (by + bh) / PPU,
+          x1 + (bx + bw) / PPU, y2 - by / PPU]
+    tile_w_px = round((x2 - x1) * PPU)
+    tile_h_px = round((y2 - y1) * PPU)
+    margin = config.BOUNDARY_MARGIN_PX
+    is_fragment = (bx <= margin or by <= margin
+                   or bx + bw >= tile_w_px - margin
+                   or by + bh >= tile_h_px - margin)
+    # 路径桩切线（邻近路径方向证据，P0-2 第 2 条）：inventory 中
+    # id 属 path_stubs 的切端点 tangent（px 坐标 y 向下）转整图
+    stub_ids = set(channel["path_stubs"])
+    stub_tangents = []
+    for e in channel.get("inventory_cut_endpoints", []):
+        if e.get("id") in stub_ids and e.get("tangent"):
+            tx, ty = e["tangent"]
+            stub_tangents.append([round(float(tx), 3),
+                                  round(-float(ty), 3)])
+    return {
+        "observation_id": "%s:%s:%s" % (run, tile, channel["zone_id"]),
+        "kind": "clip_zone", "tile": tile, "run_id": run,
+        "local_id": channel["zone_id"],
+        "drawing": [(zd[0] + zd[2]) / 2, (zd[1] + zd[3]) / 2],
+        "bbox_px": [bx, by, bw, bh],
+        "bbox_drawing": [round(v, 3) for v in zd],
+        "w_px": bw, "h_px": bh,
+        "is_fragment": bool(is_fragment),
+        "has_eyelet_node": channel["zone_id"] in node_zone_ids,
+        "status": channel["status"],
+        "status_structured": zone_status_structured(channel),
+        "n_path_stubs": len(channel["path_stubs"]),
+        "n_pairs_drawn": len(channel["pairs_drawn"]),
+        "path_stub_ids": list(channel["path_stubs"]),
+        "stub_tangents_drawing": stub_tangents,
+    }
+
+
 def build_observations(t):
     """登记一 tile 的全部观测（弧/交点/眼圈节点/卡扣区/边界穿越）。"""
     run, tile, bbox = t["run_id"], t["tile"], t["bbox"]
@@ -459,17 +566,10 @@ def build_observations(t):
             "continuity_status": n.get("continuity_status"),
             "dist_to_skeleton_px": n.get("dist_to_skeleton_px"),
         })
+    node_zone_ids = {n["zone_id"] for n in t["json"]["clip_eyelet_nodes"]}
     for c in t["json"]["channels"]:
-        bx, by, bw, bh = c["bbox_px"]
-        ctr = px_to_drawing(bx + bw / 2, by + bh / 2, bbox)
-        obs["zones"].append({
-            "observation_id": "%s:%s:%s" % (run, tile, c["zone_id"]),
-            "kind": "clip_zone", "tile": tile, "run_id": run,
-            "local_id": c["zone_id"], "drawing": ctr,
-            "bbox_px": [bx, by, bw, bh], "status": c["status"],
-            "n_path_stubs": len(c["path_stubs"]),
-            "n_pairs_drawn": len(c["pairs_drawn"]),
-        })
+        obs["zones"].append(make_zone_observation(
+            run, tile, bbox, c, node_zone_ids))
     for x in t["json"]["boundary_continuation"]["boundary_crossings"]:
         obs["bx"].append({
             "observation_id": "%s:%s:%s" % (run, tile, x["id"]),
@@ -1496,6 +1596,332 @@ def build_arc_overlap_relations(global_arcs, continuation_edges,
     return relations
 
 
+# ---- R2 全局卡扣区（GPT R55 第二轮复核 P0-2）----
+
+def _bbox_overlap_area(a, b):
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    return ix * iy
+
+
+def zone_pair_evidence(a, b):
+    """两卡扣区观测的候选边证据（召回在外层做，这里算分项）。
+
+    compatible = bbox 重叠达标（IoU>=STITCH_ZONE_IOU_MIN 或较小
+    bbox 被包含比例>=STITCH_ZONE_CONTAIN_MIN）+ 尺寸差达标
+    （任一侧为贴 tile 边碎片时豁免——碎片尺寸/中心不可与完整
+    观测直接比）+ 邻近路径方向一致（两侧都有路径桩切线时，
+    任一对切线方向差须 <=STITCH_ZONE_CONT_TANGENT_MAX_DEG，
+    P0-2 第 2 条）+ 结构化状态不矛盾（continuation_state 是
+    单块处理结果、随裁切变化：blocked=连通性未证，不是反证；
+    只有 reconnected 与 uncut 两种阳性机制互斥才判不一致，
+    GPT 完整方案复审 P0-5「缺证据≠反证」）。stub_count 差只作
+    证据输出、不作硬门（桩数对裁切敏感，硬等值会拆真同物）。"""
+    ba, bb = a["bbox_drawing"], b["bbox_drawing"]
+    area_a = max(0.0, (ba[2] - ba[0]) * (ba[3] - ba[1]))
+    area_b = max(0.0, (bb[2] - bb[0]) * (bb[3] - bb[1]))
+    inter = _bbox_overlap_area(ba, bb)
+    union = area_a + area_b - inter
+    iou = inter / union if union > 0 else 0.0
+    contain = inter / min(area_a, area_b) \
+        if min(area_a, area_b) > 0 else 0.0
+    frag = a["is_fragment"] or b["is_fragment"]
+    w_diff = abs(a["w_px"] - b["w_px"])
+    h_diff = abs(a["h_px"] - b["h_px"])
+    size_ok = frag or (w_diff <= config.STITCH_ZONE_SIZE_DIFF_MAX_PX
+                       and h_diff <= config.STITCH_ZONE_SIZE_DIFF_MAX_PX)
+    sa, sb = a["status_structured"], b["status_structured"]
+    # blocked=连通性未证（随裁切变化），不是身份反证；只有两种
+    # 阳性机制 reconnected/uncut 互斥才判状态不一致
+    state_ok = not {sa["continuation_state"],
+                    sb["continuation_state"]} == {"reconnected", "uncut"}
+    # 邻近路径方向：两侧都有路径桩切线时，任一对方向差须达标
+    tang_angles = [angle_deg(ta, tb)
+                   for ta in a.get("stub_tangents_drawing", [])
+                   for tb in b.get("stub_tangents_drawing", [])]
+    tang_angles = [x for x in tang_angles if x is not None]
+    tang_min = min(tang_angles) if tang_angles else None
+    tang_ok = tang_min is None or \
+        tang_min <= config.STITCH_ZONE_CONT_TANGENT_MAX_DEG
+    overlap_ok = (iou >= config.STITCH_ZONE_IOU_MIN
+                  or contain >= config.STITCH_ZONE_CONTAIN_MIN)
+    fail = []
+    if not overlap_ok:
+        fail.append("bbox 重叠不足（IoU %.3f<%.2f 且包含比例 %.3f<%.2f）"
+                    % (iou, config.STITCH_ZONE_IOU_MIN, contain,
+                       config.STITCH_ZONE_CONTAIN_MIN))
+    if not size_ok:
+        fail.append("尺寸差超限（w 差 %dpx/h 差 %dpx > %dpx）"
+                    % (w_diff, h_diff, config.STITCH_ZONE_SIZE_DIFF_MAX_PX))
+    if not tang_ok:
+        fail.append("邻近路径方向不一致（路径桩切线最小方向差 %.1f°>"
+                    "%.0f°）" % (tang_min,
+                                 config.STITCH_ZONE_CONT_TANGENT_MAX_DEG))
+    if not state_ok:
+        fail.append("结构化状态不一致（%s vs %s，阳性机制互斥）"
+                    % (sa["continuation_state"], sb["continuation_state"]))
+    return {
+        "center_dist_units": round(dist(a["drawing"], b["drawing"]), 3),
+        "bbox_iou": round(iou, 3),
+        "bbox_contain_frac_smaller": round(contain, 3),
+        "w_diff_px": w_diff, "h_diff_px": h_diff,
+        "either_fragment": frag,
+        "stub_tangent_min_angle_deg":
+            round(tang_min, 2) if tang_min is not None else None,
+        "state_a": sa["continuation_state"],
+        "state_b": sb["continuation_state"],
+        "stub_count_a": sa["stub_count"], "stub_count_b": sb["stub_count"],
+        "stub_count_diff": abs(sa["stub_count"] - sb["stub_count"]),
+        "overlap_ok": overlap_ok, "size_ok": size_ok, "state_ok": state_ok,
+        "tangent_ok": tang_ok,
+        "compatible": not fail, "fail_reasons": fail,
+    }
+
+
+def classify_zone_type(members):
+    """全局区类型候选（P0-2 第 5 条）：任一成员观测有眼圈节点
+    候选、或有路径桩、或已接续/未切断 → clip_zone（真实卡扣区）；
+    全无 → non_path_region_suspected（连接器详图等非路径区误报，
+    标排除/待确认）。不凭骨架复杂度建节点：判据只用上游已登记
+    的节点/桩/接续证据。"""
+    has_node = any(m["has_eyelet_node"] for m in members)
+    has_stub = any(m["status_structured"]["stub_count"] > 0
+                   for m in members)
+    has_conn = any(m["status_structured"]["continuation_state"]
+                   in ("reconnected", "uncut") for m in members)
+    ev = {"any_eyelet_node": has_node, "any_path_stub": has_stub,
+          "any_reconnected_or_uncut": has_conn}
+    if has_node or has_stub or has_conn:
+        return "clip_zone", ev
+    return "non_path_region_suspected", ev
+
+
+def build_global_zones(zone_obs, node_obs, node_to_global):
+    """跨块卡扣区对应成组（P0-2 第 1/2 条）：中心距离/bbox 重叠
+    召回 → zone_pair_evidence 判 compatible（候选/兼容边分开）→
+    constrained_groups 完全连接成组（同 tile 互斥在候选层已排除，
+    组内同 tile 多观测由 group_status 判 conflict）；每组一个
+    global_zone（几何范围取最大成员 bbox 为代表、中心、类型
+    候选、来源观测与原始结构化证据、关联眼圈全局节点）。无真值
+    验收前 confirmed 恒 0（group_status 口径同节点/弧）。"""
+    edges = []
+    compat = {}
+    for i in range(len(zone_obs)):
+        for j in range(i + 1, len(zone_obs)):
+            if zone_obs[i]["tile"] == zone_obs[j]["tile"]:
+                continue
+            if dist(zone_obs[i]["drawing"], zone_obs[j]["drawing"]) \
+                    > config.STITCH_ZONE_RECALL_TOL_UNITS and \
+                    _bbox_overlap_area(zone_obs[i]["bbox_drawing"],
+                                       zone_obs[j]["bbox_drawing"]) <= 0:
+                continue
+            ev = zone_pair_evidence(zone_obs[i], zone_obs[j])
+            compat[(i, j)] = ev["compatible"]
+            edges.append({
+                "a": zone_obs[i]["observation_id"],
+                "b": zone_obs[j]["observation_id"],
+                "evidence": ev, "compatible": ev["compatible"],
+                "status": "candidate_match" if ev["compatible"]
+                          else "rejected",
+            })
+    groups, conflicts = constrained_groups(
+        zone_obs, lambda i, j: compat.get((min(i, j), max(i, j)), False))
+    competing = set()
+    for i, j in conflicts:
+        competing.add(i); competing.add(j)
+    # 眼圈节点观测 → 全局节点（按 tile+zone_id 关联到区观测）
+    node_gn_by_zone = {}
+    for n in node_obs:
+        gn = node_to_global.get(n["observation_id"])
+        if gn:
+            node_gn_by_zone.setdefault((n["tile"], n["zone_id"]),
+                                       []).append(gn)
+    global_zones = []
+    zone_to_global = {}
+    for gi, g in enumerate(groups):
+        st, why = group_status(g, zone_obs, conflicts, competing)
+        gid = "GZ%03d" % (gi + 1)
+        members = [zone_obs[i] for i in g]
+        rep = max(members, key=lambda m: m["w_px"] * m["h_px"])
+        ztype, type_ev = classify_zone_type(members)
+        assoc_nodes = sorted({gn for m in members
+                              for gn in node_gn_by_zone.get(
+                                  (m["tile"], m["local_id"]), [])})
+        for m in members:
+            zone_to_global[m["observation_id"]] = gid
+        global_zones.append({
+            "global_zone_id": gid, "kind": "clip_zone",
+            "source_observations": [m["observation_id"] for m in members],
+            "source_tiles": sorted({m["tile"] for m in members}),
+            "merge_status": st, "status_reason": why,
+            "rep_observation": rep["observation_id"],
+            "bbox_drawing": rep["bbox_drawing"],
+            "center_drawing": rep["drawing"],
+            "type_candidate": ztype, "type_evidence": type_ev,
+            "associated_global_nodes": assoc_nodes,
+            "members": [{
+                "observation_id": m["observation_id"], "tile": m["tile"],
+                "local_id": m["local_id"],
+                "bbox_drawing": m["bbox_drawing"],
+                "is_fragment": m["is_fragment"],
+                "has_eyelet_node": m["has_eyelet_node"],
+                "status_structured": m["status_structured"],
+            } for m in members],
+        })
+    return global_zones, edges, zone_to_global
+
+
+def _point_bbox_dist(p, bbox):
+    dx = max(bbox[0] - p[0], 0.0, p[0] - bbox[2])
+    dy = max(bbox[1] - p[1], 0.0, p[1] - bbox[3])
+    return math.hypot(dx, dy)
+
+
+def zone_arc_relation(bbox, pts):
+    """区-弧几何关系五分类（P0-2 第 3 条，+整弧在区内）：按全局弧
+    代表折线点相对区 bbox 的位置判定。enters/leaves 以折线存储
+    点序为参照（enters=点序上由区外进入并终止于区内；leaves=
+    起于区内并离开；点序方向本身无物理流向含义，方向证据由
+    经区接续的端切线另行给出）：
+    - passes_through：区内点两侧（点序前后）都有区外点；
+    - enters：仅点序前有区外点（弧终止于区内）；
+    - leaves：仅点序后有区外点（弧起于区内）；
+    - inside_zone：整弧点都在区内（五分类外的显式子情形）；
+    - near_only：无区内点但折线到 bbox 最小距离 <=
+      STITCH_ZONE_NEAR_TOL_UNITS（仅靠近，不连接）；
+    - none：其余（无路径关联）。
+    折线先按 0.5 单位加密再判定（稀疏折线段可能穿区而端点在
+    区外、或贴区而过但顶点远；生产骨架点本已 1px 密，加密
+    无实质变化）。"""
+    pts = _densify(pts, 0.5)
+    x1, y1, x2, y2 = bbox
+    inside = [i for i, p in enumerate(pts)
+              if x1 <= p[0] <= x2 and y1 <= p[1] <= y2]
+    if not inside:
+        dmin = min(_point_bbox_dist(p, bbox) for p in pts)
+        rel = "near_only" if dmin <= config.STITCH_ZONE_NEAR_TOL_UNITS \
+            else "none"
+        return rel, {"n_inside_points": 0,
+                     "min_dist_units": round(dmin, 3)}
+    first, last = inside[0], inside[-1]
+    ext_before = first > 0
+    ext_after = last < len(pts) - 1
+    if ext_before and ext_after:
+        rel = "passes_through"
+    elif ext_before:
+        rel = "enters"
+    elif ext_after:
+        rel = "leaves"
+    else:
+        rel = "inside_zone"
+    return rel, {"n_inside_points": len(inside),
+                 "first_inside_point": [round(v, 3) for v in pts[first]],
+                 "last_inside_point": [round(v, 3) for v in pts[last]],
+                 "min_dist_units": 0.0}
+
+
+def build_zone_arc_relations(global_zones, global_arcs):
+    """全部全局区×全局弧关系（只列非 none，none 只计数）。"""
+    relations = []
+    counts = {"passes_through": 0, "enters": 0, "leaves": 0,
+              "inside_zone": 0, "near_only": 0, "none": 0}
+    for gz in global_zones:
+        for ga in global_arcs:
+            rel, ev = zone_arc_relation(gz["bbox_drawing"],
+                                        ga["points_drawing"])
+            counts[rel] += 1
+            if rel != "none":
+                relations.append({
+                    "global_zone_id": gz["global_zone_id"],
+                    "global_arc_id": ga["global_arc_id"],
+                    "relation": rel, "evidence": ev})
+    return relations, counts
+
+
+def build_zone_continuations(global_zones, global_arcs, relations,
+                             rep_obs_by_ga):
+    """经区候选接续（P0-2 第 4 条）：真实卡扣遮挡路径时，两条
+    全局弧各一端终止于同一 clip_zone 全局区、位于区中心对侧、
+    端切线方向对齐 → 「入口弧—卡扣节点—出口弧」候选接续
+    （卡扣节点=区关联眼圈全局节点，无则记 None）。与 BX 接续
+    同状态体系：唯一候选对且切线达标 → probable，多候选竞争
+    → candidate，confirmed 恒 0。区内几何未被观测（区内骨架
+    已挖除），本轮只登记关系与证据、不进遍历（enters_traversal
+    =False），不冒充已接通路径。non_path_region_suspected 区
+    不建接续（第 5 条）。"""
+    rel_by_zone = {}
+    for r in relations:
+        rel_by_zone.setdefault(r["global_zone_id"], []).append(r)
+    ga_by_id = {g["global_arc_id"]: g for g in global_arcs}
+    out = []
+    for gz in global_zones:
+        if gz["type_candidate"] != "clip_zone":
+            continue
+        bbox = gz["bbox_drawing"]
+        ctr = gz["center_drawing"]
+        # 终止于区内的弧端：relation enters/leaves 且恰一端在区内
+        ends = []
+        for r in rel_by_zone.get(gz["global_zone_id"], []):
+            if r["relation"] not in ("enters", "leaves"):
+                continue
+            ga = ga_by_id[r["global_arc_id"]]
+            pts = ga["points_drawing"]
+            rep = rep_obs_by_ga.get(ga["global_arc_id"], {})
+            for end_name, p, tang_px in (
+                    ("a", pts[0], rep.get("tangent_a_px")),
+                    ("b", pts[-1], rep.get("tangent_b_px"))):
+                if bbox[0] <= p[0] <= bbox[2] and \
+                        bbox[1] <= p[1] <= bbox[3]:
+                    # px 切线（y 向下）→ 整图切线（y 向上）
+                    tang = [tang_px[0], -tang_px[1]] if tang_px else None
+                    ends.append({"global_arc_id": ga["global_arc_id"],
+                                 "end": end_name, "point": p,
+                                 "tangent_drawing": tang})
+        pairs = []
+        for i in range(len(ends)):
+            for j in range(i + 1, len(ends)):
+                ea, eb = ends[i], ends[j]
+                if ea["global_arc_id"] == eb["global_arc_id"]:
+                    continue
+                va = [ea["point"][0] - ctr[0], ea["point"][1] - ctr[1]]
+                vb = [eb["point"][0] - ctr[0], eb["point"][1] - ctr[1]]
+                opposite = (va[0] * vb[0] + va[1] * vb[1]) < 0
+                tang = angle_deg(ea["tangent_drawing"],
+                                 eb["tangent_drawing"]) \
+                    if ea["tangent_drawing"] and eb["tangent_drawing"] \
+                    else None
+                tang_ok = tang is not None and \
+                    tang <= config.STITCH_ZONE_CONT_TANGENT_MAX_DEG
+                if opposite and tang_ok:
+                    pairs.append((ea, eb, tang))
+        for ea, eb, tang in pairs:
+            status = "probable" if len(pairs) == 1 else "candidate"
+            out.append({
+                "zone_continuation_id": "ZC%03d" % (len(out) + 1),
+                "global_zone_id": gz["global_zone_id"],
+                "clip_node_global_ids": gz["associated_global_nodes"],
+                "arc_a": ea["global_arc_id"], "end_a": ea["end"],
+                "arc_b": eb["global_arc_id"], "end_b": eb["end"],
+                "evidence": {
+                    "end_a_point": [round(v, 3) for v in ea["point"]],
+                    "end_b_point": [round(v, 3) for v in eb["point"]],
+                    "opposite_sides_of_center": True,
+                    "tangent_angle_deg": round(tang, 2),
+                    "tangent_max_deg":
+                        config.STITCH_ZONE_CONT_TANGENT_MAX_DEG,
+                    "n_candidate_pairs_in_zone": len(pairs)},
+                "status": status,
+                "status_reason": "唯一候选对且端切线对齐（区内几何未"
+                                 "观测，未真值验收，不确认）"
+                                 if status == "probable" else
+                                 "同区多候选对竞争，不强选",
+                "enters_traversal": False,
+                "enters_traversal_reason": "区内几何未观测，本轮只登记"
+                                           "候选关系，不进遍历",
+            })
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     tiles = [load_tile(tid, rel) for tid, rel in TILES]
@@ -1648,6 +2074,14 @@ def main():
             "end_b_global_junction": junc_to_global.get(rep["end_b_junction"]),
         })
 
+    # ---- 全局卡扣区（R2，GPT R55 第二轮复核 P0-2）----
+    node_to_global = {}
+    for gn in global_nodes:
+        for oid in gn["source_observations"]:
+            node_to_global[oid] = gn["global_node_id"]
+    global_zones, zone_edges, zone_to_global = build_global_zones(
+        all_obs["zones"], nodes, node_to_global)
+
     # ---- 边界穿越点接续（GPT R55 第二轮复核 P0-1）----
     # BX 先关联本 tile 弧端点，再找对侧（重合 BX 或穿过该点的弧），
     # 双方都有有效全局弧才建 continuation edge；接续边进全局邻接
@@ -1688,6 +2122,16 @@ def main():
     obs_len_by_id = {a["observation_id"]: a["length_px"] for a in arcs}
     arc_relations = build_arc_overlap_relations(
         global_arcs, continuation_edges, obs_len_by_id)
+    # 区-弧关系与经区候选接续（R2，P0-2 第 3/4 条）
+    zone_arc_relations, zone_relation_counts = build_zone_arc_relations(
+        global_zones, global_arcs)
+    rep_obs_by_ga = {}
+    obs_by_id = {a["observation_id"]: a for a in all_obs["arcs"]}
+    for ga in global_arcs:
+        rep_obs_by_ga[ga["global_arc_id"]] = obs_by_id.get(
+            ga["rep_observation"], {})
+    zone_continuations = build_zone_continuations(
+        global_zones, global_arcs, zone_arc_relations, rep_obs_by_ga)
     virtual_junctions = topo["virtual_junctions"]
     arc_segments = topo["arc_segments"]
     seg_adj = topo["seg_adj"]
@@ -1941,6 +2385,27 @@ def main():
             unconnected.append({"kind": "node_unattached",
                                 "id": na["global_node_id"],
                                 "reason": na["reason"]})
+    for gz in global_zones:
+        if gz["type_candidate"] == "non_path_region_suspected":
+            unconnected.append({
+                "kind": "zone_excluded_non_path",
+                "id": gz["global_zone_id"],
+                "reason": "成员观测全无眼圈节点/路径桩/接续证据，疑似"
+                          "连接器详图等非路径区误报，标排除/待确认，"
+                          "不建区节点与经区接续",
+                "source_observations": gz["source_observations"]})
+        if gz["merge_status"] in ("conflict", "ambiguous"):
+            unconnected.append({
+                "kind": "global_zone", "id": gz["global_zone_id"],
+                "reason": gz["status_reason"],
+                "source_observations": gz["source_observations"]})
+    for zc in zone_continuations:
+        if zc["status"] == "candidate":
+            unconnected.append({
+                "kind": "zone_continuation_candidate",
+                "id": zc["zone_continuation_id"],
+                "reason": zc["status_reason"],
+                "source_observations": [zc["arc_a"], zc["arc_b"]]})
 
     result = {
         "kind": "R55_stitch_pilot",
@@ -1988,6 +2453,20 @@ def main():
                 r: sum(1 for x in arc_relations if x["relation"] == r)
                 for r in ("duplicate", "covered_by", "partial_overlap",
                           "none")},
+            "global_zones": len(global_zones),
+            "zones_excluded_non_path": sum(
+                1 for g in global_zones
+                if g["type_candidate"] == "non_path_region_suspected"),
+            "zone_candidate_edges": len(zone_edges),
+            "zone_edges_rejected": sum(
+                1 for e in zone_edges if e["status"] == "rejected"),
+            "zone_arc_relations": len(zone_arc_relations),
+            "zone_relation_counts": zone_relation_counts,
+            "zone_continuations": len(zone_continuations),
+            "zone_continuation_probable": sum(
+                1 for z in zone_continuations if z["status"] == "probable"),
+            "zone_continuation_candidate": sum(
+                1 for z in zone_continuations if z["status"] == "candidate"),
             "nodes_attached": sum(1 for n in node_attach
                                   if n["attach_status"] == "attached"),
             "nodes_unattached": sum(1 for n in node_attach
@@ -1997,7 +2476,34 @@ def main():
                 for s in ("confirmed", "probable", "candidate")},
         },
         "candidate_edges": {"nodes": node_edges, "arcs": arc_edges,
-                            "junctions": junction_edges, "bx": bx_edges},
+                            "junctions": junction_edges, "bx": bx_edges,
+                            "zones": zone_edges},
+        "global_zones": global_zones,
+        "zone_arc_relations": zone_arc_relations,
+        "zone_continuations": zone_continuations,
+        "zone_caliber": "全局卡扣区（R2，GPT R55 第二轮复核 P0-2）："
+                        "对应召回=中心距<=%.0f 单位或 bbox 重叠；"
+                        "compatible=bbox IoU>=%.2f 或较小者包含>=%.2f、"
+                        "尺寸差<=%dpx（碎片豁免）、邻近路径方向一致"
+                        "（两侧有路径桩切线时任一对方向差<=%.0f°）、"
+                        "结构化状态不矛盾（blocked=未证不是反证，仅 "
+                        "reconnected 与 uncut 阳性机制互斥才拒；"
+                        "stub_count 只作证据不作硬门）；类型候选 "
+                        "clip_zone=任一成员有眼圈"
+                        "节点/路径桩/接续证据，non_path_region_"
+                        "suspected=全无（排除/待确认，不建区节点与"
+                        "经区接续）；区-弧关系按代表折线相对区 bbox "
+                        "几何分五类（passes_through/enters/leaves/"
+                        "near_only/none，另 inside_zone=整弧在区内；"
+                        "enters/leaves 以折线点序为参照）；经区接续与 "
+                        "BX 接续同状态体系（candidate/probable/"
+                        "confirmed，confirmed 恒 0），区内几何未观测，"
+                        "本轮不进遍历" % (
+                            config.STITCH_ZONE_RECALL_TOL_UNITS,
+                            config.STITCH_ZONE_IOU_MIN,
+                            config.STITCH_ZONE_CONTAIN_MIN,
+                            config.STITCH_ZONE_SIZE_DIFF_MAX_PX,
+                            config.STITCH_ZONE_CONT_TANGENT_MAX_DEG),
         "bx_associations": {
             k: {"arc": v["arc"]["observation_id"] if v["arc"] else None,
                 "end": v["end"],
@@ -2032,14 +2538,16 @@ def main():
         "unconnected": unconnected,
         "status_counts": {
             "arcs": _count_status(global_arcs), "junctions": _count_status(global_junctions),
-            "nodes": _count_status(global_nodes)},
+            "nodes": _count_status(global_nodes),
+            "zones": _count_status(global_zones)},
     }
     (OUT / "observation_registry.json").write_text(
         json.dumps(registry, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "stitch_result.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
-                bxs, continuation_edges, arc_segments, virtual_junctions)
+                bxs, continuation_edges, arc_segments, virtual_junctions,
+                global_zones)
     print(json.dumps(result["counts"], ensure_ascii=False))
     print(json.dumps(result["status_counts"], ensure_ascii=False))
 
@@ -2058,7 +2566,7 @@ COLORS = {"confirmed_match": (0, 180, 0), "probable_match": (255, 120, 0),
 
 def draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
                 bxs=(), continuation_edges=(), arc_segments=(),
-                virtual_junctions=()):
+                virtual_junctions=(), global_zones=()):
     xs = [t["bbox"][0] for t in tiles] + [t["bbox"][2] for t in tiles]
     ys = [t["bbox"][1] for t in tiles] + [t["bbox"][3] for t in tiles]
     x1, x2, y1, y2 = min(xs), max(xs), min(ys), max(ys)
@@ -2078,6 +2586,18 @@ def draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
     def to_px(p):
         return (int((p[0] - x1) * PPU), int((y2 - p[1]) * PPU))
 
+    # 全局卡扣区（R2）：bbox 矩形按 merge_status 着色 + GZ 编号；
+    # 排除区（non_path_region_suspected）红色粗框 + EXC 标记
+    for gz in global_zones:
+        bb = gz["bbox_drawing"]
+        excluded = gz["type_candidate"] == "non_path_region_suspected"
+        col = (0, 0, 255) if excluded else COLORS[gz["merge_status"]]
+        cv2.rectangle(canvas, to_px([bb[0], bb[3]]), to_px([bb[2], bb[1]]),
+                      col, 3 if excluded else 2)
+        lx, ly = to_px([bb[0], bb[3]])
+        cv2.putText(canvas, gz["global_zone_id"] + (" EXC" if excluded
+                                                     else ""),
+                    (lx + 2, ly - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.5, col, 1)
     # 子段按所属全局弧状态着色（segment 级回绘，P0-1）；无子段时
     # 回退整弧绘制
     if arc_segments:
