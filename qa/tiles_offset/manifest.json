@@ -72,8 +72,19 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.14929,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_235851",
+    "skeleton_px": 1071,
+    "foreground_px": 1202,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 8,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T2_r01_c01/channel_fix_20261204_235851.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -89,7 +100,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 2,
     "recorded_at": "2026-12-04T23:58:57"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T2_r01_c02",
@@ -152,8 +167,19 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.16738,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_235900",
+    "skeleton_px": 747,
+    "foreground_px": 777,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 8,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T2_r01_c02/channel_fix_20261204_235900.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -169,7 +195,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 2,
     "recorded_at": "2026-12-04T23:59:06"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T2_r01_c03",
@@ -232,8 +262,19 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.1863,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_235908",
+    "skeleton_px": 695,
+    "foreground_px": 714,
+    "endpoints_deg1": 3,
+    "junction_px_deg3": 4,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T2_r01_c03/channel_fix_20261204_235908.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -249,7 +290,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 1,
     "recorded_at": "2026-12-04T23:59:12"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T2_r02_c01",
@@ -306,8 +351,19 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.18952,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_235914",
+    "skeleton_px": 9771,
+    "foreground_px": 13991,
+    "endpoints_deg1": 14,
+    "junction_px_deg3": 289,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T2_r02_c01/channel_fix_20261204_235914.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -323,7 +379,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 5,
     "recorded_at": "2026-12-04T23:59:26"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T2_r02_c02",
@@ -404,8 +464,23 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.16068,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_235927",
+    "skeleton_px": 13427,
+    "foreground_px": 18064,
+    "endpoints_deg1": 25,
+    "junction_px_deg3": 239,
+    "n_clip_zones": 8,
+    "n_eyelet_nodes": 7,
+    "zone_status_counts": {
+     "已接续": 4,
+     "未切断无需接续（路径经眼圈环骨架在区外连通）": 2,
+     "阻断待确认（单侧路径桩）": 2
+    },
+    "source_json": "qa/work_T2_r02_c02/channel_fix_20261204_235927.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -421,7 +496,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 14,
     "recorded_at": "2026-12-04T23:59:45"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T2_r02_c03",
@@ -502,8 +581,24 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.14257,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_235946",
+    "skeleton_px": 12456,
+    "foreground_px": 16256,
+    "endpoints_deg1": 29,
+    "junction_px_deg3": 256,
+    "n_clip_zones": 9,
+    "n_eyelet_nodes": 9,
+    "zone_status_counts": {
+     "已接续": 4,
+     "阻断待确认（配对未达标）": 2,
+     "未切断无需接续（路径经眼圈环骨架在区外连通）": 2,
+     "阻断待确认（单侧路径桩）": 1
+    },
+    "source_json": "qa/work_T2_r02_c03/channel_fix_20261204_235946.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -519,7 +614,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 15,
     "recorded_at": "2026-12-05T00:00:10"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T2_r03_c01",
@@ -570,8 +669,21 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.20295,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261205_000012",
+    "skeleton_px": 1703,
+    "foreground_px": 1869,
+    "endpoints_deg1": 6,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 1,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {
+     "已接续": 1
+    },
+    "source_json": "qa/work_T2_r03_c01/channel_fix_20261205_000012.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -587,7 +699,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 1,
     "recorded_at": "2026-12-05T00:00:20"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T2_r03_c02",
@@ -632,8 +748,23 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.12777,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261205_000021",
+    "skeleton_px": 5795,
+    "foreground_px": 6207,
+    "endpoints_deg1": 5,
+    "junction_px_deg3": 59,
+    "n_clip_zones": 6,
+    "n_eyelet_nodes": 5,
+    "zone_status_counts": {
+     "阻断待确认（无路径桩且连通性未证）": 4,
+     "已接续": 1,
+     "阻断待确认（配对未达标）": 1
+    },
+    "source_json": "qa/work_T2_r03_c02/channel_fix_20261205_000021.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -649,7 +780,11 @@
     "n_boundary_nodes": 1,
     "n_overlap_objects": 9,
     "recorded_at": "2026-12-05T00:00:34"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T2_r03_c03",
@@ -688,8 +823,23 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.10753,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261205_000035",
+    "skeleton_px": 14368,
+    "foreground_px": 18149,
+    "endpoints_deg1": 16,
+    "junction_px_deg3": 198,
+    "n_clip_zones": 7,
+    "n_eyelet_nodes": 7,
+    "zone_status_counts": {
+     "已接续": 4,
+     "阻断待确认（配对未达标）": 2,
+     "阻断待确认（单侧路径桩）": 1
+    },
+    "source_json": "qa/work_T2_r03_c03/channel_fix_20261205_000035.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -705,7 +855,28 @@
     "n_boundary_nodes": 1,
     "n_overlap_objects": 9,
     "recorded_at": "2026-12-05T00:00:51"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   }
- ]
+ ],
+ "status_machine": {
+  "states": [
+   "pending",
+   "rendered",
+   "recognized",
+   "partial",
+   "failed",
+   "reviewed"
+  ],
+  "stage_fields": [
+   "render_status",
+   "recognition_status",
+   "continuation_status",
+   "review_status"
+  ],
+  "note": "GPT R54 复审 P1-4（2026-12-05）：status 为汇总态，分阶段状态以 stage_fields 为准；stats 为 null 时必有 stats_missing_reason。"
+ }
 }

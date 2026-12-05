@@ -162,7 +162,15 @@ def build_manifest(layout):
                 "nonformboard_frac": round(min(nonform_area / tile_area, 1.0), 3),
                 "ink_ratio_overview": round(ink, 5),
                 "status": "pending",
+                # 状态机（GPT R54 复审 P1-4）：分阶段状态分开记，
+                # status 为汇总态 pending/rendered/recognized/
+                # partial/failed/reviewed；stats 无值时写原因。
+                "render_status": "pending",
+                "recognition_status": "pending",
+                "continuation_status": "pending",
+                "review_status": "not_reviewed",
                 "stats": None,
+                "stats_missing_reason": "尚未渲染/识别",
             })
     return {
         "generated_at": datetime.now().isoformat(),
@@ -211,6 +219,8 @@ def render_tiles(man, tile_ids):
                             "entities_kept_full": meta["entities_kept_full"],
                             "elapsed_s": round(time.time() - t0, 1)}
         t["status"] = "rendered"
+        t["render_status"] = "rendered"
+        t["stats_missing_reason"] = "已渲染、尚未识别"
         save_manifest(man)
         print("rendered %s %.1fs" % (tid, time.time() - t0), flush=True)
     return man
@@ -448,7 +458,9 @@ def recognize_tile(man, tid, layout):
     (work / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1),
                                      encoding="utf-8")
     t["stats"] = stats
+    t.pop("stats_missing_reason", None)
     t["status"] = "recognized"
+    t["recognition_status"] = "recognized"
     save_manifest(man)
     print("recognized %s %.1fs formal nodes=%d segs=%d bound=%d" % (
         tid, time.time() - t0, stats["formal"]["nodes"], stats["formal"]["segments"],
@@ -470,8 +482,10 @@ def recognize_tiles(man, tile_ids, layout):
         except Exception as e:
             import traceback
             traceback.print_exc()
-            t["status"] = "recognize_failed"
+            t["status"] = "failed"
+            t["recognition_status"] = "failed"
             t["error"] = "%s: %s" % (type(e).__name__, e)
+            t["stats_missing_reason"] = "识别失败：%s" % t["error"]
             save_manifest(man)
             print("FAILED %s %s" % (tid, e), flush=True)
     return man

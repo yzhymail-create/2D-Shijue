@@ -138,10 +138,20 @@ def classify_stub(arc_len, end_dist):
 
 
 def pair_score(a, b):
-    """两桩配对分 [0,1]；不达标返回 None。
+    """局部配对分 local_pair_score [0,1]；不达标返回 None。
 
     直通线证据：两桩切线近反向（各自沿弧离开区），且一桩落在另一
-    桩切线延长线附近（垂距小）。不以欧氏距离为依据。"""
+    桩切线延长线附近（垂距小）。不以欧氏距离为依据。
+
+    公式（GPT R54 复审 P1-5，阈值在 config）：
+      dev = 两桩切线反向角度差（度，0=完美反向）
+      perp_max = 两桩互落对方切线延长线的垂距最大值（px）
+      score = 0.5*(1 - dev/CHANNEL_PAIR_ANGLE_MAX_DEG)
+            + 0.5*(1 - perp_max/CHANNEL_PAIR_PERP_MAX_PX)
+    dev>CHANNEL_PAIR_ANGLE_MAX_DEG(30°) 或
+    perp_max>CHANNEL_PAIR_PERP_MAX_PX(24px) 返回 None。
+    score=1.0 仅表示 dev=0 且 perp_max=0，是单块内两桩的局部
+    几何分；禁止解释为跨块身份置信度或全图接续置信度。"""
     ta, tb = a["tangent"], b["tangent"]
     if ta == (0.0, 0.0) or tb == (0.0, 0.0):
         return None
@@ -161,7 +171,17 @@ def pair_score(a, b):
         return None
     score = 0.5 * (1 - dev / config.CHANNEL_PAIR_ANGLE_MAX_DEG) + \
         0.5 * (1 - perp_max / config.CHANNEL_PAIR_PERP_MAX_PX)
-    return {"score": round(float(score), 3), "angle_dev_deg": round(dev, 1),
+    sc = round(float(score), 3)
+    # score 保留旧字段名兼容既有产物；local_pair_score 为正式名，
+    # score_scope 标明只许作局部几何分（GPT R54 复审 P1-5）。
+    return {"score": sc, "local_pair_score": sc,
+            "score_scope": config.LOCAL_PAIR_SCORE_SCOPE,
+            "score_components": {
+                "angle_term": round(1 - dev / config.CHANNEL_PAIR_ANGLE_MAX_DEG, 3),
+                "perp_term": round(1 - perp_max / config.CHANNEL_PAIR_PERP_MAX_PX, 3),
+                "angle_max_deg": config.CHANNEL_PAIR_ANGLE_MAX_DEG,
+                "perp_max_px": config.CHANNEL_PAIR_PERP_MAX_PX},
+            "angle_dev_deg": round(dev, 1),
             "perp_px": round(float(perp_max), 1)}
 
 
@@ -894,6 +914,30 @@ def main():
         man = json.loads(man_path.read_text(encoding="utf-8"))
         for t in man["tiles"]:
             if t["tile_id"] == tile_name:
+                # manifest 状态机（GPT R54 复审 P1-4）：分阶段状态
+                # render/recognition/continuation/review 分开记，
+                # status 为汇总态（rendered/recognized/partial/
+                # failed/reviewed）；stats 回写本轮计数，不再 null。
+                zstat = {}
+                for zr in channels:
+                    zstat[zr["status"]] = zstat.get(zr["status"], 0) + 1
+                t["render_status"] = "rendered"
+                t["recognition_status"] = "recognized"
+                t["continuation_status"] = "recorded"
+                t.setdefault("review_status", "not_reviewed")
+                t["status"] = "recognized"
+                t["stats"] = {
+                    "run_id": out["run_id"],
+                    "skeleton_px": counts2["skeleton_px"],
+                    "foreground_px": counts2["foreground_px"],
+                    "endpoints_deg1": counts2["endpoints_deg1"],
+                    "junction_px_deg3": counts2["junction_px_deg3"],
+                    "n_clip_zones": len(channels),
+                    "n_eyelet_nodes": len(clip_nodes),
+                    "zone_status_counts": zstat,
+                    "source_json": "qa/%s/channel_fix_%s.json"
+                    % (spec["work"], ts),
+                }
                 t["boundary_continuation"] = {
                     "run_id": out["run_id"],
                     "json": "qa/%s/channel_fix_%s.json" % (spec["work"], ts),

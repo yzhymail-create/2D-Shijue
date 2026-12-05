@@ -343,6 +343,25 @@ CHANNEL_TANGENT_PX = 10         # 切线采样：端点沿弧走此像素取方�
 CHANNEL_PAIR_ANGLE_MAX_DEG = 30.0  # 切线反向角度差上限（度）
 CHANNEL_PAIR_PERP_MAX_PX = 24   # 垂距上限（px，=3图纸单位）
 CHANNEL_PAIR_MARGIN = 0.15      # 最优与次优配对分差下限（归一分[0,1]）
+# 局部配对分 local_pair_score 定义（GPT R54 复审 P1-5，2026-12-05）：
+#   dev = 两桩切线反向角度差（度，0=完美反向，见 run_channel_fix.pair_score）
+#   perp_max = 两桩互落对方切线延长线的垂距最大值（px）
+#   score = 0.5*(1 - dev/CHANNEL_PAIR_ANGLE_MAX_DEG)
+#         + 0.5*(1 - perp_max/CHANNEL_PAIR_PERP_MAX_PX)，值域 [0,1]；
+#   dev>30° 或 perp_max>24px 时 pair_score 返回 None（不配对）。
+# score=1.0 仅表示 dev=0 且 perp_max=0（切线完美反向且共线），
+# 是单块内两桩的局部几何分；禁止解释为跨块身份置信度或全图
+# 接续置信度（跨块层另用候选组状态，见 compare_offset_pilot.py）。
+# 唯一性另由 CHANNEL_PAIR_MARGIN 与 skel_utils.find_path_via_zone
+# 的同路/多解判据把关，score 本身不决定接续。
+LOCAL_PAIR_SCORE_SCOPE = "local_stub_pair_only_not_cross_tile_confidence"
+# 跨块候选组容差（compare_offset_pilot.py 候选组输出，GPT R54
+# 复审 P0-2：只生成候选组，不做最近邻贪心一对一身份判定）：
+COMPARE_NODE_TOL_UNITS = 25.0   # 眼圈节点候选整图坐标距离上限（图纸单位）
+COMPARE_ZONE_TOL_UNITS = 30.0   # 卡扣区候选中心整图坐标距离上限（图纸单位）
+# 交叠区骨架几何覆盖率容差（GPT R54 复审 P1-3：指标名固定为
+# 「交叠区骨架几何覆盖率（2px 容差）」，不得称接续/拼接正确率）
+COMPARE_SKEL_TOL_PX = 2         # 膨胀核半径口径：5x5 椭圆核 ≈ 2px
 CHANNEL_VERIFY_PAD_PX = 80      # 连通性核对窗口：区bbox外扩（px）
 CHANNEL_WALK_CAP_PX = 4000      # walk_arc 区外弧长计算上限（px）
 CHANNEL_CROSS_SEARCH_PX = 6     # 穿界点附近找原骨架像素的搜索半径上限（px）

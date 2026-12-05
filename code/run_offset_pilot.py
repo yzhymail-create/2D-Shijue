@@ -95,7 +95,15 @@ def build_offset_manifest():
                 "nonformboard_frac": round(min(nonform_area / tile_area, 1.0), 3),
                 "ink_ratio_overview": round(ink, 5),
                 "status": "pending",
+                # 状态机（GPT R54 复审 P1-4）：分阶段状态分开记，
+                # status 为汇总态 pending/rendered/recognized/
+                # partial/failed/reviewed；stats 无值时写原因。
+                "render_status": "pending",
+                "recognition_status": "pending",
+                "continuation_status": "pending",
+                "review_status": "not_reviewed",
                 "stats": None,
+                "stats_missing_reason": "尚未渲染/识别",
             })
     return {
         "generated_at": datetime.now().isoformat(),
@@ -142,6 +150,8 @@ def render(man):
                             "entities_kept_full": meta["entities_kept_full"],
                             "elapsed_s": round(time.time() - t0, 1)}
         t["status"] = "rendered"
+        t["render_status"] = "rendered"
+        t["stats_missing_reason"] = "已渲染、尚未识别"
         save(man)
         print("rendered %s %.1fs" % (t["tile_id"], time.time() - t0),
               flush=True)

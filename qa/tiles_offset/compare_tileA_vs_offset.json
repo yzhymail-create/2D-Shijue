@@ -188,5 +188,6 @@
     "agree": true
    }
   ]
- }
+ },
+ "_status": "SUPERSEDED 2026-12-05：v1 贪心配对版，已被 compare_tileA_vs_offset_v2.json 取代（GPT R54 复审 P0-2），勿再引用其配对结论"
 }

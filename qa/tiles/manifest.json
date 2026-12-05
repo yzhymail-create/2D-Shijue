@@ -53,14 +53,30 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.02633,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_131329",
+    "skeleton_px": 11860,
+    "foreground_px": 11863,
+    "endpoints_deg1": 4,
+    "junction_px_deg3": 72,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r00_c00/channel_fix_20261203_131329.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 379,
     "elapsed_s": 25.3
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_131329 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r00_c01",
@@ -99,8 +115,19 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.12005,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_234554",
+    "skeleton_px": 512,
+    "foreground_px": 524,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r00_c01/channel_fix_20261204_234554.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -116,7 +143,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 1,
     "recorded_at": "2026-12-04T23:46:04"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r00_c02",
@@ -235,7 +266,11 @@
     "height_px": 2400,
     "entities_kept_full": 2634,
     "elapsed_s": 33.2
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r00_c03",
@@ -347,7 +382,11 @@
     "height_px": 2400,
     "entities_kept_full": 2367,
     "elapsed_s": 37.5
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r00_c04",
@@ -453,7 +492,11 @@
     "height_px": 2400,
     "entities_kept_full": 2300,
     "elapsed_s": 36.2
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r00_c05",
@@ -499,7 +542,12 @@
     "height_px": 2400,
     "entities_kept_full": 2212,
     "elapsed_s": 36.6
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r00_c06",
@@ -544,14 +592,30 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.14212,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_014335",
+    "skeleton_px": 1216,
+    "foreground_px": 1219,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r00_c06/channel_fix_20261203_014335.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 3105,
     "elapsed_s": 38.0
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_014335 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r00_c07",
@@ -590,14 +654,30 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.05465,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023759",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r00_c07/channel_fix_20261203_023759.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 910,
     "elapsed_s": 30.3
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023759 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r00_c08",
@@ -643,7 +723,12 @@
     "height_px": 2400,
     "entities_kept_full": 179,
     "elapsed_s": 27.1
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r00_c09",
@@ -682,14 +767,30 @@
    ],
    "nonformboard_frac": 0.349,
    "ink_ratio_overview": 0.07001,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023731",
+    "skeleton_px": 96,
+    "foreground_px": 96,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r00_c09/channel_fix_20261203_023731.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 655,
     "elapsed_s": 30.2
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023731 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r00_c10",
@@ -728,14 +829,30 @@
    ],
    "nonformboard_frac": 0.36,
    "ink_ratio_overview": 0.06992,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_014340",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r00_c10/channel_fix_20261203_014340.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 672,
     "elapsed_s": 29.6
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_014340 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r00_c11",
@@ -781,7 +898,12 @@
     "height_px": 2400,
     "entities_kept_full": 460,
     "elapsed_s": 28.2
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r00_c12",
@@ -827,7 +949,12 @@
     "height_px": 2400,
     "entities_kept_full": 440,
     "elapsed_s": 28.5
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r01_c00",
@@ -860,14 +987,30 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.02767,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023710",
+    "skeleton_px": 2234,
+    "foreground_px": 2524,
+    "endpoints_deg1": 11,
+    "junction_px_deg3": 15,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r01_c00/channel_fix_20261203_023710.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 735,
     "elapsed_s": 30.0
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023710 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r01_c01",
@@ -907,7 +1050,12 @@
     "height_px": 2400,
     "entities_kept_full": 8580,
     "elapsed_s": 47.9
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r01_c02",
@@ -1047,7 +1195,11 @@
     "height_px": 2400,
     "entities_kept_full": 7377,
     "elapsed_s": 45.4
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r01_c03",
@@ -1193,7 +1345,11 @@
     "height_px": 2400,
     "entities_kept_full": 10143,
     "elapsed_s": 49.9
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r01_c04",
@@ -1333,7 +1489,11 @@
     "height_px": 2400,
     "entities_kept_full": 13802,
     "elapsed_s": 70.5
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r01_c05",
@@ -1372,8 +1532,23 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.15692,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_234610",
+    "skeleton_px": 7723,
+    "foreground_px": 10029,
+    "endpoints_deg1": 13,
+    "junction_px_deg3": 110,
+    "n_clip_zones": 5,
+    "n_eyelet_nodes": 4,
+    "zone_status_counts": {
+     "已接续": 3,
+     "阻断待确认（无路径桩且连通性未证）": 1,
+     "阻断待确认（单侧路径桩）": 1
+    },
+    "source_json": "qa/work_T_r01_c05/channel_fix_20261204_234610.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -1389,7 +1564,11 @@
     "n_boundary_nodes": 1,
     "n_overlap_objects": 8,
     "recorded_at": "2026-12-04T23:46:50"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r01_c06",
@@ -1434,8 +1613,23 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.14883,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_233900",
+    "skeleton_px": 10796,
+    "foreground_px": 13747,
+    "endpoints_deg1": 20,
+    "junction_px_deg3": 198,
+    "n_clip_zones": 5,
+    "n_eyelet_nodes": 3,
+    "zone_status_counts": {
+     "已接续": 2,
+     "阻断待确认（配对未达标）": 1,
+     "阻断待确认（无路径桩且连通性未证）": 2
+    },
+    "source_json": "qa/work_T_r01_c06/channel_fix_20261204_233900.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -1451,7 +1645,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 14,
     "recorded_at": "2026-12-04T23:39:37"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r01_c07",
@@ -1490,8 +1688,19 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.08463,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_234502",
+    "skeleton_px": 4366,
+    "foreground_px": 4766,
+    "endpoints_deg1": 3,
+    "junction_px_deg3": 34,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r01_c07/channel_fix_20261204_234502.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -1507,7 +1716,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 3,
     "recorded_at": "2026-12-04T23:45:15"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r01_c08",
@@ -1546,14 +1759,30 @@
    ],
    "nonformboard_frac": 0.12,
    "ink_ratio_overview": 0.03596,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023704",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r01_c08/channel_fix_20261203_023704.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 477,
     "elapsed_s": 29.8
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023704 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r01_c09",
@@ -1592,8 +1821,19 @@
    ],
    "nonformboard_frac": 0.97,
    "ink_ratio_overview": 0.22791,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_234523",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r01_c09/channel_fix_20261204_234523.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -1609,7 +1849,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
     "recorded_at": "2026-12-04T23:45:27"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r01_c10",
@@ -1655,7 +1899,12 @@
     "height_px": 2400,
     "entities_kept_full": 1937,
     "elapsed_s": 37.3
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r01_c11",
@@ -1694,14 +1943,30 @@
    ],
    "nonformboard_frac": 0.89,
    "ink_ratio_overview": 0.19509,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_131322",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r01_c11/channel_fix_20261203_131322.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 949,
     "elapsed_s": 31.2
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_131322 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r01_c12",
@@ -1747,7 +2012,12 @@
     "height_px": 2400,
     "entities_kept_full": 890,
     "elapsed_s": 30.7
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r02_c00",
@@ -1799,7 +2069,12 @@
     "height_px": 2400,
     "entities_kept_full": 948,
     "elapsed_s": 30.4
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r02_c01",
@@ -1844,14 +2119,30 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.20021,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023655",
+    "skeleton_px": 228,
+    "foreground_px": 238,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 8,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r02_c01/channel_fix_20261203_023655.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 6520,
     "elapsed_s": 45.9
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023655 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r02_c02",
@@ -1997,7 +2288,11 @@
     "height_px": 2400,
     "entities_kept_full": 15790,
     "elapsed_s": 55.5
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r02_c03",
@@ -2149,7 +2444,11 @@
     "height_px": 2400,
     "entities_kept_full": 7899,
     "elapsed_s": 48.0
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r02_c04",
@@ -2271,7 +2570,11 @@
     "height_px": 2400,
     "entities_kept_full": 17319,
     "elapsed_s": 61.4
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r02_c05",
@@ -2316,8 +2619,23 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.13254,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_234019",
+    "skeleton_px": 4542,
+    "foreground_px": 4737,
+    "endpoints_deg1": 16,
+    "junction_px_deg3": 44,
+    "n_clip_zones": 6,
+    "n_eyelet_nodes": 2,
+    "zone_status_counts": {
+     "阻断待确认（无路径桩且连通性未证）": 4,
+     "阻断待确认（单侧路径桩）": 1,
+     "阻断待确认（配对未达标）": 1
+    },
+    "source_json": "qa/work_T_r02_c05/channel_fix_20261204_234019.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -2333,7 +2651,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 16,
     "recorded_at": "2026-12-04T23:40:48"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r02_c06",
@@ -2385,7 +2707,12 @@
     "height_px": 2400,
     "entities_kept_full": 6028,
     "elapsed_s": 41.9
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r02_c07",
@@ -2418,8 +2745,19 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.02151,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_234532",
+    "skeleton_px": 1897,
+    "foreground_px": 2031,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 9,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r02_c07/channel_fix_20261204_234532.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -2435,7 +2773,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 2,
     "recorded_at": "2026-12-04T23:45:39"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r02_c08",
@@ -2474,14 +2816,30 @@
    ],
    "nonformboard_frac": 0.12,
    "ink_ratio_overview": 0.03988,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023718",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r02_c08/channel_fix_20261203_023718.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 525,
     "elapsed_s": 30.3
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023718 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r02_c09",
@@ -2520,14 +2878,30 @@
    ],
    "nonformboard_frac": 0.97,
    "ink_ratio_overview": 0.25278,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_131338",
+    "skeleton_px": 96,
+    "foreground_px": 96,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r02_c09/channel_fix_20261203_131338.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 2013,
     "elapsed_s": 38.5
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_131338 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r02_c10",
@@ -2573,7 +2947,12 @@
     "height_px": 2400,
     "entities_kept_full": 2097,
     "elapsed_s": 40.2
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r02_c11",
@@ -2619,7 +2998,12 @@
     "height_px": 2400,
     "entities_kept_full": 852,
     "elapsed_s": 32.3
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r02_c12",
@@ -2658,8 +3042,19 @@
    ],
    "nonformboard_frac": 0.84,
    "ink_ratio_overview": 0.20242,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_234543",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r02_c12/channel_fix_20261204_234543.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -2675,7 +3070,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
     "recorded_at": "2026-12-04T23:45:48"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r03_c00",
@@ -2714,14 +3113,30 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.03146,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023741",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r03_c00/channel_fix_20261203_023741.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 627,
     "elapsed_s": 28.8
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023741 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r03_c01",
@@ -2760,8 +3175,22 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.13934,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_233940",
+    "skeleton_px": 5279,
+    "foreground_px": 5811,
+    "endpoints_deg1": 5,
+    "junction_px_deg3": 35,
+    "n_clip_zones": 3,
+    "n_eyelet_nodes": 3,
+    "zone_status_counts": {
+     "已接续": 2,
+     "阻断待确认（单侧路径桩）": 1
+    },
+    "source_json": "qa/work_T_r03_c01/channel_fix_20261204_233940.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -2777,7 +3206,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 7,
     "recorded_at": "2026-12-04T23:39:55"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r03_c02",
@@ -2893,7 +3326,11 @@
     "height_px": 2400,
     "entities_kept_full": 3756,
     "elapsed_s": 38.2
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r03_c03",
@@ -3008,7 +3445,11 @@
     "height_px": 2400,
     "entities_kept_full": 6786,
     "elapsed_s": 44.2
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r03_c04",
@@ -3130,7 +3571,11 @@
     "height_px": 2400,
     "entities_kept_full": 6640,
     "elapsed_s": 45.9
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "pending"
   },
   {
    "tile_id": "T_r03_c05",
@@ -3181,8 +3626,21 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.12991,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_234051",
+    "skeleton_px": 1170,
+    "foreground_px": 1195,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 8,
+    "n_clip_zones": 2,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {
+     "阻断待确认（无路径桩且连通性未证）": 2
+    },
+    "source_json": "qa/work_T_r03_c05/channel_fix_20261204_234051.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -3198,7 +3656,11 @@
     "n_boundary_nodes": 0,
     "n_overlap_objects": 4,
     "recorded_at": "2026-12-04T23:41:02"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r03_c06",
@@ -3243,14 +3705,30 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.0216,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_114305",
+    "skeleton_px": 644,
+    "foreground_px": 672,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 12,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r03_c06/channel_fix_20261203_114305.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 634,
     "elapsed_s": 28.8
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_114305 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r03_c07",
@@ -3290,7 +3768,12 @@
     "height_px": 2400,
     "entities_kept_full": 6,
     "elapsed_s": 25.9
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r03_c08",
@@ -3329,14 +3812,30 @@
    ],
    "nonformboard_frac": 0.037,
    "ink_ratio_overview": 0.00788,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023736",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r03_c08/channel_fix_20261203_023736.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 141,
     "elapsed_s": 26.7
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023736 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r03_c09",
@@ -3375,14 +3874,30 @@
    ],
    "nonformboard_frac": 0.297,
    "ink_ratio_overview": 0.04997,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023636",
+    "skeleton_px": 96,
+    "foreground_px": 96,
+    "endpoints_deg1": 2,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r03_c09/channel_fix_20261203_023636.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 542,
     "elapsed_s": 29.5
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023636 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r03_c10",
@@ -3421,14 +3936,30 @@
    ],
    "nonformboard_frac": 0.307,
    "ink_ratio_overview": 0.04995,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_114314",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r03_c10/channel_fix_20261203_114314.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 555,
     "elapsed_s": 29.6
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_114314 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r03_c11",
@@ -3474,7 +4005,12 @@
     "height_px": 2400,
     "entities_kept_full": 233,
     "elapsed_s": 27.8
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r03_c12",
@@ -3520,7 +4056,12 @@
     "height_px": 2400,
     "entities_kept_full": 216,
     "elapsed_s": 28.4
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r04_c00",
@@ -3560,7 +4101,12 @@
     "height_px": 2400,
     "entities_kept_full": 41,
     "elapsed_s": 27.3
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r04_c01",
@@ -3593,8 +4139,22 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.03785,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_233846",
+    "skeleton_px": 4127,
+    "foreground_px": 4665,
+    "endpoints_deg1": 9,
+    "junction_px_deg3": 35,
+    "n_clip_zones": 3,
+    "n_eyelet_nodes": 3,
+    "zone_status_counts": {
+     "已接续": 2,
+     "阻断待确认（单侧路径桩）": 1
+    },
+    "source_json": "qa/work_T_r04_c01/channel_fix_20261204_233846.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -3610,7 +4170,11 @@
     "n_boundary_nodes": 3,
     "n_overlap_objects": 11,
     "recorded_at": "2026-12-04T23:38:58"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r04_c02",
@@ -3643,8 +4207,24 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.04815,
-   "status": "rendered",
-   "stats": null,
+   "status": "recognized",
+   "stats": {
+    "run_id": "channel_fix_20261204_233958",
+    "skeleton_px": 7131,
+    "foreground_px": 8557,
+    "endpoints_deg1": 23,
+    "junction_px_deg3": 121,
+    "n_clip_zones": 8,
+    "n_eyelet_nodes": 8,
+    "zone_status_counts": {
+     "已接续": 4,
+     "阻断待确认（配对未达标）": 2,
+     "阻断待确认（无路径桩且连通性未证）": 1,
+     "阻断待确认（单侧路径桩）": 1
+    },
+    "source_json": "qa/work_T_r04_c02/channel_fix_20261204_233958.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
@@ -3660,7 +4240,11 @@
     "n_boundary_nodes": 4,
     "n_overlap_objects": 14,
     "recorded_at": "2026-12-04T23:40:17"
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "recognized",
+   "continuation_status": "recorded"
   },
   {
    "tile_id": "T_r04_c03",
@@ -3712,7 +4296,12 @@
     "height_px": 2400,
     "entities_kept_full": 5647,
     "elapsed_s": 41.5
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r04_c04",
@@ -3763,14 +4352,30 @@
    ],
    "nonformboard_frac": 0.0,
    "ink_ratio_overview": 0.07936,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023724",
+    "skeleton_px": 5578,
+    "foreground_px": 5580,
+    "endpoints_deg1": 31,
+    "junction_px_deg3": 282,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r04_c04/channel_fix_20261203_023724.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 1553,
     "elapsed_s": 35.1
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023724 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r04_c05",
@@ -3828,7 +4433,12 @@
     "height_px": 2400,
     "entities_kept_full": 696,
     "elapsed_s": 30.0
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r04_c06",
@@ -3886,7 +4496,12 @@
     "height_px": 2400,
     "entities_kept_full": 159,
     "elapsed_s": 27.9
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r04_c07",
@@ -3938,7 +4553,12 @@
     "height_px": 2400,
     "entities_kept_full": 182,
     "elapsed_s": 28.9
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r04_c08",
@@ -3990,7 +4610,12 @@
     "height_px": 2400,
     "entities_kept_full": 114,
     "elapsed_s": 27.2
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r04_c09",
@@ -4048,7 +4673,12 @@
     "height_px": 2400,
     "entities_kept_full": 133,
     "elapsed_s": 28.0
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r04_c10",
@@ -4100,7 +4730,12 @@
     "height_px": 2400,
     "entities_kept_full": 173,
     "elapsed_s": 27.7
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   },
   {
    "tile_id": "T_r04_c11",
@@ -4145,14 +4780,30 @@
    ],
    "nonformboard_frac": 0.427,
    "ink_ratio_overview": 0.0931,
-   "status": "rendered",
-   "stats": null,
+   "status": "partial",
+   "stats": {
+    "run_id": "channel_fix_20261203_023649",
+    "skeleton_px": 0,
+    "foreground_px": 0,
+    "endpoints_deg1": 0,
+    "junction_px_deg3": 0,
+    "n_clip_zones": 0,
+    "n_eyelet_nodes": 0,
+    "zone_status_counts": {},
+    "source_json": "qa/work_T_r04_c11/channel_fix_20261203_023649.json",
+    "source_chain": "run_channel_fix"
+   },
    "render_meta": {
     "width_px": 3200,
     "height_px": 2400,
     "entities_kept_full": 228,
     "elapsed_s": 28.1
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "partial",
+   "continuation_status": "pending",
+   "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023649 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG"
   },
   {
    "tile_id": "T_r04_c12",
@@ -4204,7 +4855,29 @@
     "height_px": 2400,
     "entities_kept_full": 228,
     "elapsed_s": 27.5
-   }
+   },
+   "render_status": "rendered",
+   "review_status": "not_reviewed",
+   "recognition_status": "pending",
+   "continuation_status": "pending",
+   "stats_missing_reason": "已渲染、尚未识别"
   }
- ]
+ ],
+ "status_machine": {
+  "states": [
+   "pending",
+   "rendered",
+   "recognized",
+   "partial",
+   "failed",
+   "reviewed"
+  ],
+  "stage_fields": [
+   "render_status",
+   "recognition_status",
+   "continuation_status",
+   "review_status"
+  ],
+  "note": "GPT R54 复审 P1-4（2026-12-05）：status 为汇总态，分阶段状态以 stage_fields 为准；stats 为 null 时必有 stats_missing_reason。"
+ }
 }
