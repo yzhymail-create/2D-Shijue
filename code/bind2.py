@@ -5,14 +5,16 @@
 - 编号绑定候选只留逻辑节点（收缩后），假节点大减，候选相近仍拒识；
 - 度数2链合并：先绑N/IP标签，再把无标签的度数2逻辑节点串成工程段
   （带N/IP标签的度数2节点如N58/N7不合并，防误合并，需求R5）；
-- IPS/C仍只记段上位置不切段（Q8/Q9未确认）；
+- IPS/C切段建分段点（Q8/Q9已定2026-12-05，需求v8 R34改版）；
+  太远/太近弧端不切，只记段上位置；C1包覆物代码不切（Q1）；
 - 长度绑定方向改用段两端连线方向（像素链无序，端点方向更稳），
   冲突不自动选，无字记未识别不写0（GPT问45）。
 
 第五轮v4整改：
-- R42长度双状态：OCR识别状态与长度绑定状态分开；Q11未确认前绑定最高
-  只到候选绑定，禁止写确定段长、禁止标自动通过；候选记录含文字框/
-  原文/置信度/候选边/距离/方向评分（投影点局部切线夹角）/竞争情况。
+- R42长度双状态：OCR识别状态与长度绑定状态分开；Q11段长+mm已定
+  （2026-12-05）但端头余量未确认，绑定最高只到候选绑定，禁止自动
+  写确定段长、禁止标自动通过；候选记录含文字框/原文/置信度/
+  候选边/距离/方向评分（投影点局部切线夹角）/竞争情况。
 - R33三层模型：输出Connector/Port/Edge字段与唯一ID，连接器侧端点
   引用port_id；Port位置未确认（Q6）时关联边不标确定。
 - R41：topology_kind=候选拓扑时全部节点/边状态封顶待确认。
@@ -21,6 +23,7 @@ import math
 
 import bind as bind1
 import config
+import semantics_q5q11
 
 
 def _degrees(logical, arcs):
@@ -89,7 +92,7 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
     topology_kind："正式拓扑" 或 "候选拓扑（未确认语义）"（需求R41）。
     候选拓扑下全部节点/边状态封顶待确认，不生成确定边。"""
     scale = px_per_unit / 8.0
-    logical = trace_res["logical_nodes"]
+    logical = list(trace_res["logical_nodes"])  # 浅拷贝：切段要追加新节点，不改输入
     arcs_all = trace_res["arcs"]
     pending = list(trace_res.get("text_breaks", []))
     # OCR分类（复用首跑分类器）
@@ -133,9 +136,205 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
                             "labels": [label_of[key][0], it["normalized"]]})
             continue
         label_of[key] = (it["normalized"], cat, it)
-    # ---- 度数2链合并（带标签节点受保护）----
+    # 正式拓扑不切段（R41：切段只进候选拓扑，转工程确认人工，
+    # 审查🟡-1）；正式模式下既有锚点切点不保护、随度数2合并剥离
+    # 并记 pending（审查🟢R-3，防候选trace误配正式kind泄漏）。
+    formal_no_cut = (topology_kind == "正式拓扑")
+    if formal_no_cut:
+        n_anchor_cut = sum(1 for n in logical if n.get("anchor_cut"))
+        if n_anchor_cut:
+            pending.append({"kind": "formal_anchor_cut_stripped",
+                            "count": n_anchor_cut,
+                            "note": "正式拓扑剥离锚点切点（R41）"})
+    # ---- 度数2链合并（带标签节点+锚点切点受保护，审查🔴-1/🟢R-2）----
+    protected = set(label_of.keys())
+    if not formal_no_cut:
+        protected |= {n["key"] for n in logical if n.get("anchor_cut")}
     keep_keys, arcs, n_merged = merge_degree2_chains(
-        logical, arcs_all, set(label_of.keys()))
+        logical, arcs_all, protected)
+    # ---- IPS/C切段建分段点（Q8/Q9已定2026-12-05，R34改版）----
+    # 标签中心落在合并后弧上（距弧<=ANCHOR_ON_ARC_PX）且不近弧端
+    # 时切弧，新节点绑该IPS/C标签；太远/太近端/C1不切，进on_segment
+    # 记录（cut=False+原因）。切点坐标取弧上投影像素（线穿过处），
+    # 标签中心另记在on_segment条目中（双存口径）。
+    segment_point_cuts = []
+    on_segment = []
+    next_l = max([k[1] for k in (n["key"] for n in logical)
+                  if k[0] == "L"], default=-1) + 1
+    cut_tol = config.ANCHOR_ON_ARC_PX * scale
+    # 标签先绑已有锚点切点（trace4 已切，审查🔴-1b）：标签中心
+    # 距切点节点 <=LABEL_BIND_MAX_PX 且无竞争时只补标签不重切。
+    anchor_cut_nodes = [n for n in logical
+                        if n.get("anchor_cut")
+                        and n.get("anchor_kind") in ("IPS", "C")
+                        and n["key"] in keep_keys]
+    bound_to_anchor = set()
+    seen_cut_labels = set()
+    anchor_bind_max = config.SEM_ANCHOR_LABEL_BIND_MAX_PX * scale
+    if not formal_no_cut:
+        for cat in ("IPS", "C"):
+            for it in label_items[cat]:
+                if not semantics_q5q11.is_segment_point_label(cat, it["normalized"]):
+                    continue
+                dists = sorted(
+                    (math.hypot(it["cx"] - n["x"], it["cy"] - n["y"]), n["key"])
+                    for n in anchor_cut_nodes
+                    if n.get("anchor_kind") == cat and n["key"] not in label_of)
+                if not dists or dists[0][0] > anchor_bind_max:
+                    continue
+                if len(dists) > 1 and dists[1][0] <= dists[0][0] * config.CANDIDATE_CLOSE_RATIO \
+                        and dists[1][0] <= anchor_bind_max:
+                    continue  # 两切点相近待确认（R24）
+                key = dists[0][1]
+                label_of[key] = (it["normalized"], cat, it)
+                bound_to_anchor.add(id(it))
+                seen_cut_labels.add(it["normalized"])
+                on_segment.append({
+                    "label": it["normalized"], "category": cat,
+                    "arc_index_at_cut": None,
+                    "dist_px": round(dists[0][0], 1),
+                    "cx": it["cx"], "cy": it["cy"], "status": "待确认",
+                    "cut": True, "node_key": str(key),
+                    "note": "绑到trace4锚点切点节点，不重复切（Q8/Q9）"})
+    for cat in ("IPS", "C"):
+        for it in label_items[cat]:
+            if id(it) in bound_to_anchor:
+                continue
+            if it["normalized"] in seen_cut_labels:
+                on_segment.append({
+                    "label": it["normalized"], "category": cat,
+                    "arc_index_at_cut": None, "dist_px": None,
+                    "cx": it["cx"], "cy": it["cy"], "status": "待确认",
+                    "cut": False,
+                    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"})
+                continue
+            seen_cut_labels.add(it["normalized"])
+            if formal_no_cut:
+                on_segment.append({
+                    "label": it["normalized"], "category": cat,
+                    "arc_index_at_cut": None, "dist_px": None,
+                    "cx": it["cx"], "cy": it["cy"], "status": "待确认",
+                    "cut": False,
+                    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"})
+                continue
+            if not semantics_q5q11.is_segment_point_label(cat, it["normalized"]):
+                on_segment.append({
+                    "label": it["normalized"], "category": cat,
+                    "arc_index_at_cut": None, "dist_px": None,
+                    "cx": it["cx"], "cy": it["cy"], "status": "待确认",
+                    "cut": False,
+                    "note": "C1可能为包覆物代码（Q1），不作卡扣切段，待确认"})
+                continue
+            tol_it = (config.SEM_CLIP_LABEL_ON_ARC_PX * scale if cat == "C"
+                      else cut_tol)
+            node_xy = {n["key"]: (n["x"], n["y"]) for n in logical}
+            hits = []
+            for ai, a in enumerate(arcs):
+                if a["keys"][0] == a["keys"][1]:
+                    continue  # 环形弧不切（审查🟢R-5）
+                hit = semantics_q5q11.find_cut_index(
+                    a["pixels"], it["cx"], it["cy"], tol_it,
+                    end_margin_px=max(1, int(config.SEM_CUT_END_MARGIN_PX * scale)),
+                    start_xy=node_xy.get(a["keys"][0]))
+                if hit is not None:
+                    hits.append((hit[1], ai, hit[0]))
+            hits.sort()
+            # 两弧相近拒识不切（R24，审查🟡-2）
+            ambiguous = (len(hits) > 1 and hits[1][0]
+                         <= hits[0][0] * config.CANDIDATE_CLOSE_RATIO)
+            best = hits[0] if hits and not ambiguous else None
+            if best is None:
+                best_arc, best_d, best_pi = None, 1e18, None
+                for ai, a in enumerate(arcs):
+                    d, pi2 = bind1.point_to_arc_dist(it["cx"], it["cy"], a["pixels"])
+                    if d < best_d:
+                        best_d, best_arc, best_pi = d, ai, pi2
+                note = ("两弧相近待确认，不强选（R24）" if ambiguous
+                        else "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置")
+                # 太近弧端不切时标签回绑弧端既有节点（卡扣在连接
+                # 处，审查🟡-7）：投影点在排序链端边际内且端节点
+                # 无标签时绑上，身份不丢。
+                bound_end = None
+                if not ambiguous and best_arc is not None and best_d <= tol_it:
+                    arc0 = arcs[best_arc]
+                    node_xy0 = {n["key"]: (n["x"], n["y"]) for n in logical}
+                    ordered0 = semantics_q5q11.order_arc_pixels(
+                        arc0["pixels"], start_xy=node_xy0.get(arc0["keys"][0]))
+                    margin0 = max(1, int(config.SEM_CUT_END_MARGIN_PX * scale))
+                    near_i = min(range(len(ordered0)), key=lambda i: (
+                        (ordered0[i][1] - it["cx"]) ** 2
+                        + (ordered0[i][0] - it["cy"]) ** 2))
+                    # 按投影像素距两端节点坐标判端（审查🔴R-1），
+                    # 不用链下标方向
+                    py0, px0 = ordered0[near_i]
+                    d_ends = []
+                    for kk in arc0["keys"]:
+                        ex, ey = node_xy0.get(kk, (px0, py0))
+                        d_ends.append(math.hypot(px0 - ex, py0 - ey))
+                    near_end = (near_i < margin0
+                                or near_i > len(ordered0) - 1 - margin0)
+                    if near_end:
+                        bound_end = arc0["keys"][0] if d_ends[0] <= d_ends[1] \
+                            else arc0["keys"][1]
+                    if bound_end is not None and bound_end not in label_of:
+                        label_of[bound_end] = (it["normalized"], cat, it)
+                        note = "太近弧端不切，标签回绑弧端节点（连接处卡扣/IPS，Q9）"
+                    elif bound_end is not None:
+                        # 端节点已有编号（如 N），一节点一标签：不覆盖，
+                        # 记冲突待确认（审查🔴R-1 探针同型）
+                        pending.append({
+                            "kind": "end_node_multi_label",
+                            "node": str(bound_end),
+                            "labels": [label_of[bound_end][0], it["normalized"]]})
+                        note = "太近弧端不切，弧端节点已有编号，标签冲突待确认"
+                        bound_end = None
+                    else:
+                        bound_end = None
+                on_segment.append({
+                    "label": it["normalized"], "category": cat,
+                    "arc_index_at_cut": best_arc,
+                    "dist_px": round(best_d, 1) if best_arc is not None else None,
+                    "cx": it["cx"], "cy": it["cy"], "status": "待确认",
+                    "cut": False,
+                    "node_key": str(bound_end) if bound_end is not None else None,
+                    "note": note})
+                continue
+            _, ai, pi = best
+            arc = arcs[ai]
+            node_xy = {n["key"]: (n["x"], n["y"]) for n in logical}
+            ordered = semantics_q5q11.order_arc_pixels(
+                arc["pixels"], start_xy=node_xy.get(arc["keys"][0]))
+            py, px = ordered[pi]
+            new_key = ("L", next_l)
+            next_l += 1
+            # 双坐标（R34，审查🟡-3）：线穿过处=弧上投影像素；
+            # 实体中心 bind2 侧拿不到（OCR 文字中心不是实体中心），
+            # 记 None 待锚点/眼圈检测补，不冒充。
+            logical.append({"key": new_key, "kind": "J",
+                            "y": float(py), "x": float(px),
+                            "entity_center_px": None,
+                            "on_line_px": [float(px), float(py)],
+                            "n_junction_px": 0, "diameter_px": 0.0})
+            label_of[new_key] = (it["normalized"], cat, it)
+            k1, k2 = arc["keys"][0], arc["keys"][1]
+            pa, pb = semantics_q5q11.split_arc_pixels(
+                arc["pixels"], pi, start_xy=node_xy.get(arc["keys"][0]))
+            arcs[ai:ai + 1] = [
+                {"pixels": pa, "keys": [k1, new_key], "n_px": len(pa),
+                 "spur": False},
+                {"pixels": pb, "keys": [new_key, k2], "n_px": len(pb),
+                 "spur": False}]
+            keep_keys.add(new_key)
+            segment_point_cuts.append({
+                "label": it["normalized"], "category": cat,
+                "node_key": str(new_key), "dist_px": round(best[0], 1),
+                "arc_keys": [str(k1), str(k2)]})
+            on_segment.append({
+                "label": it["normalized"], "category": cat,
+                "arc_index_at_cut": ai, "dist_px": round(best[0], 1),
+                "cx": it["cx"], "cy": it["cy"], "status": "待确认",
+                "cut": True, "node_key": str(new_key),
+                "note": "已切段建分段点（Q8/Q9已定2026-12-05）"})
     # 合并后度数
     deg = {}
     for a in arcs:
@@ -151,9 +350,21 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
         dx, dy = bind1.px_to_drawing(n["x"], n["y"], px_per_unit)
         lab = label_of.get(k)
         if lab and lab[1] == "N":
-            ntype, status = "分支点", "自动通过"
+            # Q5：汇合点是分支点；度数2带N编号是分段点（N58/N7）；
+            # 度数<=1 带N编号 Q5 未覆盖→待确认（审查🟡-4）
+            ntype = semantics_q5q11.judge_n_node(int(deg[k]), True)["kind"]
+            status = "自动通过" if ntype != "待确认" else "待确认"
+        elif lab and lab[1] in ("IPS", "C"):
+            ntype, status = "分段点", "自动通过"  # Q8/Q9已定（候选拓扑下封顶待确认）
+        elif n.get("anchor_cut") and n.get("anchor_kind") in ("IPS", "C"):
+            # trace4 锚点切点未绑到 OCR 标签：仍是分段点，编号未识别
+            ntype, status = "分段点", "待确认"
         elif lab and lab[1] == "IP":
-            ntype, status = "连接器端口", "待确认"  # 接入点定义未确认Q6
+            # Q6/Q7 未确认前端口恒待确认（开关接判据，审查🟢R-4）
+            ntype = "连接器端口"
+            status = ("自动通过" if (config.SEM_Q6_PORT_BASIS_CONFIRMED
+                                     and config.SEM_Q7_PORT_COUNT_CONFIRMED)
+                      else "待确认")
         else:
             ntype, status = "待确认", "待确认"
         if topology_kind != "正式拓扑":
@@ -169,28 +380,16 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             "junction_px_merged": n["n_junction_px"],
             "zone_diameter_px": n["diameter_px"],
             # 候选锚点溯源（R41）：正式拓扑恒None/False；候选拓扑记吸附/切弧来源
+            "entity_center_px": n.get("entity_center_px"),
+            "on_line_px": n.get("on_line_px"),
             "anchor_id": n.get("anchor_id"),
             "anchor_kind": n.get("anchor_kind"),
             "anchor_snapped": bool(n.get("anchor_snapped")),
             "anchor_cut": bool(n.get("anchor_cut")),
             "topology_kind": topology_kind,
         })
-    # ---- IPS/C段上记录（绑最终段，不切段）----
-    on_segment = []
-    for cat in ("IPS", "C"):
-        for it in label_items[cat]:
-            best_arc, best_d = None, 1e18
-            for ai, a in enumerate(arcs):
-                d, _ = bind1.point_to_arc_dist(it["cx"], it["cy"], a["pixels"])
-                if d < best_d:
-                    best_d, best_arc = d, ai
-            note = "语义未确认（Q8/Q9），只记录位置不切段"
-            if it["normalized"] == "C1":
-                note += "；C1可能为覆盖代码（Q1），与卡扣编号混淆待确认"
-            on_segment.append({"label": it["normalized"], "category": cat,
-                               "arc_index": best_arc, "dist_px": round(best_d, 1),
-                               "cx": it["cx"], "cy": it["cy"], "status": "待确认",
-                               "note": note})
+    # IPS/C段上记录已在切段步生成（on_segment，含cut标志），此处不重复
+    _caliber = semantics_q5q11.length_caliber()  # Q11口径单点调用（审查🟢-1）
     # ---- 段表+长度绑定（R42双状态：OCR识别状态与绑定状态分开）----
     # 表格区内数字不作长度候选（GPT问37）；低置信数字进候选但绑定只到待确认。
     int_items = [it for it in classified if it["category"] == "INT"
@@ -220,8 +419,9 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
     for ai, a in enumerate(arcs):
         keys = [k for k in a["keys"] if k in mid]
         seg_id = "SEG%03d" % (ai + 1)
-        # R42：Q11未确认前禁止确定段长/自动通过。length恒None（确定值），
-        # 候选值单独存length_candidate_value，状态最高候选绑定。
+        # R42：Q11段长+mm已定但端头余量未确认，禁止自动确定段长/
+        # 自动通过。length恒None（确定值），候选值单独存
+        # length_candidate_value，状态最高候选绑定。
         length, lsrc, lstat = None, "未识别", "未识别"
         length_candidate_value, length_label_text = None, None
         length_ocr_status, length_candidates = "未认出", []
@@ -264,13 +464,15 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             "end_nodes": [mid[k] for k in keys],
             "end_keys": [str(k) for k in keys],
             "n_end_nodes": len(keys),
-            # R42：length为确定段长，Q11未确认前恒None；候选值另存
+            # R42：length为确定段长，余量口径未确认前恒None；候选值另存
             "length": length, "length_candidate_value": length_candidate_value,
             "length_label_text": length_label_text,
             "length_source": lsrc, "length_status": lstat,
             "length_ocr_status": length_ocr_status,
             "length_candidates": length_candidates,
-            "length_unit": "未确认",
+            "length_unit": _caliber["unit"],
+            "length_caliber": _caliber["caliber"],
+            "length_end_allowance_confirmed": _caliber["end_allowance_confirmed"],
             "length_ocr": length_ocr,
             "pixel_chain_len": len(a["pixels"]),
             "path_px": [[int(x), int(y)] for y, x in pts],
@@ -358,6 +560,8 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             "mid": {str(k): v for k, v in mid.items()},
             "topology_kind": topology_kind,
             "bind_stats": {"degree2_merged": n_merged,
+                           "segment_point_cuts": segment_point_cuts,
+                           "anchor_bound_cuts": len(bound_to_anchor),
                            "labels_bound": len(label_of),
                            "arcs_before_merge": len([a for a in arcs_all if not a["spur"]]),
                            "arcs_after_merge": len(arcs),

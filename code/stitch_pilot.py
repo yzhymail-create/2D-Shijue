@@ -20,8 +20,9 @@ channel_fix 结果，互有重叠，含 CZ07 五观测中的四块）。
    unmatched/rejected）。无真值验收前永不输出 confirmed；
    probable 不自动转 confirmed。
 4. 全局图：全局交点（弧端点组）为顶点、全局弧为边；眼圈节点
-   挂在弧上登记（R34 不切段）。输出完整路径序列候选、分支终端
-   清单、未接通清单（带原因）。不算主干（R57）。
+   是分段点（Q9已定2026-12-05，R34改版）：投影切点进 segment
+   拓扑切段建遍历顶点，挂弧登记保留。输出完整路径序列候选、
+   分支终端清单、未接通清单（带原因）。不算主干（R57）。
 5. 整图坐标回绘图：按 merge_status 着色（confirmed 绿/probable
    蓝/ambiguous 黄/conflict 红/unmatched 灰）。
 
@@ -1442,7 +1443,7 @@ def _vj_position_clusters(items, snap):
 
 
 def build_segment_topology(global_arcs, global_junctions, continuation_edges,
-                           canonical_map=None):
+                           canonical_map=None, node_cuts=None):
     """segment 级拓扑（GPT a0cf9ff 复核 P0-1）：
 
     - probable 接续边在弧内部附着处建 VirtualJunction（记录来源
@@ -1476,12 +1477,19 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges,
       canonical_consumed 不 union，附着在尾段的 CE 正常消费。
       partial_overlap 低质量侧重叠区间计入子段 overlap_
       duplicate_length_px，长度按去重口径扣减。
+    node_cuts（Q9已定2026-12-05，卡扣分段点）：{gid: [(pos_px,
+    global_node_id)]} 眼圈节点在弧上的投影切点。切点进 cuts_by_arc
+    建遍历顶点（顶点 id=global_node_id，度数2保留不合并）；距弧端
+    <=snap 不切（节点在端点）；与既有 VJ/CJ 切点在 snap 内重合时
+    union 到既有顶点不重复切段。缺省 None 时行为与旧版一致。
+
     返回 dict：virtual_junctions / canonical_junctions /
     arc_segments / seg_adj /
     vertex_members（遍历顶点→成员 GJ/VJ id 列表）/
     vertex_degree（遍历顶点→入射子段端数）/
     edge_vertices（continuation_id→[vertex_a, vertex_b] 原始顶点）/
-    topology_blocked（被拓扑消费门阻断的 CE 及原因/端点）。"""
+    topology_blocked（被拓扑消费门阻断的 CE 及原因/端点）/
+    node_cut_vertices（实际建切点的眼圈节点清单）。"""
     ga_by_id = {g["global_arc_id"]: g for g in global_arcs}
     snap = config.STITCH_VJ_END_SNAP_PX
     gj_status = {g["global_junction_id"]: g.get("merge_status")
@@ -1784,6 +1792,49 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges,
             merged.append((pos, vid))
             merged.sort()
         cuts_by_arc[gid] = merged
+    # 眼圈节点切点（Q9 分段点）：并入 cuts_by_arc。距弧端<=snap
+    # 不切；与既有切点 snap 内重合 union 到既有顶点；其余建切点
+    # （顶点 id=global_node_id，find 自动登记）。
+    node_cut_vertices = []
+    for gid in sorted(node_cuts or {}):
+        if gid not in ga_by_id:
+            continue
+        total_g = polyline_length_px(ga_by_id[gid]["points_drawing"])
+        merged = cuts_by_arc.get(gid, [])
+        for pos, gnid in sorted(node_cuts[gid]):
+            if pos <= snap or pos >= total_g - snap:
+                # 太近弧端不切：眼圈并入弧端交点并记录（卡扣在
+                # 连接处，审查🟡-7），不静默丢
+                end_v = (ga_by_id[gid]["end_a_global_junction"]
+                         if pos <= snap
+                         else ga_by_id[gid]["end_b_global_junction"])
+                if end_v:
+                    union(gnid, end_v)
+                node_cut_vertices.append({
+                    "global_node_id": gnid, "global_arc_id": gid,
+                    "arc_length_pos_px": round(pos, 1),
+                    "cut_vertex": end_v, "merged_with_existing": True,
+                    "note": "太近弧端不切，眼圈并入弧端交点（Q9）"})
+                continue
+            hit = next((v for p, v in merged if abs(p - pos) <= snap), None)
+            if hit is not None:
+                union(gnid, hit)
+                node_cut_vertices.append({
+                    "global_node_id": gnid, "global_arc_id": gid,
+                    "arc_length_pos_px": round(pos, 1),
+                    "cut_vertex": hit, "merged_with_existing": True})
+                continue
+            merged.append((pos, gnid))
+            merged.sort()
+            node_cut_vertices.append({
+                "global_node_id": gnid, "global_arc_id": gid,
+                "arc_length_pos_px": round(pos, 1),
+                "cut_vertex": gnid, "merged_with_existing": False})
+        cuts_by_arc[gid] = merged
+    # 切点 GN 顶点先登记进 union-find，否则 vertex_members 查不到
+    # 卡扣切点（审查🟡-5）
+    for nc in node_cut_vertices:
+        find(nc["global_node_id"])
     vertex_members = {}
     for x in list(parent):
         vertex_members.setdefault(find(x), []).append(x)
@@ -1888,7 +1939,9 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges,
 
     def via_of(tv):
         members = vertex_members.get(tv, [tv])
-        if any(m.startswith("VJ") for m in members):
+        if any(m.startswith("GN") for m in members):
+            kind = "clip_segment_point"
+        elif any(m.startswith("VJ") for m in members):
             kind = "virtual_junction"
         elif any(m.startswith("CJ") for m in members):
             kind = "canonical_junction"
@@ -1940,6 +1993,7 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges,
             "vertex_members": vertex_members,
             "vertex_degree": vertex_degree,
             "edge_vertices": edge_vertices,
+            "node_cut_vertices": node_cut_vertices,
             "topology_blocked": topology_blocked}
 
 
@@ -3109,9 +3163,50 @@ def main():
         global_arcs, continuation_edges, obs_len_by_id)
     canonical_map = build_canonical_consumption(
         global_arcs, arc_relations, global_junctions)
+    # 眼圈节点切点（Q9 分段点）：全局节点投影到最近全局弧，距弧
+    # <=STITCH_NODE_ATTACH_MAX_UNITS 才作切点（超限不强挂，同
+    # node_attach 口径）；切段在 build_segment_topology 内完成。
+    node_cuts = {}
+    node_cut_skipped = []
+    if config.SEM_CLIP_SEGMENT_POINT:
+        for gn in global_nodes:
+            # 竞争未裁决的眼圈不切段（与交点 P0-3 同口径，审查🟡-6）
+            if gn.get("merge_status") in ("ambiguous", "conflict"):
+                node_cut_skipped.append({
+                    "global_node_id": gn["global_node_id"],
+                    "reason": "眼圈节点竞争未裁决（merge_status=%s），不切段（Q9门控）"
+                              % gn.get("merge_status")})
+                continue
+            projs = []
+            for ga in global_arcs:
+                proj = project_point_to_polyline(
+                    gn["drawing"], ga["points_drawing"])
+                if proj is not None:
+                    projs.append((proj["dist_units"], ga["global_arc_id"], proj))
+            projs.sort(key=lambda t: t[0])
+            # 两弧投影相近拒识不切（R24，审查🟡-2）；但投影点近乎
+            # 重合（<=曲线级容差 0.375 单位）说明是同一物理线的
+            # 重复观测弧（covered/duplicate 双生弧），不算竞争，
+            # 切最近弧（消费映射去重）。门收紧见审查🟡R-2。
+            if len(projs) > 1 and projs[1][0] <= projs[0][0] * config.CANDIDATE_CLOSE_RATIO \
+                    and projs[1][0] <= config.STITCH_NODE_ATTACH_MAX_UNITS:
+                p0 = projs[0][2]["projection"]
+                p1 = projs[1][2]["projection"]
+                twin_tol = config.STITCH_CURVE_CHAMFER_MAX_PX / PPU
+                if math.hypot(p0[0] - p1[0], p0[1] - p1[1]) > twin_tol:
+                    node_cut_skipped.append({
+                        "global_node_id": gn["global_node_id"],
+                        "reason": "两弧投影相近待确认，不强选（R24）"})
+                    continue
+            best = (projs[0][1], projs[0][2]) if projs else None
+            if best is not None and \
+                    best[1]["dist_units"] <= config.STITCH_NODE_ATTACH_MAX_UNITS:
+                node_cuts.setdefault(best[0], []).append(
+                    (best[1]["arc_length_pos_px"], gn["global_node_id"]))
     topo = build_segment_topology(global_arcs, global_junctions,
                                   continuation_edges,
-                                  canonical_map=canonical_map)
+                                  canonical_map=canonical_map,
+                                  node_cuts=node_cuts)
     # 区-弧关系与经区候选接续（R2，P0-2 第 3/4 条）
     zone_arc_relations, zone_relation_counts = build_zone_arc_relations(
         global_zones, global_arcs)
@@ -3246,9 +3341,14 @@ def main():
             unconnected.append({"kind": "bx_unmatched", "id": r["bx_a"],
                                 "reason": r.get("reason") or "无对侧接续候选"})
 
-    # 眼圈节点挂弧登记（R34 不切段）：节点中心到弧折线最近投影
-    # （GPT R55 第二轮复核 P1-2），超 STITCH_NODE_ATTACH_MAX_UNITS
-    # 记 unattached 不强挂；只建关联不切断原弧。
+    # 眼圈节点挂弧登记（Q9已定2026-12-05：卡扣是分段点，弧已在
+    # build_segment_topology 按投影切点切段，见 node_cut_vertices）：
+    # 节点中心到弧折线最近投影（GPT R55 第二轮复核 P1-2），超
+    # STITCH_NODE_ATTACH_MAX_UNITS 记 unattached 不强挂、不切段。
+    cut_vertex_of = {nc["global_node_id"]: nc["cut_vertex"]
+                     for nc in topo.get("node_cut_vertices", [])}
+    cut_skipped_of = {s["global_node_id"]: s["reason"]
+                      for s in node_cut_skipped}
     node_attach = []
     for gn in global_nodes:
         p = gn["drawing"]
@@ -3267,19 +3367,23 @@ def main():
             continue
         gid, proj = best
         attached = proj["dist_units"] <= config.STITCH_NODE_ATTACH_MAX_UNITS
-        att_seg = None
+        att_segs = []
         if attached:
             for s in arc_segments:
                 if s["global_arc_id"] == gid and \
-                        s["interval_px"][0] <= proj["arc_length_pos_px"] \
-                        <= s["interval_px"][1]:
-                    att_seg = s["segment_id"]
-                    break
+                        s["interval_px"][0] - 0.05 <= proj["arc_length_pos_px"] \
+                        <= s["interval_px"][1] + 0.05:
+                    att_segs.append(s["segment_id"])
         node_attach.append({
             "global_node_id": gn["global_node_id"],
             "attach_status": "attached" if attached else "unattached",
+            "is_segment_point": bool(config.SEM_CLIP_SEGMENT_POINT)
+            and gn["global_node_id"] not in cut_skipped_of,
+            "cut_skipped_reason": cut_skipped_of.get(gn["global_node_id"]),
+            "cut_vertex": cut_vertex_of.get(gn["global_node_id"]),
             "attached_global_arc": gid if attached else None,
-            "attached_segment": att_seg,
+            "attached_segment": att_segs[0] if att_segs else None,
+            "attached_segments": att_segs,
             "nearest_global_arc": gid,
             "min_dist_units": round(proj["dist_units"], 3),
             "max_attach_units": config.STITCH_NODE_ATTACH_MAX_UNITS,
@@ -3296,6 +3400,10 @@ def main():
             unconnected.append({"kind": "node_unattached",
                                 "id": na["global_node_id"],
                                 "reason": na["reason"]})
+    for s in node_cut_skipped:
+        unconnected.append({"kind": "node_cut_skipped",
+                            "id": s["global_node_id"],
+                            "reason": s["reason"]})
     for gz in global_zones:
         if gz["type_candidate"] == "non_path_region_suspected":
             unconnected.append({
@@ -3464,10 +3572,12 @@ def main():
                             "来源观测累计（观测口径，不得当路径长度用）"
                             % config.STITCH_COVER_FRAC_MIN,
         "global_nodes": global_nodes, "global_junctions": global_junctions,
+        "node_cut_vertices": topo.get("node_cut_vertices", []),
         "virtual_junctions": virtual_junctions,
         "canonical_junctions": canonical_junctions,
         "global_arcs": global_arcs, "arc_segments": arc_segments,
         "node_attach": node_attach,
+        "node_cut_skipped": node_cut_skipped,
         "path_sequences": sequences, "branch_terminals": terminals,
         "unconnected": unconnected,
         "status_counts": {

@@ -12,9 +12,17 @@ def check_entities(entities):
     by_id = {n["machine_id"]: n for n in nodes}
     # R4 每段两端必有节点
     r4_bad = [s["seg_id"] for s in segs if s["n_end_nodes"] != 2]
-    # R5 分支点度数>=3（有N标注的节点）
+    # R5 分支点度数>=3（Q5已定2026-12-05：带N编号度数2是分段点、
+    # IPS/卡扣分段点度数2，均不报失败，单列保留清单）
+    r5_retained = [n["machine_id"] + "(" + n["drawing_label"] + ",deg=" + str(n["degree"]) + ")"
+                   for n in nodes if n["degree"] == 2
+                   and (n["type"] == "分段点"
+                        or (n["type"] == "分支点"
+                            and n["drawing_label"].startswith("N")))]
     r5_bad = [n["machine_id"] + "(" + n["drawing_label"] + ",deg=" + str(n["degree"]) + ")"
-              for n in nodes if n["type"] == "分支点" and n["degree"] < 3]
+              for n in nodes if n["type"] == "分支点" and n["degree"] < 3
+              and not (n["degree"] == 2
+                       and n["drawing_label"].startswith("N"))]
     # R6 无自环
     r6_bad = [s["seg_id"] for s in segs
               if len(s["end_nodes"]) == 2 and s["end_nodes"][0] == s["end_nodes"][1]]
@@ -61,7 +69,8 @@ def check_entities(entities):
            and n["drawing_label"] == "未识别"]
     return {
         "R4_two_ends": {"pass": len(r4_bad) == 0, "bad": r4_bad},
-        "R5_branch_degree": {"pass": len(r5_bad) == 0, "bad": r5_bad},
+        "R5_branch_degree": {"pass": len(r5_bad) == 0, "bad": r5_bad,
+                             "degree2_retained_q5": r5_retained},
         "R6_no_self_loop": {"pass": len(r6_bad) == 0, "bad": r6_bad},
         "R7_length_source": {"pass": len(r7_bad) == 0, "bad": r7_bad},
         "R8_label_unique": {"pass": len(dup) == 0, "duplicates": dup},

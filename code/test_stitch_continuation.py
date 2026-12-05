@@ -191,22 +191,31 @@ vjs = [v for v in res["virtual_junctions"]
 # candidate 不进拓扑 → CZ07 弧上无虚拟节点；竖线连续性由全长
 # 单观测弧直接给出（1654px = 旧三弧并集），不再靠接续拼链。
 check("T5 CZ07 无虚拟节点（接续边 candidate 不进拓扑）", vjs == [])
-check("T5 子段切分：四弧各 1 子段（无内部接续切分）",
-      all(len(segs_of[g["global_arc_id"]]) == 1
-          for g in (ga_long, ga_stub, ga_top, ga_full)))
+# Q9 已定（2026-12-05）：眼圈节点是分段点，GA368/GA369 各被
+# 眼圈切点（GN011/GN012）切成 2 子段；无内部接续切分不变。
+check("T5 子段切分：GA368/GA369 各 2 子段（眼圈分段点切段，Q9）、余各 1 子段",
+      len(segs_of[ga_long["global_arc_id"]]) == 2
+      and len(segs_of[ga_full["global_arc_id"]]) == 2
+      and len(segs_of[ga_stub["global_arc_id"]]) == 1
+      and len(segs_of[ga_top["global_arc_id"]]) == 1
+      and segs_of[ga_full["global_arc_id"]][0]["end_vertex"] == "GN012"
+      and segs_of[ga_long["global_arc_id"]][0]["end_vertex"] == "GN011")
 
 
 def _pt_dist(p, q):
     return math.hypot(p[0] - q[0], p[1] - q[1])
 
 
-# 全长弧连续性：单子段覆盖竖线全程 y 458~664.8（1654px），
-# 旧整段/重复段弧被其 canonical 覆盖（见下消费断言）
-full_seg = segs_of[ga_full["global_arc_id"]][0]
-full_ys = [p[1] for p in full_seg["points_drawing"]]
-check("T5 全长弧单子段连续覆盖竖线全程（1654px）",
-      abs(full_seg["interval_px"][1] - full_seg["interval_px"][0]
-          - 1654) <= 8
+# 全长弧连续性：两子段（眼圈 GN012 切分，Q9）连续覆盖竖线
+# 全程 y 458~664.8（合计 1654px，区间首尾相接），旧整段/重复
+# 段弧被其 canonical 覆盖（见下消费断言）
+full_segs = segs_of[ga_full["global_arc_id"]]
+full_seg = full_segs[0]
+full_ys = [p[1] for s in full_segs for p in s["points_drawing"]]
+check("T5 全长弧两子段连续覆盖竖线全程（合计1654px，Q9切段）",
+      abs(sum(s["interval_px"][1] - s["interval_px"][0]
+              for s in full_segs) - 1654) <= 8
+      and full_segs[0]["interval_px"][1] == full_segs[1]["interval_px"][0]
       and abs(min(full_ys) - 458.0) <= 1.0
       and abs(max(full_ys) - 664.8) <= 1.0)
 stub_seg = segs_of[ga_stub["global_arc_id"]][0]
@@ -269,9 +278,9 @@ seq_of = {}
 for sq in res["path_sequences"]:
     for s in sq["segment_ids"]:
         seq_of[s] = sq
-check("T5 全长弧子段单独成序列（1654px）、上段弧子段单独成序列",
+check("T5 全长弧两子段同序列（合计1654px，Q9切段后仍一序列）、上段弧子段单独成序列",
       seq_of[full_seg["segment_id"]]["segment_ids"]
-      == [full_seg["segment_id"]]
+      == [s["segment_id"] for s in full_segs]
       and abs(seq_of[full_seg["segment_id"]]["length_px"] - 1654) <= 8
       and len({seq_of[s["segment_id"]]["sequence_id"]
                for s in segs_of[ga_top["global_arc_id"]]}) == 1)
@@ -285,11 +294,15 @@ check("T5 CZ07 重复段子段被 canonical 消费（不入序列、区间映射
       and stub_seg["canonical_arc"] == ga_long["global_arc_id"]
       and stub_seg["canonical_interval_px"] == [420.0, 477.0]
       and stub_seg["segment_id"] not in seq_of)
-check("T5 CZ07 整段弧子段被全长弧 canonical 消费（区间映射在）",
-      long_seg.get("canonical_consumed") is True
-      and long_seg["canonical_arc"] == ga_full["global_arc_id"]
-      and long_seg["canonical_interval_px"] == [567.0, 1654.0]
-      and long_seg["segment_id"] not in seq_of)
+long_segs = segs_of[ga_long["global_arc_id"]]
+check("T5 CZ07 整段弧两子段被全长弧 canonical 消费（区间并集[567,1654]，Q9切段）",
+      all(s.get("canonical_consumed") is True
+          and s["canonical_arc"] == ga_full["global_arc_id"]
+          and s["segment_id"] not in seq_of for s in long_segs)
+      and long_segs[0]["canonical_interval_px"][0] == 567.0
+      and long_segs[-1]["canonical_interval_px"][1] == 1654.0
+      and long_segs[0]["canonical_interval_px"][1]
+      == long_segs[1]["canonical_interval_px"][0])
 par_ids = {ga["global_arc_id"] for ga in res["global_arcs"]
            if all(26510 <= p[0] <= 26514 for p in ga["points_drawing"])}
 check("T5 平行邻线（x≈26512）不与 CZ07 同序列/接续",

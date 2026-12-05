@@ -475,6 +475,26 @@ STITCH_CONT_CONFLICT_POS_TOL_PX = 16  # 跨 BX 全局冲突裁决（GPT 第三�
 # 安全边际）定值；同时对 8/12/16/24/32px 做敏感性扫描，报冲突组数/降级数/
 # 误降（真多接入被误判竞争）随阈值变化，标定集与验收集分开。真值带未建前
 # 保持 16px，不得凭单图经验改值。
+# ---- Q5~Q11 语义定版（2026-12-05 用户语音看图定，需求 v8）----
+# Q5：节点条件=线汇合/交叉在一起的点（不是圆心即节点）；带 N 编号的
+# 度数2点（如 N58/N7）保留作分段点。Q8：IPS=SPLICE 分段点切段。
+# Q9：卡扣是分段点拆段（R34 改版）。Q11：数字=两点间段长、单位 mm
+# （Q2 随之已答）；端头余量含否未确认，长度转确定仍须人工确认。
+SEM_Q5_CONVERGENCE_NODE = True        # Q5 已定：汇合/交叉点判节点
+SEM_N_DEGREE2_RETAIN = True           # Q5 已定：带 N 编号度数2保留分段点
+SEM_IPS_SEGMENT_POINT = True          # Q8 已定：IPS 切段建分段点
+SEM_CLIP_SEGMENT_POINT = True         # Q9 已定：卡扣切段建分段点
+SEM_COVER_CODES_NO_CUT = ("C1",)      # 包覆物代码（Q1）不作卡扣切段
+LENGTH_UNIT = "mm"                    # Q2/Q11 已定：段长单位 mm
+LENGTH_CALIBER = "两点间段长"          # Q11 已定口径
+LENGTH_END_ALLOWANCE_CONFIRMED = False  # 端头余量含否未确认（Q11 余项）
+SEM_Q6_PORT_BASIS_CONFIRMED = False   # Q6 未定版：有小圈认小圈、没小圈待确认
+SEM_Q7_PORT_COUNT_CONFIRMED = False   # Q7 待确认：端口数量/判法
+SEM_CLIP_LABEL_ON_ARC_PX = 120        # C标签文字中心到弧量距容差（px，实测偏移26~97，审查🟡R-3）
+SEM_ANCHOR_LABEL_BIND_MAX_PX = 160    # IPS/C标签绑锚点切点节点半径（px，审查🟢R-1）
+SEM_CUT_END_MARGIN_PX = 5             # 切段点距弧端像素数下限（太近端不切，
+# 与 trace4 TERM 切弧 pi<5 同口径，8px/单位基准，scale 缩放）
+
 STITCH_OVERLAP_TANGENT_MAX_DEG = 60.0  # 弧重叠投影切向一致性（GPT P1-4
 # 全面复核 P1-4）：源采样点局部方向与目标折线投影段切线方向差（方向无关
 # 取锐角）超过此值视为投影落到交叉分支、不算覆盖。骨架 8 邻域步进方向
