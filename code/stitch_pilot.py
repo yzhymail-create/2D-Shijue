@@ -143,6 +143,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config
 import grouping_utils
+import spatial_index
 import semantics_q5q11
 import skel_utils
 import trace_tile
@@ -2596,15 +2597,7 @@ def build_global_zones(zone_obs, node_obs, node_to_global):
     验收前 confirmed 恒 0（group_status 口径同节点/弧）。"""
     edges = []
     compat = {}
-    for i in range(len(zone_obs)):
-        for j in range(i + 1, len(zone_obs)):
-            if zone_obs[i]["tile"] == zone_obs[j]["tile"]:
-                continue
-            if dist(zone_obs[i]["drawing"], zone_obs[j]["drawing"]) \
-                    > config.STITCH_ZONE_RECALL_TOL_UNITS and \
-                    _bbox_overlap_area(zone_obs[i]["bbox_drawing"],
-                                       zone_obs[j]["bbox_drawing"]) <= 0:
-                continue
+    for i, j in _recall_zone_pairs(zone_obs):
             ev = zone_pair_evidence(zone_obs[i], zone_obs[j])
             compat[(i, j)] = ev["compatible"]
             edges.append({
@@ -2963,6 +2956,42 @@ def build_path_sequences(arc_segments, seg_adj, vertex_members,
     return sequences
 
 
+def _recall_point_pairs(items, tol):
+    """点候选召回（跨 tile 互斥+距离<=tol）：空间索引或全对 oracle，
+    由 config.STITCH_USE_SPATIAL_INDEX 切换；返回排序 (i,j) 列表，
+    与旧嵌套循环枚举顺序一致，后续判据不变（P0-2）。"""
+    pts = [tuple(it["drawing"]) for it in items]
+    tiles = [it["tile"] for it in items]
+    if config.STITCH_USE_SPATIAL_INDEX:
+        return spatial_index.point_candidate_pairs(pts, tol, tiles)
+    return spatial_index.brute_point_candidate_pairs(pts, tol, tiles)
+
+
+def _recall_bbox_pairs(items, tol):
+    """bbox 候选召回（跨 tile 互斥+bbox 间隙<=tol）：同上。"""
+    bbs = [list(it["bbox_drawing"]) for it in items]
+    tiles = [it["tile"] for it in items]
+    if config.STITCH_USE_SPATIAL_INDEX:
+        return spatial_index.bbox_candidate_pairs(bbs, tol, tiles)
+    return spatial_index.brute_bbox_candidate_pairs(bbs, tol, tiles)
+
+
+def _recall_zone_pairs(items):
+    """卡扣区召回：中心距离<=STITCH_ZONE_RECALL_TOL_UNITS 或 bbox
+    重叠>0（与旧判据逐字等价：旧代码排除条件为两者同时不成立）。"""
+    tol = config.STITCH_ZONE_RECALL_TOL_UNITS
+    by_point = set(_recall_point_pairs(items, tol))
+    by_bbox = set(_recall_bbox_pairs(items, 0.0))
+    # bbox 间隙<=0 含贴边（重叠面积=0）；旧判据要求重叠面积>0，
+    # 贴边对再过面积判据过滤，保持集合等价。
+    out = set(by_point)
+    for i, j in by_bbox:
+        if _bbox_overlap_area(items[i]["bbox_drawing"],
+                              items[j]["bbox_drawing"]) > 0:
+            out.add((i, j))
+    return sorted(out)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     tiles = [load_tile(tid, rel) for tid, rel in TILES]
@@ -2991,13 +3020,8 @@ def main():
     nodes = all_obs["nodes"]
     node_edges = []
     compat_n = {}
-    for i in range(len(nodes)):
-        for j in range(i + 1, len(nodes)):
-            if nodes[i]["tile"] == nodes[j]["tile"]:
-                continue
-            if dist(nodes[i]["drawing"], nodes[j]["drawing"]) \
-                    > config.STITCH_NODE_RECALL_TOL_UNITS:
-                continue
+    for i, j in _recall_point_pairs(
+            nodes, config.STITCH_NODE_RECALL_TOL_UNITS):
             ev = node_pair_evidence(nodes[i], nodes[j])
             compat_n[(i, j)] = ev["compatible"]
             node_edges.append({
@@ -3026,12 +3050,8 @@ def main():
     juncs = all_obs["junctions"]
     compat_j = {}
     junction_edges = []
-    for i in range(len(juncs)):
-        for j in range(i + 1, len(juncs)):
-            if juncs[i]["tile"] == juncs[j]["tile"]:
-                continue
-            if dist(juncs[i]["drawing"], juncs[j]["drawing"]) \
-                    <= config.STITCH_JUNCTION_TOL_UNITS:
+    for i, j in _recall_point_pairs(
+            juncs, config.STITCH_JUNCTION_TOL_UNITS):
                 ev = junction_pair_evidence(juncs[i], juncs[j])
                 compat_j[(i, j)] = ev["compatible"]
                 junction_edges.append({
@@ -3068,15 +3088,8 @@ def main():
                   if a["length_px"] < config.STITCH_MIN_ARC_LEN_PX]
     arc_edges = []
     compat_a = {}
-    for i in range(len(arcs)):
-        for j in range(i + 1, len(arcs)):
-            if arcs[i]["tile"] == arcs[j]["tile"]:
-                continue
-            ba, bb = arcs[i]["bbox_drawing"], arcs[j]["bbox_drawing"]
-            tol = config.STITCH_ARC_RECALL_TOL_UNITS
-            if ba[2] < bb[0] - tol or bb[2] < ba[0] - tol or \
-                    ba[3] < bb[1] - tol or bb[3] < ba[1] - tol:
-                continue
+    tol = config.STITCH_ARC_RECALL_TOL_UNITS
+    for i, j in _recall_bbox_pairs(arcs, tol):
             ev = arc_pair_evidence(arcs[i], arcs[j])
             if ev["endpoint_dist_sum_units"] > 2 * tol and not ev["compatible"]:
                 continue

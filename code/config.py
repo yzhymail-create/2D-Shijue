@@ -420,6 +420,9 @@ ANCHOR_TIE_DIFF_UNITS = 1.0
 # 中心/端点距离只做候选召回；可归并须叠加曲线级双向距离、切线
 # 方向、边界穿越方向、同 tile 互斥与反证检查（GPT 完整方案复审
 # P0-2）。阈值均为试点值，待跨块真值带标定，不作验收门槛。
+STITCH_USE_SPATIAL_INDEX = True       # 空间索引候选召回开关（2026-12-05
+# GPT 方案审核 P0-2 落地：只替换召回不改判据，oracle 对照测试
+# test_spatial_index.py 要求新旧候选集合完全相等；False=旧全对扫描）
 STITCH_NODE_RECALL_TOL_UNITS = 25.0   # 节点观测候选召回距离上限（图纸单位）
 STITCH_ARC_RECALL_TOL_UNITS = 6.0     # 弧观测候选召回：端点距离上限（图纸单位）
 STITCH_JUNCTION_TOL_UNITS = 2.0       # 弧端点（交点）归并距离上限（图纸单位）

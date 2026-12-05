@@ -1,0 +1,196 @@
+# -*- coding: utf-8 -*-
+"""拼接输入逐块可用性门禁（2026-12-05，GPT 方案审核 P1-1）。
+
+对 manifest 65 块逐块实查六项（GPT P1-1）：
+1. channel_fix JSON 存在且可解析；
+2. 骨架 PNG 存在非空，且文件名时间戳与 JSON run_id 对应；
+3. tile bbox：boundary_continuation.tile_bbox_drawing 与
+   manifest bbox_drawing 一致；
+4. 输入/代码/配置溯源齐全（provenance 含输入哈希、代码完整
+   SHA、配置快照哈希）；
+5. boundary_continuation 必需字段（6 项）与 channels/clip_eyelet_nodes
+   等 schema 字段齐全；
+6. 版本一致：code_version 与本批冻结版本（65 块众数）一致，
+   不一致记 version_mismatch（旧新混跑阻断，须重跑）。
+
+输出 qa/stitch_pilot/stitch_eligibility_manifest.json：
+每块 status=eligible/blocked/incomplete/version_mismatch+原因。
+只有 eligible 可进拼接（扩围前门禁）。另记当前代码 HEAD：
+与冻结版本不同时 rerun_required=true（GPT 顺序第 2 步重跑
+基线块，见 docs/下一步方案_拼接扩围与统一管线_20261205.md）。
+
+用法：python3 code/stitch_eligibility.py（项目根目录运行）
+"""
+import hashlib
+import json
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "qa" / "tiles" / "manifest.json"
+OUT = ROOT / "qa" / "stitch_pilot" / "stitch_eligibility_manifest.json"
+
+BC_REQUIRED = ["tile_bbox_drawing", "px_to_drawing_transform",
+               "boundary_crossings", "boundary_near_segments",
+               "boundary_near_nodes", "overlap_objects"]
+JSON_REQUIRED = ["run_id", "code_version", "config_snapshot",
+                 "provenance", "channels", "clip_eyelet_nodes",
+                 "skeleton_final_png", "boundary_continuation"]
+PROV_REQUIRED = ["code_version_full_sha", "input_geom_sha256",
+                 "config_snapshot_sha256", "outputs"]
+
+
+def sha256_file(p):
+    h = hashlib.sha256()
+    h.update(Path(p).read_bytes())
+    return h.hexdigest()
+
+
+def current_head():
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+            capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        return None
+
+
+def check_tile(entry, frozen_version):
+    tid = entry["tile_id"]
+    reasons = []
+    status = "eligible"
+    sj = (entry.get("stats") or {}).get("source_json")
+    info = {"tile_id": tid, "source_json": sj}
+    if not sj:
+        return {**info, "status": "incomplete",
+                "reasons": ["manifest 无 source_json"]}
+    jp = ROOT / sj
+    if not jp.is_file():
+        return {**info, "status": "blocked",
+                "reasons": ["channel_fix JSON 不存在"]}
+    try:
+        d = json.loads(jp.read_text(encoding="utf-8"))
+    except Exception as e:
+        return {**info, "status": "blocked",
+                "reasons": [f"channel_fix JSON 不可解析: {e}"]}
+    info["run_id"] = d.get("run_id")
+    info["code_version"] = d.get("code_version")
+    info["json_sha256"] = sha256_file(jp)
+    missing = [k for k in JSON_REQUIRED if k not in d]
+    if missing:
+        status = "incomplete"
+        reasons.append(f"JSON 缺字段: {missing}")
+    bc = d.get("boundary_continuation") or {}
+    bc_missing = [k for k in BC_REQUIRED if k not in bc]
+    if bc_missing:
+        status = "incomplete"
+        reasons.append(f"boundary_continuation 缺字段: {bc_missing}")
+    if bc.get("tile_bbox_drawing") != entry.get("bbox_drawing"):
+        status = "blocked"
+        reasons.append("tile bbox 与 manifest 不一致: "
+                       f"{bc.get('tile_bbox_drawing')} vs "
+                       f"{entry.get('bbox_drawing')}")
+    prov = d.get("provenance") or {}
+    prov_missing = [k for k in PROV_REQUIRED if k not in prov]
+    if prov_missing:
+        status = "incomplete"
+        reasons.append(f"provenance 缺字段: {prov_missing}")
+    # 坐标变换与 bbox 一致性（审查 2026-12-05 🟡-2：不只查存在）
+    tr = bc.get("px_to_drawing_transform") or {}
+    bb = entry.get("bbox_drawing") or [None] * 4
+    ppu = tr.get("px_per_unit")
+    if tr.get("origin_drawing") != [bb[0], bb[3]] or not ppu \
+            or tr.get("image_size_px") != [int((bb[2] - bb[0]) * ppu),
+                                           int((bb[3] - bb[1]) * ppu)]:
+        status = "blocked"
+        reasons.append(f"px_to_drawing_transform 与 bbox 不一致: {tr}")
+    # 哈希重算（审查 🟡-3：不只查字段存在）
+    snap = d.get("config_snapshot")
+    if snap is not None and prov.get("config_snapshot_sha256"):
+        calc = hashlib.sha256(json.dumps(
+            snap, sort_keys=True).encode("utf-8")).hexdigest()
+        if calc != prov["config_snapshot_sha256"]:
+            status = "blocked"
+            reasons.append("config_snapshot_sha256 重算不符")
+    geom_path = prov.get("input_geom_path") or ""
+    gp = Path(geom_path)
+    if not gp.is_absolute():
+        gp = ROOT / geom_path
+    if gp.is_file() and prov.get("input_geom_sha256"):
+        if sha256_file(gp) != prov["input_geom_sha256"]:
+            status = "blocked"
+            reasons.append("input_geom_sha256 重算不符")
+    for o in prov.get("outputs") or []:
+        op = ROOT / (o.get("path") or "")
+        if not op.is_file():
+            if status == "eligible":
+                status = "incomplete"
+            reasons.append(f"outputs 文件缺失: {o.get('path')}")
+        elif o.get("sha256") and sha256_file(op) != o["sha256"]:
+            status = "blocked"
+            reasons.append(f"outputs 哈希不符: {o.get('path')}")
+    skel_name = d.get("skeleton_final_png") or ""
+    skel = jp.parent / skel_name
+    if not skel_name or not skel.is_file() or skel.stat().st_size == 0:
+        status = "blocked"
+        reasons.append("骨架 PNG 不存在或为空")
+    else:
+        info["skeleton_png"] = str(skel.relative_to(ROOT))
+        info["skeleton_sha256"] = sha256_file(skel)
+        ts = (d.get("run_id") or "").replace("channel_fix_", "")
+        if ts and ts not in skel_name:
+            status = "blocked"
+            reasons.append("骨架 PNG 时间戳与 run_id 不对应")
+    if frozen_version and d.get("code_version") != frozen_version:
+        if status == "eligible":
+            status = "version_mismatch"
+        reasons.append(f"code_version {d.get('code_version')} "
+                       f"!= 本批冻结版本 {frozen_version}，须重跑")
+    return {**info, "status": status, "reasons": reasons}
+
+
+def main():
+    m = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    tiles = m["tiles"]
+    versions = Counter()
+    for t in tiles:
+        sj = (t.get("stats") or {}).get("source_json")
+        if sj and (ROOT / sj).is_file():
+            try:
+                versions[json.loads((ROOT / sj).read_text(
+                    encoding="utf-8")).get("code_version")] += 1
+            except Exception:
+                pass
+    frozen = versions.most_common(1)[0][0] if versions else None
+    results = [check_tile(t, frozen) for t in tiles]
+    counts = Counter(r["status"] for r in results)
+    head = current_head()
+    out = {
+        "kind": "stitch_eligibility_manifest",
+        "generated_by": "code/stitch_eligibility.py",
+        "source_manifest": "qa/tiles/manifest.json",
+        "frozen_code_version": frozen,
+        "code_version_distribution": dict(versions),
+        "current_head_sha": head,
+        "rerun_required": (head != frozen) if (head and frozen) else None,
+        "rerun_note": "当前代码 HEAD 与本批冻结版本不同：65 块扩围"
+                      "拼接前须按 GPT 顺序第 2 步重跑基线块并重新"
+                      "生成本清单（旧产物不与新代码混跑）。",
+        "counts": dict(counts),
+        "tiles": results,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1),
+                   encoding="utf-8")
+    print("counts:", dict(counts))
+    print("frozen:", frozen, "head:", head,
+          "rerun_required:", out["rerun_required"])
+    for r in results:
+        if r["status"] != "eligible":
+            print(r["tile_id"], r["status"], r["reasons"])
+    print("wrote", OUT.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()
