@@ -446,4 +446,9 @@ STITCH_CONT_DEDUP_POS_TOL_PX = 16     # 接续边去重附着位置容差（px�
 # 同一全局弧对在两侧弧长位置均在此容差内才视为同一物理接续合并，
 # 不同位置保留为不同 relation（GPT a0cf9ff 复核 P1-1；试点值未标定）
 STITCH_VJ_END_SNAP_PX = 16            # through_arc 投影点距代表弧端点在此 px 内
-# 吸附为端点附着、不建虚拟节点（GPT a0cf9ff 复核 P0-1；试点值未标定）
+# 吸附为端点附着、不建虚拟节点（GPT a0cf9ff 复核 P0-1；试点值未标定）；
+# 亦作 VirtualJunction 内部附着位置聚类容差：簇内任意两位置差
+# （complete-link）须 <=此值，不许相邻点链式扩张（GPT 第三轮复核
+# P1-1；试点值未标定）
+STITCH_COVER_FRAC_MIN = 0.95          # 弧重叠关系判定：被对方覆盖长度占自身
+# 几何长度比例 >=此值视为完全包含（covered-by/duplicate）；试点值未标定

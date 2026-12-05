@@ -409,6 +409,147 @@ check("T9 三候选链式位置（0/10/20px）与代表比不链式并簇（cand
                  mk_cand("BX1", "GA1", "GA2", 20.0, 200.0)])
       == ["candidate", "candidate", "candidate"])
 
+# ---------- T10 polyline_overlap 多区间真实覆盖长度（GPT 第三轮 P0-2）----------
+# 两分离重叠区中间空白：pa 沿 x 轴 0~100；pb 与 pa 共线两段
+# （0~20 与 60~80），中间 20~60 无 pb。旧法 span=80 会把空隙算进
+# 覆盖长度；新法真实长度=40（20+20 单位 *PPU）。
+pa10 = [[0.0, 0.0], [100.0, 0.0]]
+pb10 = [[0.0, 0.0], [20.0, 0.0], [20.0, 5.0], [60.0, 5.0],
+        [60.0, 0.0], [80.0, 0.0]]
+ov10 = sp.polyline_overlap(pa10, pb10)
+check("T10 两分离重叠区：区间列表 2 个",
+      len(ov10["intervals_on_a_px"]) == 2)
+check("T10 两分离重叠区：真实长度≈40单位*PPU（空隙不计）",
+      abs(ov10["overlap_length_px_on_a"] - 40 * sp.PPU) <= 4 * sp.PPU)
+check("T10 两分离重叠区：span≈80单位*PPU 与 length 分开",
+      abs(ov10["overlap_span_px_on_a"] - 80 * sp.PPU) <= 4 * sp.PPU
+      and ov10["overlap_span_px_on_a"] > ov10["overlap_length_px_on_a"])
+# 反向重叠：pb 方向相反
+ov10r = sp.polyline_overlap(pa10, [[100.0, 0.0], [0.0, 0.0]])
+check("T10 反向重叠：全长覆盖",
+      abs(ov10r["overlap_length_px_on_a"] - 100 * sp.PPU) <= 4 * sp.PPU
+      and len(ov10r["intervals_on_a_px"]) == 1)
+# 局部包含：pb 完全在 pa 内（30~50）
+ov10c = sp.polyline_overlap(pa10, [[30.0, 0.0], [50.0, 0.0]])
+check("T10 局部包含：覆盖长度≈20单位*PPU、区间在 pa 内",
+      abs(ov10c["overlap_length_px_on_a"] - 20 * sp.PPU) <= 4 * sp.PPU
+      and abs(ov10c["intervals_on_a_px"][0][0] - 30 * sp.PPU) <= 4 * sp.PPU)
+# 近似平行超容差：平行线距 10 单位（80px）远超 tol 3px
+ov10p = sp.polyline_overlap(pa10, [[0.0, 10.0], [100.0, 10.0]])
+check("T10 近似平行超容差：无覆盖",
+      ov10p["overlap_length_px_on_a"] == 0.0
+      and ov10p["intervals_on_a_px"] == []
+      and ov10p["interval_on_a_px"] is None)
+
+# ---------- T11 VJ 聚类 complete-link（GPT 第三轮 P1-1）----------
+def _clus(pos_list, snap=16):
+    return [[p for p, _ in c] for c in sp._vj_position_clusters(
+        [(float(p), None) for p in pos_list], snap)]
+
+
+check("T11 0/15/30 snap16 不链式并簇（[0,15]+[30]）",
+      _clus([0, 15, 30]) == [[0.0, 15.0], [30.0]])
+check("T11 0/10/20 snap16 不链式并簇（[0,10]+[20]）",
+      _clus([0, 10, 20]) == [[0.0, 10.0], [20.0]])
+check("T11 0/16/32 snap16 边界（[0,16]+[32]）",
+      _clus([0, 16, 32]) == [[0.0, 16.0], [32.0]])
+check("T11 簇内最大差<=snap 全量", all(
+    max(c) - min(c) <= 16 for c in _clus([0, 8, 15, 31, 47, 48, 63])))
+check("T11 输入乱序结果同（排序后聚类）",
+      _clus([30, 0, 15]) == [[0.0, 15.0], [30.0]])
+
+# ---------- T12 attach_global 无效输入（GPT 第三轮 P1-3）----------
+att = sp.attach_global([0.0, 0.0], [])
+check("T12 空折线 invalid", att["valid"] is False and att["end"] is None
+      and att["fail_reason"])
+att = sp.attach_global([0.0, 0.0], [[1.0, 1.0]])
+check("T12 单点折线 invalid", att["valid"] is False and att["end"] is None)
+att = sp.attach_global([0.0, 0.0], [[0.0, 0.0], [float("nan"), 1.0]])
+check("T12 非有限坐标 invalid", att["valid"] is False
+      and "非有限" in att["fail_reason"])
+att = sp.attach_global([float("inf"), 0.0], [[0.0, 0.0], [10.0, 0.0]])
+check("T12 附着点非有限 invalid", att["valid"] is False)
+att = sp.attach_global([5.0, 1.0], [[0.0, 0.0], [10.0, 0.0]])
+check("T12 正常投影 valid+interior", att["valid"] is True
+      and att["end"] == "interior"
+      and abs(att["arc_length_pos_px"] - 5 * sp.PPU) < 1e-6)
+att = sp.attach_global([0.5, 0.0], [[0.0, 0.0], [10.0, 0.0]])
+check("T12 端点吸附 valid+end a", att["valid"] is True
+      and att["end"] == "a" and att["arc_length_pos_px"] == 0.0)
+
+# ---------- T13 CZ07 关系输出（GPT 第三轮 P0-1，结果 JSON）----------
+rels = {(r["global_arc_a"], r["global_arc_b"]): r
+        for r in res["arc_overlap_relations"]}
+r_stub = rels[tuple(sorted([ga_stub["global_arc_id"],
+                            ga_long["global_arc_id"]]))]
+check("T13 GA165 输出 covered-by GA164 + canonical 映射",
+      r_stub["relation"] == "covered_by"
+      and r_stub["covered_arc"] == ga_stub["global_arc_id"]
+      and r_stub["canonical_arc"] == ga_long["global_arc_id"]
+      and r_stub["canonical_geometry"]["rep_observation"]
+      == ga_long["rep_observation"]
+      and r_stub["non_overlap_intervals_on_b_px"] == [])
+r_top = rels[tuple(sorted([ga_long["global_arc_id"],
+                           ga_top["global_arc_id"]]))]
+check("T13 GA164/GA166 输出 partial_overlap 双侧区间",
+      r_top["relation"] == "partial_overlap"
+      and r_top["overlap_intervals_on_a_px"]
+      and r_top["overlap_intervals_on_b_px"]
+      and r_top["non_overlap_intervals_on_a_px"]
+      and r_top["non_overlap_intervals_on_b_px"]
+      and r_top["direction_correspondence"] == "same")
+check("T13 长度三指标分开（单路径/并集/来源累计）",
+      r_stub["lengths_px"]["single_path_length_px"]
+      == ga_long["length_px_geom"]
+      and abs(r_stub["lengths_px"]["geometric_union_length_px"]
+              - ga_long["length_px_geom"]) <= 8
+      and r_stub["lengths_px"]["source_observations_cumulative_length_px"]
+      > r_stub["lengths_px"]["geometric_union_length_px"])
+# VJ 切线证据全量（P1-2）
+check("T13 VJ tangent_evidence 按 CE 全量输出",
+      all(v["tangent_evidence"]["per_continuation"]
+          and len(v["tangent_evidence"]["per_continuation"])
+          == len(v["continuation_ids"])
+          and v["tangent_evidence"]["direction_conflict"] is False
+          for v in res["virtual_junctions"]))
+check("T13 VJ 簇内最大位置差<=snap",
+      all(v["cluster_max_pos_diff_px"] <= config.STITCH_VJ_END_SNAP_PX
+          for v in res["virtual_junctions"]))
+
+# ---------- T14 VJ 占位显式映射解析（审查 Y-1）----------
+# 探针：同弧内部附着位置 [0,16,17]（snap=16）→ 簇 [[0,16],[17]]，
+# 簇均值 8.0 与 17.0；附着 16.0 属第一簇，但距均值 17.0 仅 1.0、
+# 距 8.0 为 8.0，旧「最近簇均值」解析会误配到第二簇 VJ。
+# 修复后占位按聚类时记录的 (gid,pos,cid,side)->vj_id 显式映射解析。
+gam = mk_ga("GAM", [(0, 0), (100, 0)], "GJ1", "GJ2")  # 长 800px
+gstubs = [mk_ga("GA%d" % i, [(i * 10, 10), (i * 10, 20)],
+                "GJ%d" % (2 * i + 1), "GJ%d" % (2 * i + 2))
+          for i in (1, 2, 3)]
+gjs14 = [{"global_junction_id": "GJ%d" % i} for i in range(1, 9)]
+ces14 = [mk_ce("CE14a", "GA1", "GAM", "b", 80.0, "interior", 0.0),
+         mk_ce("CE14b", "GA2", "GAM", "b", 80.0, "interior", 16.0),
+         mk_ce("CE14c", "GA3", "GAM", "b", 80.0, "interior", 17.0)]
+topo14 = sp.build_segment_topology([gam] + gstubs, gjs14, ces14)
+vjs14 = [v for v in topo14["virtual_junctions"]
+         if v["global_arc_id"] == "GAM"]
+check("T14 [0,16,17] snap16 分两簇建两 VJ（均值 8.0/17.0）",
+      len(vjs14) == 2
+      and sorted(v["arc_length_pos_px"] for v in vjs14) == [8.0, 17.0])
+vj_first = next(v for v in vjs14 if "CE14a" in v["continuation_ids"])
+check("T14 附着 16.0 解析到第一簇 [0,16] 的 VJ（非最近均值 17.0）",
+      topo14["edge_vertices"]["CE14b"][1]
+      == vj_first["virtual_junction_id"]
+      and ces14[1]["virtual_junction_id"]
+      == vj_first["virtual_junction_id"]
+      and "CE14b" in vj_first["continuation_ids"])
+check("T14 附着 17.0 解析到第二簇 VJ（与 16.0 不同）",
+      topo14["edge_vertices"]["CE14c"][1]
+      != vj_first["virtual_junction_id"]
+      and topo14["edge_vertices"]["CE14c"][1].startswith("VJ"))
+check("T14 附着 0.0 与 16.0 同一遍历顶点（同簇并顶点）",
+      topo14["edge_vertices"]["CE14a"][1]
+      == topo14["edge_vertices"]["CE14b"][1])
+
 fails = [n for n, ok in PASS if not ok]
 print("\n%d/%d PASS" % (len(PASS) - len(fails), len(PASS)))
 sys.exit(1 if fails else 0)

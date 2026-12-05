@@ -87,6 +87,13 @@
   "continuation_edges": 6,
   "continuation_probable": 2,
   "continuation_candidate": 4,
+  "arc_overlap_relations": 5,
+  "relation_counts": {
+   "duplicate": 0,
+   "covered_by": 2,
+   "partial_overlap": 3,
+   "none": 0
+  },
   "nodes_attached": 10,
   "nodes_unattached": 5,
   "sequence_status_counts": {
@@ -14664,22 +14671,26 @@
        "segment_index": 897
       },
       "attachment_a_global": {
+       "valid": true,
        "arc_length_pos_px": 898.7,
        "end": "b",
        "point_drawing": [
         26512.125,
         550.25
        ],
-       "proj_dist_units": 0.056
+       "proj_dist_units": 0.056,
+       "fail_reason": null
       },
       "attachment_b_global": {
+       "valid": true,
        "arc_length_pos_px": 899.1,
        "end": "interior",
        "point_drawing": [
         26512.125,
         550.2
        ],
-       "proj_dist_units": 0.0
+       "proj_dist_units": 0.0,
+       "fail_reason": null
       },
       "dist_units": 0.025,
       "bx_tangent_diff_deg": 0.0,
@@ -14710,22 +14721,26 @@
        "segment_index": 349
       },
       "attachment_a_global": {
+       "valid": true,
        "arc_length_pos_px": 898.7,
        "end": "b",
        "point_drawing": [
         26512.125,
         550.25
        ],
-       "proj_dist_units": 0.056
+       "proj_dist_units": 0.056,
+       "fail_reason": null
       },
       "attachment_b_global": {
+       "valid": true,
        "arc_length_pos_px": 349.8,
        "end": "interior",
        "point_drawing": [
         26512.125,
         550.2
        ],
-       "proj_dist_units": 0.0
+       "proj_dist_units": 0.0,
+       "fail_reason": null
       },
       "dist_units": 0.025,
       "bx_tangent_diff_deg": 0.0,
@@ -14856,22 +14871,26 @@
        "segment_index": 477
       },
       "attachment_a_global": {
+       "valid": true,
        "arc_length_pos_px": 57.0,
        "end": "b",
        "point_drawing": [
         26778.125,
         534.25
        ],
-       "proj_dist_units": 0.056
+       "proj_dist_units": 0.056,
+       "fail_reason": null
       },
       "attachment_b_global": {
+       "valid": true,
        "arc_length_pos_px": 477.4,
        "end": "interior",
        "point_drawing": [
         26778.125,
         534.2
        ],
-       "proj_dist_units": 0.0
+       "proj_dist_units": 0.0,
+       "fail_reason": null
       },
       "dist_units": 0.025,
       "bx_tangent_diff_deg": 0.0,
@@ -14912,22 +14931,26 @@
        "segment_index": 546
       },
       "attachment_a_global": {
+       "valid": true,
        "arc_length_pos_px": 0.0,
        "end": "a",
        "point_drawing": [
         26512.25,
         593.875
        ],
-       "proj_dist_units": 0.135
+       "proj_dist_units": 0.135,
+       "fail_reason": null
       },
       "attachment_b_global": {
+       "valid": true,
        "arc_length_pos_px": 548.2,
        "end": "interior",
        "point_drawing": [
         26512.25,
         594.0
        ],
-       "proj_dist_units": 0.0
+       "proj_dist_units": 0.0,
+       "fail_reason": null
       },
       "dist_units": 0.05,
       "bx_tangent_diff_deg": 0.0,
@@ -14958,22 +14981,26 @@
        "segment_index": 546
       },
       "attachment_a_global": {
+       "valid": true,
        "arc_length_pos_px": 0.0,
        "end": "a",
        "point_drawing": [
         26512.25,
         593.875
        ],
-       "proj_dist_units": 0.135
+       "proj_dist_units": 0.135,
+       "fail_reason": null
       },
       "attachment_b_global": {
+       "valid": true,
        "arc_length_pos_px": 548.2,
        "end": "interior",
        "point_drawing": [
         26512.25,
         594.0
        ],
-       "proj_dist_units": 0.0
+       "proj_dist_units": 0.0,
+       "fail_reason": null
       },
       "dist_units": 0.05,
       "bx_tangent_diff_deg": 0.0,
@@ -15014,22 +15041,26 @@
        "segment_index": 565
       },
       "attachment_a_global": {
+       "valid": true,
        "arc_length_pos_px": 0.0,
        "end": "a",
        "point_drawing": [
         26778.125,
         593.875
        ],
-       "proj_dist_units": 0.127
+       "proj_dist_units": 0.127,
+       "fail_reason": null
       },
       "attachment_b_global": {
+       "valid": true,
        "arc_length_pos_px": 566.0,
        "end": "interior",
        "point_drawing": [
         26778.125,
         594.0
        ],
-       "proj_dist_units": 0.0
+       "proj_dist_units": 0.0,
+       "fail_reason": null
       },
       "dist_units": 0.025,
       "bx_tangent_diff_deg": 0.0,
@@ -15060,22 +15091,26 @@
        "segment_index": 565
       },
       "attachment_a_global": {
+       "valid": true,
        "arc_length_pos_px": 0.0,
        "end": "a",
        "point_drawing": [
         26778.125,
         593.875
        ],
-       "proj_dist_units": 0.127
+       "proj_dist_units": 0.127,
+       "fail_reason": null
       },
       "attachment_b_global": {
+       "valid": true,
        "arc_length_pos_px": 566.0,
        "end": "interior",
        "point_drawing": [
         26778.125,
         594.0
        ],
-       "proj_dist_units": 0.0
+       "proj_dist_units": 0.0,
+       "fail_reason": null
       },
       "dist_units": 0.025,
       "bx_tangent_diff_deg": 0.0,
@@ -15256,22 +15291,26 @@
     "segment_index": 546
    },
    "attachment_a_global": {
+    "valid": true,
     "arc_length_pos_px": 0.0,
     "end": "a",
     "point_drawing": [
      26512.25,
      593.875
     ],
-    "proj_dist_units": 0.135
+    "proj_dist_units": 0.135,
+    "fail_reason": null
    },
    "attachment_b_global": {
+    "valid": true,
     "arc_length_pos_px": 548.2,
     "end": "interior",
     "point_drawing": [
      26512.25,
      594.0
     ],
-    "proj_dist_units": 0.0
+    "proj_dist_units": 0.0,
+    "fail_reason": null
    },
    "dist_units": 0.05,
    "bx_tangent_diff_deg": 0.0,
@@ -15285,11 +15324,25 @@
    "continuation_id": "CE001",
    "overlap": {
     "overlap_length_px_on_a": 420.8,
+    "overlap_span_px_on_a": 420.8,
+    "intervals_on_a_px": [
+     [
+      0.0,
+      420.8
+     ]
+    ],
     "interval_on_a_px": [
      0.0,
      420.8
     ],
     "overlap_length_px_on_b": 420.8,
+    "overlap_span_px_on_b": 420.9,
+    "intervals_on_b_px": [
+     [
+      549.2,
+      970.1
+     ]
+    ],
     "interval_on_b_px": [
      549.2,
      970.1
@@ -15320,22 +15373,26 @@
     "segment_index": 546
    },
    "attachment_a_global": {
+    "valid": true,
     "arc_length_pos_px": 0.0,
     "end": "a",
     "point_drawing": [
      26512.25,
      593.875
     ],
-    "proj_dist_units": 0.135
+    "proj_dist_units": 0.135,
+    "fail_reason": null
    },
    "attachment_b_global": {
+    "valid": true,
     "arc_length_pos_px": 548.2,
     "end": "interior",
     "point_drawing": [
      26512.25,
      594.0
     ],
-    "proj_dist_units": 0.0
+    "proj_dist_units": 0.0,
+    "fail_reason": null
    },
    "dist_units": 0.05,
    "bx_tangent_diff_deg": 0.0,
@@ -15349,11 +15406,25 @@
    "continuation_id": "CE002",
    "overlap": {
     "overlap_length_px_on_a": 349.4,
+    "overlap_span_px_on_a": 349.4,
+    "intervals_on_a_px": [
+     [
+      0.0,
+      349.4
+     ]
+    ],
     "interval_on_a_px": [
      0.0,
      349.4
     ],
     "overlap_length_px_on_b": 349.4,
+    "overlap_span_px_on_b": 349.5,
+    "intervals_on_b_px": [
+     [
+      549.2,
+      898.7
+     ]
+    ],
     "interval_on_b_px": [
      549.2,
      898.7
@@ -15384,22 +15455,26 @@
     "segment_index": 349
    },
    "attachment_a_global": {
+    "valid": true,
     "arc_length_pos_px": 898.7,
     "end": "b",
     "point_drawing": [
      26512.125,
      550.25
     ],
-    "proj_dist_units": 0.056
+    "proj_dist_units": 0.056,
+    "fail_reason": null
    },
    "attachment_b_global": {
+    "valid": true,
     "arc_length_pos_px": 349.8,
     "end": "interior",
     "point_drawing": [
      26512.125,
      550.2
     ],
-    "proj_dist_units": 0.0
+    "proj_dist_units": 0.0,
+    "fail_reason": null
    },
    "dist_units": 0.025,
    "bx_tangent_diff_deg": 0.0,
@@ -15413,11 +15488,25 @@
    "continuation_id": "CE003",
    "overlap": {
     "overlap_length_px_on_a": 349.4,
+    "overlap_span_px_on_a": 349.5,
+    "intervals_on_a_px": [
+     [
+      549.2,
+      898.7
+     ]
+    ],
     "interval_on_a_px": [
      549.2,
      898.7
     ],
     "overlap_length_px_on_b": 349.4,
+    "overlap_span_px_on_b": 349.4,
+    "intervals_on_b_px": [
+     [
+      0.0,
+      349.4
+     ]
+    ],
     "interval_on_b_px": [
      0.0,
      349.4
@@ -15448,22 +15537,26 @@
     "segment_index": 897
    },
    "attachment_a_global": {
+    "valid": true,
     "arc_length_pos_px": 898.7,
     "end": "b",
     "point_drawing": [
      26512.125,
      550.25
     ],
-    "proj_dist_units": 0.056
+    "proj_dist_units": 0.056,
+    "fail_reason": null
    },
    "attachment_b_global": {
+    "valid": true,
     "arc_length_pos_px": 899.1,
     "end": "interior",
     "point_drawing": [
      26512.125,
      550.2
     ],
-    "proj_dist_units": 0.0
+    "proj_dist_units": 0.0,
+    "fail_reason": null
    },
    "dist_units": 0.025,
    "bx_tangent_diff_deg": 0.0,
@@ -15477,11 +15570,25 @@
    "continuation_id": "CE004",
    "overlap": {
     "overlap_length_px_on_a": 898.7,
+    "overlap_span_px_on_a": 898.7,
+    "intervals_on_a_px": [
+     [
+      0.0,
+      898.7
+     ]
+    ],
     "interval_on_a_px": [
      0.0,
      898.7
     ],
     "overlap_length_px_on_b": 898.7,
+    "overlap_span_px_on_b": 898.7,
+    "intervals_on_b_px": [
+     [
+      0.0,
+      898.7
+     ]
+    ],
     "interval_on_b_px": [
      0.0,
      898.7
@@ -15512,22 +15619,26 @@
     "segment_index": 477
    },
    "attachment_a_global": {
+    "valid": true,
     "arc_length_pos_px": 57.0,
     "end": "b",
     "point_drawing": [
      26778.125,
      534.25
     ],
-    "proj_dist_units": 0.056
+    "proj_dist_units": 0.056,
+    "fail_reason": null
    },
    "attachment_b_global": {
+    "valid": true,
     "arc_length_pos_px": 477.4,
     "end": "interior",
     "point_drawing": [
      26778.125,
      534.2
     ],
-    "proj_dist_units": 0.0
+    "proj_dist_units": 0.0,
+    "fail_reason": null
    },
    "dist_units": 0.025,
    "bx_tangent_diff_deg": 0.0,
@@ -15541,11 +15652,25 @@
    "continuation_id": "CE005",
    "overlap": {
     "overlap_length_px_on_a": 57.0,
+    "overlap_span_px_on_a": 57.0,
+    "intervals_on_a_px": [
+     [
+      0.0,
+      57.0
+     ]
+    ],
     "interval_on_a_px": [
      0.0,
      57.0
     ],
     "overlap_length_px_on_b": 57.0,
+    "overlap_span_px_on_b": 57.0,
+    "intervals_on_b_px": [
+     [
+      420.0,
+      477.0
+     ]
+    ],
     "interval_on_b_px": [
      420.0,
      477.0
@@ -15579,22 +15704,26 @@
     "segment_index": 565
    },
    "attachment_a_global": {
+    "valid": true,
     "arc_length_pos_px": 0.0,
     "end": "a",
     "point_drawing": [
      26778.125,
      593.875
     ],
-    "proj_dist_units": 0.127
+    "proj_dist_units": 0.127,
+    "fail_reason": null
    },
    "attachment_b_global": {
+    "valid": true,
     "arc_length_pos_px": 566.0,
     "end": "interior",
     "point_drawing": [
      26778.125,
      594.0
     ],
-    "proj_dist_units": 0.0
+    "proj_dist_units": 0.0,
+    "fail_reason": null
    },
    "dist_units": 0.025,
    "bx_tangent_diff_deg": 0.0,
@@ -15611,33 +15740,51 @@
      "kind": "through_arc",
      "dist_units": 0.025,
      "attachment_a_global": {
+      "valid": true,
       "arc_length_pos_px": 0.0,
       "end": "a",
       "point_drawing": [
        26778.125,
        593.875
       ],
-      "proj_dist_units": 0.127
+      "proj_dist_units": 0.127,
+      "fail_reason": null
      },
      "attachment_b_global": {
+      "valid": true,
       "arc_length_pos_px": 566.0,
       "end": "interior",
       "point_drawing": [
        26778.125,
        594.0
       ],
-      "proj_dist_units": 0.0
+      "proj_dist_units": 0.0,
+      "fail_reason": null
      }
     }
    ],
    "continuation_id": "CE006",
    "overlap": {
     "overlap_length_px_on_a": 321.0,
+    "overlap_span_px_on_a": 321.0,
+    "intervals_on_a_px": [
+     [
+      0.0,
+      321.0
+     ]
+    ],
     "interval_on_a_px": [
      0.0,
      321.0
     ],
     "overlap_length_px_on_b": 321.0,
+    "overlap_span_px_on_b": 321.0,
+    "intervals_on_b_px": [
+     [
+      567.0,
+      888.0
+     ]
+    ],
     "interval_on_b_px": [
      567.0,
      888.0
@@ -15651,6 +15798,236 @@
    "virtual_junction_id": "VJ002"
   }
  ],
+ "arc_overlap_relations": [
+  {
+   "relation_id": "REL001",
+   "global_arc_a": "GA060",
+   "global_arc_b": "GA061",
+   "relation": "partial_overlap",
+   "covered_arc": null,
+   "canonical_arc": null,
+   "canonical_geometry": null,
+   "continuation_id": "CE001",
+   "cover_frac_on_a": 0.557,
+   "cover_frac_on_b": 0.434,
+   "overlap_intervals_on_a_px": [
+    [
+     0.0,
+     420.8
+    ]
+   ],
+   "overlap_intervals_on_b_px": [
+    [
+     549.2,
+     970.1
+    ]
+   ],
+   "non_overlap_intervals_on_a_px": [
+    [
+     420.8,
+     755.8
+    ]
+   ],
+   "non_overlap_intervals_on_b_px": [
+    [
+     0.0,
+     549.2
+    ]
+   ],
+   "direction_correspondence": "same",
+   "lengths_px": {
+    "single_path_length_px": null,
+    "geometric_union_length_px": 1305.1,
+    "source_observations_cumulative_length_px": 1725,
+    "arc_a_length_px": 755.8,
+    "arc_b_length_px": 970.1,
+    "overlap_length_px": 420.8
+   }
+  },
+  {
+   "relation_id": "REL002",
+   "global_arc_a": "GA060",
+   "global_arc_b": "GA067",
+   "relation": "partial_overlap",
+   "covered_arc": null,
+   "canonical_arc": null,
+   "canonical_geometry": null,
+   "continuation_id": "CE002",
+   "cover_frac_on_a": 0.462,
+   "cover_frac_on_b": 0.389,
+   "overlap_intervals_on_a_px": [
+    [
+     0.0,
+     349.4
+    ]
+   ],
+   "overlap_intervals_on_b_px": [
+    [
+     549.2,
+     898.7
+    ]
+   ],
+   "non_overlap_intervals_on_a_px": [
+    [
+     349.4,
+     755.8
+    ]
+   ],
+   "non_overlap_intervals_on_b_px": [
+    [
+     0.0,
+     549.2
+    ]
+   ],
+   "direction_correspondence": "same",
+   "lengths_px": {
+    "single_path_length_px": null,
+    "geometric_union_length_px": 1305.1,
+    "source_observations_cumulative_length_px": 1654,
+    "arc_a_length_px": 755.8,
+    "arc_b_length_px": 898.7,
+    "overlap_length_px": 349.4
+   }
+  },
+  {
+   "relation_id": "REL003",
+   "global_arc_a": "GA061",
+   "global_arc_b": "GA067",
+   "relation": "covered_by",
+   "covered_arc": "GA067",
+   "canonical_arc": "GA061",
+   "canonical_geometry": {
+    "source_global_arc": "GA061",
+    "rep_observation": "channel_fix_20261204_235927:T2_r02_c02:ARC109",
+    "note": "规范几何取 canonical 弧代表折线；被包含弧不再单独计长，下游按 canonical 消费"
+   },
+   "continuation_id": "CE004",
+   "cover_frac_on_a": 0.926,
+   "cover_frac_on_b": 1.0,
+   "overlap_intervals_on_a_px": [
+    [
+     0.0,
+     898.7
+    ]
+   ],
+   "overlap_intervals_on_b_px": [
+    [
+     0.0,
+     898.7
+    ]
+   ],
+   "non_overlap_intervals_on_a_px": [
+    [
+     898.7,
+     970.1
+    ]
+   ],
+   "non_overlap_intervals_on_b_px": [],
+   "direction_correspondence": "same",
+   "lengths_px": {
+    "single_path_length_px": 970.1,
+    "geometric_union_length_px": 970.1,
+    "source_observations_cumulative_length_px": 1867,
+    "arc_a_length_px": 970.1,
+    "arc_b_length_px": 898.7,
+    "overlap_length_px": 898.7
+   }
+  },
+  {
+   "relation_id": "REL004",
+   "global_arc_a": "GA164",
+   "global_arc_b": "GA165",
+   "relation": "covered_by",
+   "covered_arc": "GA165",
+   "canonical_arc": "GA164",
+   "canonical_geometry": {
+    "source_global_arc": "GA164",
+    "rep_observation": "channel_fix_20261205_000035:T2_r03_c03:ARC001",
+    "note": "规范几何取 canonical 弧代表折线；被包含弧不再单独计长，下游按 canonical 消费"
+   },
+   "continuation_id": "CE005",
+   "cover_frac_on_a": 0.052,
+   "cover_frac_on_b": 1.0,
+   "overlap_intervals_on_a_px": [
+    [
+     420.0,
+     477.0
+    ]
+   ],
+   "overlap_intervals_on_b_px": [
+    [
+     0.0,
+     57.0
+    ]
+   ],
+   "non_overlap_intervals_on_a_px": [
+    [
+     0.0,
+     420.0
+    ],
+    [
+     477.0,
+     1087.0
+    ]
+   ],
+   "non_overlap_intervals_on_b_px": [],
+   "direction_correspondence": "same",
+   "lengths_px": {
+    "single_path_length_px": 1087.0,
+    "geometric_union_length_px": 1087.0,
+    "source_observations_cumulative_length_px": 1146,
+    "arc_a_length_px": 1087.0,
+    "arc_b_length_px": 57.0,
+    "overlap_length_px": 57.0
+   }
+  },
+  {
+   "relation_id": "REL005",
+   "global_arc_a": "GA164",
+   "global_arc_b": "GA166",
+   "relation": "partial_overlap",
+   "covered_arc": null,
+   "canonical_arc": null,
+   "canonical_geometry": null,
+   "continuation_id": "CE006",
+   "cover_frac_on_a": 0.295,
+   "cover_frac_on_b": 0.361,
+   "overlap_intervals_on_a_px": [
+    [
+     0.0,
+     321.0
+    ]
+   ],
+   "overlap_intervals_on_b_px": [
+    [
+     567.0,
+     888.0
+    ]
+   ],
+   "non_overlap_intervals_on_a_px": [
+    [
+     321.0,
+     1087.0
+    ]
+   ],
+   "non_overlap_intervals_on_b_px": [
+    [
+     0.0,
+     567.0
+    ]
+   ],
+   "direction_correspondence": "same",
+   "lengths_px": {
+    "single_path_length_px": null,
+    "geometric_union_length_px": 1654.0,
+    "source_observations_cumulative_length_px": 2862,
+    "arc_a_length_px": 1087.0,
+    "arc_b_length_px": 888.0,
+    "overlap_length_px": 321.0
+   }
+  }
+ ],
+ "relation_caliber": "duplicate=两侧覆盖比例均>=0.95；covered_by=短弧被长弧完全包含（covered_arc 被包含、canonical_arc 为规范几何）；partial_overlap=双侧部分重叠（输出双侧重叠/未重叠区间与方向对应）。长度三指标：single_path_length_px=规范几何单条路径长度；geometric_union_length_px=两弧并集长度；source_observations_cumulative_length_px=来源观测累计（观测口径，不得当路径长度用）",
  "global_nodes": [
   {
    "global_node_id": "GN001",
@@ -19249,6 +19626,7 @@
    "virtual_junction_id": "VJ001",
    "global_arc_id": "GA164",
    "arc_length_pos_px": 477.4,
+   "cluster_max_pos_diff_px": 0.0,
    "point_drawing": [
     26778.125,
     534.2
@@ -19260,8 +19638,19 @@
     "CE005"
    ],
    "tangent_evidence": {
-    "bx_tangent_diff_deg": 0.0,
-    "arc_tangent_diff_deg": 0.0
+    "per_continuation": [
+     {
+      "continuation_id": "CE005",
+      "bx_tangent_diff_deg": 0.0,
+      "arc_tangent_diff_deg": 0.0
+     }
+    ],
+    "bx_tangent_diff_deg_max": 0.0,
+    "bx_tangent_diff_deg_min": 0.0,
+    "arc_tangent_diff_deg_max": 0.0,
+    "arc_tangent_diff_deg_min": 0.0,
+    "tangent_diff_deg_mean": 0.0,
+    "direction_conflict": false
    },
    "status": "probable",
    "status_reason": "through_arc 内部投影接续（未真值验收，不确认）",
@@ -19272,6 +19661,7 @@
    "virtual_junction_id": "VJ002",
    "global_arc_id": "GA166",
    "arc_length_pos_px": 566.0,
+   "cluster_max_pos_diff_px": 0.0,
    "point_drawing": [
     26778.125,
     594.0
@@ -19283,8 +19673,19 @@
     "CE006"
    ],
    "tangent_evidence": {
-    "bx_tangent_diff_deg": 0.0,
-    "arc_tangent_diff_deg": 0.0
+    "per_continuation": [
+     {
+      "continuation_id": "CE006",
+      "bx_tangent_diff_deg": 0.0,
+      "arc_tangent_diff_deg": 0.0
+     }
+    ],
+    "bx_tangent_diff_deg_max": 0.0,
+    "bx_tangent_diff_deg_min": 0.0,
+    "arc_tangent_diff_deg_max": 0.0,
+    "arc_tangent_diff_deg_min": 0.0,
+    "tangent_diff_deg_mean": 0.0,
+    "direction_conflict": false
    },
    "status": "probable",
    "status_reason": "through_arc 内部投影接续（未真值验收，不确认）",

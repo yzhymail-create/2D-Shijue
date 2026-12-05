@@ -49,6 +49,20 @@ GPT a0cf9ff 独立复核整改（2026-12-05）：
   global_topology_degree（segment 图建完后）分开，terminals 按
   最终图统计并注明口径。
 
+GPT 第三轮独立复核整改（2026-12-05）：
+- P0-2 polyline_overlap 返回覆盖区间列表+真实覆盖长度（按采样
+  点间弧长累计，空隙不计），overlap_span 与 overlap_length 分开。
+- P1-1 VJ 聚类改 complete-link（簇内最大位置差 <=snap），与
+  _cont_pair_clusters 代表点容差同语义，不再链式扩张。
+- P1-2 VJ tangent_evidence 按 continuation_id 全量输出+角差
+  汇总+方向冲突状态，冲突时 VJ 降 candidate。
+- P1-3 attach_global 无效输入返回 valid=False/end=None/
+  fail_reason，上游不得为 invalid 附着建 CE/VJ/segment。
+- P0-1 输出 arc_overlap_relations：duplicate/covered-by（含
+  canonical geometry 映射）/partial_overlap（双侧重叠区间+方向
+  对应+未重叠区间）；长度三指标（单路径/几何并集/来源观测
+  累计）字段分开。
+
 产物落 qa/stitch_pilot/，原始观测不可变（本脚本只读上游 JSON/PNG）。
 用法：PYTHONPATH=<pylibs> python3 stitch_pilot.py
 """
@@ -248,46 +262,91 @@ def _densify(pts, step_units):
 
 
 def polyline_overlap(pa, pb, tol_px=None):
-    """两折线的几何重叠（GPT a0cf9ff 复核 P0-1/P1-4）：把 pa 采样点
-    投影到 pb，距 pb <=tol 的采样点视为覆盖，覆盖弧长区间即重叠区。
-    双向各算一次。返回 overlap_length_px_on_a/on_b（被对方覆盖的
-    弧长长度，px）与 interval_on_a_px/interval_on_b_px（覆盖区间
-    [起,止] 弧长位置，px；无覆盖为 None）。"""
+    """两折线的几何重叠（GPT a0cf9ff 复核 P0-1/P1-4；GPT 第三轮
+    复核 P0-2）：把 pa 采样点投影到 pb，距 pb <=tol 的采样点视为
+    覆盖。按源采样顺序把连续覆盖采样分成覆盖段，每段在目标折线
+    上是一个覆盖区间；真实覆盖长度按段内相邻投影弧长位置差累计
+    （采样点间弧长），两段之间的未覆盖空隙不计入。双向各算一次。
+
+    返回字段（_on_a 指 pa 被 pb 覆盖的量，_on_b 反之）：
+    - intervals_on_a_px / intervals_on_b_px：覆盖区间列表
+      [[起,止],...]（目标折线弧长位置，px），无覆盖为 []；
+    - overlap_length_px_on_a / _on_b：真实覆盖长度（各区间内按
+      相邻投影弧长差累计，px）；
+    - overlap_span_px_on_a / _on_b：覆盖跨度（最远两覆盖点弧长
+      差，px），仅作跨度记录，不得当覆盖长度用；
+    - interval_on_a_px / _on_b：兼容旧字段，= 跨度区间 [lo,hi]
+      （无覆盖为 None），语义是 span 不是 length。
+    """
     if tol_px is None:
         tol_px = config.STITCH_CURVE_CHAMFER_MAX_PX
     tol_units = tol_px / PPU
     step = config.STITCH_CURVE_SAMPLE_STEP_PX / PPU
 
     def covered(src, dst):
-        pos = []
+        # 沿源采样顺序收集 (是否覆盖, 目标弧长位置)
+        marks = []
         for p in _densify(src, step):
             pr = project_point_to_polyline(p, dst)
             if pr is not None and pr["dist_units"] <= tol_units:
-                pos.append(pr["arc_length_pos_px"])
-        if len(pos) < 2:
-            return None, 0.0
-        lo, hi = min(pos), max(pos)
-        return [round(lo, 1), round(hi, 1)], round(hi - lo, 1)
+                marks.append(pr["arc_length_pos_px"])
+            else:
+                marks.append(None)
+        intervals = []
+        length = 0.0
+        run = []
+        for m in marks + [None]:
+            if m is not None:
+                run.append(m)
+                continue
+            if len(run) >= 2:
+                intervals.append([round(min(run), 1), round(max(run), 1)])
+                length += sum(abs(b - a) for a, b in zip(run, run[1:]))
+            run = []
+        if not intervals:
+            return [], 0.0, 0.0, None
+        lo = min(iv[0] for iv in intervals)
+        hi = max(iv[1] for iv in intervals)
+        return intervals, round(length, 1), round(hi - lo, 1), \
+            [round(lo, 1), round(hi, 1)]
 
-    iv_b, len_b = covered(pa, pb)
-    iv_a, len_a = covered(pb, pa)
-    return {"overlap_length_px_on_a": len_a, "interval_on_a_px": iv_a,
-            "overlap_length_px_on_b": len_b, "interval_on_b_px": iv_b,
+    ivs_b, len_b, span_b, iv_b = covered(pa, pb)
+    ivs_a, len_a, span_a, iv_a = covered(pb, pa)
+    return {"overlap_length_px_on_a": len_a,
+            "overlap_span_px_on_a": span_a,
+            "intervals_on_a_px": ivs_a, "interval_on_a_px": iv_a,
+            "overlap_length_px_on_b": len_b,
+            "overlap_span_px_on_b": span_b,
+            "intervals_on_b_px": ivs_b, "interval_on_b_px": iv_b,
             "tol_px": tol_px}
 
 
 def attach_global(point_drawing, rep_pts):
     """把附着点（整图坐标）映射到全局弧代表折线的弧长坐标
-    （GPT a0cf9ff 复核 P0-1/P1-1）：投影得弧长位置（px）；距弧端
-    <=STITCH_VJ_END_SNAP_PX 吸附为端点（end="a"/"b"，位置取
-    0/全长），否则 end="interior"。方向以代表折线为准，与局部
-    观测朝向无关。"""
+    （GPT a0cf9ff 复核 P0-1/P1-1；GPT 第三轮复核 P1-3）：投影得
+    弧长位置（px）；距弧端 <=STITCH_VJ_END_SNAP_PX 吸附为端点
+    （end="a"/"b"，位置取 0/全长），否则 end="interior"。方向以
+    代表折线为准，与局部观测朝向无关。
+
+    无效输入（代表折线少于 2 点、坐标非有限、投影失败）返回
+    valid=False、end=None、fail_reason，不再静默退化为端点 a
+    制造假附着；上游不得为 invalid 附着建 CE/VJ/segment。"""
+    def _invalid(reason):
+        return {"valid": False, "end": None, "arc_length_pos_px": None,
+                "point_drawing": None, "proj_dist_units": None,
+                "fail_reason": reason}
+
+    if point_drawing is None or len(point_drawing) < 2 or \
+            not all(math.isfinite(v) for v in point_drawing[:2]):
+        return _invalid("附着点坐标无效（空或非有限）")
+    if rep_pts is None or len(rep_pts) < 2:
+        return _invalid("代表折线少于 2 点，无法投影")
+    if not all(math.isfinite(v) for p in rep_pts for v in p[:2]):
+        return _invalid("代表折线含非有限坐标，无法投影")
     pr = project_point_to_polyline(point_drawing, rep_pts)
-    total = polyline_length_px(rep_pts)
     if pr is None:
-        return {"arc_length_pos_px": 0.0, "end": "a",
-                "point_drawing": [round(v, 3) for v in point_drawing],
-                "proj_dist_units": None}
+        return _invalid("投影失败（折线无有效段）")
+    total = polyline_length_px(rep_pts)
     pos = pr["arc_length_pos_px"]
     snap = config.STITCH_VJ_END_SNAP_PX
     if pos <= snap:
@@ -296,9 +355,10 @@ def attach_global(point_drawing, rep_pts):
         end, pos = "b", total
     else:
         end = "interior"
-    return {"arc_length_pos_px": round(pos, 1), "end": end,
+    return {"valid": True, "arc_length_pos_px": round(pos, 1), "end": end,
             "point_drawing": [round(v, 3) for v in pr["projection"]],
-            "proj_dist_units": round(pr["dist_units"], 3)}
+            "proj_dist_units": round(pr["dist_units"], 3),
+            "fail_reason": None}
 
 
 def load_tile(tile_id, rel_json):
@@ -808,6 +868,14 @@ def bx_continuation_candidates(bx_list, arc_list, bx_assoc, arc_to_global,
                         assoc_a["endpoint_to_bx_dist_units"],
                     "endpoint_b_to_bx_dist_units": None,
                     "fail_reasons": fail})
+        # 无效附着不得建 CE/VJ/segment（GPT 第三轮复核 P1-3）：
+        # attach_global 失败的候选直接记 fail 拒掉
+        for c in cands:
+            for side in ("a", "b"):
+                att = c["attachment_%s_global" % side]
+                if not att.get("valid", True):
+                    c["fail_reasons"].append(
+                        "附着映射无效（%s侧）：%s" % (side, att["fail_reason"]))
         _bx_candidate_status(cands)
         rec["candidates"].extend(
             {k: v for k, v in c.items() if k != "fail_reasons"}
@@ -891,6 +959,22 @@ def group_status(members, items, conflict_idx, competing):
     return "probable_match", "两两 compatible 且无竞争候选（未真值验收，不确认）"
 
 
+def _vj_position_clusters(items, snap):
+    """同弧内部附着位置聚类（GPT 第三轮复核 P1-1）：complete-link
+    约束——新位置与簇内最小位置（排序后首个）差 <=snap 才入簇，
+    即簇内任意两位置差 <=snap，与 _cont_pair_clusters 的代表点
+    容差同语义；不再用相邻点链式聚类（0/15/30、snap=16 时旧法
+    会链成跨度 30 的超容差大簇）。items 为 (pos, ...) 元组列表，
+    先按 pos 排序；返回簇列表（每簇为 items 子列表）。"""
+    clusters = []
+    for it in sorted(items, key=lambda x: x[0]):
+        if clusters and it[0] - clusters[-1][0][0] <= snap:
+            clusters[-1].append(it)
+        else:
+            clusters.append([it])
+    return clusters
+
+
 def build_segment_topology(global_arcs, global_junctions, continuation_edges):
     """segment 级拓扑（GPT a0cf9ff 复核 P0-1）：
 
@@ -912,11 +996,13 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
 
     def side_vertex(ce, side):
         """接续边一侧的原始顶点：端点附着→全局交点，内部附着→
-        待建虚拟节点（先返回 ("VJ", gid, pos) 占位）。"""
+        待建虚拟节点（先返回 ("VJ", gid, pos, cid, side) 占位，
+        带接续边 id 与侧别，供聚类后按显式映射解析，见 Y-1）。"""
         gid = ce["global_arc_" + side]
         att = ce["attachment_%s_global" % side]
         if att["end"] == "interior":
-            return ("VJ", gid, att["arc_length_pos_px"])
+            return ("VJ", gid, att["arc_length_pos_px"],
+                    ce["continuation_id"], side)
         ga = ga_by_id[gid]
         return ga["end_a_global_junction"] if att["end"] == "a" \
             else ga["end_b_global_junction"]
@@ -935,41 +1021,77 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
     virtual_junctions = []
     vj_of = {}  # (gid, cluster_idx) -> vj id；另建 pos->vj 查询
     vj_lookup = {}  # gid -> [(pos, vj_id)]
+    vj_attach_map = {}  # (gid, pos, cid, side) -> vj_id：聚类归属显式
+    # 映射（审查 Y-1），占位顶点按此解析，不再按最近簇均值猜
     for gid in sorted(vj_cands):
-        lst = sorted(vj_cands[gid], key=lambda x: x[0])
-        clusters = []
-        for pos, ce, side in lst:
-            if clusters and pos - clusters[-1][0][0] <= snap:
-                clusters[-1].append((pos, ce, side))
-            else:
-                clusters.append([(pos, ce, side)])
+        # complete-link 聚类（P1-1）：簇内最大位置差 <=snap
+        clusters = _vj_position_clusters(vj_cands[gid], snap)
         rep_pts = ga_by_id[gid]["points_drawing"]
         for cl in clusters:
             pos = round(sum(p for p, _, _ in cl) / len(cl), 1)
             vid = "VJ%03d" % (len(virtual_junctions) + 1)
+            for p, ce, side in cl:
+                vj_attach_map[(gid, p, ce["continuation_id"],
+                               side)] = vid
             ces = sorted({ce["continuation_id"] for _, ce, _ in cl})
             bxs = sorted({ce["bx_a"] for _, ce, _ in cl})
-            ce0 = cl[0][1]
+            # 切线证据按 continuation_id 全量输出（P1-2），不再只取
+            # 簇内第一条 CE；任一角差超 STITCH_BX_TANGENT_MAX_DEG
+            # 记方向冲突，VJ 降 candidate
+            ce_by_cid = {}
+            for _, ce, _ in cl:
+                ce_by_cid[ce["continuation_id"]] = ce
+            ev_list = [{"continuation_id": cid,
+                        "bx_tangent_diff_deg":
+                            ce_by_cid[cid]["bx_tangent_diff_deg"],
+                        "arc_tangent_diff_deg":
+                            ce_by_cid[cid]["arc_tangent_diff_deg"]}
+                       for cid in ces]
+            bx_diffs = [e["bx_tangent_diff_deg"] for e in ev_list
+                        if e["bx_tangent_diff_deg"] is not None]
+            arc_diffs = [e["arc_tangent_diff_deg"] for e in ev_list
+                         if e["arc_tangent_diff_deg"] is not None]
+            all_diffs = bx_diffs + arc_diffs
+            conflict = any(d > config.STITCH_BX_TANGENT_MAX_DEG
+                           for d in all_diffs) or \
+                len(all_diffs) < 2 * len(ev_list)
+            vj_status = "candidate" if conflict else "probable"
             virtual_junctions.append({
                 "virtual_junction_id": vid, "global_arc_id": gid,
                 "arc_length_pos_px": pos,
+                "cluster_max_pos_diff_px": round(
+                    max(p for p, _, _ in cl) - min(p for p, _, _ in cl), 1),
                 "point_drawing": [round(v, 3) for v in
                                   point_at_arclength(rep_pts, pos)],
                 "source_bx": bxs, "continuation_ids": ces,
                 "tangent_evidence": {
-                    "bx_tangent_diff_deg": ce0["bx_tangent_diff_deg"],
-                    "arc_tangent_diff_deg": ce0["arc_tangent_diff_deg"]},
-                "status": "probable",
-                "status_reason": "through_arc 内部投影接续（未真值验收，不确认）",
+                    "per_continuation": ev_list,
+                    "bx_tangent_diff_deg_max": max(bx_diffs)
+                    if bx_diffs else None,
+                    "bx_tangent_diff_deg_min": min(bx_diffs)
+                    if bx_diffs else None,
+                    "arc_tangent_diff_deg_max": max(arc_diffs)
+                    if arc_diffs else None,
+                    "arc_tangent_diff_deg_min": min(arc_diffs)
+                    if arc_diffs else None,
+                    "tangent_diff_deg_mean": round(
+                        sum(all_diffs) / len(all_diffs), 2)
+                    if all_diffs else None,
+                    "direction_conflict": conflict},
+                "status": vj_status,
+                "status_reason": "簇内切线证据方向冲突（角差超 %.0f 度或证据缺失），降 candidate" % config.STITCH_BX_TANGENT_MAX_DEG
+                if conflict else
+                "through_arc 内部投影接续（未真值验收，不确认）",
             })
             vj_lookup.setdefault(gid, []).append((pos, vid))
-    # 占位顶点解析为 VJ id
+    # 占位顶点解析为 VJ id：查聚类时记录的显式映射（审查 Y-1；
+    # 旧法按最近簇均值解析，附着位置可误配到相邻簇的 VJ）。
+    # 映射缺失说明占位未入聚类（程序错误），KeyError 暴露，不静默猜
     def resolve(v):
         if not isinstance(v, tuple):
             return v
-        _, gid, pos = v
-        best = min(vj_lookup[gid], key=lambda x: abs(x[0] - pos))
-        return best[1]
+        _, gid, pos, cid, side = v
+        return vj_attach_map[(gid, pos, cid, side)]
 
     for cid, (va, vb) in edge_vertices.items():
         edge_vertices[cid] = [resolve(va), resolve(vb)]
@@ -1094,6 +1216,136 @@ def build_segment_topology(global_arcs, global_junctions, continuation_edges):
             "vertex_members": vertex_members,
             "vertex_degree": vertex_degree,
             "edge_vertices": edge_vertices}
+
+
+def _complement_intervals(intervals, total):
+    """[0,total] 内覆盖区间之外的未重叠区间列表。"""
+    out = []
+    cur = 0.0
+    for lo, hi in sorted(intervals):
+        if lo > cur:
+            out.append([round(cur, 1), round(lo, 1)])
+        cur = max(cur, hi)
+    if cur < total:
+        out.append([round(cur, 1), round(total, 1)])
+    return out
+
+
+def _direction_correspondence(pa, pb, tol_px=None):
+    """两折线重叠区方向对应：沿 pa 采样顺序看投影到 pb 的弧长
+    位置单调性——单调增 "same"，单调减 "reversed"，否则 "mixed"；
+    无重叠采样返回 None。"""
+    if tol_px is None:
+        tol_px = config.STITCH_CURVE_CHAMFER_MAX_PX
+    tol_units = tol_px / PPU
+    step = config.STITCH_CURVE_SAMPLE_STEP_PX / PPU
+    pos = []
+    for p in _densify(pa, step):
+        pr = project_point_to_polyline(p, pb)
+        if pr is not None and pr["dist_units"] <= tol_units:
+            pos.append(pr["arc_length_pos_px"])
+    if len(pos) < 2:
+        return None
+    inc = all(b >= a - 1e-9 for a, b in zip(pos, pos[1:]))
+    dec = all(b <= a + 1e-9 for a, b in zip(pos, pos[1:]))
+    if inc and not dec:
+        return "same"
+    if dec and not inc:
+        return "reversed"
+    return "mixed"
+
+
+def build_arc_overlap_relations(global_arcs, continuation_edges,
+                                obs_len_by_id):
+    """弧间几何重叠关系（GPT 第三轮复核 P0-1）：对每条接续边涉及
+    的全局弧对，输出明确关系，不再只旁挂 overlap 证据：
+    - duplicate：两侧覆盖比例均 >=STITCH_COVER_FRAC_MIN（同一几何）；
+    - covered_by / covers：单侧全覆盖——短弧被长弧完全包含，输出
+      covered_arc 与 canonical_arc（规范几何取包含弧代表折线）；
+    - partial_overlap：两侧部分重叠，输出双侧重叠区间、方向对应
+      与双侧未重叠区间；
+    - none：无重叠。
+    长度三指标分开（不得混用）：single_path_length_px=规范几何
+    （canonical）单条路径长度；geometric_union_length_px=两弧几何
+    并集长度（len_a+len_b-重叠长度）；source_observations_
+    cumulative_length_px=两侧全部来源观测弧长累计（观测口径，
+    含重复观测，只作来源记录）。"""
+    ga_by_id = {g["global_arc_id"]: g for g in global_arcs}
+    seen = set()
+    relations = []
+    for ce in continuation_edges:
+        pair = tuple(sorted([ce["global_arc_a"], ce["global_arc_b"]]))
+        if pair in seen:
+            continue
+        seen.add(pair)
+        ga, gb = ga_by_id[pair[0]], ga_by_id[pair[1]]
+        ov = ce.get("overlap") or polyline_overlap(
+            ga["points_drawing"], gb["points_drawing"])
+        # overlap 以 ce 的 a/b 朝向计算；pair 已排序，必要时对调
+        if ce["global_arc_a"] == pair[0]:
+            len_on_a, ivs_a = ov["overlap_length_px_on_a"], \
+                ov["intervals_on_a_px"]
+            len_on_b, ivs_b = ov["overlap_length_px_on_b"], \
+                ov["intervals_on_b_px"]
+        else:
+            len_on_a, ivs_a = ov["overlap_length_px_on_b"], \
+                ov["intervals_on_b_px"]
+            len_on_b, ivs_b = ov["overlap_length_px_on_a"], \
+                ov["intervals_on_a_px"]
+        la = ga["length_px_geom"]
+        lb = gb["length_px_geom"]
+        frac_a = len_on_a / la if la else 0.0
+        frac_b = len_on_b / lb if lb else 0.0
+        thr = config.STITCH_COVER_FRAC_MIN
+        if frac_a >= thr and frac_b >= thr:
+            rel, covered_arc, canonical = "duplicate", None, pair[0]
+        elif frac_a >= thr:
+            rel, covered_arc, canonical = "covered_by", pair[0], pair[1]
+        elif frac_b >= thr:
+            rel, covered_arc, canonical = "covered_by", pair[1], pair[0]
+        elif len_on_a > 0 or len_on_b > 0:
+            rel, covered_arc, canonical = "partial_overlap", None, None
+        else:
+            rel, covered_arc, canonical = "none", None, None
+        canon_ga = ga_by_id[canonical] if canonical else None
+        ovl_len = round((len_on_a + len_on_b) / 2, 1)
+        cum_src = sum(obs_len_by_id.get(o, 0.0)
+                      for o in ga["source_observations"]
+                      + gb["source_observations"])
+        relations.append({
+            "relation_id": "REL%03d" % (len(relations) + 1),
+            "global_arc_a": pair[0], "global_arc_b": pair[1],
+            "relation": rel,
+            "covered_arc": covered_arc,
+            "canonical_arc": canonical,
+            "canonical_geometry": {
+                "source_global_arc": canonical,
+                "rep_observation": canon_ga["rep_observation"]
+                if canon_ga else None,
+                "note": "规范几何取 canonical 弧代表折线；被包含弧不"
+                        "再单独计长，下游按 canonical 消费"}
+            if canonical else None,
+            "continuation_id": ce["continuation_id"],
+            "cover_frac_on_a": round(frac_a, 3),
+            "cover_frac_on_b": round(frac_b, 3),
+            "overlap_intervals_on_a_px": ivs_a,
+            "overlap_intervals_on_b_px": ivs_b,
+            "non_overlap_intervals_on_a_px":
+                _complement_intervals(ivs_a, la),
+            "non_overlap_intervals_on_b_px":
+                _complement_intervals(ivs_b, lb),
+            "direction_correspondence": _direction_correspondence(
+                ga["points_drawing"], gb["points_drawing"]),
+            "lengths_px": {
+                "single_path_length_px": canon_ga["length_px_geom"]
+                if canon_ga else None,
+                "geometric_union_length_px": round(la + lb - ovl_len, 1),
+                "source_observations_cumulative_length_px":
+                    round(cum_src, 1),
+                "arc_a_length_px": la, "arc_b_length_px": lb,
+                "overlap_length_px": ovl_len},
+        })
+    return relations
 
 
 def main():
@@ -1282,6 +1534,11 @@ def main():
 
     topo = build_segment_topology(global_arcs, global_junctions,
                                   continuation_edges)
+    # 弧间重叠关系（GPT 第三轮复核 P0-1）：duplicate/covered-by/
+    # partial_overlap 明确输出 + 长度三指标分开
+    obs_len_by_id = {a["observation_id"]: a["length_px"] for a in arcs}
+    arc_relations = build_arc_overlap_relations(
+        global_arcs, continuation_edges, obs_len_by_id)
     virtual_junctions = topo["virtual_junctions"]
     arc_segments = topo["arc_segments"]
     seg_adj = topo["seg_adj"]
@@ -1574,6 +1831,11 @@ def main():
                 1 for c in continuation_edges if c["status"] == "probable"),
             "continuation_candidate": sum(
                 1 for c in continuation_edges if c["status"] == "candidate"),
+            "arc_overlap_relations": len(arc_relations),
+            "relation_counts": {
+                r: sum(1 for x in arc_relations if x["relation"] == r)
+                for r in ("duplicate", "covered_by", "partial_overlap",
+                          "none")},
             "nodes_attached": sum(1 for n in node_attach
                                   if n["attach_status"] == "attached"),
             "nodes_unattached": sum(1 for n in node_attach
@@ -1591,6 +1853,16 @@ def main():
                     v["endpoint_to_bx_dist_units"],
                 "reason": v["reason"]} for k, v in bx_assoc.items()},
         "continuation_edges": continuation_edges,
+        "arc_overlap_relations": arc_relations,
+        "relation_caliber": "duplicate=两侧覆盖比例均>=%.2f；covered_by="
+                            "短弧被长弧完全包含（covered_arc 被包含、"
+                            "canonical_arc 为规范几何）；partial_overlap="
+                            "双侧部分重叠（输出双侧重叠/未重叠区间与方向"
+                            "对应）。长度三指标：single_path_length_px="
+                            "规范几何单条路径长度；geometric_union_"
+                            "length_px=两弧并集长度；source_observations_"
+                            "cumulative_length_px=来源观测累计（观测口径，"
+                            "不得当路径长度用）" % config.STITCH_COVER_FRAC_MIN,
         "global_nodes": global_nodes, "global_junctions": global_junctions,
         "virtual_junctions": virtual_junctions,
         "global_arcs": global_arcs, "arc_segments": arc_segments,
