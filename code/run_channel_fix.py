@@ -34,17 +34,28 @@ config）；溯源字段（完整 SHA/输入与配置哈希/命令/依赖版本/
 整图坐标范围/变换/边界进出候选/边界附近线段节点运行内唯一
 ID/重叠区对象来源块清单），最终骨架另存 PNG，manifest 条目
 回写摘要；只记录不改识别结果。
-用法：PYTHONPATH=/home/hatch/workspace/.pylibs python3 run_channel_fix.py
+用法：python3 run_channel_fix.py [--tile tileA]
+（开发机本地依赖在项目上级 .pylibs 时自动加入；也可用环境变量
+HARNESS_LOCAL_LIBS 指定；Windows 干净环境按 requirements.txt 安装。）
 """
 import argparse
 import json
 import math
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, "/home/hatch/workspace/.pylibs")
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+# 路径引导（GPT 完整方案复审 P1-5：清除开发机绝对路径，Windows 可运行）：
+# 本地依赖目录由环境变量 HARNESS_LOCAL_LIBS 指定，缺省为项目上级 .pylibs；
+# 目录不存在时不硬插（Windows 干净环境按 requirements.txt pip 安装即可）。
+_CODE_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _CODE_DIR.parent
+_local_libs = Path(os.environ.get(
+    "HARNESS_LOCAL_LIBS", str(_PROJECT_ROOT.parent / ".pylibs")))
+if _local_libs.is_dir():
+    sys.path.insert(0, str(_local_libs))
+sys.path.insert(0, str(_CODE_DIR))
 
 import cv2
 import numpy as np

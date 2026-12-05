@@ -11,14 +11,26 @@
 - T4 膨胀核由容差推导：核边长=2*容差+1，膨胀覆盖半径=容差
   （P1-6）；
 - T5 区状态结构化推导（P1-5）。
-运行：~/workspace/.py312/python/bin/python3 code/test_compare_groups.py
-（系统 python3 标准库损坏时用独立 CPython，见分析记录）。
+- T6 排列不变性（GPT 完整方案复审 P0-3）：输入顺序随机打乱、
+  obs_id 改名后分组等价一致；划分不唯一的组标
+  ambiguous_partition。
+运行：python3 code/test_compare_groups.py
+（本地依赖目录缺省取项目上级 .pylibs，可用环境变量
+HARNESS_LOCAL_LIBS 指定；Windows 按 requirements.txt 安装。）
 """
+import itertools
+import os
+import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/hatch/workspace/.pylibs")
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_CODE_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _CODE_DIR.parent
+_local_libs = Path(os.environ.get(
+    "HARNESS_LOCAL_LIBS", str(_PROJECT_ROOT.parent / ".pylibs")))
+if _local_libs.is_dir():
+    sys.path.insert(0, str(_local_libs))
+sys.path.insert(0, str(_CODE_DIR))
 
 import cv2
 import numpy as np
@@ -160,6 +172,79 @@ z2 = cp.zone_status_structured(
 check("T5 同前缀不同语义可区分",
       z1["stub_count"] != z2["stub_count"]
       and z1["pending_reason"] != z2["pending_reason"])
+
+# ---- T6 排列不变性（P0-3：输入打乱/改名后分组等价一致）----
+def partition_of(groups):
+    return frozenset(frozenset(g["members"]) for g in groups)
+
+
+def content_partition(groups, obslist):
+    m = {o["obs_id"]: (o["tile"], o["x"], o["y"]) for o in obslist}
+    return frozenset(frozenset(m[i] for i in g["members"])
+                     for g in groups)
+
+
+# T6a 三角关系全排列（A-B、B-C 相容，A-C 不相容）
+base = [node("t1/A", "t1", 0, 0), node("t2/B", "t2", 20, 0),
+        node("t3/C", "t3", 40, 0)]
+ref = partition_of(cp.candidate_groups(list(base), 25.0, "node")[2])
+bad = [p for p in itertools.permutations(base)
+       if partition_of(cp.candidate_groups(list(p), 25.0, "node")[2])
+       != ref]
+check("T6a 三角全排列分组一致", not bad,
+      "不一致排列数=%d" % len(bad))
+# T6b obs_id 改名（字典序反转，内容不变）→ 按内容比较划分一致
+renamed = [node("t3/A", "t1", 0, 0), node("t2/B", "t2", 20, 0),
+           node("t1/C", "t3", 40, 0)]
+c1 = content_partition(cp.candidate_groups(list(base), 25.0,
+                                           "node")[2], base)
+c2 = content_partition(cp.candidate_groups(list(renamed), 25.0,
+                                           "node")[2], renamed)
+check("T6b 改名后内容划分一致", c1 == c2,
+      "原=%s 改名=%s" % ([sorted(s) for s in c1],
+                         [sorted(s) for s in c2]))
+# T6c 三角划分不唯一 → 相关组标 ambiguous_partition
+_, _, groups, _ = cp.candidate_groups(list(base), 25.0, "node")
+check("T6c 三角组标ambiguous",
+      any(g["ambiguous_partition"] for g in groups),
+      str([(g["members"], g["ambiguous_partition"]) for g in groups]))
+# T6d 划分唯一时不误标（两对相距很远的近邻对）
+obs = [node("t1/P1", "t1", 0, 0), node("t2/P2", "t2", 10, 0),
+       node("t3/Q1", "t3", 500, 0), node("t4/Q2", "t4", 510, 0)]
+_, _, groups, _ = cp.candidate_groups(obs, 25.0, "node")
+check("T6d 唯一划分不标ambiguous",
+      len(groups) == 2
+      and not any(g["ambiguous_partition"] for g in groups),
+      str([(g["members"], g["ambiguous_partition"]) for g in groups]))
+# T6e 较大随机集多轮打乱（节点+区各一组场景）
+rng = random.Random(20261205)
+big = []
+for k in range(4):  # 4 个簇，每簇 3 个不同 tile 的近邻观测
+    cx, cy = 200 * k, 100 * k
+    for j in range(3):
+        big.append(node("t%d/N%d_%d" % (j + 1, k, j), "t%d" % (j + 1),
+                        cx + 8 * j, cy + 3 * j))
+ref = partition_of(cp.candidate_groups(list(big), 25.0, "node")[2])
+bad = 0
+for _ in range(50):
+    shuffled = list(big)
+    rng.shuffle(shuffled)
+    if partition_of(cp.candidate_groups(shuffled, 25.0,
+                                        "node")[2]) != ref:
+        bad += 1
+check("T6e 12观测50轮打乱分组一致", bad == 0, "不一致=%d/50" % bad)
+zbig = [zone("t1/Z1", "t1", 0, 0), zone("t2/Z2", "t2", 10, 0),
+        zone("t3/Z3", "t3", 20, 0), zone("t4/Z4", "t4", 500, 0),
+        zone("t5/Z5", "t5", 510, 0)]
+ref = partition_of(cp.candidate_groups(list(zbig), 30.0, "zone")[2])
+bad = 0
+for _ in range(30):
+    shuffled = list(zbig)
+    rng.shuffle(shuffled)
+    if partition_of(cp.candidate_groups(shuffled, 30.0,
+                                        "zone")[2]) != ref:
+        bad += 1
+check("T6e 区观测30轮打乱分组一致", bad == 0, "不一致=%d/30" % bad)
 
 print()
 if FAIL:

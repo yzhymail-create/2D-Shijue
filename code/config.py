@@ -415,3 +415,22 @@ ANCHOR_MATCH_TOL_UNITS = 25.0
 # 距离并列判定：同一真值对象两个候选锚点距离差小于此值（图纸单位）记
 # 待确认冲突，都不配（指标规范2.4：差<1单位）。
 ANCHOR_TIE_DIFF_UNITS = 1.0
+
+# ---- R55 拼接原型（2026-12-05，stitch_pilot.py）----
+# 中心/端点距离只做候选召回；可归并须叠加曲线级双向距离、切线
+# 方向、边界穿越方向、同 tile 互斥与反证检查（GPT 完整方案复审
+# P0-2）。阈值均为试点值，待跨块真值带标定，不作验收门槛。
+STITCH_NODE_RECALL_TOL_UNITS = 25.0   # 节点观测候选召回距离上限（图纸单位）
+STITCH_ARC_RECALL_TOL_UNITS = 6.0     # 弧观测候选召回：端点距离上限（图纸单位）
+STITCH_JUNCTION_TOL_UNITS = 2.0       # 弧端点（交点）归并距离上限（图纸单位）
+STITCH_JUNCTION_DEGREE_DIFF_MAX = 1   # 交点归并度数差上限：度数相等或差<=此值
+# 才可归并（交点是点、无曲线可比，compatible=距离+度数一致性把关；
+# 自家审查 R55 Y-2，2026-12-05。试点值，未标定）
+STITCH_CURVE_SAMPLE_STEP_PX = 4       # 曲线双向距离采样步长（px，8px/单位）
+STITCH_CURVE_CHAMFER_MAX_PX = 3.0     # 对称 Chamfer 均值上限（px）
+STITCH_CURVE_HAUSDORFF_MAX_PX = 8.0   # Hausdorff 上限（px）
+STITCH_TANGENT_MAX_DEG = 25.0         # 端点切线方向差上限（度，方向无关取锐角）
+STITCH_MIN_OVERLAP_LEN_PX = 16        # 两弧重叠采样长度下限（px），不足不判同弧
+STITCH_BX_MATCH_TOL_UNITS = 2.0       # 边界穿越点配对距离上限（图纸单位）
+STITCH_BX_TANGENT_MAX_DEG = 25.0      # 边界穿越切线方向差上限（度）
+STITCH_MIN_ARC_LEN_PX = 8             # 短于此的弧只登记不参与跨块归并（px）

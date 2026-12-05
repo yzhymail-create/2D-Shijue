@@ -22,22 +22,35 @@ v2（compare_tileA_vs_offset_v2.json，本版起标记过期）用 DSU 连通
 - P1-7 历史字段口径：偏移块运行 JSON 的 pairs_drawn 字段名为
   score（无 local_pair_score），本版结论按 2026-12-03 定义的
   local_pair_score 公式回溯解释并注明。
+2026-12-05 GPT 完整方案复审 P0-3：成组顺序由 obs_id 字典序
+改内容规范序（x、y、tile、obs_id），分组与输入排列/obs_id
+命名无关；反序复跑不一致的组标 ambiguous_partition。
 输出 qa/tiles_offset/compare_tileA_vs_offset_v3.json；
 v2 标记 SUPERSEDED。只读比较，不改任何识别结果。
 """
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, "/home/hatch/workspace/.pylibs")
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+# 路径引导（GPT 完整方案复审 P1-5：清除开发机绝对路径，Windows 可运行）：
+# 本地依赖目录由环境变量 HARNESS_LOCAL_LIBS 指定，缺省为项目上级 .pylibs；
+# 目录不存在时不硬插（Windows 干净环境按 requirements.txt pip 安装即可）。
+_CODE_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _CODE_DIR.parent
+_local_libs = Path(os.environ.get(
+    "HARNESS_LOCAL_LIBS", str(_PROJECT_ROOT.parent / ".pylibs")))
+if _local_libs.is_dir():
+    sys.path.insert(0, str(_local_libs))
+sys.path.insert(0, str(_CODE_DIR))
 
 import cv2
 import numpy as np
 
 import config
+import grouping_utils
 
 PPU = config.PX_PER_UNIT
 NODE_TOL = config.COMPARE_NODE_TOL_UNITS
@@ -183,15 +196,26 @@ def candidate_groups(obs, tol, kind):
 
     1) candidate_edge：不同 tile、中心距离<=tol（宽松召回）；
     2) compatible_edge：candidate 且分项约束全过（可归并）；
-    3) 成组：按 obs_id 排序逐个安置，新成员须与组内所有成员
-       两两 compatible（完全连接约束）才入组，否则另起一组；
-       candidate 但未同组的观测对记 conflict_relations；
-    4) 组状态：单成员 unmatched；任一 tile 成员数>1 → conflict
+    3) 成组：按内容规范序（整图 x、y、tile、obs_id）逐个安置，
+       新成员须与组内所有成员两两 compatible（完全连接约束）
+       才入组，否则另起一组；candidate 但未同组的观测对记
+       conflict_relations。规范序与输入顺序、obs_id 命名无关
+       （GPT 完整方案复审 P0-3：旧版按 obs_id 字典序 first-fit，
+       改名会翻转分组，探针实测 {A,B}|{C}→{C,B}|{A}）；
+    4) ambiguity 检测：同一兼容图按规范序与反序各跑一遍
+       first-fit，两划分不一致的组标 ambiguous_partition=True
+       （划分不唯一，不静默选一组冒充确定）；输出采用规范序
+       划分。检测是单向的：不一致必 ambiguous，一致不证明
+       全局唯一（可能存在第三种划分），报告如实注明；
+    5) 组状态：单成员 unmatched；任一 tile 成员数>1 → conflict
        （同块互斥，任意 tile 同规则）；组内两两相容 →
        probable_match（无真值集，永不 confirmed）。
     返回 (per_obs, candidate_edges, groups, conflict_relations)。
     """
-    obs = sorted(obs, key=lambda o: o["obs_id"])
+    # 内容规范序：几何坐标优先，obs_id 只作最后 tiebreak，
+    # 使分组结果与输入排列、obs_id 命名无关（P0-3）。
+    obs = sorted(obs, key=lambda o: (o["x"], o["y"], o["tile"],
+                                     o["obs_id"]))
     n = len(obs)
     pair = {}          # (i,j) i<j -> components（仅跨 tile）
     cand_adj = {i: set() for i in range(n)}
@@ -217,21 +241,19 @@ def candidate_groups(obs, tol, kind):
     def compatible(i, j):
         return j in compat_adj[i]
 
-    # 完全连接约束成组（组内任意两成员必须 compatible）
-    groups_idx = []
-    group_of = {}
-    for i in range(n):
-        placed = None
-        for gi, members in enumerate(groups_idx):
-            if all(compatible(i, m) for m in members):
-                placed = gi
-                break
-        if placed is None:
-            groups_idx.append([i])
-            group_of[i] = len(groups_idx) - 1
-        else:
-            groups_idx[placed].append(i)
-            group_of[i] = placed
+    # 完全连接约束成组（组内任意两成员必须 compatible）；成组
+    # 本体抽到 grouping_utils 与 stitch_pilot 共用（名称只在一处
+    # 定义，自家审查 R55 Y-1，2026-12-05）。
+    def _first_fit(order):
+        return grouping_utils.complete_link_groups(order, compatible)
+
+    groups_idx, group_of = _first_fit(list(range(n)))
+    # ambiguity 检测（P0-3）：反序 first-fit 划分与规范序不一致
+    # 的组，说明存在同等合法的另一划分，标 ambiguous 不冒充确定。
+    rev_groups, _ = _first_fit(list(reversed(range(n))))
+    rev_sets = {frozenset(m) for m in rev_groups}
+    ambiguous_gi = {gi for gi, m in enumerate(groups_idx)
+                    if frozenset(m) not in rev_sets}
 
     # conflict relations：有 candidate 边但未同组
     conflicts = []
@@ -337,8 +359,12 @@ def candidate_groups(obs, tol, kind):
             "constraint_check": {
                 "pairwise_compatible_all": not violations,
                 "violations": violations},
+            "ambiguous_partition": gi in ambiguous_gi,
             "final_status": status, "status_reason": why,
-            "note": "候选组≠身份确认；confirmed_match 须真值验收",
+            "note": "候选组≠身份确认；confirmed_match 须真值验收"
+                    + ("；本组划分不唯一（反序成组结果不同，"
+                       "ambiguous，见 P0-3）"
+                       if gi in ambiguous_gi else ""),
         })
     return per_obs, edges, out_groups, conflicts
 

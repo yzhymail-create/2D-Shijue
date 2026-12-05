@@ -28,13 +28,22 @@ import copy
 import csv
 import json
 import math
+import os
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, "/home/hatch/workspace/.pylibs")
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+# 路径引导（GPT 完整方案复审 P1-5：清除开发机绝对路径，Windows 可运行）：
+# 本地依赖目录由环境变量 HARNESS_LOCAL_LIBS 指定，缺省为项目上级 .pylibs；
+# 目录不存在时不硬插（Windows 干净环境按 requirements.txt pip 安装即可）。
+_CODE_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _CODE_DIR.parent
+_local_libs = Path(os.environ.get(
+    "HARNESS_LOCAL_LIBS", str(_PROJECT_ROOT.parent / ".pylibs")))
+if _local_libs.is_dir():
+    sys.path.insert(0, str(_local_libs))
+sys.path.insert(0, str(_CODE_DIR))
 
 import cv2
 import numpy as np

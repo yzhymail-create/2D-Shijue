@@ -6,12 +6,38 @@
 认不出不编造；中文方框图预计认不出，记未识别。
 """
 import math
+import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "/home/hatch/workspace/visual_tracer")
-sys.path.insert(0, "/home/hatch/workspace/.pylibs")
+# 路径引导（GPT 完整方案复审 P1-5：清除开发机绝对路径，Windows 可运行）：
+# visual_tracer 目录由环境变量 HARNESS_VISUAL_TRACER 指定，缺省为
+# 项目上级 visual_tracer；本地依赖目录同理（HARNESS_LOCAL_LIBS，
+# 缺省项目上级 .pylibs），目录不存在时不硬插。找不到 ocr.py 时
+# 明确报错，不静默降级。
+_CODE_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _CODE_DIR.parent
+_vt_dir = Path(os.environ.get(
+    "HARNESS_VISUAL_TRACER", str(_PROJECT_ROOT.parent / "visual_tracer")))
+if (_vt_dir / "ocr.py").is_file():
+    sys.path.insert(0, str(_vt_dir))
+_local_libs = Path(os.environ.get(
+    "HARNESS_LOCAL_LIBS", str(_PROJECT_ROOT.parent / ".pylibs")))
+if _local_libs.is_dir():
+    sys.path.insert(0, str(_local_libs))
 
-import ocr as vt_ocr  # noqa: E402  visual_tracer OCR（纯像素）
+try:
+    import ocr as vt_ocr  # noqa: E402  visual_tracer OCR（纯像素）
+except ImportError as _e:
+    raise ImportError(
+        "找不到 visual_tracer/ocr.py：请把 visual_tracer 目录放在"
+        "项目上级目录，或设置环境变量 HARNESS_VISUAL_TRACER 指向它"
+        "（当前尝试路径：%s）。" % _vt_dir) from _e
+if not hasattr(vt_ocr, "recognize_tiled"):
+    raise ImportError(
+        "导入的 ocr 模块缺少 recognize_tiled，不是 visual_tracer 的 "
+        "ocr.py（当前路径：%s）；请检查 HARNESS_VISUAL_TRACER。"
+        % getattr(vt_ocr, "__file__", "?"))
 
 
 def box_angle_deg(box4):
