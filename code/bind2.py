@@ -11,8 +11,8 @@
   冲突不自动选，无字记未识别不写0（GPT问45）。
 
 第五轮v4整改：
-- R42长度双状态：OCR识别状态与长度绑定状态分开；Q11段长+mm已定
-  （2026-12-05）但端头余量未确认，绑定最高只到候选绑定，禁止自动
+- R42长度双状态：OCR识别状态与长度绑定状态分开；Q11段长+mm+不含
+  点外余量已定（2026-12-05），绑定最高仍只到候选绑定，禁止自动
   写确定段长、禁止标自动通过；候选记录含文字框/原文/置信度/
   候选边/距离/方向评分（投影点局部切线夹角）/竞争情况。
 - R33三层模型：输出Connector/Port/Edge字段与唯一ID，连接器侧端点
@@ -106,6 +106,28 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
     # IP端头⊙收缩后为度数1的逻辑分支节点，仍在候选内。
     cand = [(n["key"], n["y"], n["x"]) for n in logical if n["kind"] == "J"]
     label_of = {}
+    # 一点两名（2026-12-05 21:16 定：IP21/IPS04 同一小圈）：只限
+    # IP+IPS 组合只建一个节点、两名都记，副名存 extra_labels，
+    # 主名仍在 label_of；同类别两名与未确认异类组合仍冲突待确认
+    # （R8，双审收窄）。判别须对主名+全部副名逐一过
+    # merge_point_labels，防第二副名同类冲突被吞（双审🔴）。
+    extra_labels = {}
+
+    def _point_label_verdict(key, normalized, cat):
+        """新标签落到已有节点时的总判别：duplicate/conflict/alias/bind。"""
+        existing = []
+        if key in label_of:
+            existing.append((label_of[key][0], label_of[key][1]))
+        existing += [(e[0], e[1]) for e in extra_labels.get(key, [])]
+        if not existing:
+            return "bind"
+        verdicts = [semantics_q5q11.merge_point_labels(e, (normalized, cat))
+                    ["action"] for e in existing]
+        if "duplicate" in verdicts:
+            return "duplicate"
+        if "conflict" in verdicts:
+            return "conflict"
+        return "alias"
     label_items = {"IPS": [], "C": []}
     bind_max = config.LABEL_BIND_MAX_PX * scale
     for it in classified:
@@ -132,8 +154,22 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             continue
         key = dists[0][1]
         if key in label_of:
+            action = _point_label_verdict(key, it["normalized"], cat)
+            if action == "alias":
+                extra_labels.setdefault(key, []).append(
+                    (it["normalized"], cat, it))
+                pending.append({"kind": "node_two_names", "node": str(key),
+                                "labels": [label_of[key][0], it["normalized"]],
+                                "note": "一点两名（IP+IPS已定组合），留痕审计"})
+                continue
+            if action == "duplicate":
+                pending.append({"kind": "label_duplicate_same_node",
+                                "node": str(key), "text": it["normalized"],
+                                "cx": it["cx"], "cy": it["cy"]})
+                continue
             pending.append({"kind": "node_multi_label", "node": str(key),
-                            "labels": [label_of[key][0], it["normalized"]]})
+                            "labels": [label_of[key][0]] + [e[0] for e in extra_labels.get(key, [])]
+                            + [it["normalized"]]})
             continue
         label_of[key] = (it["normalized"], cat, it)
     # 正式拓扑不切段（R41：切段只进候选拓扑，转工程确认人工，
@@ -179,14 +215,51 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
                 dists = sorted(
                     (math.hypot(it["cx"] - n["x"], it["cy"] - n["y"]), n["key"])
                     for n in anchor_cut_nodes
-                    if n.get("anchor_kind") == cat and n["key"] not in label_of)
+                    if n.get("anchor_kind") == cat
+                    and label_of.get(n["key"], (None, None))[1] not in ("IPS", "C"))
                 if not dists or dists[0][0] > anchor_bind_max:
                     continue
                 if len(dists) > 1 and dists[1][0] <= dists[0][0] * config.CANDIDATE_CLOSE_RATIO \
                         and dists[1][0] <= anchor_bind_max:
                     continue  # 两切点相近待确认（R24）
                 key = dists[0][1]
-                label_of[key] = (it["normalized"], cat, it)
+                # 一点两名：切点已有 IP 主名时 IPS 只作副名记同一
+                # 节点（IP21/IPS04 例）；判别走统一 verdict（主名+
+                # 副名全查），同类冲突不绑、记 pending 待确认
+                action = _point_label_verdict(key, it["normalized"], cat)
+                if action == "conflict":
+                    pending.append({
+                        "kind": "node_multi_label", "node": str(key),
+                        "labels": [label_of[key][0]] + [e[0] for e in extra_labels.get(key, [])]
+                            + [it["normalized"]]})
+                    bound_to_anchor.add(id(it))
+                    seen_cut_labels.add(it["normalized"])
+                    on_segment.append({
+                        "label": it["normalized"], "category": cat,
+                        "arc_index_at_cut": None,
+                        "dist_px": round(dists[0][0], 1),
+                        "cx": it["cx"], "cy": it["cy"], "status": "待确认",
+                        "cut": False, "node_key": str(key),
+                        "note": "锚点切点已有同类/未确认异类标签，冲突待确认不绑"})
+                    continue
+                two_names = action == "alias"
+                if two_names:
+                    extra_labels.setdefault(key, []).append(
+                        (it["normalized"], cat, it))
+                    pending.append({"kind": "node_two_names", "node": str(key),
+                                    "labels": [label_of[key][0],
+                                               it["normalized"]],
+                                    "note": "一点两名（IP+IPS已定组合），留痕审计"})
+                elif action == "bind":
+                    label_of[key] = (it["normalized"], cat, it)
+                # duplicate：同名已绑，不重复记 on_segment
+                if action == "duplicate":
+                    pending.append({"kind": "label_duplicate_same_node",
+                                    "node": str(key), "text": it["normalized"],
+                                    "cx": it["cx"], "cy": it["cy"]})
+                    bound_to_anchor.add(id(it))
+                    seen_cut_labels.add(it["normalized"])
+                    continue
                 bound_to_anchor.add(id(it))
                 seen_cut_labels.add(it["normalized"])
                 on_segment.append({
@@ -195,7 +268,9 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
                     "dist_px": round(dists[0][0], 1),
                     "cx": it["cx"], "cy": it["cy"], "status": "待确认",
                     "cut": True, "node_key": str(key),
-                    "note": "绑到trace4锚点切点节点，不重复切（Q8/Q9）"})
+                    "note": ("一点两名：绑到已有IP标签节点，不重复切"
+                             "（2026-12-05定）" if two_names else
+                             "绑到trace4锚点切点节点，不重复切（Q8/Q9）")})
     for cat in ("IPS", "C"):
         for it in label_items[cat]:
             if id(it) in bound_to_anchor:
@@ -223,7 +298,7 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
                     "arc_index_at_cut": None, "dist_px": None,
                     "cx": it["cx"], "cy": it["cy"], "status": "待确认",
                     "cut": False,
-                    "note": "C1可能为包覆物代码（Q1），不作卡扣切段，待确认"})
+                    "note": "C/C1为包覆物代码（Q1，两种已定2026-12-05），不作卡扣切段"})
                 continue
             tol_it = (config.SEM_CLIP_LABEL_ON_ARC_PX * scale if cat == "C"
                       else cut_tol)
@@ -279,13 +354,33 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
                     if bound_end is not None and bound_end not in label_of:
                         label_of[bound_end] = (it["normalized"], cat, it)
                         note = "太近弧端不切，标签回绑弧端节点（连接处卡扣/IPS，Q9）"
+                    elif bound_end is not None and _point_label_verdict(
+                            bound_end, it["normalized"], cat) == "alias":
+                        # 一点两名（只限 IP+IPS）：端节点已有 IP 主名
+                        # 时 IPS 作副名记同一节点，不冲突、不覆盖
+                        extra_labels.setdefault(bound_end, []).append(
+                            (it["normalized"], cat, it))
+                        pending.append({"kind": "node_two_names",
+                                        "node": str(bound_end),
+                                        "labels": [label_of[bound_end][0],
+                                                   it["normalized"]],
+                                        "note": "一点两名（IP+IPS已定组合），留痕审计"})
+                        note = "太近弧端不切，一点两名回绑弧端节点（2026-12-05定）"
+                    elif bound_end is not None and _point_label_verdict(
+                            bound_end, it["normalized"], cat) == "duplicate":
+                        pending.append({"kind": "label_duplicate_same_node",
+                                        "node": str(bound_end),
+                                        "text": it["normalized"],
+                                        "cx": it["cx"], "cy": it["cy"]})
+                        note = "太近弧端不切，同名标签已在弧端节点，重复留痕"
                     elif bound_end is not None:
-                        # 端节点已有编号（如 N），一节点一标签：不覆盖，
-                        # 记冲突待确认（审查🔴R-1 探针同型）
+                        # 端节点已有同类编号：不覆盖，记冲突待确认
+                        # （审查🔴R-1 探针同型；异类走上面 alias）
                         pending.append({
                             "kind": "end_node_multi_label",
                             "node": str(bound_end),
-                            "labels": [label_of[bound_end][0], it["normalized"]]})
+                            "labels": [label_of[bound_end][0]] + [e[0] for e in extra_labels.get(bound_end, [])]
+                                        + [it["normalized"]]})
                         note = "太近弧端不切，弧端节点已有编号，标签冲突待确认"
                         bound_end = None
                     else:
@@ -360,7 +455,8 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             # trace4 锚点切点未绑到 OCR 标签：仍是分段点，编号未识别
             ntype, status = "分段点", "待确认"
         elif lab and lab[1] == "IP":
-            # Q6/Q7 未确认前端口恒待确认（开关接判据，审查🟢R-4）
+            # Q7 判法已定（按实际小圈数，2026-12-05），Q6 没圆情况
+            # 未定版前端口恒待确认（开关接判据，审查🟢R-4）
             ntype = "连接器端口"
             status = ("自动通过" if (config.SEM_Q6_PORT_BASIS_CONFIRMED
                                      and config.SEM_Q7_PORT_COUNT_CONFIRMED)
@@ -372,6 +468,15 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
         nodes.append({
             "machine_id": mid[k], "key": str(k), "kind": n["kind"],
             "drawing_label": lab[0] if lab else "未识别",
+            # 一点两名：主名+副名全记（IP21/IPS04 型）；无副名时
+            # labels 只含主名（未识别时为空表）
+            "labels": ([lab[0]] if lab else [])
+                      + [e[0] for e in extra_labels.get(k, [])],
+            "alias_labels": [e[0] for e in extra_labels.get(k, [])],
+            # 副名含 IPS/C 时分段点角色不丢（双审🟡-2：type 只看
+            # 主名，副名身份另记此字段）
+            "also_segment_point": any(
+                e[1] in ("IPS", "C") for e in extra_labels.get(k, [])),
             "type": ntype, "status": status,
             "degree": int(deg[k]),
             "px": [round(float(n["x"]), 1), round(float(n["y"]), 1)],
@@ -419,7 +524,7 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
     for ai, a in enumerate(arcs):
         keys = [k for k in a["keys"] if k in mid]
         seg_id = "SEG%03d" % (ai + 1)
-        # R42：Q11段长+mm已定但端头余量未确认，禁止自动确定段长/
+        # R42：Q11段长+mm+不含余量已定，仍禁止自动确定段长/
         # 自动通过。length恒None（确定值），候选值单独存
         # length_candidate_value，状态最高候选绑定。
         length, lsrc, lstat = None, "未识别", "未识别"
@@ -464,7 +569,7 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             "end_nodes": [mid[k] for k in keys],
             "end_keys": [str(k) for k in keys],
             "n_end_nodes": len(keys),
-            # R42：length为确定段长，余量口径未确认前恒None；候选值另存
+            # R42：length为确定段长，转确定须人工确认前恒None；候选值另存
             "length": length, "length_candidate_value": length_candidate_value,
             "length_label_text": length_label_text,
             "length_source": lsrc, "length_status": lstat,
@@ -473,6 +578,7 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             "length_unit": _caliber["unit"],
             "length_caliber": _caliber["caliber"],
             "length_end_allowance_confirmed": _caliber["end_allowance_confirmed"],
+            "length_includes_end_allowance": _caliber["includes_end_allowance"],
             "length_ocr": length_ocr,
             "pixel_chain_len": len(a["pixels"]),
             "path_px": [[int(x), int(y)] for y, x in pts],
@@ -491,9 +597,19 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
     port_of_node = {}
     ip_label_nodes = {}
     for k in node_keys:
+        # 实体判定看主名+副名全集（双审🟡-2）：IP 在副名时也建
+        # Connector/Port，身份不因绑定顺序丢失
         lab = label_of.get(k)
+        ip_text = None
         if lab and lab[1] == "IP":
-            ip_label_nodes.setdefault(lab[0], []).append(k)
+            ip_text = lab[0]
+        else:
+            for e in extra_labels.get(k, []):
+                if e[1] == "IP":
+                    ip_text = e[0]
+                    break
+        if ip_text:
+            ip_label_nodes.setdefault(ip_text, []).append(k)
     for lab_text, ks in ip_label_nodes.items():
         if len(ks) > 1:
             pending.append({"kind": "connector_label_multi_place", "label": lab_text,
@@ -503,11 +619,12 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
     for s in segments:
         for nid in s["end_nodes"]:
             seg_ids_by_node.setdefault(nid, []).append(s["seg_id"])
+    ip_text_of = {k: t for t, ks in ip_label_nodes.items() for k in ks}
     ci = 0
     for k in node_keys:
-        lab = label_of.get(k)
-        if not (lab and lab[1] == "IP"):
+        if k not in ip_text_of:
             continue
+        lab = (ip_text_of[k], "IP", None)
         ci += 1
         n = by_key[k]
         nid = mid[k]
@@ -520,9 +637,13 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
         bx2, by2 = bind1.px_to_drawing(bbox_px[2], bbox_px[1], px_per_unit)
         conn_id = "CON%03d" % ci
         port_id = "PORT%03d" % ci
-        basis = ("暂按测量点⊙（候选锚点%s，Q6未确认）" % n["anchor_id"]
+        basis = ("小圈⊙圆心（候选锚点%s，Q6有圆已定2026-12-05）" % n["anchor_id"]
                  if n.get("anchor_kind") == "TERM" else
-                 "逻辑节点位置（骨架端头团中心，Q6未确认）")
+                 "逻辑节点位置（骨架端头团中心，无小圈待确认，Q6没圆未定版）")
+        # Q7 判法接线（双审🟡-3）：本节点即一个实际小圈接入点，
+        # 点数按 judge_ip_port_count 记依据，不按名字推断
+        port_judge = semantics_q5q11.judge_ip_port_count(
+            1 if n.get("anchor_kind") == "TERM" else 0)
         # 接入方向：关联段在该端处的局部切线（有像素证据时填）
         direction = None
         for s in segments:
@@ -545,6 +666,7 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             "px": [round(float(n["x"]), 1), round(float(n["y"]), 1)],
             "drawing_xy": [round(dx, 1), round(dy, 1)],
             "position_basis": basis, "direction_deg": direction,
+            "port_count_basis": port_judge["reason"],
             "edge_ids": seg_ids_by_node.get(nid, []),
             "status": "待确认", "confirm_record": None,
             "node_id": nid,
@@ -563,6 +685,7 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
                            "segment_point_cuts": segment_point_cuts,
                            "anchor_bound_cuts": len(bound_to_anchor),
                            "labels_bound": len(label_of),
+                           "two_name_nodes": len(extra_labels),
                            "arcs_before_merge": len([a for a in arcs_all if not a["spur"]]),
                            "arcs_after_merge": len(arcs),
                            "connectors": len(connectors), "ports": len(ports),

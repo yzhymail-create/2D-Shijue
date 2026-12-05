@@ -11,6 +11,10 @@
 - IPS黑方块：实心方块的距离变换核（dist>=6.5、面积100~200、extent>=0.9），
   线条宽2px核dist仅~1，箭头核extent~0.5，均可分开。
 - 接地眼片：与N同为空心圆单触碰，归入N类锚点（touch字段可分）。
+  Q10 画法已定（2026-12-05 21:20）：接地两种画法都算终点——
+  M6 圆环端子认孔心（如 N55→G-FM-1_T1）、小圈⊙认圆心（如
+  N17→G-FM-3_T2）；语义判据在 semantics_q5q11.judge_ground_endpoint，
+  本模块尚无圆环端子专用检测（残留见落地报告），不冒充已检出。
 参数全在config.py（ANCHOR_*），两块同参。bool转uint8给OpenCV。
 """
 import math

@@ -143,6 +143,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config
 import grouping_utils
+import semantics_q5q11
 import skel_utils
 import trace_tile
 
@@ -3187,22 +3188,32 @@ def main():
             # 两弧投影相近拒识不切（R24，审查🟡-2）；但投影点近乎
             # 重合（<=曲线级容差 0.375 单位）说明是同一物理线的
             # 重复观测弧（covered/duplicate 双生弧），不算竞争，
-            # 切最近弧（消费映射去重）。门收紧见审查🟡R-2。
-            if len(projs) > 1 and projs[1][0] <= projs[0][0] * config.CANDIDATE_CLOSE_RATIO \
-                    and projs[1][0] <= config.STITCH_NODE_ATTACH_MAX_UNITS:
+            # 切最近弧（消费映射去重）。门收紧见审查🟡R-2。判据
+            # 抽到 semantics_q5q11.judge_eyelet_cut（行为不变，
+            # 2026-12-05 逐图确认 C02 后可测化；GN002 型眼中心距
+            # 两弧均约 2.03 单位、投影点距 2.85 单位，仍拒识残留，
+            # 须等经区弧接续后才切，见落地报告）。
+            twin_tol = config.STITCH_CURVE_CHAMFER_MAX_PX / PPU
+            proj_sep = None
+            if len(projs) > 1:
                 p0 = projs[0][2]["projection"]
                 p1 = projs[1][2]["projection"]
-                twin_tol = config.STITCH_CURVE_CHAMFER_MAX_PX / PPU
-                if math.hypot(p0[0] - p1[0], p0[1] - p1[1]) > twin_tol:
+                proj_sep = math.hypot(p0[0] - p1[0], p0[1] - p1[1])
+            verdict = semantics_q5q11.judge_eyelet_cut(
+                projs[0][0] if projs else None,
+                projs[1][0] if len(projs) > 1 else None,
+                proj_sep,
+                config.STITCH_NODE_ATTACH_MAX_UNITS,
+                config.CANDIDATE_CLOSE_RATIO, twin_tol)
+            if not verdict["cut"]:
+                if projs and projs[0][0] <= config.STITCH_NODE_ATTACH_MAX_UNITS:
                     node_cut_skipped.append({
                         "global_node_id": gn["global_node_id"],
-                        "reason": "两弧投影相近待确认，不强选（R24）"})
-                    continue
-            best = (projs[0][1], projs[0][2]) if projs else None
-            if best is not None and \
-                    best[1]["dist_units"] <= config.STITCH_NODE_ATTACH_MAX_UNITS:
-                node_cuts.setdefault(best[0], []).append(
-                    (best[1]["arc_length_pos_px"], gn["global_node_id"]))
+                        "reason": verdict["reason"]})
+                continue
+            best = (projs[0][1], projs[0][2])
+            node_cuts.setdefault(best[0], []).append(
+                (best[1]["arc_length_pos_px"], gn["global_node_id"]))
     topo = build_segment_topology(global_arcs, global_junctions,
                                   continuation_edges,
                                   canonical_map=canonical_map,

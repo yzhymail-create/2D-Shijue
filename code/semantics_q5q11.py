@@ -1,17 +1,27 @@
 # -*- coding: utf-8 -*-
-"""Q5~Q11 语义定版纯函数（2026-12-05 用户语音看图定，需求 v8）。
+"""Q5~Q11 语义定版纯函数（2026-12-05 用户语音看图定，需求 v8；
+2026-12-05 21:15-21:29 逐图确认 8 项定版，需求 v9）。
 
 只做判据与切段的纯计算，不读图、不读 DXF、不改输入：
 - judge_n_node：Q5 节点条件（线汇合/交叉在一起的点；带 N 编号的
   度数2点保留作分段点，如 N58/N7；无编号度数2是过路点）。
 - find_cut_index / split_arc_pixels：IPS（Q8）/卡扣（Q9）分段点
   在弧像素链上的切点定位与切分（太远/太近弧端不切）。
-- is_segment_point_label：IPS/C 编号是否为分段点（C1 包覆物代码
-  例外，Q1）。
-- length_caliber：Q11 口径（两点间段长、mm；端头余量未确认，
-  确定长度不自动放行）。
+- is_segment_point_label：IPS/C 编号是否为分段点（圈内 C/C1 两种
+  包覆物代码例外，Q1）。
+- length_caliber：Q11 口径（两点间段长、mm、不含点外余量；
+  口径已定但确定长度转人工确认，R42）。
+- merge_point_labels：一点两名（IP21/IPS04 同一小圈只建一个节点、
+  两名都记；同类两名冲突待确认）。
+- judge_ip_port_count：Q7 判法（按图上实际小圈数现场判断，IP
+  名称没有规律、不按名字推断）。
+- judge_ground_endpoint：Q10 接地两种画法（M6 圆环认孔心、小圈
+  认圆心，都算路径终点）。
+- judge_eyelet_cut：拼接层眼圈切点竞争判据（C02/GN002 型：两弧
+  投影相近且投影点不重合时拒识不切，R24；双生弧投影重合时切）。
 
-参数全在 config.py。逐例依据：docs/Q5Q11逐例真值表_20261205.md。
+参数全在 config.py。逐例依据：docs/Q5Q11逐例真值表_20261205.md、
+docs/待确认队列_给图确认_20261205.md。
 """
 import math
 
@@ -47,7 +57,11 @@ def judge_n_node(degree, has_n_label):
 
 
 def is_segment_point_label(category, normalized):
-    """IPS/C 编号是否为分段点（Q8/Q9）。C1 是包覆物代码（Q1）例外。"""
+    """IPS/C 编号是否为分段点（Q8/Q9）。
+
+    圈内 C 与 C1 是两种包覆物代码（Q1，2026-12-05 21:28 定），
+    都不作卡扣切段；卡扣标号 Cxx 带数字（如 C67）是分段点。
+    """
     if category == "IPS":
         return bool(config.SEM_IPS_SEGMENT_POINT)
     if category == "C":
@@ -142,14 +156,103 @@ def split_arc_pixels(pixels, idx, start_xy=None):
 
 
 def length_caliber():
-    """Q11 长度口径。端头余量未确认前确定长度不自动放行（R42）。"""
+    """Q11 长度口径（v9 定版）。
+
+    数字=两点间段长、单位 mm、不含点外余量（2026-12-05 21:21：
+    IP76 小圈向上无线，205 就是 N4→IP76 段长）。口径已定不等于
+    自动确定：确定长度仍须人工确认转换（R41/R42），算法不自动
+    放行，状态上限仍是候选绑定。
+    """
     return {
         "unit": config.LENGTH_UNIT,
         "caliber": config.LENGTH_CALIBER,
         "end_allowance_confirmed": config.LENGTH_END_ALLOWANCE_CONFIRMED,
-        "determined_allowed": bool(config.LENGTH_END_ALLOWANCE_CONFIRMED),
-        "max_status": "候选绑定" if not config.LENGTH_END_ALLOWANCE_CONFIRMED
-        else "待人工确认转换",
+        "includes_end_allowance": config.LENGTH_INCLUDES_END_ALLOWANCE,
+        "determined_allowed": False,
+        "max_status": "候选绑定",
         "basis": "Q11已定2026-12-05：数字=两点间段长、单位mm；"
-                 "含不含端头余量未确认，转确定须人工确认（R42）",
+                 "2026-12-05 21:21 补定不含点外余量（IP76向上无线，"
+                 "205=N4→IP76）；转确定仍须人工确认（R42）",
     }
+
+
+def merge_point_labels(existing, new):
+    """一点两名判据（2026-12-05 21:16 定：IP21/IPS04 同一小圈）。
+
+    existing/new 为 (normalized, category) 或 None。返回 dict：
+    action=bind（无旧名，直接绑）/ alias（只限已确认组合
+    IP+IPS 同点，只建一个节点、两名都记）/ conflict（同类别
+    两名或未确认的异类组合，不覆盖、待确认）/ duplicate
+    （同名重复，不重复绑）。审查收窄（2026-12-05 双审）：
+    用户只确认了 IP+IPS 一例，N+IP/N+IPS/N+C/IPS+C 等异类
+    同点未定版，一律 conflict 待确认，不泛化放行。
+    """
+    if existing is None:
+        return {"action": "bind", "labels": [new[0]]}
+    if existing[0] == new[0]:
+        return {"action": "duplicate", "labels": [existing[0]]}
+    if frozenset((existing[1], new[1])) == frozenset(("IP", "IPS")) \
+            and config.SEM_ONE_POINT_TWO_NAMES:
+        return {"action": "alias", "labels": [existing[0], new[0]]}
+    return {"action": "conflict", "labels": [existing[0], new[0]]}
+
+
+def judge_ip_port_count(circle_count):
+    """Q7 判法（2026-12-05 21:25 定）：IP 点数按图上实际小圈数
+    现场判断，名称没有规律、不按名字推断。
+
+    circle_count：该 IP 在图上实际画出的小圈（接入点）个数。
+    返回 dict(port_count, status, reason)。0 个小圈时没找到接入
+    点证据，待确认（Q6 没圆情况未定版，不猜框边）。
+    """
+    if circle_count is None or circle_count <= 0:
+        return {"port_count": 0, "status": "待确认",
+                "reason": "图上未见小圈接入点，Q6没圆情况未定版，不猜"}
+    if not config.SEM_Q7_PORT_COUNT_CONFIRMED:
+        return {"port_count": int(circle_count), "status": "待确认",
+                "reason": "Q7判法开关未开，点数只记待确认"}
+    return {"port_count": int(circle_count), "status": "候选",
+            "reason": "按图上实际小圈数现场判断，名称不推断（Q7）"}
+
+
+def judge_ground_endpoint(symbol_kind):
+    """Q10 接地终点判据（2026-12-05 21:20 定两种画法都算）。
+
+    symbol_kind="ring_terminal"：M6 圆环端子，终点认孔心
+    （例 N55→G-FM-1_T1=100）；"small_circle"：小圈⊙，终点认
+    圆心（例 N17→G-FM-3_T2=55）。其它形状不判接地，待确认。
+    本函数只判语义，像素检测不在此（现状见落地报告残留）。
+    注意（审查🟡-3）：本判据尚无生产调用方（anchors 无圆环
+    端子检测），属判据库，管线行为未变，不冒充已接线。
+    """
+    if symbol_kind == "ring_terminal" and config.SEM_GROUND_RING_TERMINAL:
+        return {"is_ground_endpoint": True, "basis": "M6圆环孔心",
+                "reason": "接地画法一：圆环端子认孔心（Q10）"}
+    if symbol_kind == "small_circle" and config.SEM_GROUND_SMALL_CIRCLE:
+        return {"is_ground_endpoint": True, "basis": "小圈圆心",
+                "reason": "接地画法二：小圈⊙认圆心（Q10）"}
+    return {"is_ground_endpoint": False, "basis": None,
+            "reason": "非已定接地画法，不判接地，待确认"}
+
+
+def judge_eyelet_cut(dist_best, dist_second, proj_sep_units,
+                     attach_max_units, close_ratio, twin_tol_units):
+    """拼接层眼圈切点竞争判据（stitch node_cuts 用，R24）。
+
+    dist_best/dist_second：眼中心到最近/次近全局弧的投影距离
+    （图纸单位）；proj_sep_units：两弧投影点间距。返回
+    dict(cut, reason)。规则与原 stitch 内联逻辑一致：最近弧超
+    attach 上限不切；次近与最近相近（<=最近*close_ratio 且次近
+    <=attach 上限）时，若两投影点近乎重合（<=twin_tol）是同一
+    物理线的双生弧、切最近弧，否则两弧竞争拒识不切（C02/GN002
+    型：dist 2.03/2.04、投影点距 2.85 单位，拒识残留）。
+    """
+    if dist_best is None or dist_best > attach_max_units:
+        return {"cut": False, "reason": "眼中心距最近弧超上限，不强挂"}
+    if dist_second is not None and dist_second <= dist_best * close_ratio \
+            and dist_second <= attach_max_units:
+        if proj_sep_units is not None and proj_sep_units <= twin_tol_units:
+            return {"cut": True,
+                    "reason": "双生弧投影重合，切最近弧（消费映射去重）"}
+        return {"cut": False, "reason": "两弧投影相近待确认，不强选（R24）"}
+    return {"cut": True, "reason": "最近弧明确，切段（Q9）"}

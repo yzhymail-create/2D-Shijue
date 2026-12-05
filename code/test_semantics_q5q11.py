@@ -1,15 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Q5~Q11 语义定版正反例测试（2026-12-05，需求 v8）。
+"""Q5~Q11 语义定版正反例测试（2026-12-05，需求 v8；T11 为
+2026-12-05 21:15-21:29 逐图确认 8 项定版，需求 v9）。
 
 覆盖：
 - T1 Q5 判节点：度数>=3 汇合是节点；度数2+N编号保留分段点
   （N58/N7）；度数2无编号是过路点（反例）；度数1无编号非节点（反例）。
 - T2 切点定位：弧中点近距可切且两段拼回原弧；太远不切（反例）；
   太近弧端不切（反例）。
-- T3 分段点标签：IPS/C 是分段点；C1 包覆物代码不是（反例）；
+- T3 分段点标签：IPS/C 是分段点；C/C1 两种包覆物代码不是（反例）；
   N/IP 不是分段点标签（反例）。
-- T4 长度口径：单位 mm、两点间段长、端头余量未确认、确定长度
-  不自动放行、状态上限候选绑定。
+- T4 长度口径：单位 mm、两点间段长、不含点外余量（已定）、确定
+  长度不自动放行、状态上限候选绑定。
+- T11 逐图确认 8 项（v9）：一点两名纯判据+bind2 链路（IP+IPS 同点
+  只建一节点两名都记）；Q7 按实际小圈数判（0 圈待确认反例）；
+  接地两种画法判据（其它形状反例）；眼圈竞争判据（GN002 数值
+  拒识、双生弧切、超上限不切反例）。
 - T5 trace4 候选拓扑 IPS 切段：合成弧+IPS 锚点切成两弧建分段点；
   IPS 太远不切（反例）；正式拓扑不切（门控不变）。
 - T6 bind2 IPS 切段建实体：合成逻辑图+IPS15 标签建分段点节点、
@@ -37,6 +42,7 @@ sys.path.insert(0, str(_CODE_DIR))
 
 import bind2
 import check as check_mod
+import config
 import semantics_q5q11 as sem
 import stitch_pilot
 import trace4
@@ -78,14 +84,17 @@ ok(sem.find_cut_index([], 0, 0, tol_px=24) is None, "T2 空弧不切(反例)")
 ok(sem.is_segment_point_label("IPS", "IPS15"), "T3 IPS15是分段点")
 ok(sem.is_segment_point_label("C", "C67"), "T3 C67是分段点")
 ok(not sem.is_segment_point_label("C", "C1"), "T3 C1包覆物代码不是分段点(反例)")
+ok(not sem.is_segment_point_label("C", "C"), "T3 圈内C包覆物代码不是分段点(反例)")
 ok(not sem.is_segment_point_label("N", "N6"), "T3 N不是分段点标签(反例)")
 ok(not sem.is_segment_point_label("IP", "IP76"), "T3 IP不是分段点标签(反例)")
 
 # ---- T4 长度口径 ----
 lc = sem.length_caliber()
 ok(lc["unit"] == "mm" and lc["caliber"] == "两点间段长", "T4 单位mm+两点间段长")
-ok(lc["end_allowance_confirmed"] is False and lc["determined_allowed"] is False,
-   "T4 端头余量未确认、确定长度不自动放行")
+ok(lc["end_allowance_confirmed"] is True
+   and lc["includes_end_allowance"] is False
+   and lc["determined_allowed"] is False,
+   "T4 不含点外余量已定、确定长度仍不自动放行")
 ok(lc["max_status"] == "候选绑定", "T4 状态上限候选绑定")
 
 # ---- T5 trace4 IPS 切段 ----
@@ -141,7 +150,7 @@ ok("IPS15" in labels and labels["IPS15"]["type"] == "分段点",
 ok(len(ent["segments"]) == 2, "T6 切后2段")
 ok(all(s["length_unit"] == "mm" for s in ent["segments"]), "T6 段单位mm")
 ok(all(s["length"] is None for s in ent["segments"]),
-   "T6 确定长度仍None(余量未确认)")
+   "T6 确定长度仍None(转确定须人工确认)")
 ok(len(ent["bind_stats"]["segment_point_cuts"]) == 1, "T6 切段统计1次")
 
 # C1 反例：C1 在弧中点不切
@@ -344,6 +353,114 @@ ok(len(topo_dup["arc_segments"]) == 2
    and any(nc["global_node_id"] == "GN004" and nc["merged_with_existing"]
            for nc in topo_dup["node_cut_vertices"]),
    "T10 两切点snap内重合只切一次(审查🟡R-5)")
+
+# ---- T11 逐图确认 8 项定版（2026-12-05 21:15-21:29，需求 v9）----
+# 一点两名纯判据：IP+IPS 异类同点 alias；同类两名 conflict（反例）
+v_alias = sem.merge_point_labels(("IP21", "IP"), ("IPS04", "IPS"))
+ok(v_alias["action"] == "alias" and v_alias["labels"] == ["IP21", "IPS04"],
+   "T11 IP21/IPS04一点两名alias")
+v_conf = sem.merge_point_labels(("N4", "N"), ("N6", "N"))
+ok(v_conf["action"] == "conflict", "T11 同类两名冲突待确认(反例)")
+ok(sem.merge_point_labels(("N4", "N"), ("IPS04", "IPS"))["action"] == "conflict",
+   "T11 N+IPS异类未定组合冲突(双审反例)")
+ok(sem.merge_point_labels(("IPS04", "IPS"), ("C67", "C"))["action"] == "conflict",
+   "T11 IPS+C异类未定组合冲突(双审反例)")
+ok(sem.merge_point_labels(("IPS04", "IPS"), ("IP21", "IP"))["action"] == "alias",
+   "T11 IPS+IP反序仍alias")
+ok(sem.merge_point_labels(None, ("IP21", "IP"))["action"] == "bind",
+   "T11 无旧名直接绑")
+
+# 一点两名链路：端头节点同时绑 IP21 与 IPS04，只建一个节点两名都记。
+# 合成：单弧 A-B，B 端绑 IP21，IPS04 标签落在 B 端附近（太近弧端
+# 回绑路径）——B 只建一节点，labels 含两名，段数仍 1。
+logical_2n = [
+    {"key": ("L", 0), "kind": "J", "y": 100.0, "x": 0.0,
+     "n_junction_px": 1, "diameter_px": 4.0, "member_clusters": []},
+    {"key": ("L", 1), "kind": "J", "y": 100.0, "x": 200.0,
+     "n_junction_px": 1, "diameter_px": 4.0, "member_clusters": []},
+]
+arcs_2n = [{"pixels": [(100, x) for x in range(0, 201)],
+            "keys": [("L", 0), ("L", 1)], "n_px": 201, "spur": False}]
+ent_2n = bind2.build_entities2(
+    {"logical_nodes": logical_2n, "arcs": arcs_2n},
+    [_ocr("N4", 0, 100), _ocr("IP21", 200, 100), _ocr("IPS04", 198, 101)],
+    8.0, topology_kind="候选拓扑（未确认语义）")
+two_name = [n for n in ent_2n["nodes"] if len(n.get("labels", [])) == 2]
+ok(len(two_name) == 1 and set(two_name[0]["labels"]) == {"IP21", "IPS04"}
+   and two_name[0]["alias_labels"] == ["IPS04"],
+   "T11 IP+IPS同点只建一节点两名都记")
+ok(len(ent_2n["segments"]) == 1
+   and ent_2n["bind_stats"]["two_name_nodes"] == 1,
+   "T11 一点两名不重复切段")
+ok(any(p["kind"] == "node_two_names" for p in ent_2n["pending"]),
+   "T11 一点两名留痕审计")
+ok(any(n.get("also_segment_point") for n in ent_2n["nodes"]),
+   "T11 副名IPS分段点角色不丢")
+ok(ent_2n["segments"][0]["length_includes_end_allowance"] is False,
+   "T11 段记录带不含余量口径值")
+ok(ent_2n["ports"] and "未见小圈" in ent_2n["ports"][0]["port_count_basis"]
+   and "无小圈待确认" in ent_2n["ports"][0]["position_basis"],
+   "T11 无TERM锚点Port依据=无小圈待确认(复审R-1)")
+# TERM 锚点节点：basis 记小圈圆心 + 现场判断
+logical_term = copy.deepcopy(logical_2n)
+for _n in logical_term:
+    if _n["key"] == ("L", 1):
+        _n["anchor_kind"] = "TERM"
+        _n["anchor_id"] = "ANC_TEST"
+ent_term = bind2.build_entities2(
+    {"logical_nodes": logical_term, "arcs": arcs_2n},
+    [_ocr("N4", 0, 100), _ocr("IP21", 200, 100)],
+    8.0, topology_kind="候选拓扑（未确认语义）")
+ok(ent_term["ports"] and "小圈⊙圆心" in ent_term["ports"][0]["position_basis"]
+   and "现场判断" in ent_term["ports"][0]["port_count_basis"],
+   "T11 TERM锚点Port依据=圆心+现场判断(复审R-1)")
+# 第二副名同类冲突：同端点再落 IPS05 不得吞进副名（双审🔴）
+ent_2n2 = bind2.build_entities2(
+    {"logical_nodes": logical_2n, "arcs": arcs_2n},
+    [_ocr("N4", 0, 100), _ocr("IP21", 200, 100), _ocr("IPS04", 198, 101),
+     _ocr("IPS05", 197, 99)],
+    8.0, topology_kind="候选拓扑（未确认语义）")
+node_2n2 = [n for n in ent_2n2["nodes"] if "IP21" in n.get("labels", [])]
+ok(len(node_2n2) == 1 and set(node_2n2[0]["labels"]) == {"IP21", "IPS04"}
+   and any(p["kind"] == "end_node_multi_label" for p in ent_2n2["pending"]),
+   "T11 第二IPS同类冲突不吞(双审反例)")
+# N+IPS 端节点回绑冲突：N 主名节点落 IPS 标签走冲突不 alias
+ent_nips = bind2.build_entities2(
+    {"logical_nodes": logical_2n, "arcs": arcs_2n},
+    [_ocr("N4", 0, 100), _ocr("N6", 200, 100), _ocr("IPS04", 198, 101)],
+    8.0, topology_kind="候选拓扑（未确认语义）")
+ok(all(len(n.get("labels", [])) <= 1 for n in ent_nips["nodes"])
+   and any(p["kind"] == "end_node_multi_label" for p in ent_nips["pending"]),
+   "T11 N+IPS回绑冲突不alias(双审反例)")
+
+# Q7 判法：按实际小圈数，0 圈待确认（反例）；1 圈 1 点（N11→IP65 例）
+ok(sem.judge_ip_port_count(1)["port_count"] == 1, "T11 Q7一小圈一点")
+ok(sem.judge_ip_port_count(2)["port_count"] == 2, "T11 Q7两小圈两点(现场判)")
+ok(sem.judge_ip_port_count(0)["status"] == "待确认",
+   "T11 Q7无小圈待确认不猜(反例)")
+
+# 接地两种画法：圆环认孔心、小圈认圆心；其它形状不判（反例）
+ok(sem.judge_ground_endpoint("ring_terminal")["basis"] == "M6圆环孔心",
+   "T11 接地圆环认孔心(N55→G-FM-1_T1)")
+ok(sem.judge_ground_endpoint("small_circle")["basis"] == "小圈圆心",
+   "T11 接地小圈认圆心(N17→G-FM-3_T2)")
+ok(not sem.judge_ground_endpoint("clip_eyelet")["is_ground_endpoint"],
+   "T11 卡扣眼不是接地(反例)")
+
+# 眼圈竞争判据：GN002 实测数值（dist 2.028/2.037、投影点距 2.85、
+# attach 上限 3.0、ratio 1.5、twin 0.375）拒识；双生弧重合切；
+# 最近弧明确切；超上限不切（反例）
+_am = config.STITCH_NODE_ATTACH_MAX_UNITS
+_cr = config.CANDIDATE_CLOSE_RATIO
+_tt = config.STITCH_CURVE_CHAMFER_MAX_PX / 8.0
+v_gn002 = sem.judge_eyelet_cut(2.028, 2.037, 2.85, _am, _cr, _tt)
+ok(not v_gn002["cut"], "T11 GN002两弧竞争拒识(残留数值)")
+ok(sem.judge_eyelet_cut(2.028, 2.037, 0.2, _am, _cr, _tt)["cut"],
+   "T11 双生弧投影重合切最近弧")
+ok(sem.judge_eyelet_cut(0.5, 2.9, 2.0, _am, _cr, _tt)["cut"],
+   "T11 最近弧明确切段")
+ok(not sem.judge_eyelet_cut(3.5, None, None, _am, _cr, _tt)["cut"],
+   "T11 眼距弧超上限不切(反例)")
 
 failed = [n for n, p in PASS if not p]
 print("== %d/%d passed ==" % (len(PASS) - len(failed), len(PASS)))

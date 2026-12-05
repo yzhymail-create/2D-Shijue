@@ -479,17 +479,43 @@ STITCH_CONT_CONFLICT_POS_TOL_PX = 16  # 跨 BX 全局冲突裁决（GPT 第三�
 # Q5：节点条件=线汇合/交叉在一起的点（不是圆心即节点）；带 N 编号的
 # 度数2点（如 N58/N7）保留作分段点。Q8：IPS=SPLICE 分段点切段。
 # Q9：卡扣是分段点拆段（R34 改版）。Q11：数字=两点间段长、单位 mm
-# （Q2 随之已答）；端头余量含否未确认，长度转确定仍须人工确认。
+# （Q2 随之已答）；端头余量含否 v8 当时未确认（v9 已定不含，见下），
+# 长度转确定仍须人工确认。
+# ---- 逐图确认 8 项定版（2026-12-05 21:15-21:29 用户逐图答，需求 v9）----
+# 依据 docs/待确认队列_给图确认_20261205.md 每项「状态：已答」：
+# ①一点两名：IP21/IPS04 同指一个小圈=一个点两个名字；查 10 个 IP
+#   都有小圈，没找到真没圈的，有圆认圆心、没圆仍待确认（Q6 未全开）。
+# ②接地两种画法都算终点：M6 圆环认孔心（N55→G-FM-1_T1=100）、
+#   小圈认圆心（N17→G-FM-3_T2=55）。③段长不含点外余量（IP76 向上
+#   无线，205=N4→IP76）。④IP 点数现场判断、名称没规律（N11→IP65=20
+#   一个小圈）。⑤N58/N7 分段因两边包覆不一样。⑥C65 切斜线
+#   IP63B→C65→N20。⑦圈内 C 与 C1 是两种包覆代码。⑧C02 线与卡扣眼
+#   叠加同一位置算分段点（N58→C02→IP80；拼接层 GN002 仍因两弧
+#   竞争拒识未切，残留见落地报告）。
 SEM_Q5_CONVERGENCE_NODE = True        # Q5 已定：汇合/交叉点判节点
 SEM_N_DEGREE2_RETAIN = True           # Q5 已定：带 N 编号度数2保留分段点
 SEM_IPS_SEGMENT_POINT = True          # Q8 已定：IPS 切段建分段点
 SEM_CLIP_SEGMENT_POINT = True         # Q9 已定：卡扣切段建分段点
-SEM_COVER_CODES_NO_CUT = ("C1",)      # 包覆物代码（Q1）不作卡扣切段
+SEM_COVER_CODES_NO_CUT = ("C", "C1")  # 包覆物代码两种（Q1，2026-12-05
+# 21:28 定 C 与 C1 是两种包覆），都不作卡扣切段；卡扣标号 Cxx 带数字
+# （如 C67）不在此列，不受影响。圈内单字 C 的 OCR 文本 "C" 现行
+# classify 不归 C 类，此处双保险防其它路径误切。
 LENGTH_UNIT = "mm"                    # Q2/Q11 已定：段长单位 mm
 LENGTH_CALIBER = "两点间段长"          # Q11 已定口径
-LENGTH_END_ALLOWANCE_CONFIRMED = False  # 端头余量含否未确认（Q11 余项）
-SEM_Q6_PORT_BASIS_CONFIRMED = False   # Q6 未定版：有小圈认小圈、没小圈待确认
-SEM_Q7_PORT_COUNT_CONFIRMED = False   # Q7 待确认：端口数量/判法
+LENGTH_END_ALLOWANCE_CONFIRMED = True   # 余量口径已定（2026-12-05 21:21：
+# IP76 小圈向上无线，205 就是 N4→IP76 段长）
+LENGTH_INCLUDES_END_ALLOWANCE = False   # 口径定版：不含点外余量
+SEM_Q6_PORT_BASIS_CONFIRMED = False   # Q6 未全定：有小圈认圆心已定（10 个
+# IP 都有小圈），没小圈情况未找到、未定版，仍标待确认，门控不全开
+SEM_Q7_PORT_COUNT_CONFIRMED = True    # Q7 判法已定（2026-12-05 21:25：
+# 按图上实际小圈/线数现场判断，IP 名称没有规律、不按名字推断点数；
+# 例 N11→IP65=20 一个小圈）。Port 状态仍受 Q6 未全定门控待确认
+SEM_ONE_POINT_TWO_NAMES = True        # 一点两名已定（2026-12-05 21:16：
+# IP21/IPS04 同一小圈只建一个节点、两名都记）
+SEM_GROUND_RING_TERMINAL = True       # 接地画法一已定（2026-12-05 21:20：
+# M6 圆环端子认孔心，如 N55→G-FM-1_T1=100）
+SEM_GROUND_SMALL_CIRCLE = True        # 接地画法二已定（同上：小圈⊙认
+# 圆心，如 N17→G-FM-3_T2=55）
 SEM_CLIP_LABEL_ON_ARC_PX = 120        # C标签文字中心到弧量距容差（px，实测偏移26~97，审查🟡R-3）
 SEM_ANCHOR_LABEL_BIND_MAX_PX = 160    # IPS/C标签绑锚点切点节点半径（px，审查🟢R-1）
 SEM_CUT_END_MARGIN_PX = 5             # 切段点距弧端像素数下限（太近端不切，
