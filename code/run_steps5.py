@@ -118,9 +118,10 @@ def write_excel5(formal, cand, checks_f, metrics_f, out_path):
     node_sheet(ws, formal)
     seg_sheet(wb.create_sheet("路径段"), formal)
     ws3 = wb.create_sheet("连接器")
-    ws3.append(["连接器ID", "图面编号", "功能名", "包围盒像素", "包围盒图纸", "端口清单", "状态"])
+    ws3.append(["连接器ID", "图面编号", "功能名", "功能名状态", "包围盒像素", "包围盒图纸", "端口清单", "状态"])
     for c in formal.get("connectors", []):
         ws3.append([c["connector_id"], c["drawing_label"], c["function_name"],
+                    c.get("function_name_status", "未识别"),
                     json.dumps(c["bbox_px"]), json.dumps(c["bbox_drawing"]),
                     ",".join(c["port_ids"]), c["status"]])
     ws4 = wb.create_sheet("端口")

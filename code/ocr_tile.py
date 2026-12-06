@@ -3,7 +3,10 @@
 
 复用 visual_tracer/ocr.py 的 RapidOCR 引擎（分块识别+NMS）。
 每条结果保存：四点框、AABB、旋转角、置信度、原文（GPT问40）。
-认不出不编造；中文方框图预计认不出，记未识别。
+认不出不编造，记未识别。中文（Q4 已定 2026-12-06）：渲染字体
+修复后中文可认（tileA 实测「组合仪表」「电子助力转向B」等），
+功能名提取与绑定口径见 bind.classify / bind2._bind_function_names；
+技术要求文字不提取（TECHREQ 只留分类证据）。
 """
 import math
 import os

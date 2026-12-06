@@ -18,11 +18,25 @@ RE_IP = re.compile(r"^IP\d{1,3}[A-Z]?$")
 RE_IPS = re.compile(r"^IPS\d{1,3}$")
 RE_C = re.compile(r"^C\d{1,3}$")
 RE_INT = re.compile(r"^\d{1,4}$")
+RE_CJK = re.compile(r"[一-鿿]")
 
 
 def classify(text):
-    """OCR原文分类。返回 (类别, 归一化文本)。"""
-    t = text.strip().upper().replace(" ", "").replace("–", "-").replace("—", "-")
+    """OCR原文分类。返回 (类别, 归一化文本)。
+
+    中文（Q4 已定 2026-12-06）：汉字数 >= config.FUNC_NAME_MIN_CJK
+    且命中技术要求特征词（config.TECH_REQ_KEYWORDS，开关
+    SEM_Q4_TECH_REQ_EXTRACT=False 时）归 TECHREQ——明确不提取、
+    不参与绑定，只留分类证据；命中非功能标注词
+    （config.FUNC_NAME_EXCLUDE_KEYWORDS）归 OTHER；其余归
+    FUNCNAME（功能名候选），是否绑到连接器由 bind2 按近 IP
+    标签+唯一性判据决定，绑不上保持未识别，不在此处猜。
+    单汉字 OCR 碎片（汉字数不足下限）归 OTHER，不冒充功能名。
+    中文归一化保留原文（去空格），不走 upper（汉字无大小写，
+    混排英文如「前排USB充电模块」原样保留）。
+    """
+    raw = text.strip().replace(" ", "")
+    t = raw.upper().replace("–", "-").replace("—", "-")
     if RE_IPS.match(t):
         return "IPS", t
     if RE_IP.match(t):
@@ -33,6 +47,13 @@ def classify(text):
         return "C", t
     if RE_INT.match(t):
         return "INT", t
+    if len(RE_CJK.findall(raw)) >= config.FUNC_NAME_MIN_CJK:
+        if not config.SEM_Q4_TECH_REQ_EXTRACT and \
+                any(kw in raw for kw in config.TECH_REQ_KEYWORDS):
+            return "TECHREQ", raw
+        if any(kw in raw for kw in config.FUNC_NAME_EXCLUDE_KEYWORDS):
+            return "OTHER", raw
+        return "FUNCNAME", raw
     return "OTHER", t
 
 

@@ -18,6 +18,9 @@
 - R33三层模型：输出Connector/Port/Edge字段与唯一ID，连接器侧端点
   引用port_id；Port位置未确认（Q6）时关联边不标确定。
 - R41：topology_kind=候选拓扑时全部节点/边状态封顶待确认。
+- Q4（已定 2026-12-06）：中文功能名纳入识别——OCR 认出的中文
+  功能名候选按近 IP 标签+唯一性绑到 Connector.function_name
+  （只到候选绑定）；技术要求文字（TECHREQ）明确不提取。
 """
 import math
 
@@ -83,6 +86,119 @@ def _in_rects(cx, cy, rects):
     if not rects:
         return False
     return any(x <= cx <= x + w and y <= cy <= y + h for (x, y, w, h) in rects)
+
+
+def _bind_function_names(classified, scale=1.0, table_rects=None):
+    """中文功能名绑定（Q4 已定 2026-12-06，需求 v10）。
+
+    输入 classified（bind1.classify 分类结果，含 category/
+    normalized/cx/cy/low_conf）；scale=px_per_unit/8（阈值按
+    渲染尺度缩放，与本文件其它阈值同口径）；table_rects 为
+    表格/标题栏矩形（表内中文不参与绑定）。返回
+    (bound, pending_items)：
+    - bound: {IP标签文本: {"text": 功能名, "dist_px": 距离}}
+    - pending_items: 待确认记录（function_name_unbound /
+      function_name_conflict / function_name_merged_fragments），
+      带原因与证据，不猜。
+    判据：功能名候选（FUNCNAME，非低置信，不在表格区）到 IP
+    标签（IP 类，非低置信，按标签文本分组取最近距）最近距
+    <= config.FUNC_NAME_BIND_MAX_PX×scale 且第二近的不同 IP
+    标签距 >= 最近距 × config.FUNC_NAME_CLOSE_RATIO 才算唯一
+    候选。同一 IP 的多个候选先按「同一印刷文字重复读」合并：
+    以最长文本为锚，与锚同一印刷（OCR 框 aabb 交叠占较小框
+    >= config.FUNC_NAME_BOX_OVERLAP_MIN；无框时兜底：文本互为
+    包含且中心距 <= FUNC_NAME_SAME_TEXT_PX×scale，或中心距
+    <= 同阈值一半且同行 |dy| <= 阈值一半）才并入锚组，防
+    链式扩张；合并留 pending 痕。合并后仍多组 → 冲突不绑
+    （R24 不自动选）。技术要求文字（TECHREQ）已在 classify
+    分开，不进此函数（Q4 明确不提取）。
+    已知启发式边界（双审 2026-12-06）：任意 ≥2 汉字文字近
+    IP 都可能成候选，靠表格区排除+标注词/技术要求词排除+
+    候选绑定封顶兜底，不冒充确定名。
+    """
+    bind_max = config.FUNC_NAME_BIND_MAX_PX * scale
+    same_text = config.FUNC_NAME_SAME_TEXT_PX * scale
+    ip_dists = {}  # IP标签文本 -> [(cx, cy), ...]
+    for it in classified:
+        if it["category"] == "IP" and not it["low_conf"]:
+            ip_dists.setdefault(it["normalized"], []).append((it["cx"], it["cy"]))
+    bound = {}
+    pending_items = []
+    candidates = {}  # IP标签文本 -> [(text, dist, cx, cy)]
+    for it in classified:
+        if it["category"] != "FUNCNAME" or it["low_conf"]:
+            continue
+        if _in_rects(it["cx"], it["cy"], table_rects):
+            continue  # 表格/标题栏内中文不绑（双审🟡-1）
+        per_label = []
+        for lab, pts in ip_dists.items():
+            d = min(math.hypot(it["cx"] - x, it["cy"] - y) for x, y in pts)
+            per_label.append((d, lab))
+        per_label.sort()
+        if not per_label or per_label[0][0] > bind_max:
+            pending_items.append({
+                "kind": "function_name_unbound", "text": it["normalized"],
+                "reason": "无 IP 标签在绑定半径内",
+                "nearest_px": round(per_label[0][0], 1) if per_label else None,
+                "cx": it["cx"], "cy": it["cy"]})
+            continue
+        if len(per_label) > 1 and \
+                per_label[1][0] < per_label[0][0] * config.FUNC_NAME_CLOSE_RATIO:
+            pending_items.append({
+                "kind": "function_name_unbound", "text": it["normalized"],
+                "reason": "两个 IP 标签相近，不唯一",
+                "candidates": [per_label[0][1], per_label[1][1]],
+                "dists_px": [round(per_label[0][0], 1), round(per_label[1][0], 1)],
+                "cx": it["cx"], "cy": it["cy"]})
+            continue
+        candidates.setdefault(per_label[0][1], []).append(
+            (it["normalized"], round(per_label[0][0], 1), it["cx"], it["cy"],
+             it.get("aabb")))
+
+    def _same_print(a, b):
+        """两候选是否同一印刷文字的重复读。主判据 OCR 框交叠；
+        无框兜底中心距（包含+距<=same_text，或距<=same_text/2
+        且同行）。"""
+        if a[4] and b[4]:
+            ax0, ay0, ax1, ay1 = a[4]
+            bx0, by0, bx1, by1 = b[4]
+            iw = max(0.0, min(ax1, bx1) - max(ax0, bx0))
+            ih = max(0.0, min(ay1, by1) - max(ay0, by0))
+            inter = iw * ih
+            smaller = min((ax1 - ax0) * (ay1 - ay0),
+                          (bx1 - bx0) * (by1 - by0))
+            return smaller > 0 and \
+                inter / smaller >= config.FUNC_NAME_BOX_OVERLAP_MIN
+        d = math.hypot(a[2] - b[2], a[3] - b[3])
+        if a[0] in b[0] or b[0] in a[0]:
+            return d <= same_text
+        return d <= same_text / 2 and abs(a[3] - b[3]) <= same_text / 2
+
+    for lab, cands in candidates.items():
+        # 同一印刷文字的重复读合并（OCR 碎片/局部读）：以最长
+        # 文本为锚（同长取最近），与锚同一印刷才并入锚组，不
+        # 链式扩张（双审复审 2026-12-06）；锚组外每个候选自成
+        # 一组。合并留 pending 痕不静默；多组 → 冲突不绑。
+        anchor = max(cands, key=lambda c: (len(c[0]), -c[1]))
+        group = [anchor] + [c for c in cands
+                            if c is not anchor and _same_print(c, anchor)]
+        rest = [c for c in cands if c not in group]
+        reps = [anchor] + rest
+        if len(group) > 1:
+            pending_items.append({
+                "kind": "function_name_merged_fragments", "label": lab,
+                "texts": [c[0] for c in group],
+                "chosen": anchor[0],
+                "reason": "同一印刷文字重复读合并取最长（候选绑定，"
+                          "待人工确认）"})
+        if len(reps) == 1:
+            bound[lab] = {"text": reps[0][0], "dist_px": reps[0][1]}
+        else:
+            pending_items.append({
+                "kind": "function_name_conflict", "label": lab,
+                "candidates": list(dict.fromkeys(c[0] for c in reps)),
+                "reason": "同 IP 标签多个功能名候选，不自动选（R24）"})
+    return bound, pending_items
 
 
 def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
@@ -654,7 +770,8 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
                 break
         connectors.append({
             "connector_id": conn_id, "drawing_label": lab[0],
-            "function_name": "未识别",
+            "function_name": "未识别", "function_name_status": "未识别",
+            "function_name_dist_px": None,
             "bbox_px": bbox_px,
             "bbox_drawing": [round(bx1, 1), round(by1, 1), round(bx2, 1), round(by2, 1)],
             "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
@@ -672,6 +789,21 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             "node_id": nid,
         })
         port_of_node[nid] = port_id
+    # 中文功能名绑定（Q4 已定 2026-12-06）：唯一候选才填
+    # Connector.function_name，状态只到候选绑定（待人工确认），
+    # 与长度候选绑定同纪律（R42 思路）；绑不上保持未识别。
+    if config.SEM_Q4_FUNCTION_NAME_EXTRACT:
+        func_bound, func_pending = _bind_function_names(
+            classified, scale=scale, table_rects=table_rects)
+    else:
+        func_bound, func_pending = {}, []
+    pending.extend(func_pending)
+    for c in connectors:
+        hit = func_bound.get(c["drawing_label"])
+        if hit:
+            c["function_name"] = hit["text"]
+            c["function_name_status"] = "候选绑定（待人工确认）"
+            c["function_name_dist_px"] = hit["dist_px"]
     # Edge连接器侧端点引用port_id（R33），end_nodes保留兼容旧评价
     for s in segments:
         s["end_refs"] = [{"node_id": nid, "port_id": port_of_node.get(nid)}
@@ -689,5 +821,8 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
                            "arcs_before_merge": len([a for a in arcs_all if not a["spur"]]),
                            "arcs_after_merge": len(arcs),
                            "connectors": len(connectors), "ports": len(ports),
+                           "function_names_bound": sum(
+                               1 for c in connectors
+                               if c["function_name_status"] != "未识别"),
                            "length_candidate_bound": sum(
                                1 for s in segments if s["length_status"] == "候选绑定")}}

@@ -524,6 +524,55 @@ SEM_ANCHOR_LABEL_BIND_MAX_PX = 160    # IPS/C标签绑锚点切点节点半径�
 SEM_CUT_END_MARGIN_PX = 5             # 切段点距弧端像素数下限（太近端不切，
 # 与 trace4 TERM 切弧 pi<5 同口径，8px/单位基准，scale 缩放）
 
+# ---- Q3/Q4 定版（用户 2026-12-06 18:11 看图答）----
+# Q3：独立验收区选 T_r03_c04（用户「R03 C04这份区域」，图
+# qa/confirm_q34_20261206/Q3_65tiles_pick_20261206_095129.png）。
+# 验收块编号只在此一处定义；冻真值流程见需求 R32（v10）。
+# 本轮只定口径：真值未冻结、验收未跑（ACCEPTANCE_TRUTH_FROZEN
+#=False），冻真值与只跑一次验收是下一步，等用户/GPT 轮次安排。
+ACCEPTANCE_TILE_ID = "T_r03_c04"      # Q3 已定：独立验收区块号（唯一定义）
+ACCEPTANCE_TRUTH_FROZEN = False       # 验收区真值尚未冻结（本轮不冻）
+# Q4：中文功能名称要提取；技术要求文字不提取（图
+# qa/confirm_q34_20261206/Q4_chinese_names_20261206_095129.png）。
+SEM_Q4_FUNCTION_NAME_EXTRACT = True   # Q4 已定：中文功能名纳入识别范围
+# （活开关：False 时 bind2 不绑功能名，Connector.function_name
+# 保持未识别；OCR 分类证据照常记录）
+SEM_Q4_TECH_REQ_EXTRACT = False       # Q4 已定：技术要求文字不提取
+# （活开关：False 时命中技术要求特征词的中文归 TECHREQ 不绑定；
+# True 时按普通中文候选处理（「技术要求」本身也会成候选）——
+# 当前定版为 False，将来开此开关须知此后果）
+# 功能名绑定判据（bind2._bind_function_names）：中文 OCR 认出且
+# 近 IP 标签、且第二近的不同 IP 标签明显更远才绑到该 IP 的
+# Connector.function_name；太远/两 IP 相近/同 IP 多个候选一律
+# 不绑、记 pending、function_name 保持「未识别」，不猜。
+# 实测（tileA ocr_7，2026-12-06）：4 个功能名到最近 IP 标签
+# 63~186px，非功能中文（尺寸测量点/出线方向）353~373px；
+# 上限取 250px 留余量，未跨块标定，试点值。
+FUNC_NAME_BIND_MAX_PX = 250           # 功能名到 IP 标签距离上限（px）
+FUNC_NAME_CLOSE_RATIO = 1.5           # 第二近不同 IP 标签须 >= 最近距
+# ×此倍数才算唯一，否则待确认（与编号绑定 CANDIDATE_CLOSE_RATIO
+# 同思路，功能名标签更稀疏取 1.5）
+FUNC_NAME_MIN_CJK = 2                 # 功能名至少含汉字数：单汉字
+# OCR 碎片（忆/表/电等，tileA ocr_7 实测多处）是碎片不是功能名，
+# 不归 FUNCNAME
+FUNC_NAME_SAME_TEXT_PX = 120          # 同一印刷文字重复读的中心距
+# 上限（无 OCR 框时的兜底判据：文本互为包含且中心距 <=此值，
+# 或中心距 <=此值一半且同行；实测同行碎片中心距 53~72px，如
+# 电子助力/专向B/电子助力转向B）；合并后仍多组才算冲突
+FUNC_NAME_BOX_OVERLAP_MIN = 0.5       # 同一印刷文字主判据：两候选
+# OCR 框（aabb）交叠面积占较小框面积的下限（实测同行碎片框
+# 交叠 75%~96%，两处不同印刷框不交叠）；以最长文本为锚、与锚
+# 交叠才并入，防链式扩张（双审复审 2026-12-06）
+# 技术要求文字排除词（Q4：明确不提取）：命中即归 TECHREQ 类，
+# 不参与任何绑定，只留 OCR 分类证据。只列技术要求区特征词，
+# 不扩成通用中文黑名单。「包覆」「不得」为双审反例补入
+# （「线束包覆采用波纹管」类技术要求行不含原四词，2026-12-06）。
+TECH_REQ_KEYWORDS = ("技术要求", "未注公差", "技术条件", "GB/T",
+                     "包覆", "不得")
+# 非功能标注词（本图实测的图面标注语，不是连接器功能名）：
+# 命中归 OTHER 不提取。只列已实测出现的标注词，不扩成黑名单。
+FUNC_NAME_EXCLUDE_KEYWORDS = ("出线方向", "尺寸测量点", "剪口方向")
+
 # ---- 拼接入口 eligibility 门禁（GPT 第三轮复审 P1-05，2026-12-06）----
 STITCH_ELIGIBILITY_MANIFEST_REL = "qa/stitch_pilot/stitch_eligibility_manifest.json"
 # 本地↔远程提交结构化映射（GPT 第六轮复审 P1-09，2026-12-06）：
