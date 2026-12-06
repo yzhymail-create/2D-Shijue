@@ -94,13 +94,22 @@ def build_case(root: Path):
     """两块假 tile + manifest，返回 (requested, manifest_path, out)。"""
     rel1, rec1 = build_tile(root, "T_fake1", [26700, 500, 26850, 650])
     rel2, rec2 = build_tile(root, "T_fake2", [26760, 500, 26910, 650])
+    mp = root / "qa" / "stitch_pilot" / "stitch_eligibility_manifest.json"
+    mp.parent.mkdir(parents=True)
+    # 映射文件（P1-09 完整性钉住：manifest 须登记其哈希）
+    map_p = mp.parent / "commit_mapping.json"
+    map_p.write_text(json.dumps(
+        {"kind": "commit_mapping", "entries": [
+            {"local_sha": CV, "remote_sha": None,
+             "code_tree_sha": CV}]}, ensure_ascii=False),
+        encoding="utf-8")
     man = {"kind": "stitch_eligibility_manifest",
            "frozen_code_version": CV, "rerun_required": False,
            "git_clean": True, "git_dirty_files": [],
-           "code_tree_sha": CV,
+           "code_tree_sha": CV, "frozen_code_tree_sha": CV,
+           "commit_mapping_rel": "qa/stitch_pilot/commit_mapping.json",
+           "commit_mapping_sha256": sha256_file(map_p),
            "tiles": [rec1, rec2]}
-    mp = root / "qa" / "stitch_pilot" / "stitch_eligibility_manifest.json"
-    mp.parent.mkdir(parents=True)
     mp.write_text(json.dumps(man, ensure_ascii=False, indent=1),
                   encoding="utf-8")
     return [("T_fake1", rel1), ("T_fake2", rel2)], mp, root / "out"
@@ -128,8 +137,8 @@ def run_main(root, requested, mp, out):
     try:
         with mock.patch.object(sp, "_live_workspace_state",
                                clean_live), \
-                mock.patch.object(sp, "_tree_sha_of",
-                                  lambda r, rev: CV):
+                mock.patch.object(sp, "_verify_frozen_anchor",
+                                  lambda r, f, t: (True, "合成锚定")):
             sp.main(tiles=requested, manifest_path=mp, out_dir=out)
         return None
     except sp.PreflightError as e:
@@ -408,8 +417,8 @@ def main():
         try:
             with mock.patch.object(sp, "_live_workspace_state",
                                    lambda r: live), \
-                    mock.patch.object(sp, "_tree_sha_of",
-                                      lambda r, rev: CV):
+                    mock.patch.object(sp, "_verify_frozen_anchor",
+                                      lambda r, f, t: (True, "合成锚定")):
                 return sp.preflight_tiles(requested,
                                           manifest_path=mp,
                                           root=root), None
@@ -488,7 +497,8 @@ def main():
                        text=True).stdout.strip()
         requested, mp, out = build_case(root)
         def _anchor(m):
-            m.update(code_tree_sha=ctree, frozen_code_version=head)
+            m.update(code_tree_sha=ctree, frozen_code_tree_sha=ctree,
+                     frozen_code_version=head)
             for t in m["tiles"]:
                 t["code_version"] = head
         rewrite_manifest(mp, _anchor)
@@ -635,6 +645,313 @@ def main():
                   t["tile"] == tid, "")
         finally:
             sp.ROOT = old
+
+    # ---- GPT 第六轮 P1-09：结构化映射解析/唯一性（单元） ----
+    import stitch_eligibility as se
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        mp_dir = root / "qa" / "stitch_pilot"
+        mp_dir.mkdir(parents=True)
+        entries, err = se.load_commit_mapping(root)
+        check("P1-09 映射文件缺失 fail-closed",
+              entries is None and bool(err), "err=%s" % err)
+        fake_frozen = "d" * 40
+        fake_tree = "e" * 40
+        doc = {"kind": "commit_mapping", "entries": [
+            {"local_sha": fake_frozen, "remote_sha": None,
+             "code_tree_sha": fake_tree}]}
+        (mp_dir / "commit_mapping.json").write_text(
+            json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        entries, err = se.load_commit_mapping(root)
+        ent, lerr = se.lookup_mapping_entry(entries, fake_frozen)
+        check("P1-09 映射唯一条目命中",
+              ent is not None and lerr is None
+              and ent["code_tree_sha"] == fake_tree,
+              "err=%s" % lerr)
+        doc["entries"].append(dict(doc["entries"][0]))
+        (mp_dir / "commit_mapping.json").write_text(
+            json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        entries, err = se.load_commit_mapping(root)
+        ent, lerr = (None, err) if err else \
+            se.lookup_mapping_entry(entries, fake_frozen)
+        check("P1-09 映射重复条目歧义拒绝",
+              ent is None and "歧义" in (lerr or ""),
+              "err=%s" % lerr)
+        ent, lerr = se.lookup_mapping_entry(entries, "f" * 40)
+        check("P1-09 映射无条目拒绝",
+              ent is None and bool(lerr), "err=%s" % lerr)
+        tree, ent2, rerr = se.resolve_frozen_tree(fake_frozen, root)
+        check("P1-09 冻结对象缺失时映射解析仍拒歧义",
+              tree is None and bool(rerr), "err=%s" % rerr)
+
+    # ---- P1-09 模拟 fresh clone：无冻结 commit 对象真仓库 ----
+    # 模拟「只 clone 远程 main、无原机本地对象」：冻结版本
+    # 是本地不存在的 40 位 SHA，锚定只能走结构化映射+冻结
+    # 树对象（HEAD:code 本身）。真实 GitHub clone 见反馈报告
+    # （网络/凭据不可用时以此模拟为准并如实标注）。
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "code").mkdir()
+        (root / "code" / "x.py").write_text("x=1\n", encoding="utf-8")
+        def _git2(*a):
+            _sp.run(["git"] + list(a), cwd=str(root), check=True,
+                    capture_output=True, text=True)
+        _git2("init", "-q")
+        _git2("config", "user.email", "t@t")
+        _git2("config", "user.name", "t")
+        _git2("add", "-A")
+        _git2("commit", "-qm", "init")
+        t0 = _sp.run(["git", "rev-parse", "HEAD:code"],
+                     cwd=str(root), check=True, capture_output=True,
+                     text=True).stdout.strip()
+        fake_frozen = "d" * 40
+        requested, mp, out = build_case(root)
+        map_doc = {"kind": "commit_mapping", "entries": [
+            {"local_sha": fake_frozen, "remote_sha": None,
+             "code_tree_sha": t0}]}
+        (mp.parent / "commit_mapping.json").write_text(
+            json.dumps(map_doc, ensure_ascii=False), encoding="utf-8")
+        _git2("add", "-f", "qa/stitch_pilot/commit_mapping.json")
+        _git2("commit", "-qm", "mapping")
+        def _anchor2(m):
+            m.update(code_tree_sha=t0, frozen_code_tree_sha=t0,
+                     frozen_code_version=fake_frozen,
+                     commit_mapping_sha256=sha256_file(
+                         mp.parent / "commit_mapping.json"))
+            for t in m["tiles"]:
+                t["code_version"] = fake_frozen
+        rewrite_manifest(mp, _anchor2)
+        old = sp.ROOT
+        sp.ROOT = root
+        try:
+            ok = sp.preflight_tiles(requested, manifest_path=mp,
+                                    root=root)
+            check("P1-09 fresh clone 同树 preflight 通过",
+                  len(ok) == 2, "")
+            # 改 code 并提交（树变）→ 拒绝
+            (root / "code" / "x.py").write_text("x=2\n",
+                                                encoding="utf-8")
+            _git2("add", "-A")
+            _git2("commit", "-qm", "change code")
+            t1 = _sp.run(["git", "rev-parse", "HEAD:code"],
+                         cwd=str(root), check=True,
+                         capture_output=True,
+                         text=True).stdout.strip()
+            try:
+                sp.preflight_tiles(requested, manifest_path=mp,
+                                   root=root)
+                check("P1-09 fresh clone 改 code 拒绝（live 复核）",
+                      False, "未抛错")
+            except sp.PreflightError as e:
+                check("P1-09 fresh clone 改 code 拒绝（live 复核）",
+                      "树指纹" in str(e), str(e)[:100])
+            # 改 code + 改 manifest 双指纹自洽绕过 → 映射拒
+            rewrite_manifest(mp, lambda m: m.update(
+                code_tree_sha=t1, frozen_code_tree_sha=t1))
+            try:
+                sp.preflight_tiles(requested, manifest_path=mp,
+                                   root=root)
+                check("P1-09 改 code+改 manifest 指纹拒绝",
+                      False, "未抛错")
+            except sp.PreflightError as e:
+                check("P1-09 改 code+改 manifest 指纹拒绝",
+                      "锚定" in str(e), str(e)[:120])
+            # 映射缺失 → 拒绝（还原指纹后删映射）
+            rewrite_manifest(mp, lambda m: m.update(
+                code_tree_sha=t0, frozen_code_tree_sha=t0))
+            _git2("reset", "-q", "HEAD~1")
+            _git2("checkout", "--", "code/x.py")
+            (mp.parent / "commit_mapping.json").unlink()
+            try:
+                sp.preflight_tiles(requested, manifest_path=mp,
+                                   root=root)
+                check("P1-09 映射缺失拒绝", False, "未抛错")
+            except sp.PreflightError as e:
+                check("P1-09 映射缺失拒绝",
+                      "映射" in str(e), str(e)[:120])
+        finally:
+            sp.ROOT = old
+
+    # ---- 第六轮 §1.3：main 级竞态失败不建输出目录 ----
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        requested, mp, out = build_case(root)
+        ok, err = preflight_with_live(root, requested, mp,
+                                      clean_live(root))
+        old = sp.ROOT
+        old_out = sp.OUT
+        sp.ROOT = root
+        sp.OUT = out
+        try:
+            jp = root / ok[0][1]
+            jp.write_bytes(jp.read_bytes() + b" ")
+            try:
+                sp._stitch_main(ok)
+                check("§1.3 load 竞态失败抛错", False, "未抛错")
+            except ValueError as e:
+                check("§1.3 load 竞态失败抛错",
+                      "竞态" in str(e), str(e)[:100])
+            check("§1.3 竞态失败输出目录未创建",
+                  not out.exists(), "out exists=%s" % out.exists())
+        finally:
+            sp.ROOT = old
+            sp.OUT = old_out
+
+    # ---- 双查整改 🟡-5：P1-09 四处分支补测 ----
+    # (4) manifest 缺 frozen_code_tree_sha 字段
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        requested, mp, out = build_case(root)
+        rewrite_manifest(mp, lambda m: m.pop("frozen_code_tree_sha"))
+        _o, err = preflight_with_live(root, requested, mp,
+                                      clean_live(root))
+        check("P1-09 manifest 缺 frozen_code_tree_sha 拒绝",
+              err is not None and "frozen_code_tree_sha" in str(err),
+              "err=%s" % str(err)[:120])
+    # 映射哈希被改（映射文件改动后清单未重建）
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        requested, mp, out = build_case(root)
+        (mp.parent / "commit_mapping.json").write_text(
+            '{"kind":"commit_mapping","entries":[]}',
+            encoding="utf-8")
+        _o, err = preflight_with_live(root, requested, mp,
+                                      clean_live(root))
+        check("P1-09 映射文件哈希不符拒绝",
+              err is not None and "映射文件哈希" in str(err),
+              "err=%s" % str(err)[:120])
+
+    # (1)(2)(3) 真仓库锚定分支（live 合成、锚定走真实 git）
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "code").mkdir()
+        (root / "code" / "x.py").write_text("x=1\n", encoding="utf-8")
+        def _git3(*a):
+            _sp.run(["git"] + list(a), cwd=str(root), check=True,
+                    capture_output=True, text=True)
+        _git3("init", "-q")
+        _git3("config", "user.email", "t@t")
+        _git3("config", "user.name", "t")
+        _git3("add", "-A")
+        _git3("commit", "-qm", "c1")
+        c1 = _sp.run(["git", "rev-parse", "HEAD"], cwd=str(root),
+                     check=True, capture_output=True,
+                     text=True).stdout.strip()
+        t1 = _sp.run(["git", "rev-parse", "HEAD:code"],
+                     cwd=str(root), check=True, capture_output=True,
+                     text=True).stdout.strip()
+        (root / "code" / "x.py").write_text("x=2\n", encoding="utf-8")
+        _git3("add", "-A")
+        _git3("commit", "-qm", "c2")
+        t2 = _sp.run(["git", "rev-parse", "HEAD:code"],
+                     cwd=str(root), check=True, capture_output=True,
+                     text=True).stdout.strip()
+        requested, mp, out = build_case(root)
+        def _live_tree(tree):
+            return {"head": CV, "code_tree_sha": tree,
+                    "dirty_tracked": [], "untracked_code": [],
+                    "error": None}
+        def _preflight_real_anchor(live):
+            old = sp.ROOT
+            sp.ROOT = root
+            try:
+                with mock.patch.object(sp, "_live_workspace_state",
+                                       lambda r: live):
+                    return sp.preflight_tiles(
+                        requested, manifest_path=mp, root=root), None
+            except sp.PreflightError as e:
+                return None, e
+            finally:
+                sp.ROOT = old
+        # (3) 分支 a：冻结对象存在（c1）但双指纹填 t2 → 锚定拒
+        def _a3(m):
+            m.update(code_tree_sha=t2, frozen_code_tree_sha=t2,
+                     frozen_code_version=c1)
+            for t in m["tiles"]:
+                t["code_version"] = c1
+        rewrite_manifest(mp, _a3)
+        _o, err = _preflight_real_anchor(_live_tree(t2))
+        check("P1-09 分支a 对象存在但树不符拒绝",
+              err is not None and "锚定" in str(err),
+              "err=%s" % str(err)[:120])
+        # (1) 分支 b：冻结树对象不存在（异仓树）→ 锚定拒
+        with tempfile.TemporaryDirectory() as td2:
+            r2 = Path(td2)
+            (r2 / "code").mkdir()
+            (r2 / "code" / "y.py").write_text("y=9\n",
+                                              encoding="utf-8")
+            _sp.run(["git", "init", "-q"], cwd=str(r2), check=True,
+                    capture_output=True)
+            _sp.run(["git", "config", "user.email", "t@t"],
+                    cwd=str(r2), check=True, capture_output=True)
+            _sp.run(["git", "config", "user.name", "t"],
+                    cwd=str(r2), check=True, capture_output=True)
+            _sp.run(["git", "add", "-A"], cwd=str(r2), check=True,
+                    capture_output=True)
+            _sp.run(["git", "commit", "-qm", "other"], cwd=str(r2),
+                    check=True, capture_output=True)
+            t_other = _sp.run(["git", "rev-parse", "HEAD:code"],
+                              cwd=str(r2), check=True,
+                              capture_output=True,
+                              text=True).stdout.strip()
+        fake_frozen = "d" * 40
+        map_doc = {"kind": "commit_mapping", "entries": [
+            {"local_sha": fake_frozen, "remote_sha": None,
+             "code_tree_sha": t_other}]}
+        (mp.parent / "commit_mapping.json").write_text(
+            json.dumps(map_doc, ensure_ascii=False), encoding="utf-8")
+        _git3("add", "-f", "qa/stitch_pilot/commit_mapping.json")
+        _git3("commit", "-qm", "mapping")
+        def _a1(m):
+            m.update(code_tree_sha=t_other,
+                     frozen_code_tree_sha=t_other,
+                     frozen_code_version=fake_frozen,
+                     commit_mapping_sha256=sha256_file(
+                         mp.parent / "commit_mapping.json"))
+            for t in m["tiles"]:
+                t["code_version"] = fake_frozen
+        rewrite_manifest(mp, _a1)
+        _o, err = _preflight_real_anchor(_live_tree(t_other))
+        check("P1-09 分支b 冻结树对象不存在拒绝",
+              err is not None and "冻结树对象" in str(err),
+              "err=%s" % str(err)[:140])
+        # (2) 远程对象存在：remote 树对→过；不对→拒
+        head_now = _sp.run(["git", "rev-parse", "HEAD"],
+                           cwd=str(root), check=True,
+                           capture_output=True,
+                           text=True).stdout.strip()
+        t_head = _sp.run(["git", "rev-parse", "HEAD:code"],
+                         cwd=str(root), check=True,
+                         capture_output=True,
+                         text=True).stdout.strip()
+        map_doc["entries"][0].update(
+            remote_sha=head_now, remote_code_tree_sha=t_head,
+            code_tree_sha=t_head)
+        (mp.parent / "commit_mapping.json").write_text(
+            json.dumps(map_doc, ensure_ascii=False), encoding="utf-8")
+        _git3("add", "-f", "qa/stitch_pilot/commit_mapping.json")
+        _git3("commit", "-qm", "mapping remote")
+        def _a2(m):
+            m.update(code_tree_sha=t_head,
+                     frozen_code_tree_sha=t_head,
+                     commit_mapping_sha256=sha256_file(
+                         mp.parent / "commit_mapping.json"))
+        rewrite_manifest(mp, _a2)
+        ok, err = _preflight_real_anchor(_live_tree(t_head))
+        check("P1-09 远程对象存在且树对通过",
+              err is None and ok is not None, "err=%s" % err)
+        map_doc["entries"][0]["remote_code_tree_sha"] = t1
+        (mp.parent / "commit_mapping.json").write_text(
+            json.dumps(map_doc, ensure_ascii=False), encoding="utf-8")
+        _git3("add", "-f", "qa/stitch_pilot/commit_mapping.json")
+        _git3("commit", "-qm", "mapping remote bad")
+        rewrite_manifest(mp, lambda m: m.update(
+            commit_mapping_sha256=sha256_file(
+                mp.parent / "commit_mapping.json")))
+        _o, err = _preflight_real_anchor(_live_tree(t_head))
+        check("P1-09 远程对象存在但树不对拒绝",
+              err is not None and "远程" in str(err),
+              "err=%s" % str(err)[:140])
 
     print(f"test_stitch_preflight: {PASS}/{PASS + FAIL} PASS")
     return 1 if FAIL else 0

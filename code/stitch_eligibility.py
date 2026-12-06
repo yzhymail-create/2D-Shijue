@@ -88,19 +88,21 @@ def current_head():
         return None
 
 
-def code_tree_sha():
+def code_tree_sha(root=None):
     """当前 HEAD 的 code/ 子树指纹（GPT 第五轮 P1-08）。
 
     manifest 自身是跟踪文件、生成后会被提交使 HEAD 前移，
     故正式基线标识改用不自引用的 code 树指纹：只提交
     manifest/docs 不改变它，改任何 code/ 文件必改变它。
     取不到（非仓库/无 code 目录/git 失败）返回 None，
-    调用方 fail-closed。"""
+    调用方 fail-closed。root 缺省为项目根（双查整改：
+    显式 root 时不得混仓查全局 ROOT）。"""
     try:
         return subprocess.run(
-            ["git", "rev-parse", "HEAD:code"], cwd=str(ROOT),
+            ["git", "rev-parse", "HEAD:code"],
+            cwd=str(Path(root) if root is not None else ROOT),
             capture_output=True, text=True, timeout=10,
-            check=True).stdout.strip()
+            check=True).stdout.strip().lower()
     except Exception:
         return None
 
@@ -155,20 +157,111 @@ def git_status_porcelain():
         return ["<git status 失败>"], [], -1
 
 
-def code_tree_sha_of(rev):
+def code_tree_sha_of(rev, root=None):
     """指定 rev 的 code/ 子树指纹（P1-08 锚定冻结版本用）。
 
     rev 非 40 位 SHA 或对象不存在返回 None（调用方
-    fail-closed）。"""
+    fail-closed）。root 缺省为项目根。"""
     if not normalize_sha40(rev):
         return None
     try:
-        return subprocess.run(
-            ["git", "rev-parse", "%s:code" % rev], cwd=str(ROOT),
+        _base = str(Path(root) if root is not None else ROOT)
+        _sha = subprocess.run(
+            ["git", "rev-parse", "%s:code" % rev], cwd=_base,
             capture_output=True, text=True, timeout=10,
-            check=True).stdout.strip()
+            check=True).stdout.strip().lower()
+        _t = subprocess.run(
+            ["git", "cat-file", "-t", _sha], cwd=_base,
+            capture_output=True, text=True, timeout=10)
+        return _sha if _t.returncode == 0 \
+            and _t.stdout.strip() == "tree" else None
     except Exception:
         return None
+
+
+def load_commit_mapping(root=None):
+    """读结构化本地↔远程提交映射（GPT 第六轮 P1-09）。
+
+    文件 qa/stitch_pilot/commit_mapping.json（路径名只在
+    config.py 一处定义 COMMIT_MAPPING_REL）。返回
+    (entries, error)：文件缺失/不可解析/结构畸形时
+    entries=None、error 非空，调用方 fail-closed。全表
+    预校验（双查整改）：每条须为 dict 且 local_sha/
+    code_tree_sha 为 40 位、local_sha 全表唯一、remote_sha
+    与 remote_code_tree_sha 非空时须 40 位，任一不合整表
+    拒绝。生成端与门禁端共用本函数，名称只在此一处定义。"""
+    try:
+        import config
+        base = Path(root) if root is not None else ROOT
+        p = base / config.COMMIT_MAPPING_REL
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:
+        return None, "%s: %s" % (type(e).__name__, e)
+    if not isinstance(doc, dict) \
+            or doc.get("kind") != "commit_mapping" \
+            or not isinstance(doc.get("entries"), list):
+        return None, "映射文件结构畸形（kind/entries）"
+    seen = set()
+    for ent in doc["entries"]:
+        if not isinstance(ent, dict):
+            return None, "映射条目非 dict: %r" % (ent,)
+        _ls = normalize_sha40(ent.get("local_sha"))
+        if not _ls or not normalize_sha40(ent.get("code_tree_sha")):
+            return None, "映射条目 local_sha/code_tree_sha 非" \
+                " 40 位: %r" % (ent,)
+        if _ls in seen:
+            return None, "映射 local_sha 重复（歧义）: %s" % _ls
+        seen.add(_ls)
+        for _k in ("remote_sha", "remote_code_tree_sha"):
+            _v = ent.get(_k)
+            if _v is not None and not normalize_sha40(_v):
+                return None, "映射条目 %s 非 40 位: %r" % (_k, _v)
+    return doc["entries"], None
+
+
+def lookup_mapping_entry(entries, local_sha):
+    """按 local_sha 查唯一映射条目（P1-09）。
+
+    返回 (entry, error)：无条目或多于一条（歧义）→ error
+    非空；条目 code_tree_sha 非 40 位 → error。local_sha
+    先规范化（小写 40 位）再比。"""
+    norm = normalize_sha40(local_sha)
+    if not norm:
+        return None, "local_sha 非 40 位十六进制 SHA: %r" % (local_sha,)
+    hits = [e for e in (entries or [])
+            if isinstance(e, dict)
+            and normalize_sha40(e.get("local_sha")) == norm]
+    if not hits:
+        return None, "映射中无 local_sha=%s 条目" % norm
+    if len(hits) > 1:
+        return None, "映射中 local_sha=%s 有 %d 条（歧义）" \
+            % (norm, len(hits))
+    ent = hits[0]
+    if not normalize_sha40(ent.get("code_tree_sha")):
+        return None, "映射条目 code_tree_sha 非 40 位: %r" \
+            % (ent.get("code_tree_sha"),)
+    return ent, None
+
+
+def resolve_frozen_tree(frozen, root=None):
+    """冻结版本 code 树指纹两级解析（GPT 第六轮 P1-09）。
+
+    一级：本地冻结 commit 对象存在 →
+    code_tree_sha_of(frozen)（git rev-parse <frozen>:code）。
+    二级：对象不存在（全新 clone 无原机本地对象）→ 查
+    结构化映射唯一条目的 code_tree_sha（内容寻址对象
+    标识，可独立复算）。两级都无返回 (None, None, error)；
+    成功返回 (tree_sha, mapping_entry_or_None, None)。"""
+    tree = code_tree_sha_of(frozen, root) if frozen else None
+    if tree:
+        return tree, None, None
+    entries, err = load_commit_mapping(root)
+    if err:
+        return None, None, "冻结对象不可解析且映射不可用: " + err
+    ent, err = lookup_mapping_entry(entries, frozen)
+    if err:
+        return None, None, "冻结对象不可解析且映射无唯一条目: " + err
+    return normalize_sha40(ent["code_tree_sha"]), ent, None
 
 
 def compute_rerun_required(head, frozen, git_clean,
@@ -452,7 +545,43 @@ def main():
     # P1-08（GPT 第五轮）：正式基线标识 = code 树指纹（不自
     # 引用，提交 manifest 本身不改变它）；取不到即 rerun。
     ctree = code_tree_sha()
-    frozen_tree = code_tree_sha_of(frozen) if frozen else None
+    # P1-09（GPT 第六轮）：冻结树指纹两级解析——本地冻结
+    # commit 对象存在走 git 对象；不存在（全新 clone）走
+    # 结构化映射唯一条目的 code_tree_sha 对象标识；两级
+    # 都无 → None → rerun（fail-closed）。
+    frozen_tree, _frozen_entry, _frozen_err = \
+        resolve_frozen_tree(frozen)
+    # 远程 SHA 两级都填（双查整改：原只在二级解析时填、
+    # 一级恒 null 语义不可靠）：一级命中时也查映射条目。
+    frozen_remote = None
+    if _frozen_entry is None and frozen:
+        _ents, _eerr = load_commit_mapping()
+        if not _eerr:
+            _frozen_entry, _eerr = lookup_mapping_entry(
+                _ents, frozen)
+    if _frozen_entry is not None:
+        frozen_remote = normalize_sha40(
+            _frozen_entry.get("remote_sha"))
+    # 映射文件哈希+冻结树对象本地存在性（双查整改：映射
+    # 完整性钉住、生成端诊断字段；门禁端比对哈希且保持
+    # 更严口径）。
+    import config as _cfg
+    _map_path = ROOT / _cfg.COMMIT_MAPPING_REL
+    try:
+        _map_sha = sha256_file(_map_path)
+    except Exception:
+        _map_sha = None
+    _tree_local = None
+    if frozen_tree:
+        try:
+            _t = subprocess.run(
+                ["git", "cat-file", "-t", frozen_tree],
+                cwd=str(ROOT), capture_output=True, text=True,
+                timeout=10)
+            _tree_local = (_t.returncode == 0
+                           and _t.stdout.strip() == "tree")
+        except Exception:
+            _tree_local = False
     rerun_required = compute_rerun_required(
         head, frozen, git_clean, ctree, frozen_tree) or not ctree
     rerun_reasons = []
@@ -474,6 +603,20 @@ def main():
         "generated_by": "code/stitch_eligibility.py",
         "source_manifest": "qa/tiles/manifest.json",
         "frozen_code_version": frozen,
+        "frozen_code_tree_sha": frozen_tree,
+        "frozen_code_tree_sha_note": "冻结版本 code/ 子树指纹"
+                              "（内容寻址对象标识，GPT 第六轮 "
+                              "P1-09）：本地冻结 commit 对象存在"
+                              "时为 git rev-parse <frozen>:code；"
+                              "对象不存在（全新 clone）时取结构化"
+                              "映射唯一条目的 code_tree_sha；拼接"
+                              "入口以此锚定 manifest code_tree_sha，"
+                              "不再要求新机器本地存在冻结 commit。",
+        "frozen_commit_remote_sha": frozen_remote,
+        "commit_mapping_rel": __import__("config").COMMIT_MAPPING_REL,
+        "commit_mapping_sha256": _map_sha,
+        "frozen_tree_object_local": _tree_local,
+        "frozen_tree_resolve_error": _frozen_err,
         "code_version_distribution": dict(versions),
         "current_head_sha": head,
         "code_tree_sha": ctree,

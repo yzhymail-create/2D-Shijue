@@ -275,12 +275,141 @@ def _tree_sha_of(root, rev):
             or not re.fullmatch(r"[0-9a-fA-F]{40}", rev):
         return None
     try:
-        return subprocess.run(
+        _sha = subprocess.run(
             ["git", "rev-parse", "%s:code" % rev], cwd=str(root),
             capture_output=True, text=True, timeout=10,
-            check=True).stdout.strip()
+            check=True).stdout.strip().lower()
+        _t = subprocess.run(
+            ["git", "cat-file", "-t", _sha], cwd=str(root),
+            capture_output=True, text=True, timeout=10)
+        return _sha if _t.returncode == 0 \
+            and _t.stdout.strip() == "tree" else None
     except Exception:
         return None
+
+
+def _commit_exists(root, rev):
+    """本地对象库是否存在该 commit 对象（P1-09）。
+
+    rev 非 40 位返回 False；对象缺失返回 False；git 本身
+    故障（非仓库/损坏）抛 RuntimeError（双查整改：不得把
+    git 故障当「对象不存在」静默退映射或跳过远程比对，
+    调用方 fail-closed）。测试可 monkeypatch；main() 永远
+    走真实 git。"""
+    if not isinstance(rev, str) \
+            or not re.fullmatch(r"[0-9a-fA-F]{40}", rev):
+        return False
+    _r = subprocess.run(
+        ["git", "cat-file", "-t", "%s^{commit}" % rev],
+        cwd=str(root), capture_output=True, text=True, timeout=10)
+    if _r.returncode == 0:
+        return _r.stdout.strip() == "commit"
+    if "Not a valid object name" in (_r.stderr or "") \
+            or "could not get object info" in (_r.stderr or ""):
+        return False
+    raise RuntimeError("git cat-file 故障: %s"
+                       % (_r.stderr or "").strip()[:200])
+
+
+def _tree_object_exists(root, tree_sha):
+    """本地对象库是否存在该 tree 对象（P1-09）。
+
+    内容寻址：树对象存在即证明该树内容被本仓库对象库
+    收录（曾被某提交引用或由 write-tree 生成）；注意它只
+    证明「是真树对象」，不证明来源（信任基础见
+    _verify_frozen_anchor）。类型须严格为 tree（commit
+    SHA 剥离不算）；对象缺失返回 False，git 故障抛
+    RuntimeError（调用方 fail-closed）。"""
+    if not isinstance(tree_sha, str) \
+            or not re.fullmatch(r"[0-9a-fA-F]{40}", tree_sha):
+        return False
+    _r = subprocess.run(
+        ["git", "cat-file", "-t", tree_sha], cwd=str(root),
+        capture_output=True, text=True, timeout=10)
+    if _r.returncode == 0:
+        return _r.stdout.strip() == "tree"
+    if "Not a valid object name" in (_r.stderr or "") \
+            or "could not get object info" in (_r.stderr or ""):
+        return False
+    raise RuntimeError("git cat-file 故障: %s"
+                       % (_r.stderr or "").strip()[:200])
+
+
+def _verify_frozen_anchor(root, frozen_norm, frozen_tree_norm):
+    """冻结版本锚定独立验证（GPT 第六轮 P1-09）。
+
+    manifest 的 frozen_code_tree_sha 必须能被独立验证，
+    二选一成立才通过（任一环节缺失/歧义/不匹配
+    fail-closed）：
+    (a) 本地冻结 commit 对象存在：其 :code 树指纹须等于
+        frozen_code_tree_sha（对象存在时以此为准，不再
+        退映射）；
+    (b) 对象不存在（全新 clone 无原机本地对象）：结构化
+        映射（config.COMMIT_MAPPING_REL）须为已跟踪文件
+        （未跟踪的无来源映射不信任）且有唯一条目
+        （local_sha=冻结版本）其 code_tree_sha 等于
+        frozen_code_tree_sha；且冻结树对象须在本地对象
+        库存在（内容寻址，只证明「是真树对象」）；条目
+        remote_sha 为完整 40 位且该对象本地存在时，其
+        :code 树须等于条目 remote_code_tree_sha（该字段
+        缺失/非 40 位 → fail-closed）。
+    信任边界（双查整改如实标注）：本锚定防的是代码漂移
+    与误改（改 code+改 manifest 指纹、不改映射时必拒）；
+    映射文件本身是经审查推仓的工件，能改映射并提交者
+    同样能重跑产物，属仓库写权限信任域，不在本门禁
+    防御范围（签名/白名单属策略层，台账排后）。
+    返回 (ok, detail)。测试可 monkeypatch 本函数；main()
+    永远走真实 git 与真实映射文件。"""
+    try:
+        if _commit_exists(root, frozen_norm):
+            _t = _tree_sha_of(root, frozen_norm)
+            if _t is not None and _t.lower() == frozen_tree_norm:
+                return True, "本地冻结 commit 对象锚定"
+            return False, ("本地冻结 commit 对象存在但其 code 树"
+                           "指纹 %r 与冻结树指纹不一致" % (_t,))
+        import stitch_eligibility as _se
+        # 映射文件须为已跟踪文件（双查整改：未跟踪的无来源
+        # 映射不得作信任根；qa/ 未跟踪在 clean 口径只计数，
+        # 故在此单独钉住）。
+        _trk = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", "--",
+             config.COMMIT_MAPPING_REL], cwd=str(root),
+            capture_output=True, text=True, timeout=10)
+        if _trk.returncode != 0:
+            return False, ("结构化映射文件未被 git 跟踪"
+                           "（无来源映射不信任）: %s"
+                           % config.COMMIT_MAPPING_REL)
+        entries, err = _se.load_commit_mapping(root)
+        if err:
+            return False, "结构化映射不可用: " + err
+        ent, err = _se.lookup_mapping_entry(entries, frozen_norm)
+        if err:
+            return False, "结构化映射无唯一条目: " + err
+        if _se.normalize_sha40(ent.get("code_tree_sha")) \
+                != frozen_tree_norm:
+            return False, ("映射条目 code_tree_sha %r 与冻结"
+                           "树指纹不一致"
+                           % (ent.get("code_tree_sha"),))
+        if not _tree_object_exists(root, frozen_tree_norm):
+            return False, ("冻结树对象 %s 在本地对象库不存在"
+                           "（无法独立验证冻结 code 树）"
+                           % frozen_tree_norm)
+        _remote = _se.normalize_sha40(ent.get("remote_sha"))
+        if _remote and _commit_exists(root, _remote):
+            _rt = _se.normalize_sha40(
+                ent.get("remote_code_tree_sha"))
+            if not _rt:
+                return False, ("映射条目远程对象存在但缺 "
+                               "remote_code_tree_sha，无法比对")
+            _actual = _tree_sha_of(root, _remote)
+            if _actual is None or _actual.lower() != _rt:
+                return False, ("远程 commit 的 code 树指纹 %r "
+                               "与映射登记不一致" % (_actual,))
+            return True, "结构化映射+远程对象锚定"
+        return True, "结构化映射+冻结树对象锚定"
+    except Exception as e:
+        return False, "锚定验证异常: %s: %s" \
+            % (type(e).__name__, e)
 
 
 class PreflightError(RuntimeError):
@@ -386,17 +515,54 @@ def preflight_tiles(requested, manifest_path=None, root=None):
         problems.append(f"manifest code_tree_sha 缺失或非 40 位"
                         f"十六进制 SHA: {_cts!r}（无代码基线"
                         f"标识，须重建清单）")
-    # 锚定冻结版本（自家审查 🟡-2）：manifest 的 code_tree_sha
-    # 必须等于冻结版本提交的 code 树指纹，防止「改 code +
-    # 改 manifest 指纹」自洽绕过（manifest 自身改动被排除，
-    # 故指纹必须锚在不可改的冻结提交上）。
-    if _frozen_norm is not None and _cts_norm is not None:
-        _ftree = _tree_sha_of(root, _frozen_norm)
-        if _ftree is None or _ftree.lower() != _cts_norm:
+    # 锚定冻结版本（自家审查 🟡-2，GPT 第六轮 P1-09 改两级）：
+    # manifest 的 code_tree_sha 必须等于冻结版本 code 树指纹
+    # （frozen_code_tree_sha，内容寻址对象标识），且该指纹
+    # 须经 _verify_frozen_anchor 独立验证（本地冻结对象或
+    # 结构化映射），防止「改 code + 改 manifest 指纹」自洽
+    # 绕过；全新 clone 无本地冻结对象时走映射，不再必拒。
+    _ft = man.get("frozen_code_tree_sha")
+    _ft_norm = _ft.lower() if isinstance(_ft, str) \
+        and re.fullmatch(r"[0-9a-fA-F]{40}", _ft) else None
+    if _ft_norm is None:
+        problems.append(f"manifest frozen_code_tree_sha 缺失或"
+                        f"非 40 位十六进制 SHA: {_ft!r}（无冻结"
+                        f"版本树指纹，须重建清单）")
+    elif _cts_norm is not None and _ft_norm != _cts_norm:
+        problems.append(
+            f"manifest code_tree_sha {_cts!r} 与冻结版本 "
+            f"{_frozen!r} 的 code 树指纹（frozen_code_tree_sha "
+            f"{_ft!r}）不一致")
+    # 映射完整性钉住（双查整改）：manifest 须登记映射路径
+    # 与生成时映射文件哈希，路径须等于 config 定义、哈希
+    # 须与当前映射文件一致（映射被改而清单未重建 → 拒）。
+    if man.get("commit_mapping_rel") != config.COMMIT_MAPPING_REL:
+        problems.append(f"manifest commit_mapping_rel 非 "
+                        f"{config.COMMIT_MAPPING_REL}: "
+                        f"{man.get('commit_mapping_rel')!r}")
+    _map_sha = man.get("commit_mapping_sha256")
+    if not isinstance(_map_sha, str) or not _map_sha:
+        problems.append(f"manifest commit_mapping_sha256 缺失: "
+                        f"{_map_sha!r}（须重建清单）")
+    else:
+        try:
+            _actual_map_sha = sha256_file(
+                Path(root) / config.COMMIT_MAPPING_REL)
+        except Exception as e:
+            _actual_map_sha = None
+            problems.append(f"映射文件不可读: {type(e).__name__}: {e}")
+        if _actual_map_sha is not None \
+                and _actual_map_sha != _map_sha:
+            problems.append(f"映射文件哈希与 manifest 登记不符"
+                            f"（映射已变更，须重建清单）: "
+                            f"{_actual_map_sha} != {_map_sha}")
+    if _frozen_norm is not None and _ft_norm is not None:
+        _aok, _adetail = _verify_frozen_anchor(
+            root, _frozen_norm, _ft_norm)
+        if not _aok:
             problems.append(
-                f"manifest code_tree_sha {_cts!r} 与冻结版本 "
-                f"{_frozen!r} 的 code 树指纹 {_ftree!r} 不一致"
-                f"（或冻结对象不可解析）")
+                f"冻结版本锚定验证失败: {_adetail}（冻结版本 "
+                f"{_frozen!r}，冻结树指纹 {_ft!r}）")
     _live = _live_workspace_state(root)
     if _live.get("error"):
         problems.append(f"入口实时 git 复核失败（fail-closed）: "
@@ -3434,9 +3600,11 @@ def _stitch_main(verified, manifest_sha=None, manifest_path=None):
             raise PreflightError(
                 f"_stitch_main verified 形状畸形（须 preflight "
                 f"返回的三元组）: {_v!r}")
-    OUT.mkdir(parents=True, exist_ok=True)
+    # 输出目录时序（GPT 第六轮 §1.3）：全部 tile 加载+哈希
+    # 验证成功后才建输出目录，load 阶段竞态失败不留空目录。
     tiles = [load_tile(tid, rel, expected=rec)
              for tid, rel, rec in verified]
+    OUT.mkdir(parents=True, exist_ok=True)
     registry = {"generated_by": "stitch_pilot.py (R55 原型)",
                 "eligibility_manifest": manifest_path,
                 "eligibility_manifest_sha256": manifest_sha,

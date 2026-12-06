@@ -526,6 +526,14 @@ SEM_CUT_END_MARGIN_PX = 5             # 切段点距弧端像素数下限（太�
 
 # ---- 拼接入口 eligibility 门禁（GPT 第三轮复审 P1-05，2026-12-06）----
 STITCH_ELIGIBILITY_MANIFEST_REL = "qa/stitch_pilot/stitch_eligibility_manifest.json"
+# 本地↔远程提交结构化映射（GPT 第六轮复审 P1-09，2026-12-06）：
+# 门禁实际消费的机器可读映射（相对项目根）。放 qa/stitch_pilot/
+# 不进 code/ 树（映射更新不得改变 code 树指纹，否则与冻结树
+# 相等要求自相矛盾）；冻结版本锚定在本地 commit 对象缺失时走
+# 此映射（唯一条目+code_tree_sha 对象标识+树对象本地存在），
+# 缺失/歧义/不匹配 fail-closed。生成端 stitch_eligibility.py
+# 与门禁端 stitch_pilot.py 共用同一文件，名称只在此一处定义。
+COMMIT_MAPPING_REL = "qa/stitch_pilot/commit_mapping.json"
 # stitch_pilot 入口 fail-closed preflight 默认消费的 eligibility
 # 清单（相对项目根）；--eligibility-manifest 可改路径但不可跳过
 # 门禁。清单由 code/stitch_eligibility.py 生成（65 块逐块门禁）。

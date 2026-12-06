@@ -284,6 +284,33 @@ def main():
         check("P2-01 项目根整体迁移后仍可校验",
               r["status"], "eligible")
 
+    # P1-09（GPT 第六轮）：冻结树指纹两级解析
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        fake_frozen = "d" * 40
+        fake_tree = "e" * 40
+        tree, ent, err = se.resolve_frozen_tree(fake_frozen, root)
+        check("P1-09 对象+映射都缺失解析失败",
+              (tree, bool(err)), (None, True))
+        mp_dir = root / "qa" / "stitch_pilot"
+        mp_dir.mkdir(parents=True)
+        doc = {"kind": "commit_mapping", "entries": [
+            {"local_sha": fake_frozen, "remote_sha": "f" * 40,
+             "code_tree_sha": fake_tree}]}
+        (mp_dir / "commit_mapping.json").write_text(
+            json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        tree, ent, err = se.resolve_frozen_tree(fake_frozen, root)
+        check("P1-09 对象缺失走映射唯一条目",
+              (tree, err), (fake_tree, None))
+        check("P1-09 映射条目带远程 SHA",
+              ent.get("remote_sha") if ent else None, "f" * 40)
+        doc["entries"][0]["code_tree_sha"] = "not-a-sha"
+        (mp_dir / "commit_mapping.json").write_text(
+            json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        tree, ent, err = se.resolve_frozen_tree(fake_frozen, root)
+        check("P1-09 映射条目树指纹畸形拒绝",
+              (tree, bool(err)), (None, True))
+
     print(f"test_stitch_eligibility: {PASS}/{PASS + FAIL} PASS")
     return 1 if FAIL else 0
 
