@@ -88,6 +88,64 @@ def current_head():
         return None
 
 
+# 正式基线 clean 口径（GPT 第四轮复审 P1-06，2026-12-06）：
+# - 已跟踪文件修改/删除/重命名（porcelain 非 ?? 行）→ dirty；
+# - 未跟踪文件位于 code/ 下（可能被 import 或作配置，HEAD
+#   无法证明执行代码）→ dirty，逐个列名；
+# - 其余未跟踪文件（qa/、output/ 等产物目录）只计数不判
+#   dirty——它们是被哈希登记的产物，不是执行代码。
+CLEAN_DEFINITION = ("已跟踪修改/删除/重命名=dirty；未跟踪且位于 "
+                    "code/ 下=dirty（逐个列 git_untracked_code_files）；"
+                    "其余未跟踪（qa/output 产物，含 qa 驱动脚本——"
+                    "仅选 tile/输出目录，tile 仍经拼接入口 preflight"
+                    "逐项校验）只计数不判 dirty；git_untracked_count "
+                    "只计非 code/ 未跟踪，与旧口径（全部 ??）不可"
+                    "直接比")
+
+
+def classify_porcelain(lines):
+    """git status --porcelain 行 → (dirty, untracked_code, untracked_n)。
+
+    dirty=已跟踪改动行原文列表；untracked_code=code/ 下未跟踪
+    路径列表；untracked_n=其余未跟踪计数。"""
+    dirty, untracked_code, untracked_n = [], [], 0
+    for l in lines:
+        if l.startswith("??"):
+            path = l[3:].strip().strip('"')
+            if path.startswith("code/"):
+                untracked_code.append(path)
+            else:
+                untracked_n += 1
+        elif l.strip():
+            dirty.append(l)
+    return dirty, untracked_code, untracked_n
+
+
+def git_status_porcelain():
+    """跑 git status 并分类（P1-06 + Gimi 双查高严重）。
+
+    check=True + -unormal：非零退出（非仓库/.git 损坏/
+    index.lock）走 except 置 dirty，不得因 stdout 为空静默判
+    clean；-unormal 防 status.showUntrackedFiles=no 藏文件。
+    返回 (dirty, untracked_code, untracked_n)。"""
+    try:
+        _porc = subprocess.run(
+            ["git", "status", "--porcelain", "-unormal"],
+            cwd=str(ROOT), capture_output=True, text=True,
+            timeout=10, check=True).stdout.splitlines()
+        return classify_porcelain(_porc)
+    except Exception:
+        return ["<git status 失败>"], [], -1
+
+
+def compute_rerun_required(head, frozen, git_clean):
+    """正式基线有效性（P1-06）：HEAD 与冻结版本一致且工作区
+    clean 才无需重跑；任一不成立（含 HEAD/frozen 缺失、dirty）
+    一律 True（fail-closed，不再用 None 放行）。"""
+    return not (head and frozen and head == frozen
+                and git_clean is True)
+
+
 def check_tile(entry, frozen_version):
     tid = entry["tile_id"]
     reasons = []
@@ -340,19 +398,21 @@ def main():
                 f"tile_id 在源 manifest 中重复: {r.get('tile_id')}")
     counts = Counter(r["status"] for r in results)
     head = current_head()
-    # P1-06：生成时工作区状态必须记录（只读 rev-parse 不查脏
-    # 是真缺陷，Gimi 补审核对成立）。正式基线要求 clean；
-    # dirty 时如实记录文件清单，不得假装可复现。
-    try:
-        _porc = subprocess.run(
-            ["git", "status", "--porcelain"], cwd=str(ROOT),
-            capture_output=True, text=True, timeout=10).stdout.splitlines()
-        # 只列已跟踪文件的改动（未跟踪的 qa 产物数百个，只记数）
-        dirty = [l for l in _porc if not l.startswith("??")]
-        untracked_n = sum(1 for l in _porc if l.startswith("??"))
-    except Exception:
-        dirty = ["<git status 失败>"]
-        untracked_n = -1
+    # P1-06：生成时工作区状态必须记录且成为强制门禁（GPT 第
+    # 四轮复审：只记录不强制不算关闭）。clean 口径见
+    # CLEAN_DEFINITION；dirty 时 rerun_required=true，拼接入口
+    # 另行强制 git_clean=true（stitch_pilot.preflight_tiles）。
+    dirty, untracked_code, untracked_n = git_status_porcelain()
+    git_clean = not dirty and not untracked_code
+    rerun_required = compute_rerun_required(head, frozen, git_clean)
+    rerun_reasons = []
+    if not head or not frozen:
+        rerun_reasons.append("HEAD 或冻结版本缺失，无法证明版本一致")
+    elif head != frozen:
+        rerun_reasons.append("当前代码 HEAD 与本批冻结版本不同")
+    if not git_clean:
+        rerun_reasons.append("生成时工作区非 clean（正式基线只接受 "
+                             "clean 清单）")
     import platform
     from datetime import datetime, timezone
     out = {
@@ -362,18 +422,22 @@ def main():
         "frozen_code_version": frozen,
         "code_version_distribution": dict(versions),
         "current_head_sha": head,
-        "git_clean": not dirty,
+        "git_clean": git_clean,
+        "git_clean_definition": CLEAN_DEFINITION,
         "git_dirty_files": dirty,
+        "git_untracked_code_files": untracked_code,
         "git_untracked_count": untracked_n,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "python_version": platform.python_version(),
         "head_sha_note": "本地 git 提交 SHA；本地历史不进 GitHub，"
                          "与远程 main 提交靠提交信息中的本地 SHA "
                          "对应（映射表），不要求两 SHA 相等。",
-        "rerun_required": (head != frozen) if (head and frozen) else None,
-        "rerun_note": "当前代码 HEAD 与本批冻结版本不同：65 块扩围"
-                      "拼接前须按 GPT 顺序第 2 步重跑基线块并重新"
-                      "生成本清单（旧产物不与新代码混跑）。",
+        "rerun_required": rerun_required,
+        "rerun_reasons": rerun_reasons,
+        "rerun_note": "rerun_required=true 时拼接入口整批拒绝：65 块"
+                      "扩围拼接前须按 GPT 顺序重跑基线块、在 clean "
+                      "工作区重新生成本清单（旧产物不与新代码混跑，"
+                      "dirty 清单不作正式基线）。",
         "counts": dict(counts),
         "tiles": results,
     }

@@ -199,6 +199,33 @@ def sha256_file(p):
     return h.hexdigest()
 
 
+def _resolve_in_root(root, rel):
+    """相对路径 → 根目录内的绝对规范路径（GPT 第四轮 P1-07）。
+
+    返回 (Path, None) 或 (None, 问题描述)。规则：rel 必须是非空
+    str；绝对路径拒（不许绕过根目录拼接）；resolve()（跟随
+    符号链接、消解 ..）后必须位于 root.resolve() 之内——用
+    Path.is_relative_to 做包含校验，不用字符串前缀；符号链接
+    指向根外、.. 穿越、符号链接循环（resolve 抛 RuntimeError）
+    一律拒。校验通过后哈希与加载用同一已验证路径。"""
+    if not isinstance(rel, str) or not rel.strip():
+        return None, f"路径为空或类型错误: {rel!r}"
+    p = Path(rel)
+    if p.is_absolute():
+        return None, f"绝对路径不允许（须为根目录相对路径）: {rel!r}"
+    try:
+        root_r = Path(root).resolve()
+        cand = (root_r / p).resolve()
+    except Exception as e:
+        return None, f"路径解析失败 {rel!r}: {type(e).__name__}: {e}"
+    if not cand.is_relative_to(root_r):
+        return None, (f"路径越界（解析后不在项目根目录内）: "
+                      f"{rel!r} -> {cand}")
+    if cand == root_r:
+        return None, f"路径指向根目录本身（非文件）: {rel!r}"
+    return cand, None
+
+
 class PreflightError(RuntimeError):
     """拼接入口 eligibility 门禁失败（fail-closed，P1-05）。
 
@@ -206,21 +233,30 @@ class PreflightError(RuntimeError):
 
 
 def preflight_tiles(requested, manifest_path=None, root=None):
-    """拼接入口 fail-closed 门禁（GPT 第三轮复审 P1-05）。
+    """拼接入口 fail-closed 门禁（GPT 第三轮复审 P1-05，
+    第四轮复审 P1-06/P1-07 补强）。
 
     requested=[(tile_id, rel_json), ...]。逐项校验：
     1. manifest 存在、可解析、tiles 非空；
-    2. 请求列表非空且 tile_id 不重复；
-    3. 每 tile 在 manifest 中有且仅有一条记录；
-    4. 记录 status 必须为 eligible（version_mismatch/blocked/
+    2. manifest 级：kind/frozen 40 位 SHA 格式、rerun_required
+       必须明确 False、git_clean 必须明确 True（P1-06：dirty/
+       缺字段/类型错误一律拒，正式拼接只接受 clean 清单）；
+    3. 请求列表非空且 tile_id 不重复；
+    4. 每 tile 在 manifest 中有且仅有一条记录；
+    5. 记录 status 必须为 eligible（version_mismatch/blocked/
        incomplete/未知状态一律拒）；
-    5. 请求的输入 JSON 相对路径与 manifest 登记 source_json
-       一致，文件存在且 sha256 与登记 json_sha256 一致；
-    6. manifest 登记了骨架 PNG（skeleton_png/skeleton_sha256）
-       时一并校验文件存在与哈希（load_tile 实际读该 PNG）。
+    6. 请求的输入 JSON 路径与 manifest 登记 source_json 走同一
+       规范化（_resolve_in_root，P1-07）：解析后必须在根目录
+       内且为同一文件，文件存在且 sha256 与登记一致；../
+       穿越、绝对路径、符号链接逃逸、空/类型错误一律拒；
+    7. 骨架 PNG（skeleton_png/skeleton_sha256）同口径校验，
+       且与 JSON 内 skeleton_final_png 解析后同一文件。
     任一不合格收集全部问题后抛 PreflightError 整批中止。
-    全部通过返回 requested（原样列表）。本函数只读 manifest 与
-    输入文件哈希，不读拼接数据内容、不写任何输出。
+    全部通过返回 requested（原样列表）；load_tile 加载时对同一
+    相对路径独立重验（_resolve_in_root+骨架边界），与本函数
+    校验等效且更严，哈希与加载不会落到不同文件（自家审查
+    🟢-5 说明）。本函数只读 manifest 与输入文件哈希，不读
+    拼接数据内容、不写任何输出。
     """
     root = Path(root) if root is not None else ROOT
     mpath = Path(manifest_path) if manifest_path is not None else \
@@ -260,9 +296,25 @@ def preflight_tiles(requested, manifest_path=None, root=None):
     if _frozen_norm is None:
         problems.append(f"manifest frozen_code_version 非 40 位"
                         f"十六进制 SHA: {_frozen!r}")
-    if man.get("rerun_required") is True:
-        problems.append("manifest rerun_required=true（清单已过期，"
-                        "须重跑重建后才能拼接）")
+    # rerun_required 必须明确为 False（GPT 第四轮 P1-06）：缺失/
+    # None/类型错误/True 一律 fail-closed，不许「非 True 即过」。
+    if man.get("rerun_required") is not False:
+        problems.append(f"manifest rerun_required 非明确 False: "
+                        f"{man.get('rerun_required')!r}（清单已过期"
+                        f"或状态不可证明，须重跑重建后才能拼接）")
+    # git_clean 强制校验（GPT 第四轮 P1-06）：正式基线只接受
+    # clean 工作区生成的清单；缺字段/类型错误/dirty 一律拒。
+    if man.get("git_clean") is not True:
+        problems.append(f"manifest git_clean 非明确 True: "
+                        f"{man.get('git_clean')!r}（dirty/缺字段/"
+                        f"类型错误，正式拼接只接受 clean 清单）")
+    elif man.get("git_dirty_files") or \
+            man.get("git_untracked_code_files"):
+        problems.append(f"manifest git_clean=true 但脏文件清单"
+                        f"非空: dirty={man.get('git_dirty_files')!r} "
+                        f"untracked_code="
+                        f"{man.get('git_untracked_code_files')!r}"
+                        f"（自相矛盾）")
     by_id = {}
     for rec in tiles:
         if not isinstance(rec, dict) or not rec.get("tile_id"):
@@ -294,13 +346,24 @@ def preflight_tiles(requested, manifest_path=None, root=None):
             problems.append(f"{tid}: eligible 但 reasons 非空: "
                             f"{rec.get('reasons')}")
             continue
-        src = rec.get("source_json")
-        if not isinstance(src, str) or \
-                Path(src).as_posix() != Path(rel).as_posix():
-            problems.append(f"{tid}: 请求路径 {rel} 与 manifest "
-                            f"登记 source_json {src!r} 不一致")
+        # 路径根目录边界校验（GPT 第四轮 P1-07）：请求路径与
+        # 登记路径都走同一规范化（_resolve_in_root），解析后
+        # 必须在根目录内且指向同一文件；../ 穿越、绝对路径、
+        # 符号链接逃逸、空/类型错误一律拒。
+        jp, _perr = _resolve_in_root(root, rel)
+        if jp is None:
+            problems.append(f"{tid}: 请求 JSON 路径不合法: {_perr}")
             continue
-        jp = root / rel
+        src = rec.get("source_json")
+        sp_src, _serr = _resolve_in_root(root, src)
+        if sp_src is None:
+            problems.append(f"{tid}: manifest 登记 source_json "
+                            f"不合法: {_serr}")
+            continue
+        if sp_src != jp:
+            problems.append(f"{tid}: 请求路径 {rel} 与 manifest "
+                            f"登记 source_json {src!r} 解析后不一致")
+            continue
         if not jp.is_file():
             problems.append(f"{tid}: 输入 JSON 不存在: {rel}")
             continue
@@ -314,27 +377,48 @@ def preflight_tiles(requested, manifest_path=None, root=None):
                             f"{want}，实际 {got}）")
             continue
         sk, skh = rec.get("skeleton_png"), rec.get("skeleton_sha256")
-        if not sk or not skh:
+        if not isinstance(sk, str) or not sk.strip() or \
+                not isinstance(skh, str) or not skh.strip():
             problems.append(f"{tid}: eligible 记录缺骨架登记字段 "
                             f"skeleton_png/skeleton_sha256")
             continue
-        sp = root / sk
+        sp, _kerr = _resolve_in_root(root, sk)
+        if sp is None:
+            problems.append(f"{tid}: 登记骨架路径不合法: {_kerr}")
+            continue
         if not sp.is_file():
             problems.append(f"{tid}: 骨架 PNG 不存在: {sk}")
-        elif sha256_file(sp).lower() != str(skh).lower():
+        elif sha256_file(sp).lower() != skh.lower():
             problems.append(f"{tid}: 骨架 PNG 哈希不符: {sk}")
         else:
-            # 登记骨架须与 load_tile 实际读取的一致（审查 🟡-2）
+            # 登记骨架须与 load_tile 实际读取的一致（审查 🟡-2）；
+            # JSON 内 skeleton_final_png 同样须非空 str 且解析后
+            # 与已验证的登记路径同一文件（P1-07：校验对象与
+            # 读取对象一致）。
             try:
                 _d = json.loads(jp.read_text(encoding="utf-8"))
-                _want = (jp.parent / str(
-                    _d.get("skeleton_final_png") or "")).resolve()
-                if _want != sp.resolve():
-                    problems.append(
-                        f"{tid}: 登记骨架 {sk} 与 JSON 实际骨架 "
-                        f"{_d.get('skeleton_final_png')!r} 不一致")
             except Exception as e:
                 problems.append(f"{tid}: 输入 JSON 不可解析: {e}")
+                _d = None
+            if _d is not None:
+                _skn = _d.get("skeleton_final_png")
+                if not isinstance(_skn, str) or not _skn.strip() or \
+                        Path(_skn).is_absolute():
+                    problems.append(
+                        f"{tid}: JSON skeleton_final_png 为空、类型"
+                        f"错误或为绝对路径: {_skn!r}")
+                else:
+                    try:
+                        _want = (jp.parent / _skn).resolve()
+                    except Exception as e:
+                        problems.append(
+                            f"{tid}: JSON 骨架路径解析失败: "
+                            f"{_skn!r}: {type(e).__name__}: {e}")
+                    else:
+                        if _want != sp:
+                            problems.append(
+                                f"{tid}: 登记骨架 {sk} 与 JSON 实际"
+                                f"骨架 {_skn!r} 不一致")
     if problems:
         raise PreflightError(
             "preflight 门禁未通过，整批中止（未读拼接数据、"
@@ -686,11 +770,27 @@ def attach_global(point_drawing, rep_pts):
 
 
 def load_tile(tile_id, rel_json):
-    jp = ROOT / rel_json
+    # 与 preflight 同一已验证路径（GPT 第四轮 P1-07）：JSON 与
+    # 骨架都解析后须在根目录内，越界直接抛错不读。
+    jp, _perr = _resolve_in_root(ROOT, rel_json)
+    if jp is None:
+        raise ValueError(f"load_tile JSON 路径不合法: {_perr}")
     d = json.loads(jp.read_text(encoding="utf-8"))
     bc = d["boundary_continuation"]
     bbox = bc["tile_bbox_drawing"]
-    skel_path = jp.parent / d["skeleton_final_png"]
+    _skn = d.get("skeleton_final_png")
+    if not isinstance(_skn, str) or not _skn.strip() or \
+            Path(_skn).is_absolute():
+        raise ValueError(f"load_tile skeleton_final_png 为空、类型"
+                         f"错误或为绝对路径: {_skn!r}")
+    try:
+        skel_path = (jp.parent / _skn).resolve()
+    except Exception as e:
+        raise ValueError(f"load_tile 骨架路径解析失败: {_skn!r}: "
+                         f"{type(e).__name__}: {e}")
+    if not skel_path.is_relative_to(ROOT.resolve()):
+        raise ValueError(f"load_tile 骨架路径越界: {_skn!r} "
+                         f"-> {skel_path}")
     skel = cv2.imread(str(skel_path), cv2.IMREAD_GRAYSCALE)
     assert skel is not None, skel_path
     skel = (skel > 0).astype(np.uint8)

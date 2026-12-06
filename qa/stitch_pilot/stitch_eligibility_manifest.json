@@ -10,21 +10,20 @@
   "a76417b5741482ef9c614f36fdf6e518a2943cc0": 5,
   "7ffbb526cfae7f90e551a94791d158d4a27071d5": 1
  },
- "current_head_sha": "e01d12c73e6d757e4b0de70002ff3b319fbbcfc9",
- "git_clean": false,
- "git_dirty_files": [
-  " M code/bind3.py",
-  " M code/ocr_rot.py",
-  " M qa/stitch_pilot/stitch_eligibility_manifest.json",
-  " M qa/stitch_pilot/stitch_result.json",
-  " M qa/tiles/manifest.json"
- ],
+ "current_head_sha": "6fa8e3c5fceea52e640af84e2148605db9a55ef9",
+ "git_clean": true,
+ "git_clean_definition": "已跟踪修改/删除/重命名=dirty；未跟踪且位于 code/ 下=dirty（逐个列 git_untracked_code_files）；其余未跟踪（qa/output 产物，含 qa 驱动脚本——仅选 tile/输出目录，tile 仍经拼接入口 preflight逐项校验）只计数不判 dirty；git_untracked_count 只计非 code/ 未跟踪，与旧口径（全部 ??）不可直接比",
+ "git_dirty_files": [],
+ "git_untracked_code_files": [],
  "git_untracked_count": 360,
- "generated_at": "2026-12-06T01:51:20.566761+00:00",
+ "generated_at": "2026-12-06T02:18:58.258846+00:00",
  "python_version": "3.12.3",
  "head_sha_note": "本地 git 提交 SHA；本地历史不进 GitHub，与远程 main 提交靠提交信息中的本地 SHA 对应（映射表），不要求两 SHA 相等。",
  "rerun_required": true,
- "rerun_note": "当前代码 HEAD 与本批冻结版本不同：65 块扩围拼接前须按 GPT 顺序第 2 步重跑基线块并重新生成本清单（旧产物不与新代码混跑）。",
+ "rerun_reasons": [
+  "当前代码 HEAD 与本批冻结版本不同"
+ ],
+ "rerun_note": "rerun_required=true 时拼接入口整批拒绝：65 块扩围拼接前须按 GPT 顺序重跑基线块、在 clean 工作区重新生成本清单（旧产物不与新代码混跑，dirty 清单不作正式基线）。",
  "counts": {
   "eligible": 49,
   "version_mismatch": 16

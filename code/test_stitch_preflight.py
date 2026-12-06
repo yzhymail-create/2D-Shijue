@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """stitch_pilot 入口 eligibility 门禁测试（GPT 第三轮复审
-P1-05，2026-12-06）+ P1-04 生产端 get_code_version 附测。
+P1-05，2026-12-06；第四轮复审 P1-06 git_clean 强制 +
+P1-07 路径根目录边界，2026-12-06）+ P1-04 生产端
+get_code_version 附测。
 
 全部在临时目录构造假 manifest/假 tile 输入，不动真实 qa 数据。
 入口级七例（直接调 stitch_pilot.main，证明门禁在真实入口
@@ -94,6 +96,7 @@ def build_case(root: Path):
     rel2, rec2 = build_tile(root, "T_fake2", [26760, 500, 26910, 650])
     man = {"kind": "stitch_eligibility_manifest",
            "frozen_code_version": CV, "rerun_required": False,
+           "git_clean": True, "git_dirty_files": [],
            "tiles": [rec1, rec2]}
     mp = root / "qa" / "stitch_pilot" / "stitch_eligibility_manifest.json"
     mp.parent.mkdir(parents=True)
@@ -128,7 +131,7 @@ def no_outputs(out: Path):
         and not any(out.iterdir())
 
 
-def expect_reject(name, setup):
+def expect_reject(name, setup, keyword=None):
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         requested, mp, out = build_case(root)
@@ -136,6 +139,12 @@ def expect_reject(name, setup):
         err = run_main(root, requested, mp, out)
         check(name + " 被拒绝", err is not None,
               ("err=%s" % str(err)[:120]) if err else "未抛 PreflightError")
+        if keyword is not None:
+            # 区分度断言（自家审查 🟡-1）：拒绝原因须含边界校验
+            # 关键词，排除靠其他兜底检查拒绝的假阳性
+            check(name + " 拒绝原因含「%s」" % keyword,
+                  err is not None and keyword in str(err),
+                  ("err=%s" % str(err)[:160]) if err else "未拒绝")
         check(name + " 无部分输出", no_outputs(out),
               "out exists=%s" % out.exists())
 
@@ -246,6 +255,109 @@ def main():
             skeleton_png=m["tiles"][1]["skeleton_png"],
             skeleton_sha256=m["tiles"][1]["skeleton_sha256"]))
     expect_reject("审查 登记骨架与实际骨架不一致", s14)
+
+    # GPT 第四轮 P1-06：git_clean 强制（HEAD==frozen 但 dirty 拒、
+    # 缺字段拒、类型错误拒；git_clean=true 正向已由用例 1 覆盖）
+    def s15(root, req, mp):
+        rewrite_manifest(mp, lambda m: m.update(
+            git_clean=False, git_dirty_files=[" M code/x.py"]))
+    expect_reject("P1-06 git_clean=false（版本一致也拒）", s15)
+
+    def s16(root, req, mp):
+        rewrite_manifest(mp, lambda m: m.pop("git_clean"))
+    expect_reject("P1-06 缺 git_clean 字段", s16)
+
+    def s17(root, req, mp):
+        rewrite_manifest(mp, lambda m: m.update(git_clean="true"))
+    expect_reject("P1-06 git_clean 类型错误（字符串）", s17)
+
+    def s18(root, req, mp):
+        rewrite_manifest(mp, lambda m: m.pop("rerun_required"))
+    expect_reject("P1-06 缺 rerun_required 字段", s18)
+
+    # GPT 第四轮 P1-07：路径根目录边界（哈希正确也拒；失败时
+    # 输出目录未创建——expect_reject 的 no_outputs 已断言）
+    def s19(root, req, mp):
+        # JSON 用 ../ 指向根外文件，内容/哈希与登记一致
+        outside = root.parent / ("outside_%s.json" % root.name)
+        outside.write_bytes((root / req[0][1]).read_bytes())
+        rel_out = "../" + outside.name
+        rewrite_manifest(mp, lambda m: m["tiles"][0].update(
+            source_json=rel_out))
+        return [(req[0][0], rel_out), req[1]]
+    expect_reject("P1-07 JSON ../ 穿越（哈希对也拒）", s19,
+                  keyword="越界")
+
+    def s20(root, req, mp):
+        man = json.loads(mp.read_text(encoding="utf-8"))
+        sk_rel = man["tiles"][0]["skeleton_png"]
+        outside = root.parent / ("outside_%s.png" % root.name)
+        outside.write_bytes((root / sk_rel).read_bytes())
+        rewrite_manifest(mp, lambda m: m["tiles"][0].update(
+            skeleton_png="../" + outside.name,
+            skeleton_sha256=sha256_file(outside)))
+    expect_reject("P1-07 PNG ../ 穿越（哈希对也拒）", s20,
+                  keyword="越界")
+
+    def s21(root, req, mp):
+        man = json.loads(mp.read_text(encoding="utf-8"))
+        sk_rel = man["tiles"][0]["skeleton_png"]
+        outside = root.parent / ("outside_link_%s.png" % root.name)
+        outside.write_bytes((root / sk_rel).read_bytes())
+        link = root / "qa" / "work_T_fake1" / "link_skel.png"
+        link.symlink_to(outside)
+        rewrite_manifest(mp, lambda m: m["tiles"][0].update(
+            skeleton_png="qa/work_T_fake1/link_skel.png",
+            skeleton_sha256=sha256_file(outside)))
+    expect_reject("P1-07 根内符号链接指根外", s21, keyword="越界")
+
+    def s22(root, req, mp):
+        abs_rel = str((root / req[0][1]).resolve())
+        rewrite_manifest(mp, lambda m: m["tiles"][0].update(
+            source_json=abs_rel))
+        return [(req[0][0], abs_rel), req[1]]
+    expect_reject("P1-07 绝对路径绕过", s22)
+
+    def s23(root, req, mp):
+        rewrite_manifest(mp, lambda m: m["tiles"][0].update(
+            source_json=""))
+        return [(req[0][0], ""), req[1]]
+    expect_reject("P1-07 空路径", s23)
+
+    def s24(root, req, mp):
+        # 符号链接循环：resolve 抛错须 fail-closed 而非崩溃放行
+        loop = root / "qa" / "work_T_fake1" / "loop.json"
+        loop.symlink_to(loop)
+        rewrite_manifest(mp, lambda m: m["tiles"][0].update(
+            source_json="qa/work_T_fake1/loop.json"))
+        return [(req[0][0], "qa/work_T_fake1/loop.json"), req[1]]
+    expect_reject("P1-07 符号链接循环", s24)
+
+    # Gimi 双查中严重：git_clean=true 但 untracked_code 非空自相矛盾
+    def s25(root, req, mp):
+        rewrite_manifest(mp, lambda m: m.update(
+            git_untracked_code_files=["code/x.py"]))
+    expect_reject("Gimi git_clean 与 untracked_code 矛盾", s25)
+
+    # Gimi 双查低：load_tile 直接调用越界路径须拒（不经 preflight）
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        requested, mp, out = build_case(root)
+        old = sp.ROOT
+        sp.ROOT = root
+        try:
+            try:
+                sp.load_tile("T_fake1", "../outside.json")
+                check("Gimi load_tile 直接越界拒绝", False, "未抛错")
+            except ValueError as e:
+                check("Gimi load_tile 直接越界拒绝", True, str(e)[:80])
+            try:
+                sp.load_tile("T_fake1", requested[0][1])
+                check("Gimi load_tile 正常根内通过", True, "")
+            except Exception as e:
+                check("Gimi load_tile 正常根内通过", False, str(e)[:80])
+        finally:
+            sp.ROOT = old
 
     # 附：P1-04 生产端 get_code_version（run_channel_fix）
     import run_channel_fix as rcf

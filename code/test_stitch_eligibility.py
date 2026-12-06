@@ -221,6 +221,38 @@ def main():
         config_py_sha256="not-hex"))
     check("Gimi config_py_sha256 格式无效", r["status"], "incomplete")
 
+    # GPT 第四轮 P1-06：clean 口径分类与 rerun 强制
+    dirty, ucode, un = se.classify_porcelain(
+        [" M code/bind3.py", " D code/old.py", "?? qa/work_x/a.json",
+         "?? output/b.xlsx"])
+    check("P1-06 已跟踪改动判 dirty", len(dirty), 2)
+    check("P1-06 产物未跟踪只计数", (ucode, un), ([], 2))
+    dirty2, ucode2, un2 = se.classify_porcelain(
+        ["?? code/new_module.py", "?? qa/work_x/a.json"])
+    check("P1-06 code/ 未跟踪判 dirty 类", ucode2,
+          ["code/new_module.py"])
+    check("P1-06 HEAD==frozen 且 clean 无需重跑",
+          se.compute_rerun_required(CV, CV, True), False)
+    check("P1-06 HEAD==frozen 但 dirty 须重跑",
+          se.compute_rerun_required(CV, CV, False), True)
+    check("P1-06 HEAD!=frozen 须重跑",
+          se.compute_rerun_required("b" * 40, CV, True), True)
+    check("P1-06 HEAD 缺失须重跑（fail-closed）",
+          se.compute_rerun_required(None, CV, True), True)
+    check("P1-06 frozen 缺失须重跑（fail-closed）",
+          se.compute_rerun_required(CV, None, True), True)
+    check("P1-06 git_clean 类型错误须重跑",
+          se.compute_rerun_required(CV, CV, "true"), True)
+    # Gimi 双查高严重：git status 非零退出不得静默判 clean
+    import subprocess as _sp
+    from unittest import mock as _mock
+    with _mock.patch.object(
+            se.subprocess, "run",
+            side_effect=_sp.CalledProcessError(128, "git status")):
+        _d, _u, _n = se.git_status_porcelain()
+    check("Gimi git status 失败判 dirty（fail-closed）",
+          (_d, _n), (["<git status 失败>"], -1))
+
     print(f"test_stitch_eligibility: {PASS}/{PASS + FAIL} PASS")
     return 1 if FAIL else 0
 
