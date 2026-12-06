@@ -1,0 +1,665 @@
+GPT 第八轮复审测试原始输出（2026-12-06，双查整改后复跑）
+本地 HEAD: 79237796089890764949b893c9f9fa02b81d145b
+HEAD:code: a8c037e498ba0573eb4b8d13be02d3d66b327ed2
+code/ 未提交清单（测试时）:
+M code/bind3.py
+ M code/fresh_clone_check.py
+ M code/ocr_rot.py
+?? code/test_fresh_clone_check.py
+Python: 3.12.7（独立 CPython，系统 python3 标准库缺 json 未用）
+命令: PYTHONPATH=/home/hatch/workspace/.pylibs:code python3.12 code/test_*.py（逐个）
+无 CI：GitHub Actions workflow runs 与 commit status 均为空，不宣称 CI 通过。
+
+===== code/test_arc_len_bounds.py =====
+PASS corner_TL_no_wrap: got=5 want=5
+PASS corner_TR: got=5 want=5
+PASS corner_BL: got=5 want=5
+PASS corner_BR: got=5 want=5
+PASS edge_top: got=5 want=5
+PASS edge_bottom: got=5 want=5
+PASS edge_left: got=5 want=5
+PASS edge_right: got=5 want=5
+PASS oob_start: got=0 want=0
+PASS oob_start2: got=0 want=0
+PASS walk_corner_len: got=5 want=5
+PASS walk_corner_end: got=('endpoint', (0, 5)) want=('endpoint', (0, 5))
+PASS walk_edge_junction: got=('junction', (0, 2)) want=('junction', (0, 2))
+
+全部通过（0 项失败）
+exit=0
+
+===== code/test_compare_groups.py =====
+PASS T1 A与C不同组
+PASS T1 无组含三者
+PASS T1 链式冲突已记录
+PASS T1 组内最大两两距离<=容差 (NODE-G01)
+PASS T1 组内最大两两距离<=容差 (NODE-G02)
+PASS T2 A1与A2不同组
+PASS T2 无组同tile成员>1
+PASS T2 含同tile重复的组不得probable
+PASS T3 三区各成一组
+PASS T3 候选边存在但compatible=False
+PASS T3 冲突原因含状态或尺寸
+PASS T3 半径差过大不归并
+PASS T4 容差1核边长=3
+PASS T4 容差1水平覆盖恰为1px
+PASS T4 容差2核边长=5
+PASS T4 容差2水平覆盖恰为2px
+PASS T4 容差3核边长=7
+PASS T4 容差3水平覆盖恰为3px
+PASS T4 容差5核边长=11
+PASS T4 容差5水平覆盖恰为5px
+PASS T5 reconnected
+PASS T5 uncut
+PASS T5 blocked单侧桩
+PASS T5 blocked无桩
+PASS T5 blocked配对未达标
+PASS T5 同前缀不同语义可区分
+PASS T6a 三角全排列分组一致
+PASS T6b 改名后内容划分一致
+PASS T6c 三角组标ambiguous
+PASS T6d 唯一划分不标ambiguous
+PASS T6e 12观测50轮打乱分组一致
+PASS T6e 区观测30轮打乱分组一致
+
+ALL PASS
+exit=0
+
+===== code/test_fresh_clone_check.py =====
+PASS P3-01 从 manifest+映射解析 got= ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccccc') want= ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccccc')
+PASS P3-01 映射字段更新后自动跟随 got= ('1111111111111111111111111111111111111111', '2222222222222222222222222222222222222222', '3333333333333333333333333333333333333333') want= ('1111111111111111111111111111111111111111', '2222222222222222222222222222222222222222', '3333333333333333333333333333333333333333')
+PASS P3-01 不等于旧硬编码常量 got= False want= False
+PASS P3-01 manifest/映射冻结树不一致拒绝 got= True want= True
+PASS P3-01 manifest/映射见证不一致拒绝 got= True want= True
+PASS P3-01 见证缺失拒绝 got= True want= True
+PASS P3-01 仅 manifest 有见证拒绝（映射侧缺失） got= True want= True
+PASS P3-01 仅映射有见证拒绝（manifest 侧缺失） got= True want= True
+test_fresh_clone_check: 8/8 PASS
+exit=0
+
+===== code/test_semantics_q5q11.py =====
+PASS T1 度数3汇合是分支点
+PASS T1 度数2+N编号保留分段点(N58/N7)
+PASS T1 度数2无编号是过路点(反例)
+PASS T1 度数1无编号非节点(反例)
+PASS T1 度数5(N71)是分支点
+PASS T2 弧中点近距可切
+PASS T2 两段拼回原弧(切点共享)
+PASS T2 太远不切(反例)
+PASS T2 太近弧端不切(反例)
+PASS T2 空弧不切(反例)
+PASS T3 IPS15是分段点
+PASS T3 C67是分段点
+PASS T3 C1包覆物代码不是分段点(反例)
+PASS T3 圈内C包覆物代码不是分段点(反例)
+PASS T3 N不是分段点标签(反例)
+PASS T3 IP不是分段点标签(反例)
+PASS T4 单位mm+两点间段长
+PASS T4 不含点外余量已定、确定长度仍不自动放行
+PASS T4 状态上限候选绑定
+PASS T5 IPS切段1次
+PASS T5 切后2弧
+PASS T5 IPS分段点节点建出
+PASS T5 ips_on_arc记cut=True
+PASS T5 IPS太远不切(反例)
+PASS T5 太远记cut=False
+PASS T5 正式拓扑不切(门控不变)
+PASS T6 IPS15分段点节点建出
+PASS T6 切后2段
+PASS T6 段单位mm
+PASS T6 确定长度仍None(转确定须人工确认)
+PASS T6 切段统计1次
+PASS T6 C1不切段(反例)
+PASS T6 N58度数2保留作分段点
+PASS T6 N58两侧2段未合并
+PASS T7 N58进保留清单
+PASS T7 C67分段点进保留清单
+PASS T7 无编号分支点度数2报失败(反例)
+PASS T8 无切点1子段(对照)
+PASS T8 眼圈切点切成2子段
+PASS T8 总长守恒
+PASS T8 切点度数2保留
+PASS T8 切点清单1条
+PASS T8 切点近弧端不切(反例)
+PASS T9 度数1+N编号不判分段点(审查🟡-4反例)
+PASS T9 U形无序弧切分左臂上段不串右臂(审查🔴-2)
+PASS T9 U形两段拼回全弧
+PASS T9 链路IPS分段点存活并绑标签(审查🔴-1)
+PASS T9 链路切后2段未被合并撤销
+PASS T9 正式拓扑bind2不切段(审查🟡-1反例)
+PASS T9 vertex_members含GN切点(审查🟡-5)
+PASS T9 同弧双切点3子段总长守恒
+PASS T9 近端眼圈并入弧端有记录(审查🟡-7)
+PASS T10 切后段几何归属自家两端(审查🔴R-1)
+PASS T10 近端回绑落左端节点(审查🔴R-1)
+PASS T10 两弧相近拒识不切(审查🟡R-5反例)
+PASS T10 断链弧不切(审查🟡R-1反例)
+PASS T10 两切点snap内重合只切一次(审查🟡R-5)
+PASS T11 IP21/IPS04一点两名alias
+PASS T11 同类两名冲突待确认(反例)
+PASS T11 N+IPS异类未定组合冲突(双审反例)
+PASS T11 IPS+C异类未定组合冲突(双审反例)
+PASS T11 IPS+IP反序仍alias
+PASS T11 无旧名直接绑
+PASS T11 IP+IPS同点只建一节点两名都记
+PASS T11 一点两名不重复切段
+PASS T11 一点两名留痕审计
+PASS T11 副名IPS分段点角色不丢
+PASS T11 段记录带不含余量口径值
+PASS T11 无TERM锚点Port依据=无小圈待确认(复审R-1)
+PASS T11 TERM锚点Port依据=圆心+现场判断(复审R-1)
+PASS T11 第二IPS同类冲突不吞(双审反例)
+PASS T11 N+IPS回绑冲突不alias(双审反例)
+PASS T11 Q7一小圈一点
+PASS T11 Q7两小圈两点(现场判)
+PASS T11 Q7无小圈待确认不猜(反例)
+PASS T11 接地圆环认孔心(N55→G-FM-1_T1)
+PASS T11 接地小圈认圆心(N17→G-FM-3_T2)
+PASS T11 卡扣眼不是接地(反例)
+PASS T11 GN002两弧竞争拒识(残留数值)
+PASS T11 双生弧投影重合切最近弧
+PASS T11 最近弧明确切段
+PASS T11 眼距弧超上限不切(反例)
+== 82/82 passed ==
+exit=0
+
+===== code/test_spatial_index.py =====
+PASS 合成点 trial0 n=0 tol=25.0 跨tile互斥集合相等
+PASS 合成点 trial0 无tile过滤集合相等
+PASS 合成点 trial1 n=1 tol=25.0 跨tile互斥集合相等
+PASS 合成点 trial1 无tile过滤集合相等
+PASS 合成点 trial2 n=50 tol=2.0 跨tile互斥集合相等
+PASS 合成点 trial2 无tile过滤集合相等
+PASS 合成点 trial3 n=300 tol=25.0 跨tile互斥集合相等
+PASS 合成点 trial3 无tile过滤集合相等
+PASS 合成点 trial4 n=300 tol=6.0 跨tile互斥集合相等
+PASS 合成点 trial4 无tile过滤集合相等
+PASS 合成点 trial5 n=200 tol=0.5 跨tile互斥集合相等
+PASS 合成点 trial5 无tile过滤集合相等
+PASS 点容差/格边界集合相等
+PASS 合成bbox trial0 n=0 tol=6.0 集合相等
+PASS 合成bbox trial1 n=2 tol=6.0 集合相等
+PASS 合成bbox trial2 n=200 tol=6.0 集合相等
+PASS 合成bbox trial3 n=200 tol=0.0 集合相等
+PASS 合成bbox trial4 n=150 tol=25.0 集合相等
+PASS bbox间隙/贴边边界集合相等
+PASS bbox负tol回退oracle集合相等（审查🟡-1）
+PASS 负坐标点集合相等
+PASS 负坐标bbox集合相等
+真实观测数: {'arcs': 958, 'junctions': 738, 'nodes': 53, 'zones': 60, 'bx': 78}
+PASS 真实nodes 点召回集合相等（53 观测）
+PASS 真实junctions 点召回集合相等（738 观测）
+PASS 真实arcs bbox召回集合相等（863 观测）
+PASS 真实zones 召回（距离或bbox重叠）集合相等（60 观测）
+ALL PASS 26/26
+exit=0
+
+===== code/test_stitch_continuation.py =====
+PASS T1 段内投影段号/距离
+PASS T1 弧长位置(px)
+PASS T1 端点外投影落端点
+PASS T1 切线方向
+PASS T1 远点距离>挂弧上限
+PASS T2 位置近尺寸异拒
+PASS T2 尺寸似位置超限拒
+PASS T2 全过才 compatible
+PASS T2 逐项阈值输出
+PASS T3 BX 关联对端
+PASS T3 远处 BX 无关联
+PASS T4 穿过弧建接续
+PASS T4 平行邻线不误接
+PASS T4 重合 BX 建接续
+PASS T4 同全局弧记 duplicate 不建边
+PASS T4 接续边证据齐
+PASS T5 CZ07 四段全局弧齐（扩块后含全长单观测弧）
+PASS T5 CZ07 无虚拟节点（接续边 candidate 不进拓扑）
+PASS T5 子段切分：GA368/GA369 各 2 子段（眼圈分段点切段，Q9）、余各 1 子段
+PASS T5 全长弧两子段连续覆盖竖线全程（合计1654px，Q9切段）
+PASS T5 子段方向一致（切线差<5度）
+PASS T5 两条 CZ07 接续边 candidate 且在冲突组（竞争解释不强选）
+PASS T5 重复段重叠≈其全长（被整段弧包含，几何口径）
+PASS T5 上段重叠≈321px（y 553.75~593.875）
+PASS T5 并集覆盖不重复累计（总长-重叠≈并集）
+PASS T5 全长弧长度≈旧三弧并集（两种解释一致）
+PASS T5 每子段只消费一次（被覆盖子段除外）
+PASS T5 全长弧两子段同序列（合计1654px，Q9切段后仍一序列）、上段弧子段单独成序列
+PASS T5 CZ07 序列不 confirmed 且有证据链
+PASS T5 CZ07 重复段子段被 canonical 消费（不入序列、区间映射在）
+PASS T5 CZ07 整段弧两子段被全长弧 canonical 消费（区间并集[567,1654]，Q9切段）
+PASS T5 平行邻线（x≈26512）不与 CZ07 同序列/接续
+PASS T5 全局无 confirmed 序列
+PASS T5 接续边 confirmed=0
+PASS T6 超限节点 unattached 不强挂
+PASS T7 同弧对同位置合并、同对异位置保留两条
+PASS T7 同弧对两位置出两条 relation
+PASS T7 主边取距离最小、后到者入 supporting
+PASS T7 状态不一致取弱者并注明
+PASS T8 虚拟节点 2 个（GA1/GA3 各一）
+PASS T8 GA1 切两段且区间相接
+PASS T8 子段总长=弧长（不重复累计）
+PASS T8 合并顶点度数 3（子段前后+接入段）
+PASS T8 接续边重叠：全含段 160px/部分重叠 160px
+PASS T9 位置差10px跨桶边界判同位置（probable）
+PASS T9 位置差15px判同位置（probable）
+PASS T9 位置差16px（=容差）判同位置（probable）
+PASS T9 位置差17px（>容差）判竞争（candidate）
+PASS T9 位置差40px判竞争（candidate）
+PASS T9 不同弧对判竞争（candidate）
+PASS T9 失败候选不计入唯一性（probable+rejected）
+PASS T9 三候选链式位置（0/10/20px）与代表比不链式并簇（candidate）
+PASS T10 两分离重叠区：区间列表 2 个
+PASS T10 两分离重叠区：真实长度≈40单位*PPU（空隙不计）
+PASS T10 两分离重叠区：span≈80单位*PPU 与 length 分开
+PASS T10 反向重叠：全长覆盖
+PASS T10 局部包含：覆盖长度≈20单位*PPU、区间在 pa 内
+PASS T10 近似平行超容差：无覆盖
+PASS T11 0/15/30 snap16 不链式并簇（[0,15]+[30]）
+PASS T11 0/10/20 snap16 不链式并簇（[0,10]+[20]）
+PASS T11 0/16/32 snap16 边界（[0,16]+[32]）
+PASS T11 簇内最大差<=snap 全量
+PASS T11 输入乱序结果同（排序后聚类）
+PASS T12 空折线 invalid
+PASS T12 单点折线 invalid
+PASS T12 非有限坐标 invalid
+PASS T12 附着点非有限 invalid
+PASS T12 正常投影 valid+interior
+PASS T12 端点吸附 valid+end a
+PASS T13 GA165 输出 covered-by GA164 + canonical 映射
+PASS T13 GA164/GA166 输出 partial_overlap 双侧区间
+PASS T13 长度三指标分开（单路径/并集/来源累计）
+PASS T13 VJ tangent_evidence 按 CE 全量输出
+PASS T13 VJ 簇内最大位置差<=snap
+PASS T14 [0,16,17] snap16 分两簇建两 VJ（均值 8.0/17.0）
+PASS T14 附着 16.0 解析到第一簇 [0,16] 的 VJ（非最近均值 17.0）
+PASS T14 附着 17.0 解析到第二簇 VJ（与 16.0 不同）
+PASS T14 附着 0.0 与 16.0 同一遍历顶点（同簇并顶点）
+PASS T15 同端点多 BX 竞争：1 冲突组、probable 全降 candidate
+PASS T15 冲突组输出齐（CE 列表/排序依据/原因/阈值版本）
+PASS T15 不同位置真实多接入：无冲突、probable 保持
+PASS T15 同位置内部竞争：1 冲突组（interior）、全降 candidate
+PASS T15 一正确一错误：保守全降、证据排序正确者在前
+PASS T15 probable+candidate 同端点：probable 降、candidate 保持
+PASS T15 降级后拓扑不消费（无 VJ、无接续并顶点）
+PASS T15 对照：不同位置 probable 正常建 VJ 进拓扑
+PASS T15 真实数据冲突组 14、降级 0
+PASS T15 CZ07 两接续边 candidate 且各在冲突组（竞争解释不强选）
+PASS T15 冲突组每组>=2 边且成员全 candidate
+PASS T16 一边两端各被抢：2 冲突组、三边全降 candidate
+PASS T16 CE1 conflict_group_ids 两组齐全、global_conflict 同步
+PASS T16 invalid 附着跳过不崩、valid 边 probable 保持
+PASS T17 切线缺失 VJ 降 candidate、CE 拓扑消费降级
+PASS T17 candidate VJ 不并顶点（GA2 端与 VJ 不同遍历顶点）
+PASS T17 阻断入 topology_blocked（端点+原因）
+PASS T17 对照：切线齐全 VJ probable、CE 进遍历并顶点（度数3）
+PASS T18 covered_by 关系与三长度（单路径/并集=800、来源累计=960）
+PASS T18 短弧端点不丢（GJ3/GJ4 保留、映射到 canonical 320/480px）
+PASS T18 被覆盖子段不进遍历（consumed 标记+canonical 区间+无邻接）
+PASS T18 duplicate canonical 按质量选（观测多者 GA2，非 pair[0]）
+PASS T18 partial_overlap 去重总长=并集 1120（两弧都遍历）
+PASS T19 三块竞争交点：三端各独立顶点、互不连接（终端各1）
+PASS T19 对照：probable_match 交点三端同顶点（度数3）
+PASS T20 同距离完整 5° 排在切线缺失之前
+PASS T20 排序输出证据完整度与缺失字段
+PASS T21 同 GA 对两 CE：一条几何关系、回指两条不丢
+PASS T22 同弧两条 partial：重复区间累积取并集、去重长=并集 1520
+PASS T22 同弧两条 covered_by：保留首条映射+冲突记录不静默覆盖
+PASS T23 审计字段齐（BX/tile对/局部弧观测/附着坐标/竞争侧来源）
+PASS T23 supporting 来源与组级 bx_ids/tile_pairs 汇总
+PASS T23 三边链式共享 CE2：两组、claim_sides 逐组对、全降
+PASS T23 端点与内部相邻（780px）不交叉判、无冲突
+PASS T23 内部相邻 780/790 互斥成组、端点边不入组保持 probable
+PASS T23 输入逆序：冲突组 id/成员/原因/审计完全一致
+PASS T23 真实数据冲突组审计齐（tile 对/BX 身份/附着坐标）
+PASS T24 U形回折：覆盖长≈400（不重复累计）+回折拆分标记
+PASS T24 自接近跳臂：拆两区间、长≈400、跳变标记
+PASS T24 同段多次投影：并集长≈640、三段区间、回折拆分>=2
+PASS T24 跨折点：全长 800、无拆分、无歧义
+PASS T24 垂直交叉：覆盖长 0、切向拒绝计数>0
+PASS T24 45°阶梯：全长覆盖、切向拒绝 0、无歧义
+PASS T25 序列几何连续（相邻子段共享顶点、端点重合<=交点归并容差）
+PASS T25 序列长度=子段长度和（双口径逐条核对）
+PASS T25 同弧子段区间连续无重叠、覆盖全长
+PASS T25 ambiguous 交点隔离（同交点子段端遍历顶点两两不同）
+PASS T25 序列连接只消费 topology probable 的 CE
+PASS T25 canonical 消费真实生效（被覆盖子段不入序列、总长守恒）
+PASS T25 每条 CE 恰回指一条 overlap relation（不丢不重）
+PASS T25 回绘图尺寸与 JSON 坐标系一致、子段/VJ 几何落图
+PASS T26 96%覆盖判 duplicate、消费映射含区间边界迁移
+PASS T26 独有尾段不被消费（区间内 consumed、尾段 walkable）
+PASS T26 尾段进 path_sequences、端点存在、并集长=832
+PASS T26 covered_by 斜出尾段（内部边界 CJ 两侧切段、并集长）
+PASS T26 90%覆盖判 partial_overlap、无整弧消费、去重长=并集880
+PASS T26 双侧尾段各保留（两尾段入序列、并集长=992）
+PASS T26 CE 附着尾段不被消费门阻断（topology probable）
+PASS T27 端点迁移清单（GJ3→canonical 320px 内部、第三弧 GA3）
+PASS T27 第三弧迁入 canonical 顶点（CJ 度数3、GA3 端在 CJ）
+PASS T27 序列连通与长度（GA1 全长800 + GA3 400 自 CJ 出发）
+PASS T27 交点 ambiguous 不可迁移→关系降级 blocked 不消费
+PASS T28 折返触发 ambiguity 且覆盖超阈值→不消费（端到端）
+PASS T28 对照无歧义 duplicate 正常消费（歧义门不误伤）
+
+142/142 PASS
+exit=0
+
+===== code/test_stitch_eligibility.py =====
+PASS 正向 eligible got= eligible want= eligible
+PASS P1-01 删 geom 文件 got= blocked want= blocked
+PASS P1-01 geom_path 改空 got= incomplete want= incomplete
+PASS P1-01 geom_sha256 改空 got= incomplete want= incomplete
+PASS P1-01 哈希篡改 got= blocked want= blocked
+PASS P1-02 code_version 篡改（与 provenance 不一致） got= blocked want= blocked
+PASS 附加 provenance 字段值为空 got= incomplete want= incomplete
+PASS 双查 geom_path 非字符串不崩溃 got= incomplete want= incomplete
+PASS 双查 outputs 项畸形不崩溃 got= incomplete want= incomplete
+PASS 双查 REV-06 顶层 cv 空且 frozen=None 不放行 got= incomplete want= incomplete
+PASS 双查 相对路径存在 got= eligible want= eligible
+PASS 双查 geom 路径为目录 got= blocked want= blocked
+PASS 双查 REV-02 根外路径穿越 got= blocked want= blocked
+PASS 双查 REV-04 大写哈希规范化 got= eligible want= eligible
+PASS 双查 负例 reasons 非空 got= True want= True
+PASS P1-04 双 unknown got= blocked want= blocked
+PASS P1-04 双短串 got= blocked want= blocked
+PASS P1-04 双非十六进制（40 位含 g） got= blocked want= blocked
+PASS P1-04 一有效一无效 got= blocked want= blocked
+PASS P1-04 双有效不一致 got= blocked want= blocked
+PASS P1-04 双有效一致（大小写规范化） got= eligible want= eligible
+PASS P1-04 version_error 非空 got= blocked want= blocked
+PASS Gimi exit_code 非 0（崩溃产物） got= blocked want= blocked
+PASS Gimi exit_code 缺失（未正常结束） got= blocked want= blocked
+PASS Gimi outputs 为空 got= incomplete want= incomplete
+PASS Gimi outputs 路径越界 got= blocked want= blocked
+PASS Gimi 骨架名带路径越界 got= blocked want= blocked
+PASS Gimi config_py_sha256 格式无效 got= incomplete want= incomplete
+PASS P1-06 已跟踪改动判 dirty got= 2 want= 2
+PASS P1-06 产物未跟踪只计数 got= ([], 2) want= ([], 2)
+PASS P1-06 code/ 未跟踪判 dirty 类 got= ['code/new_module.py'] want= ['code/new_module.py']
+PASS P1-06 HEAD==frozen 且 clean 无需重跑 got= False want= False
+PASS P1-06 HEAD==frozen 但 dirty 须重跑 got= True want= True
+PASS P1-06 HEAD!=frozen 须重跑 got= True want= True
+PASS P1-06 HEAD 缺失须重跑（fail-closed） got= True want= True
+PASS P1-06 frozen 缺失须重跑（fail-closed） got= True want= True
+PASS P1-06 git_clean 类型错误须重跑 got= True want= True
+PASS P1-08 HEAD 前移但 code 树一致无需重跑 got= False want= False
+PASS P1-08 code 树不一致须重跑 got= True want= True
+PASS P1-08 冻结树指纹缺失须重跑（fail-closed） got= True want= True
+PASS Gimi git status 失败判 dirty（fail-closed） got= (['<git status 失败>'], -1) want= (['<git status 失败>'], -1)
+PASS P2-01 input_geom_path 绝对路径拒绝 got= blocked want= blocked
+PASS P2-01 项目根整体迁移后仍可校验 got= eligible want= eligible
+PASS P1-09 对象+映射都缺失解析失败 got= (None, True) want= (None, True)
+PASS P1-09 对象缺失走映射唯一条目 got= ('eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', None) want= ('eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', None)
+PASS P1-09 映射条目带远程 SHA got= ffffffffffffffffffffffffffffffffffffffff want= ffffffffffffffffffffffffffffffffffffffff
+PASS P1-09 映射条目树指纹畸形拒绝 got= (None, True) want= (None, True)
+test_stitch_eligibility: 47/47 PASS
+exit=0
+
+===== code/test_stitch_groups.py =====
+PASS S1 三角全排列分组一致
+PASS S1 A与C不同组
+PASS S1 无组含三者
+PASS S2 12观测50轮打乱分组一致
+PASS S3 弧反向点列规范序key相同
+PASS S3 弧观测30轮打乱分组一致
+PASS S4 参数进config（差上限=1）
+PASS S4 degree相等compatible
+PASS S4 degree差1compatible
+PASS S4 degree差2拒
+PASS S4 距离超限拒
+PASS S4 degree差2的J001(t1)与J001(t2)不同组
+
+ALL PASS
+exit=0
+
+===== code/test_stitch_preflight.py =====
+{"arc_observations": 6, "short_arcs_excluded": 0, "junction_observations": 8, "node_observations": 0, "zone_observations": 0, "bx_observations": 0, "global_arcs": 6, "global_junctions": 8, "global_nodes": 0, "virtual_junctions": 0, "canonical_junctions": 0, "canonical_relations_blocked": 0, "arc_segments": 6, "path_sequences": 6, "terminals": 6, "terminals_local_caliber": 6, "unconnected_items": 1, "junction_candidate_edges": 0, "junction_edges_rejected": 0, "bx_associated": 0, "continuation_edges": 0, "continuation_probable": 0, "continuation_candidate": 0, "continuation_conflict_groups": 0, "continuation_downgraded": 0, "continuation_topology_blocked": 0, "segments_canonical_consumed": 0, "arc_overlap_relations": 0, "relation_counts": {"duplicate": 0, "covered_by": 0, "partial_overlap": 0, "none": 0}, "global_zones": 0, "zones_excluded_non_path": 0, "zone_candidate_edges": 0, "zone_edges_rejected": 0, "zone_arc_relations": 0, "zone_relation_counts": {"passes_through": 0, "enters": 0, "leaves": 0, "inside_zone": 0, "near_only": 0, "none": 0}, "zone_continuations": 0, "zone_continuation_probable": 0, "zone_continuation_candidate": 0, "nodes_attached": 0, "nodes_unattached": 0, "sequence_status_counts": {"confirmed": 0, "probable": 0, "candidate": 6}}
+{"arcs": {"unmatched": 6}, "junctions": {"unmatched": 8}, "nodes": {}, "zones": {}}
+PASS 1 正常 eligible 通过门禁并跑通 
+PASS 1 输出文件产生 
+PASS 2 version_mismatch 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: status='version_mismatch' 非 eligible，reasons=['code_version != 本批冻结版本（合成）'
+PASS 2 version_mismatch 无部分输出 out exists=False
+PASS 3a blocked 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake2: status='blocked' 非 eligible，reasons=['合成 blocked']
+PASS 3a blocked 无部分输出 out exists=False
+PASS 3b incomplete 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake2: status='incomplete' 非 eligible，reasons=['合成 incomplete']
+PASS 3b incomplete 无部分输出 out exists=False
+PASS 4 不在 manifest 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_ghost: 不在 eligibility manifest 中
+PASS 4 不在 manifest 无部分输出 out exists=False
+PASS 5a manifest 缺失 被拒绝 err=preflight: eligibility manifest 不可读 /tmp/tmp9m4wsv3v/qa/stitch_pilot/stitch_eligibility_manifest.json: FileNotFoundError
+PASS 5a manifest 缺失 无部分输出 out exists=False
+PASS 5b manifest 损坏 被拒绝 err=preflight: eligibility manifest 不可解析 /tmp/tmpnmwdnwgq/qa/stitch_pilot/stitch_eligibility_manifest.json: JSONDecodeError:
+PASS 5b manifest 损坏 无部分输出 out exists=False
+PASS 5c manifest 空 被拒绝 err=preflight: eligibility manifest 无 tiles 或为空 /tmp/tmpfu8cv06z/qa/stitch_pilot/stitch_eligibility_manifest.json，整批中止
+PASS 5c manifest 空 无部分输出 out exists=False
+PASS 6a 输入 JSON 删除 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 输入 JSON 不存在: qa/work_T_fake1/channel_fix_20261206_090000.json
+PASS 6a 输入 JSON 删除 无部分输出 out exists=False
+PASS 6b 输入 JSON 哈希改变 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 输入 JSON 哈希不符（登记 bec334c43985ffe9523f88e9f96459564fbf949492169fcfec79645582
+PASS 6b 输入 JSON 哈希改变 无部分输出 out exists=False
+PASS 6c 骨架 PNG 哈希改变 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 骨架 PNG 哈希不符: qa/work_T_fake1/skeleton_final_20261206_090000.png
+PASS 6c 骨架 PNG 哈希改变 无部分输出 out exists=False
+PASS 7 混合一不合格整批失败 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake2: status='blocked' 非 eligible，reasons=['合成：混合批中一块不合格']
+PASS 7 混合一不合格整批失败 无部分输出 out exists=False
+PASS 附加 manifest 重复记录 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: manifest 中有 2 条记录（须唯一）
+PASS 附加 manifest 重复记录 无部分输出 out exists=False
+PASS 附加 请求路径与登记不一致 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 请求路径 qa/work_T_fake1/other.json 与 manifest 登记 source_json 'qa/work_T_fake1
+PASS 附加 请求路径与登记不一致 无部分输出 out exists=False
+PASS 附加 请求 tile 重复 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 请求 tile_id 重复: ['T_fake1', 'T_fake2', 'T_fake1']
+PASS 附加 请求 tile 重复 无部分输出 out exists=False
+PASS 审查 rerun_required=true 过期清单 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest rerun_required 非明确 False: True（清单已过期或状态不可证明，须重跑重建后才能拼接）
+PASS 审查 rerun_required=true 过期清单 无部分输出 out exists=False
+PASS 审查 记录版本 unknown 与 frozen 不一致 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 记录 code_version 'unknown' 与 manifest frozen 不一致
+PASS 审查 记录版本 unknown 与 frozen 不一致 无部分输出 out exists=False
+PASS 审查 eligible 缺骨架登记字段 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: eligible 记录缺骨架登记字段 skeleton_png/skeleton_sha256
+PASS 审查 eligible 缺骨架登记字段 无部分输出 out exists=False
+PASS 审查 登记骨架与实际骨架不一致 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 登记骨架 qa/work_T_fake2/skeleton_final_20261206_090000.png 与 JSON 实际骨架 'skele
+PASS 审查 登记骨架与实际骨架不一致 无部分输出 out exists=False
+PASS P1-06 git_clean=false（版本一致也拒） 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest git_clean 非明确 True: False（dirty/缺字段/类型错误，正式拼接只接受 clean 清单）
+PASS P1-06 git_clean=false（版本一致也拒） 无部分输出 out exists=False
+PASS P1-06 缺 git_clean 字段 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest git_clean 非明确 True: None（dirty/缺字段/类型错误，正式拼接只接受 clean 清单）
+PASS P1-06 缺 git_clean 字段 无部分输出 out exists=False
+PASS P1-06 git_clean 类型错误（字符串） 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest git_clean 非明确 True: 'true'（dirty/缺字段/类型错误，正式拼接只接受 clean 清单）
+PASS P1-06 git_clean 类型错误（字符串） 无部分输出 out exists=False
+PASS P1-06 缺 rerun_required 字段 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest rerun_required 非明确 False: None（清单已过期或状态不可证明，须重跑重建后才能拼接）
+PASS P1-06 缺 rerun_required 字段 无部分输出 out exists=False
+PASS P1-07 JSON ../ 穿越（哈希对也拒） 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 请求 JSON 路径不合法: 路径越界（解析后不在项目根目录内）: '../outside_tmpb270vjp1.json' -> /tmp/ou
+PASS P1-07 JSON ../ 穿越（哈希对也拒） 拒绝原因含「越界」 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 请求 JSON 路径不合法: 路径越界（解析后不在项目根目录内）: '../outside_tmpb270vjp1.json' -> /tmp/outside_tmpb270vjp1.json
+PASS P1-07 JSON ../ 穿越（哈希对也拒） 无部分输出 out exists=False
+PASS P1-07 PNG ../ 穿越（哈希对也拒） 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 登记骨架路径不合法: 路径越界（解析后不在项目根目录内）: '../outside_tmp461tlhzb.png' -> /tmp/outside
+PASS P1-07 PNG ../ 穿越（哈希对也拒） 拒绝原因含「越界」 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 登记骨架路径不合法: 路径越界（解析后不在项目根目录内）: '../outside_tmp461tlhzb.png' -> /tmp/outside_tmp461tlhzb.png
+PASS P1-07 PNG ../ 穿越（哈希对也拒） 无部分输出 out exists=False
+PASS P1-07 根内符号链接指根外 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 登记骨架路径不合法: 路径越界（解析后不在项目根目录内）: 'qa/work_T_fake1/link_skel.png' -> /tmp/outs
+PASS P1-07 根内符号链接指根外 拒绝原因含「越界」 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 登记骨架路径不合法: 路径越界（解析后不在项目根目录内）: 'qa/work_T_fake1/link_skel.png' -> /tmp/outside_link_tmpraib741i.png
+PASS P1-07 根内符号链接指根外 无部分输出 out exists=False
+PASS P1-07 绝对路径绕过 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 请求 JSON 路径不合法: 绝对路径不允许（须为根目录相对路径）: '/tmp/tmpyx_p8pbm/qa/work_T_fake1/chann
+PASS P1-07 绝对路径绕过 无部分输出 out exists=False
+PASS P1-07 空路径 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 请求 JSON 路径不合法: 路径为空或类型错误: ''
+PASS P1-07 空路径 无部分输出 out exists=False
+PASS P1-07 符号链接循环 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- T_fake1: 请求 JSON 路径不合法: 路径解析失败 'qa/work_T_fake1/loop.json': RuntimeError: Symlink l
+PASS P1-07 符号链接循环 无部分输出 out exists=False
+PASS Gimi git_clean 与 untracked_code 矛盾 被拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest git_clean=true 但脏文件清单非空: dirty=[] untracked_code=['code/x.py']（自相矛盾）
+PASS Gimi git_clean 与 untracked_code 矛盾 无部分输出 out exists=False
+PASS Gimi load_tile 直接越界拒绝 load_tile JSON 路径不合法: 路径越界（解析后不在项目根目录内）: '../outside.json' -> /tmp/outside.json
+PASS 🟡-4 load_tile 无 expected 默认拒绝 load_tile 未传 preflight 已验证记录（expected），拒绝未验加载；测试直调须显式 allow_unverified=True
+PASS Gimi load_tile 正常根内通过 
+PASS P1-04 生产端真 git 取 SHA sha=79237796089890764949b893c9f9fa02b81d145b err=None
+PASS P1-04 生产端 git 失败置空+记错（不写 unknown） sha='' err=git rev-parse HEAD 异常: OSError: no git（合成）
+PASS P1-04 生产端 git 输出非 SHA 置空+记错 sha='' err=git rev-parse HEAD 失败或输出非 40 位十六进制 SHA: rc=0 stdout='not-a-sha' stderr=''
+PASS P1-08 clean 基线 preflight 通过 err=None
+PASS P1-08 manifest 生成后改 tracked code 拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前工作区有已跟踪改动（manifest 自身除外）: [' M code/stitch_pilot.py']
+PASS P1-08 新增 untracked code 拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前工作区 code/ 下有未跟踪文件: ['code/evil.py']
+PASS P1-08 code 树指纹不一致（HEAD 已变）拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前 code 树指纹 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' 与 manifest 基线 code_tree_sha 
+PASS P1-08 git status 失败拒绝（fail-closed） err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 入口实时 git 复核失败（fail-closed）: CalledProcessError: git status 失败（合成）
+PASS P1-08 仅 manifest 自身改动不拒（自引用排除） err=None
+PASS P1-08 manifest 缺 code_tree_sha 拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest code_tree_sha 缺失或非 40 位十六进制 SHA: None（无代码基线标识，须重建清单）
+PASS P1-08 e2e 真仓库 clean preflight 通过 
+PASS P1-08 e2e 改 tracked code main 拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前工作区有已跟踪改动（manifest 自身除外）: [' M code/x.py']
+PASS P1-08 e2e 拒绝时输出目录不存在 out exists=False
+PASS P1-08 e2e 新增 untracked code 拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前工作区 code/ 下有未跟踪文件: ['code/y.py']
+PASS P1-08 e2e 提交改 code 后指纹不符拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前 code 树指纹 '8f747bddd0ec87d4d6c9d26bc10d748bc15b7393' 与 manife
+PASS P1-08 e2e 全程无部分输出 
+PASS P1-08 e2e 只提交 manifest 后仍通过 
+PASS 🟡-2 指纹未锚定冻结版本拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest code_tree_sha 'ccccccccccccccccccccccccccccccccccccccc
+PASS P1-08 非仓库目录 main 拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 冻结版本锚定验证失败: 锚定验证异常: RuntimeError: git cat-file 故障: fatal: not a
+PASS P1-08 非仓库拒绝无输出 
+PASS symlink 根内链接指根内接受（策略正例） err=None
+PASS P2-02 preflight 后改写 JSON load 拒绝 load_tile JSON 哈希与 preflight 登记不符（内容竞态）: qa/work_T_fake1/channel_fix_20261206_090000.json
+PASS P2-02 preflight 后改写 PNG load 拒绝 load_tile 骨架 PNG 哈希与 preflight 登记不符（内容竞态）: 'skeleton_final_20261206_090000.png'
+PASS P2-02 内容未变 load 通过 
+PASS P1-09 映射文件缺失 fail-closed err=FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpg0cb28ew/qa/stitch_pilot/commit_mapping.json'
+PASS P1-09 映射唯一条目命中 err=None
+PASS P1-09 映射重复条目歧义拒绝 err=映射 local_sha 重复（歧义）: dddddddddddddddddddddddddddddddddddddddd
+PASS P1-09 映射无条目拒绝 err=映射中无 local_sha=ffffffffffffffffffffffffffffffffffffffff 条目
+PASS P1-09 冻结对象缺失时映射解析仍拒歧义 err=冻结对象不可解析且映射不可用: 映射 local_sha 重复（歧义）: dddddddddddddddddddddddddddddddddddddddd
+PASS P1-09 fresh clone 同树 preflight 通过 
+PASS P1-09 fresh clone 改 code 拒绝（live 复核） preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前 code 树指纹 '31a530436421d9ba4e66735b129ebcfb32a8e395' 与 manife
+PASS P1-09 改 code+改 manifest 指纹拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 冻结版本锚定验证失败: 映射条目 code_tree_sha 'a79024db325c974ff33dfae3bd1064f9aa035422' 与冻结树指纹不一致
+PASS P1-09 映射缺失拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 映射文件不可读: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpetase5_e/
+PASS §1.3 load 竞态失败抛错 load_tile JSON 哈希与 preflight 登记不符（内容竞态）: qa/work_T_fake1/channel_fix_20261206_090000.json
+PASS §1.3 竞态失败输出目录未创建 out exists=False
+PASS P1-09 manifest 缺 frozen_code_tree_sha 拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest frozen_code_tree_sha 缺失或非 40 位十六进制 SHA: None（无冻结版本树指纹，须重建清单）
+PASS P1-09 映射文件哈希不符拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 映射文件哈希与 manifest 登记不符（映射已变更，须重建清单）: 329c2eae266b68c7ed184a9520948bd0ef40e48cd60c537
+PASS P1-09 分支a 对象存在但树不符拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 冻结版本锚定验证失败: 本地冻结 commit 对象存在但其 code 树指纹 'a79024db325c974ff33dfae3bd1064f9aa035422' 
+PASS P1-09 分支b 冻结树对象不存在拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 冻结版本锚定验证失败: 冻结树对象 0be524cf3dccef0b258ff04671e3cc68dc69203e 在本地对象库不存在（无法独立验证冻结 code 树）（冻结版本 'ddddddddddd
+PASS P1-09 远程对象存在且树对通过 err=None
+PASS P1-09 远程对象存在但树不对拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 冻结版本锚定验证失败: 远程 commit 的 code 树指纹 '31a530436421d9ba4e66735b129ebcfb32a8e395' 与映射登记不一致（冻结版本 'dddddddddddd
+PASS P2-10 见证存在且树等通过 det=结构化映射+冻结树远程见证锚定
+PASS P2-10 见证树不符拒绝 det=见证 commit 的 code 树指纹 '31a530436421d9ba4e66735b129ebcfb32a8e395' 与冻结树指纹不一致
+PASS P2-10 见证对象缺失默认拒绝 det=映射登记见证 commit ffffffffffffffffffffffffffffffffffffffff 但本机对象库缺失，未显式批准降级，拒绝
+PASS P2-10 见证缺失显式降级单独状态 det=结构化映射锚定（见证对象缺失，显式降级：仅映射信任、未完成远程见证）
+PASS P2-11 远程对象缺失默认拒绝 det=映射登记远程 commit ffffffffffffffffffffffffffffffffffffffff 但本机对象库缺失（shallow/过滤克隆），未显式批准降级，拒绝静默跳过
+PASS P2-11 远程缺失显式降级记录 det=结构化映射+冻结树远程见证锚定（远程批次对象缺失，显式降级未校验）
+PASS P2-11 远程存在批次核对通过 det=结构化映射+远程对象锚定（无冻结树见证）（远程批次核对通过）
+PASS P2-11 纯映射信任默认拒绝 det=纯映射信任路径未获显式批准（remote_sha 与见证均为空）
+PASS P2-11 纯映射信任显式降级单独状态 det=纯映射信任路径（显式降级，无远程校验）
+PASS P2-11 shallow clone 见证对象缺失拒绝 det=映射登记见证 commit ac55b7b7de024a71741fd1e8019e60c88cb102f4 但本机对象库缺失，未显式批准降级，拒绝
+test_stitch_preflight: 117/117 PASS
+exit=0
+
+===== code/test_stitch_zones.py =====
+PASS T1 完整对完整 IoU=1 compatible
+PASS T1 碎片被包含 compatible（尺寸豁免）
+PASS T1 重叠不足拒
+PASS T1 reconnected 与 uncut 阳性机制互斥拒
+PASS T1 blocked 与 reconnected 不矛盾（未证≠反证）
+PASS T1 路径桩切线垂直拒（邻近路径方向）
+PASS T1 stub_count 差大不作硬门（只作证据）
+PASS T2 两 tile 同区成一组 probable
+PASS T2 同 tile 两区永不同组
+PASS T2 链式不传递合并（complete-link）
+PASS T2 全无节点/桩/接续证据 → 排除类型
+PASS T3 穿过 passes_through
+PASS T3 进入 enters
+PASS T3 离开 leaves
+PASS T3 整弧在区内 inside_zone
+PASS T3 仅靠近 near_only（距 2<=3）
+PASS T3 无关联 none
+PASS T4 正样本：对侧终止+切线对齐 → probable 经区接续
+PASS T4 切线不对齐不建接续
+PASS T4 困难样本：弧仅靠近区不连接 → 不建接续
+PASS T4 排除区不建接续
+PASS T5 负样本 T_r02_c05/CZ01 → 排除类型
+PASS T5 负样本 T_r02_c05/CZ03 → 排除类型
+PASS T5 负样本 T_r02_c05/CZ05 → 排除类型
+PASS T5 负样本 T_r02_c05/CZ06 → 排除类型
+PASS T5 负样本 T_r03_c05/CZ01 → 排除类型
+PASS T5 负样本 T_r03_c05/CZ02 → 排除类型
+PASS T5 T_r02_c05/CZ02 有节点 → clip_zone
+PASS T5 T_r02_c05/CZ04 有节点 → clip_zone
+PASS T6 CZ07 六观测同一全局区
+PASS T6 CZ07 区关联眼圈全局节点（按来源观测定位）
+PASS T6 CZ07 竖线穿过关系（整段/全长弧 passes_through）
+PASS T6 第五观测 T2_r02_c03/CZ09 与 GZ009 成员 compatible
+PASS T6 全局区 confirmed 恒 0
+PASS T6 排除区入未接通清单且无经区接续
+
+35/35 PASS
+exit=0
+
+===== code/test_walk_ordered.py =====
+PASS hline_ordered 
+PASS diag_ordered len=14
+PASS bend_ordered 
+PASS midpoint_two_sides lens=[15, 14]
+PASS midpoint_walk_arc_ordered n=29
+PASS branch_stop end=(5, 6) nbrs=[(5, 7), (6, 7)]
+PASS parallel_no_cross 
+PASS arc_table_single ids={1}
+PASS parallel_arc_ids ids={(3, 12): 1, (3, 18): 1, (8, 12): 2, (8, 18): 2}
+PASS parallel_pair_constraint_production 
+PASS stroke_bridge_without_exclusion stroke_arc=3
+PASS stroke_bridge_excluded 
+PASS branch_in_zone_same_path ids=1/2
+PASS find_path_unique_ordered pathlen=7 arcs=[1]
+PASS find_path_no_solution reason=允许掩膜内不连通
+PASS special_chain_outside_zone_refused reason=允许掩膜内不连通
+PASS alt_route_double_strand_pending reason=区内存在多条路线（非唯一） alt_dev=3.61 alt_chord=2.0 main_chord=2.0
+PASS bulge_detour_not_competing alt_dev=6.32 alt_chord=7.0 main_chord=1.0
+PASS pairing_unique 
+PASS pairing_multi_ambiguous chosen=[] amb={0, 1}
+PASS pairing_no_solution 
+PASS pairing_two_unique chosen=[(0, 1, 0.95), (2, 3, 0.9)]
+PASS chord_dev_straight 
+PASS chord_dev_arc_large dev=8.0
+PASS chord_dev_bend_large dev=6.4
+PASS chord_dev_branch_near_straight 
+PASS len2_competitor_evidence_recorded arcs=[2, 3] alt_len=7 alt_dev=4.12
+PASS len2_unique_no_competitor arcs=[1, 2] alt_len=25 alt_dev=1.0
+PASS len2_tie_competitor_pending arcs=[2, 5] reason=区内存在多条路线（非唯一）
+PASS t_junction_unique arcs=[1, 2]
+PASS shared_then_split_tie_pending arcs=[4, 2, 5] alt_len=21
+PASS competitor_at_window_edge reason=区内存在多条路线（非唯一） alt_len=9
+PASS chord_ok_straight 三判据达标，可弦线简化
+PASS chord_ok_slight_arc dev=2.00 ratio=1.087 三判据达标，可弦线简化
+PASS chord_no_fold ratio=1.60 back=6.0 路径含重复点（环路），禁简化
+PASS chord_no_long_detour 垂距超限
+PASS chord_no_loop 弦长过短（退化），禁简化
+PASS chord_no_short 弦长过短（退化），禁简化
+
+全部通过（0 项失败）
+exit=0
+
+汇总: 全套 11 文件退出码 0

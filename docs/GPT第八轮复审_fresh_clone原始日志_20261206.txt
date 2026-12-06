@@ -1,0 +1,39 @@
+命令: PYTHONPATH=/home/hatch/workspace/.pylibs:code /home/hatch/workspace/.py312/python/bin/python3.12 code/fresh_clone_check.py（系统 python3 标准库缺 json，改用独立 CPython 3.12.7）
+锚定值（manifest+commit_mapping 解析）:
+ frozen: 62f61a1fc45a9176f4cef04e0113e27944ff3282
+ frozen_tree: d224feea46c85ee013b9ff04e2b3140b84a137db
+ witness: 236aae1997404af72c575f00bafe193ea912f4d9
+clone rc=0
+clone HEAD: 35c48b51f5f5d627cfe0b670e5474e4bc453c013
+
+== A0. clone 锚定值比对 ==
+ frozen: local=62f61a1fc45a9176f4cef04e0113e27944ff3282 clone=62f61a1fc45a9176f4cef04e0113e27944ff3282
+ frozen_tree: local=d224feea46c85ee013b9ff04e2b3140b84a137db clone=d224feea46c85ee013b9ff04e2b3140b84a137db
+ witness: local=236aae1997404af72c575f00bafe193ea912f4d9 clone=236aae1997404af72c575f00bafe193ea912f4d9
+
+== A. 冻结锚定单项 ==
+冻结 commit 对象存在: False (预期 False)
+见证 :code 树: d224feea46c85ee013b9ff04e2b3140b84a137db == 冻结树: True
+锚定 (clone 原样): True 结构化映射+冻结树远程见证锚定（远程批次核对通过）
+
+== A2. overlay 本轮文件后锚定（模拟推仓后 main） ==
+overlay 文件（本地与 clone 内容不同，动态生成）: ['code/fresh_clone_check.py', 'code/test_fresh_clone_check.py']
+overlay 排除（预存未提交，非本轮处置）: ['code/bind3.py', 'code/ocr_rot.py']
+锚定 (overlay 后): True 结构化映射+冻结树远程见证锚定（远程批次核对通过）
+
+== B. eligibility manifest 状态 ==
+counts: {'blocked': 65}
+rerun_required: True git_clean: False
+
+== C. 正式 preflight ==
+preflight: 拒绝（预期）
+preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest rerun_required 非明确 False: True（清单已过期或状态不可证明，须重跑重建后才能拼接）
+- manifest git_clean 非明确 True: False（dirty/缺字段/类型错误，正式拼接只接受 clean 清单）
+- manifest code_tree_sha 'a8c037e498ba0573eb4b8d13be02d3d66b327ed2' 与冻结版本 '62f61a1fc45a9176f4cef04e0113e27944ff3282' 的 code 树指纹（frozen_code_tree_sha 'd224feea46c85ee013b9ff04e2b3140b84a137db'）不一致
+- 当前工作区有已跟踪改动（manifest 自身除外）: [' M code/fresh_clone_check.py']
+- 当前工作区 code/ 下有未跟踪文件: ['code/test_fresh_clone_check.py']
+- T_r00_c00: status='blocked' 非 eligible，reasons=['input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspac
+
+结果: OK
+exit=0
