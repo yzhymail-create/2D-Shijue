@@ -156,6 +156,14 @@
    "remote_code_tree_sha": "f97b69777a09325062b0f430984d40f1205cbd01",
    "note": "65块clean重跑冻结版本（2026-12-06）：worktree提交7555171仅改qa/tiles/manifest.json图片路径前缀（本地worktree根），code树与d8b0837相同；d8b0837已推仓为远程347f82f4，远程HEAD:code经2026-12-06真实GitHub clone核实等于冻结树f97b6977，故见证=347f82f4；7555171本身不推仓",
    "frozen_tree_witness_remote_sha": "347f82f4bbf9748409e23a7373e98170f2494018"
+  },
+  {
+   "local_sha": "526fc44b41f482e6b33025dc985c1997d1adaea7",
+   "remote_sha": "add13b93494bd31d8ba274ead6d0db4bab32d3c5",
+   "remote_sha_short": null,
+   "code_tree_sha": "ffae4243412f0f76b13ff9b692e981cc92627180",
+   "remote_code_tree_sha": "ffae4243412f0f76b13ff9b692e981cc92627180",
+   "note": "Q3/Q4定版落地（需求v10）推送 2026-12-06；远程 code 树经真实 clone（--depth 1 --filter=blob:none）解析核实，与本地提交 code 树一致（本批推送文件=本地提交文件集）"
   }
  ]
 }
