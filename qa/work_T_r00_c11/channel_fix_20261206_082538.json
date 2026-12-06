@@ -1,0 +1,183 @@
+{
+ "tile": "T_r00_c11",
+ "ts": "20261206_082538",
+ "run_id": "channel_fix_20261206_082538",
+ "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑（第三轮：有序路径证据/沿路径补线/桩三分类）",
+ "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+ "config_snapshot": {
+  "BOUNDARY_ALIGN_TOL_PX": 5,
+  "BOUNDARY_CLUSTER_RUN_MIN_PX": 8,
+  "BOUNDARY_MARGIN_PX": 2,
+  "BOUNDARY_NEAR_PX": 40,
+  "CHANNEL_ALT_ROUTE_DEV_PX": 3.0,
+  "CHANNEL_ALT_TIE_DEV_PX": 1.0,
+  "CHANNEL_ALT_TIE_LEN_PX": 2,
+  "CHANNEL_CHORD_MAX_BACKTRACK_PX": 2.0,
+  "CHANNEL_CHORD_MAX_DEV_PX": 3.0,
+  "CHANNEL_CHORD_MAX_LEN_RATIO": 1.15,
+  "CHANNEL_CHORD_MIN_LEN_PX": 8.0,
+  "CHANNEL_CROSS_SEARCH_PX": 6,
+  "CHANNEL_LINK_TOL_PX": 6,
+  "CHANNEL_PAIR_ANGLE_MAX_DEG": 30.0,
+  "CHANNEL_PAIR_MARGIN": 0.15,
+  "CHANNEL_PAIR_PERP_MAX_PX": 24,
+  "CHANNEL_STUB_END_FAR_PX": 60,
+  "CHANNEL_STUB_STROKE_ARC_MAX_PX": 75,
+  "CHANNEL_STUB_STROKE_DIST_MAX_PX": 55,
+  "CHANNEL_TANGENT_PX": 10,
+  "CHANNEL_VERIFY_PAD_PX": 80,
+  "CHANNEL_WALK_CAP_PX": 4000,
+  "CLIP_CHANNEL_ARC_CAP_PX": 400,
+  "CLIP_CHANNEL_MIN_ARC_PX": 120,
+  "CLIP_CHANNEL_NEAR_PX": 12,
+  "CLIP_CHANNEL_WIDTH_PX": 2,
+  "CLIP_CHANNEL_ZONE_SEARCH_PX": 14
+ },
+ "provenance": {
+  "code_version_full_sha": "7555171e426cf1c69d8f1158d184118109cb6c55",
+  "version_error": null,
+  "code_version_note": "本地 git 完整 SHA；远程提交映射见 docs/提交映射表_本地远程.md",
+  "input_geom_path": "qa/tiles/T_r00_c11/T_r00_c11_geom_8px.png",
+  "input_geom_sha256": "d726b1caf16a57feabaa00eb50dff631aa45d33ebd738217803c7373fb24625c",
+  "config_py_sha256": "1f450600dc8e3a63396941306567ad7c34d48f5ea751446fa06c0a7a506a2aa1",
+  "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+  "command": "python3 code/run_channel_fix.py --tile T_r00_c11",
+  "command_note": "仅供审计显示，不用于复现/读取",
+  "python_version": "3.12.7",
+  "deps": {
+   "cv2": "5.0.0",
+   "numpy": "2.5.4",
+   "skimage": "0.26.0"
+  },
+  "started_at": "2026-12-06T08:25:38",
+  "finished_at": "2026-12-06T08:25:40",
+  "exit_code": 0,
+  "outputs": [
+   {
+    "path": "qa/T_r00_c11_channel_fix_mask_overlay_20261206_082538.png",
+    "sha256": "6e31ec6e714fc528d29380b790a8d20c34e3387ea63c32b6951e3de11a29a44e"
+   },
+   {
+    "path": "qa/T_r00_c11_channel_fix_channel_overlay_20261206_082538.png",
+    "sha256": "6e31ec6e714fc528d29380b790a8d20c34e3387ea63c32b6951e3de11a29a44e"
+   },
+   {
+    "path": "qa/T_r00_c11_channel_fix_channel_overlay_zoom_CZ34_20261206_082538.png",
+    "sha256": "40cc43b41e89dfeb6650706d39d176e05b66a37dc1988e348e5c1dfd0cfdae1b"
+   },
+   {
+    "path": "qa/T_r00_c11_channel_fix_node_overlay_20261206_082538.png",
+    "sha256": "6e31ec6e714fc528d29380b790a8d20c34e3387ea63c32b6951e3de11a29a44e"
+   },
+   {
+    "path": "qa/work_T_r00_c11/skeleton_final_20261206_082538.png",
+    "sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866"
+   }
+  ]
+ },
+ "practice1": null,
+ "clip_zones_without_node": [],
+ "counts_before_channels": {
+  "foreground_px": 0,
+  "skeleton_px": 0,
+  "junction_px_deg3": 0,
+  "endpoints_deg1": 0
+ },
+ "channels": [],
+ "counts_after": {
+  "foreground_px": 0,
+  "skeleton_px": 0,
+  "junction_px_deg3": 0,
+  "endpoints_deg1": 0,
+  "removed_small": 0
+ },
+ "delta_vs_practice1": null,
+ "clip_eyelet_nodes": [],
+ "skeleton_final_png": "skeleton_final_20261206_082538.png",
+ "boundary_continuation": {
+  "tile_bbox_drawing": [
+   29290.0,
+   850.0,
+   29690.0,
+   1150.0
+  ],
+  "tile_bbox_note": "渲染范围（含与相邻块的重叠带）",
+  "overlap_bands": [
+   {
+    "tile_id": "T_r00_c10",
+    "overlap_rect_drawing": [
+     29290.0,
+     850.0,
+     29350.0,
+     1150.0
+    ]
+   },
+   {
+    "tile_id": "T_r00_c12",
+    "overlap_rect_drawing": [
+     29310.0,
+     850.0,
+     29690.0,
+     1150.0
+    ]
+   },
+   {
+    "tile_id": "T_r01_c10",
+    "overlap_rect_drawing": [
+     29290.0,
+     850.0,
+     29350.0,
+     954.0
+    ]
+   },
+   {
+    "tile_id": "T_r01_c11",
+    "overlap_rect_drawing": [
+     29290.0,
+     850.0,
+     29690.0,
+     954.0
+    ]
+   },
+   {
+    "tile_id": "T_r01_c12",
+    "overlap_rect_drawing": [
+     29310.0,
+     850.0,
+     29690.0,
+     954.0
+    ]
+   }
+  ],
+  "px_to_drawing_transform": {
+   "origin_drawing": [
+    29290.0,
+    1150.0
+   ],
+   "px_per_unit": 8.0,
+   "image_size_px": [
+    3200,
+    2400
+   ],
+   "formula": "drawing_x = x1 + px/ppu; drawing_y = y2 - py/ppu（图像 y 向下，图纸 y 向上）",
+   "inverse": "px = (drawing_x - x1)*ppu; py = (y2 - drawing_y)*ppu"
+  },
+  "boundary_crossings": [],
+  "boundary_near_segments": [],
+  "boundary_near_nodes": [],
+  "overlap_objects": [],
+  "grid_tiles_containing": [],
+  "params": {
+   "BOUNDARY_MARGIN_PX": 2,
+   "BOUNDARY_NEAR_PX": 40,
+   "BOUNDARY_CLUSTER_RUN_MIN_PX": 8
+  },
+  "note": "R53 五项记录；只记录不改识别结果。坐标 drawing 为整图坐标（图纸单位），px 为块内像素坐标。tangent_drawing 一律朝块外（按所在边外法线归一，2026-12-05 审查 Y-2）；cluster_kind=edge_run 时位置以 edge_run 沿边起止为准，px/drawing 为簇参考点（Y-1）；arc_side_len_px 为从穿越点出发较长一侧弧长，非整弧长（G-1）；overlap_objects 只收来源块≥2 的真重叠区对象，全部对象见 grid_tiles_containing（Y-3）。距边 3px 处断掉的近边断头不产生穿越候选，靠 boundary_near_segments（40px）兜底（G-2）。"
+ },
+ "overlays": {
+  "mask": "T_r00_c11_channel_fix_mask_overlay_20261206_082538.png",
+  "channel": "T_r00_c11_channel_fix_channel_overlay_20261206_082538.png",
+  "channel_zoom_CZ34": "T_r00_c11_channel_fix_channel_overlay_zoom_CZ34_20261206_082538.png",
+  "node": "T_r00_c11_channel_fix_node_overlay_20261206_082538.png"
+ }
+}

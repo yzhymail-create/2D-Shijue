@@ -55,7 +55,7 @@
    "ink_ratio_overview": 0.02633,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114801",
+    "run_id": "channel_fix_20261206_082448",
     "skeleton_px": 11860,
     "foreground_px": 11863,
     "endpoints_deg1": 4,
@@ -63,7 +63,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c00/channel_fix_20261205_114801.json"
+    "source_json": "qa/work_T_r00_c00/channel_fix_20261206_082448.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -77,14 +77,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_131329 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114801",
-    "json": "qa/work_T_r00_c00/channel_fix_20261205_114801.json",
-    "skeleton_png": "qa/work_T_r00_c00/skeleton_final_20261205_114801.png",
+    "run_id": "channel_fix_20261206_082448",
+    "json": "qa/work_T_r00_c00/channel_fix_20261206_082448.json",
+    "skeleton_png": "qa/work_T_r00_c00/skeleton_final_20261206_082448.png",
     "n_crossings": 4,
     "n_boundary_segments": 4,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 4,
-    "recorded_at": "2026-12-05T11:48:10"
+    "recorded_at": "2026-12-06T08:24:51"
    }
   },
   {
@@ -126,7 +126,7 @@
    "ink_ratio_overview": 0.12005,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_234554",
+    "run_id": "channel_fix_20261206_082453",
     "skeleton_px": 512,
     "foreground_px": 524,
     "endpoints_deg1": 2,
@@ -134,8 +134,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c01/channel_fix_20261204_234554.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r00_c01/channel_fix_20261206_082453.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -144,14 +143,14 @@
     "elapsed_s": 35.1
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_234554",
-    "json": "qa/work_T_r00_c01/channel_fix_20261204_234554.json",
-    "skeleton_png": "qa/work_T_r00_c01/skeleton_final_20261204_234554.png",
+    "run_id": "channel_fix_20261206_082453",
+    "json": "qa/work_T_r00_c01/channel_fix_20261206_082453.json",
+    "skeleton_png": "qa/work_T_r00_c01/skeleton_final_20261206_082453.png",
     "n_crossings": 1,
     "n_boundary_segments": 1,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 1,
-    "recorded_at": "2026-12-04T23:46:04"
+    "recorded_at": "2026-12-06T08:24:57"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -203,7 +202,7 @@
    "ink_ratio_overview": 0.11729,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114801",
+    "run_id": "channel_fix_20261206_082458",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -211,7 +210,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c02/channel_fix_20261205_114801.json"
+    "source_json": "qa/work_T_r00_c02/channel_fix_20261206_082458.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -224,14 +223,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114801",
-    "json": "qa/work_T_r00_c02/channel_fix_20261205_114801.json",
-    "skeleton_png": "qa/work_T_r00_c02/skeleton_final_20261205_114801.png",
+    "run_id": "channel_fix_20261206_082458",
+    "json": "qa/work_T_r00_c02/channel_fix_20261206_082458.json",
+    "skeleton_png": "qa/work_T_r00_c02/skeleton_final_20261206_082458.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:10"
+    "recorded_at": "2026-12-06T08:25:01"
    }
   },
   {
@@ -273,7 +272,7 @@
    "ink_ratio_overview": 0.14945,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114813",
+    "run_id": "channel_fix_20261206_082502",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -281,7 +280,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c03/channel_fix_20261205_114813.json"
+    "source_json": "qa/work_T_r00_c03/channel_fix_20261206_082502.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -294,14 +293,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114813",
-    "json": "qa/work_T_r00_c03/channel_fix_20261205_114813.json",
-    "skeleton_png": "qa/work_T_r00_c03/skeleton_final_20261205_114813.png",
+    "run_id": "channel_fix_20261206_082502",
+    "json": "qa/work_T_r00_c03/channel_fix_20261206_082502.json",
+    "skeleton_png": "qa/work_T_r00_c03/skeleton_final_20261206_082502.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:23"
+    "recorded_at": "2026-12-06T08:25:06"
    }
   },
   {
@@ -337,7 +336,7 @@
    "ink_ratio_overview": 0.15368,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114813",
+    "run_id": "channel_fix_20261206_082507",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -345,7 +344,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c04/channel_fix_20261205_114813.json"
+    "source_json": "qa/work_T_r00_c04/channel_fix_20261206_082507.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -358,14 +357,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114813",
-    "json": "qa/work_T_r00_c04/channel_fix_20261205_114813.json",
-    "skeleton_png": "qa/work_T_r00_c04/skeleton_final_20261205_114813.png",
+    "run_id": "channel_fix_20261206_082507",
+    "json": "qa/work_T_r00_c04/channel_fix_20261206_082507.json",
+    "skeleton_png": "qa/work_T_r00_c04/skeleton_final_20261206_082507.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:22"
+    "recorded_at": "2026-12-06T08:25:11"
    }
   },
   {
@@ -407,7 +406,7 @@
    "ink_ratio_overview": 0.15343,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114716",
+    "run_id": "channel_fix_20261206_082512",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -415,7 +414,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c05/channel_fix_20261205_114716.json"
+    "source_json": "qa/work_T_r00_c05/channel_fix_20261206_082512.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -429,14 +428,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114716",
-    "json": "qa/work_T_r00_c05/channel_fix_20261205_114716.json",
-    "skeleton_png": "qa/work_T_r00_c05/skeleton_final_20261205_114716.png",
+    "run_id": "channel_fix_20261206_082512",
+    "json": "qa/work_T_r00_c05/channel_fix_20261206_082512.json",
+    "skeleton_png": "qa/work_T_r00_c05/skeleton_final_20261206_082512.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:47:20"
+    "recorded_at": "2026-12-06T08:25:15"
    }
   },
   {
@@ -484,7 +483,7 @@
    "ink_ratio_overview": 0.14212,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114826",
+    "run_id": "channel_fix_20261206_082517",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -492,7 +491,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c06/channel_fix_20261205_114826.json"
+    "source_json": "qa/work_T_r00_c06/channel_fix_20261206_082517.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -506,14 +505,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_014335 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114826",
-    "json": "qa/work_T_r00_c06/channel_fix_20261205_114826.json",
-    "skeleton_png": "qa/work_T_r00_c06/skeleton_final_20261205_114826.png",
+    "run_id": "channel_fix_20261206_082517",
+    "json": "qa/work_T_r00_c06/channel_fix_20261206_082517.json",
+    "skeleton_png": "qa/work_T_r00_c06/skeleton_final_20261206_082517.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:35"
+    "recorded_at": "2026-12-06T08:25:21"
    }
   },
   {
@@ -555,7 +554,7 @@
    "ink_ratio_overview": 0.05465,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114826",
+    "run_id": "channel_fix_20261206_082522",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -563,7 +562,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c07/channel_fix_20261205_114826.json"
+    "source_json": "qa/work_T_r00_c07/channel_fix_20261206_082522.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -577,14 +576,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023759 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114826",
-    "json": "qa/work_T_r00_c07/channel_fix_20261205_114826.json",
-    "skeleton_png": "qa/work_T_r00_c07/skeleton_final_20261205_114826.png",
+    "run_id": "channel_fix_20261206_082522",
+    "json": "qa/work_T_r00_c07/channel_fix_20261206_082522.json",
+    "skeleton_png": "qa/work_T_r00_c07/skeleton_final_20261206_082522.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:32"
+    "recorded_at": "2026-12-06T08:25:25"
    }
   },
   {
@@ -626,7 +625,7 @@
    "ink_ratio_overview": 0.01696,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114835",
+    "run_id": "channel_fix_20261206_082526",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -634,7 +633,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c08/channel_fix_20261205_114835.json"
+    "source_json": "qa/work_T_r00_c08/channel_fix_20261206_082526.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -648,14 +647,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114835",
-    "json": "qa/work_T_r00_c08/channel_fix_20261205_114835.json",
-    "skeleton_png": "qa/work_T_r00_c08/skeleton_final_20261205_114835.png",
+    "run_id": "channel_fix_20261206_082526",
+    "json": "qa/work_T_r00_c08/channel_fix_20261206_082526.json",
+    "skeleton_png": "qa/work_T_r00_c08/skeleton_final_20261206_082526.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:41"
+    "recorded_at": "2026-12-06T08:25:28"
    }
   },
   {
@@ -697,7 +696,7 @@
    "ink_ratio_overview": 0.07001,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114838",
+    "run_id": "channel_fix_20261206_082529",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -705,7 +704,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c09/channel_fix_20261205_114838.json"
+    "source_json": "qa/work_T_r00_c09/channel_fix_20261206_082529.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -719,14 +718,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023731 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114838",
-    "json": "qa/work_T_r00_c09/channel_fix_20261205_114838.json",
-    "skeleton_png": "qa/work_T_r00_c09/skeleton_final_20261205_114838.png",
+    "run_id": "channel_fix_20261206_082529",
+    "json": "qa/work_T_r00_c09/channel_fix_20261206_082529.json",
+    "skeleton_png": "qa/work_T_r00_c09/skeleton_final_20261206_082529.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:44"
+    "recorded_at": "2026-12-06T08:25:32"
    }
   },
   {
@@ -768,7 +767,7 @@
    "ink_ratio_overview": 0.06992,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114844",
+    "run_id": "channel_fix_20261206_082534",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -776,7 +775,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c10/channel_fix_20261205_114844.json"
+    "source_json": "qa/work_T_r00_c10/channel_fix_20261206_082534.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -790,14 +789,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_014340 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114844",
-    "json": "qa/work_T_r00_c10/channel_fix_20261205_114844.json",
-    "skeleton_png": "qa/work_T_r00_c10/skeleton_final_20261205_114844.png",
+    "run_id": "channel_fix_20261206_082534",
+    "json": "qa/work_T_r00_c10/channel_fix_20261206_082534.json",
+    "skeleton_png": "qa/work_T_r00_c10/skeleton_final_20261206_082534.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:50"
+    "recorded_at": "2026-12-06T08:25:36"
    }
   },
   {
@@ -839,7 +838,7 @@
    "ink_ratio_overview": 0.06095,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114848",
+    "run_id": "channel_fix_20261206_082538",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -847,7 +846,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c11/channel_fix_20261205_114848.json"
+    "source_json": "qa/work_T_r00_c11/channel_fix_20261206_082538.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -861,14 +860,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114848",
-    "json": "qa/work_T_r00_c11/channel_fix_20261205_114848.json",
-    "skeleton_png": "qa/work_T_r00_c11/skeleton_final_20261205_114848.png",
+    "run_id": "channel_fix_20261206_082538",
+    "json": "qa/work_T_r00_c11/channel_fix_20261206_082538.json",
+    "skeleton_png": "qa/work_T_r00_c11/skeleton_final_20261206_082538.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:54"
+    "recorded_at": "2026-12-06T08:25:40"
    }
   },
   {
@@ -910,7 +909,7 @@
    "ink_ratio_overview": 0.05741,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114853",
+    "run_id": "channel_fix_20261206_082541",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -918,7 +917,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r00_c12/channel_fix_20261205_114853.json"
+    "source_json": "qa/work_T_r00_c12/channel_fix_20261206_082541.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -932,14 +931,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114853",
-    "json": "qa/work_T_r00_c12/channel_fix_20261205_114853.json",
-    "skeleton_png": "qa/work_T_r00_c12/skeleton_final_20261205_114853.png",
+    "run_id": "channel_fix_20261206_082541",
+    "json": "qa/work_T_r00_c12/channel_fix_20261206_082541.json",
+    "skeleton_png": "qa/work_T_r00_c12/skeleton_final_20261206_082541.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:48:59"
+    "recorded_at": "2026-12-06T08:25:44"
    }
   },
   {
@@ -975,7 +974,7 @@
    "ink_ratio_overview": 0.02767,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114857",
+    "run_id": "channel_fix_20261206_082545",
     "skeleton_px": 1965,
     "foreground_px": 2232,
     "endpoints_deg1": 11,
@@ -983,7 +982,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r01_c00/channel_fix_20261205_114857.json"
+    "source_json": "qa/work_T_r01_c00/channel_fix_20261206_082545.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -997,14 +996,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023710 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114857",
-    "json": "qa/work_T_r01_c00/channel_fix_20261205_114857.json",
-    "skeleton_png": "qa/work_T_r01_c00/skeleton_final_20261205_114857.png",
+    "run_id": "channel_fix_20261206_082545",
+    "json": "qa/work_T_r01_c00/channel_fix_20261206_082545.json",
+    "skeleton_png": "qa/work_T_r01_c00/skeleton_final_20261206_082545.png",
     "n_crossings": 2,
     "n_boundary_segments": 3,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 2,
-    "recorded_at": "2026-12-05T11:49:08"
+    "recorded_at": "2026-12-06T08:25:49"
    }
   },
   {
@@ -1040,7 +1039,7 @@
    "ink_ratio_overview": 0.12609,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114734",
+    "run_id": "channel_fix_20261206_082551",
     "skeleton_px": 8702,
     "foreground_px": 12640,
     "endpoints_deg1": 6,
@@ -1048,7 +1047,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r01_c01/channel_fix_20261205_114734.json"
+    "source_json": "qa/work_T_r01_c01/channel_fix_20261206_082551.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1062,14 +1061,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114734",
-    "json": "qa/work_T_r01_c01/channel_fix_20261205_114734.json",
-    "skeleton_png": "qa/work_T_r01_c01/skeleton_final_20261205_114734.png",
+    "run_id": "channel_fix_20261206_082551",
+    "json": "qa/work_T_r01_c01/channel_fix_20261206_082551.json",
+    "skeleton_png": "qa/work_T_r01_c01/skeleton_final_20261206_082551.png",
     "n_crossings": 2,
     "n_boundary_segments": 2,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 2,
-    "recorded_at": "2026-12-05T11:47:50"
+    "recorded_at": "2026-12-06T08:26:00"
    }
   },
   {
@@ -1135,7 +1134,7 @@
    "ink_ratio_overview": 0.1471,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_102418",
+    "run_id": "channel_fix_20261206_082601",
     "skeleton_px": 9892,
     "foreground_px": 14591,
     "endpoints_deg1": 21,
@@ -1147,7 +1146,7 @@
      "阻断待确认（无路径桩且连通性未证）": 1,
      "未切断无需接续（路径经眼圈环骨架在区外连通）": 2
     },
-    "source_json": "qa/work_T_r01_c02/channel_fix_20261205_102418.json"
+    "source_json": "qa/work_T_r01_c02/channel_fix_20261206_082601.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1160,14 +1159,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_102418",
-    "json": "qa/work_T_r01_c02/channel_fix_20261205_102418.json",
-    "skeleton_png": "qa/work_T_r01_c02/skeleton_final_20261205_102418.png",
+    "run_id": "channel_fix_20261206_082601",
+    "json": "qa/work_T_r01_c02/channel_fix_20261206_082601.json",
+    "skeleton_png": "qa/work_T_r01_c02/skeleton_final_20261206_082601.png",
     "n_crossings": 6,
     "n_boundary_segments": 14,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 9,
-    "recorded_at": "2026-12-05T10:24:34"
+    "recorded_at": "2026-12-06T08:26:15"
    }
   },
   {
@@ -1239,7 +1238,7 @@
    "ink_ratio_overview": 0.15177,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_102438",
+    "run_id": "channel_fix_20261206_082617",
     "skeleton_px": 10097,
     "foreground_px": 13709,
     "endpoints_deg1": 21,
@@ -1251,7 +1250,7 @@
      "未切断无需接续（路径经眼圈环骨架在区外连通）": 1,
      "阻断待确认（无路径桩且连通性未证）": 2
     },
-    "source_json": "qa/work_T_r01_c03/channel_fix_20261205_102438.json"
+    "source_json": "qa/work_T_r01_c03/channel_fix_20261206_082617.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1264,14 +1263,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_102438",
-    "json": "qa/work_T_r01_c03/channel_fix_20261205_102438.json",
-    "skeleton_png": "qa/work_T_r01_c03/skeleton_final_20261205_102438.png",
+    "run_id": "channel_fix_20261206_082617",
+    "json": "qa/work_T_r01_c03/channel_fix_20261206_082617.json",
+    "skeleton_png": "qa/work_T_r01_c03/skeleton_final_20261206_082617.png",
     "n_crossings": 10,
     "n_boundary_segments": 20,
     "n_boundary_nodes": 1,
     "n_overlap_objects": 18,
-    "recorded_at": "2026-12-05T10:24:52"
+    "recorded_at": "2026-12-06T08:26:30"
    }
   },
   {
@@ -1337,7 +1336,7 @@
    "ink_ratio_overview": 0.18995,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114902",
+    "run_id": "channel_fix_20261206_082631",
     "skeleton_px": 10598,
     "foreground_px": 14698,
     "endpoints_deg1": 34,
@@ -1349,7 +1348,7 @@
      "阻断待确认（配对未达标）": 3,
      "未切断无需接续（路径经眼圈环骨架在区外连通）": 2
     },
-    "source_json": "qa/work_T_r01_c04/channel_fix_20261205_114902.json"
+    "source_json": "qa/work_T_r01_c04/channel_fix_20261206_082631.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1362,14 +1361,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114902",
-    "json": "qa/work_T_r01_c04/channel_fix_20261205_114902.json",
-    "skeleton_png": "qa/work_T_r01_c04/skeleton_final_20261205_114902.png",
+    "run_id": "channel_fix_20261206_082631",
+    "json": "qa/work_T_r01_c04/channel_fix_20261206_082631.json",
+    "skeleton_png": "qa/work_T_r01_c04/skeleton_final_20261206_082631.png",
     "n_crossings": 11,
     "n_boundary_segments": 45,
     "n_boundary_nodes": 1,
     "n_overlap_objects": 20,
-    "recorded_at": "2026-12-05T11:49:42"
+    "recorded_at": "2026-12-06T08:26:46"
    }
   },
   {
@@ -1411,7 +1410,7 @@
    "ink_ratio_overview": 0.15692,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_234610",
+    "run_id": "channel_fix_20261206_082648",
     "skeleton_px": 7723,
     "foreground_px": 10029,
     "endpoints_deg1": 13,
@@ -1423,8 +1422,7 @@
      "阻断待确认（无路径桩且连通性未证）": 1,
      "阻断待确认（单侧路径桩）": 1
     },
-    "source_json": "qa/work_T_r01_c05/channel_fix_20261204_234610.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r01_c05/channel_fix_20261206_082648.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1433,14 +1431,14 @@
     "elapsed_s": 68.0
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_234610",
-    "json": "qa/work_T_r01_c05/channel_fix_20261204_234610.json",
-    "skeleton_png": "qa/work_T_r01_c05/skeleton_final_20261204_234610.png",
+    "run_id": "channel_fix_20261206_082648",
+    "json": "qa/work_T_r01_c05/channel_fix_20261206_082648.json",
+    "skeleton_png": "qa/work_T_r01_c05/skeleton_final_20261206_082648.png",
     "n_crossings": 3,
     "n_boundary_segments": 5,
     "n_boundary_nodes": 1,
     "n_overlap_objects": 8,
-    "recorded_at": "2026-12-04T23:46:50"
+    "recorded_at": "2026-12-06T08:27:00"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -1492,7 +1490,7 @@
    "ink_ratio_overview": 0.14883,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_233900",
+    "run_id": "channel_fix_20261206_082701",
     "skeleton_px": 10796,
     "foreground_px": 13747,
     "endpoints_deg1": 20,
@@ -1504,8 +1502,7 @@
      "阻断待确认（配对未达标）": 1,
      "阻断待确认（无路径桩且连通性未证）": 2
     },
-    "source_json": "qa/work_T_r01_c06/channel_fix_20261204_233900.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r01_c06/channel_fix_20261206_082701.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1514,14 +1511,14 @@
     "elapsed_s": 59.8
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_233900",
-    "json": "qa/work_T_r01_c06/channel_fix_20261204_233900.json",
-    "skeleton_png": "qa/work_T_r01_c06/skeleton_final_20261204_233900.png",
+    "run_id": "channel_fix_20261206_082701",
+    "json": "qa/work_T_r01_c06/channel_fix_20261206_082701.json",
+    "skeleton_png": "qa/work_T_r01_c06/skeleton_final_20261206_082701.png",
     "n_crossings": 10,
     "n_boundary_segments": 13,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 14,
-    "recorded_at": "2026-12-04T23:39:37"
+    "recorded_at": "2026-12-06T08:27:17"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -1567,7 +1564,7 @@
    "ink_ratio_overview": 0.08463,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_234502",
+    "run_id": "channel_fix_20261206_082719",
     "skeleton_px": 4366,
     "foreground_px": 4766,
     "endpoints_deg1": 3,
@@ -1575,8 +1572,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r01_c07/channel_fix_20261204_234502.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r01_c07/channel_fix_20261206_082719.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1585,14 +1581,14 @@
     "elapsed_s": 36.9
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_234502",
-    "json": "qa/work_T_r01_c07/channel_fix_20261204_234502.json",
-    "skeleton_png": "qa/work_T_r01_c07/skeleton_final_20261204_234502.png",
+    "run_id": "channel_fix_20261206_082719",
+    "json": "qa/work_T_r01_c07/channel_fix_20261206_082719.json",
+    "skeleton_png": "qa/work_T_r01_c07/skeleton_final_20261206_082719.png",
     "n_crossings": 3,
     "n_boundary_segments": 2,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 3,
-    "recorded_at": "2026-12-04T23:45:15"
+    "recorded_at": "2026-12-06T08:27:24"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -1638,7 +1634,7 @@
    "ink_ratio_overview": 0.03596,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114911",
+    "run_id": "channel_fix_20261206_082726",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -1646,7 +1642,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r01_c08/channel_fix_20261205_114911.json"
+    "source_json": "qa/work_T_r01_c08/channel_fix_20261206_082726.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1660,14 +1656,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023704 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114911",
-    "json": "qa/work_T_r01_c08/channel_fix_20261205_114911.json",
-    "skeleton_png": "qa/work_T_r01_c08/skeleton_final_20261205_114911.png",
+    "run_id": "channel_fix_20261206_082726",
+    "json": "qa/work_T_r01_c08/channel_fix_20261206_082726.json",
+    "skeleton_png": "qa/work_T_r01_c08/skeleton_final_20261206_082726.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:49:16"
+    "recorded_at": "2026-12-06T08:27:28"
    }
   },
   {
@@ -1709,7 +1705,7 @@
    "ink_ratio_overview": 0.22791,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_234523",
+    "run_id": "channel_fix_20261206_082729",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -1717,8 +1713,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r01_c09/channel_fix_20261204_234523.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r01_c09/channel_fix_20261206_082729.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1727,14 +1722,14 @@
     "elapsed_s": 36.3
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_234523",
-    "json": "qa/work_T_r01_c09/channel_fix_20261204_234523.json",
-    "skeleton_png": "qa/work_T_r01_c09/skeleton_final_20261204_234523.png",
+    "run_id": "channel_fix_20261206_082729",
+    "json": "qa/work_T_r01_c09/channel_fix_20261206_082729.json",
+    "skeleton_png": "qa/work_T_r01_c09/skeleton_final_20261206_082729.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-04T23:45:27"
+    "recorded_at": "2026-12-06T08:27:31"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -1780,7 +1775,7 @@
    "ink_ratio_overview": 0.2279,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114919",
+    "run_id": "channel_fix_20261206_082733",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -1788,7 +1783,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r01_c10/channel_fix_20261205_114919.json"
+    "source_json": "qa/work_T_r01_c10/channel_fix_20261206_082733.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1802,14 +1797,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114919",
-    "json": "qa/work_T_r01_c10/channel_fix_20261205_114919.json",
-    "skeleton_png": "qa/work_T_r01_c10/skeleton_final_20261205_114919.png",
+    "run_id": "channel_fix_20261206_082733",
+    "json": "qa/work_T_r01_c10/channel_fix_20261206_082733.json",
+    "skeleton_png": "qa/work_T_r01_c10/skeleton_final_20261206_082733.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:49:26"
+    "recorded_at": "2026-12-06T08:27:35"
    }
   },
   {
@@ -1851,7 +1846,7 @@
    "ink_ratio_overview": 0.19509,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114929",
+    "run_id": "channel_fix_20261206_082736",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -1859,7 +1854,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r01_c11/channel_fix_20261205_114929.json"
+    "source_json": "qa/work_T_r01_c11/channel_fix_20261206_082736.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1873,14 +1868,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_131322 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114929",
-    "json": "qa/work_T_r01_c11/channel_fix_20261205_114929.json",
-    "skeleton_png": "qa/work_T_r01_c11/skeleton_final_20261205_114929.png",
+    "run_id": "channel_fix_20261206_082736",
+    "json": "qa/work_T_r01_c11/channel_fix_20261206_082736.json",
+    "skeleton_png": "qa/work_T_r01_c11/skeleton_final_20261206_082736.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:49:35"
+    "recorded_at": "2026-12-06T08:27:39"
    }
   },
   {
@@ -1922,7 +1917,7 @@
    "ink_ratio_overview": 0.18251,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114938",
+    "run_id": "channel_fix_20261206_082740",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -1930,7 +1925,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r01_c12/channel_fix_20261205_114938.json"
+    "source_json": "qa/work_T_r01_c12/channel_fix_20261206_082740.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -1944,14 +1939,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114938",
-    "json": "qa/work_T_r01_c12/channel_fix_20261205_114938.json",
-    "skeleton_png": "qa/work_T_r01_c12/skeleton_final_20261205_114938.png",
+    "run_id": "channel_fix_20261206_082740",
+    "json": "qa/work_T_r01_c12/channel_fix_20261206_082740.json",
+    "skeleton_png": "qa/work_T_r01_c12/skeleton_final_20261206_082740.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:49:43"
+    "recorded_at": "2026-12-06T08:27:42"
    }
   },
   {
@@ -1999,7 +1994,7 @@
    "ink_ratio_overview": 0.05175,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114945",
+    "run_id": "channel_fix_20261206_082744",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -2007,7 +2002,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r02_c00/channel_fix_20261205_114945.json"
+    "source_json": "qa/work_T_r02_c00/channel_fix_20261206_082744.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2021,14 +2016,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114945",
-    "json": "qa/work_T_r02_c00/channel_fix_20261205_114945.json",
-    "skeleton_png": "qa/work_T_r02_c00/skeleton_final_20261205_114945.png",
+    "run_id": "channel_fix_20261206_082744",
+    "json": "qa/work_T_r02_c00/channel_fix_20261206_082744.json",
+    "skeleton_png": "qa/work_T_r02_c00/skeleton_final_20261206_082744.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:49:52"
+    "recorded_at": "2026-12-06T08:27:47"
    }
   },
   {
@@ -2076,7 +2071,7 @@
    "ink_ratio_overview": 0.20021,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114945",
+    "run_id": "channel_fix_20261206_082748",
     "skeleton_px": 228,
     "foreground_px": 238,
     "endpoints_deg1": 2,
@@ -2084,7 +2079,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r02_c01/channel_fix_20261205_114945.json"
+    "source_json": "qa/work_T_r02_c01/channel_fix_20261206_082748.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2098,14 +2093,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023655 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114945",
-    "json": "qa/work_T_r02_c01/channel_fix_20261205_114945.json",
-    "skeleton_png": "qa/work_T_r02_c01/skeleton_final_20261205_114945.png",
+    "run_id": "channel_fix_20261206_082748",
+    "json": "qa/work_T_r02_c01/channel_fix_20261206_082748.json",
+    "skeleton_png": "qa/work_T_r02_c01/skeleton_final_20261206_082748.png",
     "n_crossings": 0,
     "n_boundary_segments": 2,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:50:02"
+    "recorded_at": "2026-12-06T08:27:55"
    }
   },
   {
@@ -2177,7 +2172,7 @@
    "ink_ratio_overview": 0.18035,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_102454",
+    "run_id": "channel_fix_20261206_082756",
     "skeleton_px": 7967,
     "foreground_px": 8737,
     "endpoints_deg1": 15,
@@ -2189,7 +2184,7 @@
      "已接续": 2,
      "阻断待确认（配对未达标）": 1
     },
-    "source_json": "qa/work_T_r02_c02/channel_fix_20261205_102454.json"
+    "source_json": "qa/work_T_r02_c02/channel_fix_20261206_082756.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2202,14 +2197,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_102454",
-    "json": "qa/work_T_r02_c02/channel_fix_20261205_102454.json",
-    "skeleton_png": "qa/work_T_r02_c02/skeleton_final_20261205_102454.png",
+    "run_id": "channel_fix_20261206_082756",
+    "json": "qa/work_T_r02_c02/channel_fix_20261206_082756.json",
+    "skeleton_png": "qa/work_T_r02_c02/skeleton_final_20261206_082756.png",
     "n_crossings": 7,
     "n_boundary_segments": 10,
     "n_boundary_nodes": 1,
     "n_overlap_objects": 12,
-    "recorded_at": "2026-12-05T10:25:12"
+    "recorded_at": "2026-12-06T08:28:14"
    }
   },
   {
@@ -2287,7 +2282,7 @@
    "ink_ratio_overview": 0.11581,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_102513",
+    "run_id": "channel_fix_20261206_082816",
     "skeleton_px": 11457,
     "foreground_px": 13980,
     "endpoints_deg1": 23,
@@ -2298,7 +2293,7 @@
      "阻断待确认（无路径桩且连通性未证）": 3,
      "已接续": 4
     },
-    "source_json": "qa/work_T_r02_c03/channel_fix_20261205_102513.json"
+    "source_json": "qa/work_T_r02_c03/channel_fix_20261206_082816.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2311,14 +2306,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_102513",
-    "json": "qa/work_T_r02_c03/channel_fix_20261205_102513.json",
-    "skeleton_png": "qa/work_T_r02_c03/skeleton_final_20261205_102513.png",
+    "run_id": "channel_fix_20261206_082816",
+    "json": "qa/work_T_r02_c03/channel_fix_20261206_082816.json",
+    "skeleton_png": "qa/work_T_r02_c03/skeleton_final_20261206_082816.png",
     "n_crossings": 14,
     "n_boundary_segments": 28,
     "n_boundary_nodes": 1,
     "n_overlap_objects": 23,
-    "recorded_at": "2026-12-05T10:25:29"
+    "recorded_at": "2026-12-06T08:28:31"
    }
   },
   {
@@ -2366,7 +2361,7 @@
    "ink_ratio_overview": 0.14142,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_114954",
+    "run_id": "channel_fix_20261206_082833",
     "skeleton_px": 12135,
     "foreground_px": 14759,
     "endpoints_deg1": 21,
@@ -2378,7 +2373,7 @@
      "阻断待确认（配对未达标）": 1,
      "已接续": 2
     },
-    "source_json": "qa/work_T_r02_c04/channel_fix_20261205_114954.json"
+    "source_json": "qa/work_T_r02_c04/channel_fix_20261206_082833.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2391,14 +2386,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_114954",
-    "json": "qa/work_T_r02_c04/channel_fix_20261205_114954.json",
-    "skeleton_png": "qa/work_T_r02_c04/skeleton_final_20261205_114954.png",
+    "run_id": "channel_fix_20261206_082833",
+    "json": "qa/work_T_r02_c04/channel_fix_20261206_082833.json",
+    "skeleton_png": "qa/work_T_r02_c04/skeleton_final_20261206_082833.png",
     "n_crossings": 6,
     "n_boundary_segments": 14,
     "n_boundary_nodes": 1,
     "n_overlap_objects": 19,
-    "recorded_at": "2026-12-05T11:50:53"
+    "recorded_at": "2026-12-06T08:28:59"
    }
   },
   {
@@ -2446,7 +2441,7 @@
    "ink_ratio_overview": 0.13254,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_234019",
+    "run_id": "channel_fix_20261206_082903",
     "skeleton_px": 4542,
     "foreground_px": 4737,
     "endpoints_deg1": 16,
@@ -2458,8 +2453,7 @@
      "阻断待确认（单侧路径桩）": 1,
      "阻断待确认（配对未达标）": 1
     },
-    "source_json": "qa/work_T_r02_c05/channel_fix_20261204_234019.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r02_c05/channel_fix_20261206_082903.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2468,14 +2462,14 @@
     "elapsed_s": 49.0
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_234019",
-    "json": "qa/work_T_r02_c05/channel_fix_20261204_234019.json",
-    "skeleton_png": "qa/work_T_r02_c05/skeleton_final_20261204_234019.png",
+    "run_id": "channel_fix_20261206_082903",
+    "json": "qa/work_T_r02_c05/channel_fix_20261206_082903.json",
+    "skeleton_png": "qa/work_T_r02_c05/skeleton_final_20261206_082903.png",
     "n_crossings": 9,
     "n_boundary_segments": 11,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 16,
-    "recorded_at": "2026-12-04T23:40:48"
+    "recorded_at": "2026-12-06T08:29:21"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -2527,7 +2521,7 @@
    "ink_ratio_overview": 0.12709,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115005",
+    "run_id": "channel_fix_20261206_082923",
     "skeleton_px": 3236,
     "foreground_px": 3438,
     "endpoints_deg1": 14,
@@ -2535,7 +2529,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r02_c06/channel_fix_20261205_115005.json"
+    "source_json": "qa/work_T_r02_c06/channel_fix_20261206_082923.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2549,14 +2543,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115005",
-    "json": "qa/work_T_r02_c06/channel_fix_20261205_115005.json",
-    "skeleton_png": "qa/work_T_r02_c06/skeleton_final_20261205_115005.png",
+    "run_id": "channel_fix_20261206_082923",
+    "json": "qa/work_T_r02_c06/channel_fix_20261206_082923.json",
+    "skeleton_png": "qa/work_T_r02_c06/skeleton_final_20261206_082923.png",
     "n_crossings": 13,
     "n_boundary_segments": 10,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 13,
-    "recorded_at": "2026-12-05T11:50:28"
+    "recorded_at": "2026-12-06T08:29:38"
    }
   },
   {
@@ -2592,7 +2586,7 @@
    "ink_ratio_overview": 0.02151,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_234532",
+    "run_id": "channel_fix_20261206_082940",
     "skeleton_px": 1897,
     "foreground_px": 2031,
     "endpoints_deg1": 2,
@@ -2600,8 +2594,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r02_c07/channel_fix_20261204_234532.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r02_c07/channel_fix_20261206_082940.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2610,14 +2603,14 @@
     "elapsed_s": 32.5
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_234532",
-    "json": "qa/work_T_r02_c07/channel_fix_20261204_234532.json",
-    "skeleton_png": "qa/work_T_r02_c07/skeleton_final_20261204_234532.png",
+    "run_id": "channel_fix_20261206_082940",
+    "json": "qa/work_T_r02_c07/channel_fix_20261206_082940.json",
+    "skeleton_png": "qa/work_T_r02_c07/skeleton_final_20261206_082940.png",
     "n_crossings": 2,
     "n_boundary_segments": 2,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 2,
-    "recorded_at": "2026-12-04T23:45:39"
+    "recorded_at": "2026-12-06T08:29:46"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -2663,7 +2656,7 @@
    "ink_ratio_overview": 0.03988,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115032",
+    "run_id": "channel_fix_20261206_082947",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -2671,7 +2664,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r02_c08/channel_fix_20261205_115032.json"
+    "source_json": "qa/work_T_r02_c08/channel_fix_20261206_082947.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2685,14 +2678,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023718 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115032",
-    "json": "qa/work_T_r02_c08/channel_fix_20261205_115032.json",
-    "skeleton_png": "qa/work_T_r02_c08/skeleton_final_20261205_115032.png",
+    "run_id": "channel_fix_20261206_082947",
+    "json": "qa/work_T_r02_c08/channel_fix_20261206_082947.json",
+    "skeleton_png": "qa/work_T_r02_c08/skeleton_final_20261206_082947.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:50:39"
+    "recorded_at": "2026-12-06T08:29:51"
    }
   },
   {
@@ -2734,7 +2727,7 @@
    "ink_ratio_overview": 0.25278,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115042",
+    "run_id": "channel_fix_20261206_082953",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -2742,7 +2735,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r02_c09/channel_fix_20261205_115042.json"
+    "source_json": "qa/work_T_r02_c09/channel_fix_20261206_082953.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2756,14 +2749,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_131338 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115042",
-    "json": "qa/work_T_r02_c09/channel_fix_20261205_115042.json",
-    "skeleton_png": "qa/work_T_r02_c09/skeleton_final_20261205_115042.png",
+    "run_id": "channel_fix_20261206_082953",
+    "json": "qa/work_T_r02_c09/channel_fix_20261206_082953.json",
+    "skeleton_png": "qa/work_T_r02_c09/skeleton_final_20261206_082953.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:50:48"
+    "recorded_at": "2026-12-06T08:29:56"
    }
   },
   {
@@ -2805,7 +2798,7 @@
    "ink_ratio_overview": 0.25275,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115051",
+    "run_id": "channel_fix_20261206_082958",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -2813,7 +2806,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r02_c10/channel_fix_20261205_115051.json"
+    "source_json": "qa/work_T_r02_c10/channel_fix_20261206_082958.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2827,14 +2820,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115051",
-    "json": "qa/work_T_r02_c10/channel_fix_20261205_115051.json",
-    "skeleton_png": "qa/work_T_r02_c10/skeleton_final_20261205_115051.png",
+    "run_id": "channel_fix_20261206_082958",
+    "json": "qa/work_T_r02_c10/channel_fix_20261206_082958.json",
+    "skeleton_png": "qa/work_T_r02_c10/skeleton_final_20261206_082958.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:50:56"
+    "recorded_at": "2026-12-06T08:30:02"
    }
   },
   {
@@ -2876,7 +2869,7 @@
    "ink_ratio_overview": 0.21638,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115056",
+    "run_id": "channel_fix_20261206_083003",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -2884,7 +2877,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r02_c11/channel_fix_20261205_115056.json"
+    "source_json": "qa/work_T_r02_c11/channel_fix_20261206_083003.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2898,14 +2891,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115056",
-    "json": "qa/work_T_r02_c11/channel_fix_20261205_115056.json",
-    "skeleton_png": "qa/work_T_r02_c11/skeleton_final_20261205_115056.png",
+    "run_id": "channel_fix_20261206_083003",
+    "json": "qa/work_T_r02_c11/channel_fix_20261206_083003.json",
+    "skeleton_png": "qa/work_T_r02_c11/skeleton_final_20261206_083003.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:51:02"
+    "recorded_at": "2026-12-06T08:30:07"
    }
   },
   {
@@ -2947,7 +2940,7 @@
    "ink_ratio_overview": 0.20242,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_234543",
+    "run_id": "channel_fix_20261206_083009",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -2955,8 +2948,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r02_c12/channel_fix_20261204_234543.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r02_c12/channel_fix_20261206_083009.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -2965,14 +2957,14 @@
     "elapsed_s": 31.0
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_234543",
-    "json": "qa/work_T_r02_c12/channel_fix_20261204_234543.json",
-    "skeleton_png": "qa/work_T_r02_c12/skeleton_final_20261204_234543.png",
+    "run_id": "channel_fix_20261206_083009",
+    "json": "qa/work_T_r02_c12/channel_fix_20261206_083009.json",
+    "skeleton_png": "qa/work_T_r02_c12/skeleton_final_20261206_083009.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-04T23:45:48"
+    "recorded_at": "2026-12-06T08:30:12"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -3018,7 +3010,7 @@
    "ink_ratio_overview": 0.03146,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115059",
+    "run_id": "channel_fix_20261206_083014",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -3026,7 +3018,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r03_c00/channel_fix_20261205_115059.json"
+    "source_json": "qa/work_T_r03_c00/channel_fix_20261206_083014.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3040,14 +3032,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023741 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115059",
-    "json": "qa/work_T_r03_c00/channel_fix_20261205_115059.json",
-    "skeleton_png": "qa/work_T_r03_c00/skeleton_final_20261205_115059.png",
+    "run_id": "channel_fix_20261206_083014",
+    "json": "qa/work_T_r03_c00/channel_fix_20261206_083014.json",
+    "skeleton_png": "qa/work_T_r03_c00/skeleton_final_20261206_083014.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:51:06"
+    "recorded_at": "2026-12-06T08:30:17"
    }
   },
   {
@@ -3089,7 +3081,7 @@
    "ink_ratio_overview": 0.13934,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_233940",
+    "run_id": "channel_fix_20261206_083019",
     "skeleton_px": 5279,
     "foreground_px": 5811,
     "endpoints_deg1": 5,
@@ -3100,8 +3092,7 @@
      "已接续": 2,
      "阻断待确认（单侧路径桩）": 1
     },
-    "source_json": "qa/work_T_r03_c01/channel_fix_20261204_233940.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r03_c01/channel_fix_20261206_083019.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3110,14 +3101,14 @@
     "elapsed_s": 37.6
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_233940",
-    "json": "qa/work_T_r03_c01/channel_fix_20261204_233940.json",
-    "skeleton_png": "qa/work_T_r03_c01/skeleton_final_20261204_233940.png",
+    "run_id": "channel_fix_20261206_083019",
+    "json": "qa/work_T_r03_c01/channel_fix_20261206_083019.json",
+    "skeleton_png": "qa/work_T_r03_c01/skeleton_final_20261206_083019.png",
     "n_crossings": 1,
     "n_boundary_segments": 1,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 7,
-    "recorded_at": "2026-12-04T23:39:55"
+    "recorded_at": "2026-12-06T08:30:28"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -3163,7 +3154,7 @@
    "ink_ratio_overview": 0.08751,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115105",
+    "run_id": "channel_fix_20261206_083030",
     "skeleton_px": 7805,
     "foreground_px": 8344,
     "endpoints_deg1": 31,
@@ -3176,7 +3167,7 @@
      "已接续": 1,
      "阻断待确认（单侧路径桩）": 2
     },
-    "source_json": "qa/work_T_r03_c02/channel_fix_20261205_115105.json"
+    "source_json": "qa/work_T_r03_c02/channel_fix_20261206_083030.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3189,14 +3180,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115105",
-    "json": "qa/work_T_r03_c02/channel_fix_20261205_115105.json",
-    "skeleton_png": "qa/work_T_r03_c02/skeleton_final_20261205_115105.png",
+    "run_id": "channel_fix_20261206_083030",
+    "json": "qa/work_T_r03_c02/channel_fix_20261206_083030.json",
+    "skeleton_png": "qa/work_T_r03_c02/skeleton_final_20261206_083030.png",
     "n_crossings": 8,
     "n_boundary_segments": 9,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 21,
-    "recorded_at": "2026-12-05T11:51:29"
+    "recorded_at": "2026-12-06T08:30:44"
    }
   },
   {
@@ -3238,7 +3229,7 @@
    "ink_ratio_overview": 0.10146,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115109",
+    "run_id": "channel_fix_20261206_083046",
     "skeleton_px": 13880,
     "foreground_px": 17058,
     "endpoints_deg1": 33,
@@ -3251,7 +3242,7 @@
      "阻断待确认（配对未达标）": 1,
      "阻断待确认（单侧路径桩）": 1
     },
-    "source_json": "qa/work_T_r03_c03/channel_fix_20261205_115109.json"
+    "source_json": "qa/work_T_r03_c03/channel_fix_20261206_083046.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3264,14 +3255,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115109",
-    "json": "qa/work_T_r03_c03/channel_fix_20261205_115109.json",
-    "skeleton_png": "qa/work_T_r03_c03/skeleton_final_20261205_115109.png",
+    "run_id": "channel_fix_20261206_083046",
+    "json": "qa/work_T_r03_c03/channel_fix_20261206_083046.json",
+    "skeleton_png": "qa/work_T_r03_c03/skeleton_final_20261206_083046.png",
     "n_crossings": 20,
     "n_boundary_segments": 23,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 29,
-    "recorded_at": "2026-12-05T11:51:41"
+    "recorded_at": "2026-12-06T08:31:05"
    }
   },
   {
@@ -3319,7 +3310,7 @@
    "ink_ratio_overview": 0.12634,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115132",
+    "run_id": "channel_fix_20261206_083108",
     "skeleton_px": 9996,
     "foreground_px": 12167,
     "endpoints_deg1": 21,
@@ -3332,7 +3323,7 @@
      "阻断待确认（无路径桩且连通性未证）": 1,
      "阻断待确认（单侧路径桩）": 1
     },
-    "source_json": "qa/work_T_r03_c04/channel_fix_20261205_115132.json"
+    "source_json": "qa/work_T_r03_c04/channel_fix_20261206_083108.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3345,14 +3336,14 @@
    "recognition_status": "recognized",
    "continuation_status": "recorded",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115132",
-    "json": "qa/work_T_r03_c04/channel_fix_20261205_115132.json",
-    "skeleton_png": "qa/work_T_r03_c04/skeleton_final_20261205_115132.png",
+    "run_id": "channel_fix_20261206_083108",
+    "json": "qa/work_T_r03_c04/channel_fix_20261206_083108.json",
+    "skeleton_png": "qa/work_T_r03_c04/skeleton_final_20261206_083108.png",
     "n_crossings": 13,
     "n_boundary_segments": 13,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 20,
-    "recorded_at": "2026-12-05T11:52:00"
+    "recorded_at": "2026-12-06T08:31:25"
    }
   },
   {
@@ -3406,7 +3397,7 @@
    "ink_ratio_overview": 0.12991,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_234051",
+    "run_id": "channel_fix_20261206_083127",
     "skeleton_px": 1170,
     "foreground_px": 1195,
     "endpoints_deg1": 2,
@@ -3416,8 +3407,7 @@
     "zone_status_counts": {
      "阻断待确认（无路径桩且连通性未证）": 2
     },
-    "source_json": "qa/work_T_r03_c05/channel_fix_20261204_234051.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r03_c05/channel_fix_20261206_083127.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3426,14 +3416,14 @@
     "elapsed_s": 38.3
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_234051",
-    "json": "qa/work_T_r03_c05/channel_fix_20261204_234051.json",
-    "skeleton_png": "qa/work_T_r03_c05/skeleton_final_20261204_234051.png",
+    "run_id": "channel_fix_20261206_083127",
+    "json": "qa/work_T_r03_c05/channel_fix_20261206_083127.json",
+    "skeleton_png": "qa/work_T_r03_c05/skeleton_final_20261206_083127.png",
     "n_crossings": 2,
     "n_boundary_segments": 3,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 4,
-    "recorded_at": "2026-12-04T23:41:02"
+    "recorded_at": "2026-12-06T08:31:35"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -3485,7 +3475,7 @@
    "ink_ratio_overview": 0.0216,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115144",
+    "run_id": "channel_fix_20261206_083137",
     "skeleton_px": 644,
     "foreground_px": 672,
     "endpoints_deg1": 2,
@@ -3493,7 +3483,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r03_c06/channel_fix_20261205_115144.json"
+    "source_json": "qa/work_T_r03_c06/channel_fix_20261206_083137.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3507,14 +3497,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_114305 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115144",
-    "json": "qa/work_T_r03_c06/channel_fix_20261205_115144.json",
-    "skeleton_png": "qa/work_T_r03_c06/skeleton_final_20261205_115144.png",
+    "run_id": "channel_fix_20261206_083137",
+    "json": "qa/work_T_r03_c06/channel_fix_20261206_083137.json",
+    "skeleton_png": "qa/work_T_r03_c06/skeleton_final_20261206_083137.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:51:53"
+    "recorded_at": "2026-12-06T08:31:41"
    }
   },
   {
@@ -3550,7 +3540,7 @@
    "ink_ratio_overview": 0.0,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115155",
+    "run_id": "channel_fix_20261206_083144",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -3558,7 +3548,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r03_c07/channel_fix_20261205_115155.json"
+    "source_json": "qa/work_T_r03_c07/channel_fix_20261206_083144.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3572,14 +3562,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115155",
-    "json": "qa/work_T_r03_c07/channel_fix_20261205_115155.json",
-    "skeleton_png": "qa/work_T_r03_c07/skeleton_final_20261205_115155.png",
+    "run_id": "channel_fix_20261206_083144",
+    "json": "qa/work_T_r03_c07/channel_fix_20261206_083144.json",
+    "skeleton_png": "qa/work_T_r03_c07/skeleton_final_20261206_083144.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:52:01"
+    "recorded_at": "2026-12-06T08:31:46"
    }
   },
   {
@@ -3621,7 +3611,7 @@
    "ink_ratio_overview": 0.00788,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115202",
+    "run_id": "channel_fix_20261206_083148",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -3629,7 +3619,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r03_c08/channel_fix_20261205_115202.json"
+    "source_json": "qa/work_T_r03_c08/channel_fix_20261206_083148.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3643,14 +3633,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023736 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115202",
-    "json": "qa/work_T_r03_c08/channel_fix_20261205_115202.json",
-    "skeleton_png": "qa/work_T_r03_c08/skeleton_final_20261205_115202.png",
+    "run_id": "channel_fix_20261206_083148",
+    "json": "qa/work_T_r03_c08/channel_fix_20261206_083148.json",
+    "skeleton_png": "qa/work_T_r03_c08/skeleton_final_20261206_083148.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:52:08"
+    "recorded_at": "2026-12-06T08:31:50"
    }
   },
   {
@@ -3692,7 +3682,7 @@
    "ink_ratio_overview": 0.04997,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115204",
+    "run_id": "channel_fix_20261206_083152",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -3700,7 +3690,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r03_c09/channel_fix_20261205_115204.json"
+    "source_json": "qa/work_T_r03_c09/channel_fix_20261206_083152.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3714,14 +3704,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023636 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115204",
-    "json": "qa/work_T_r03_c09/channel_fix_20261205_115204.json",
-    "skeleton_png": "qa/work_T_r03_c09/skeleton_final_20261205_115204.png",
+    "run_id": "channel_fix_20261206_083152",
+    "json": "qa/work_T_r03_c09/channel_fix_20261206_083152.json",
+    "skeleton_png": "qa/work_T_r03_c09/skeleton_final_20261206_083152.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:52:10"
+    "recorded_at": "2026-12-06T08:31:54"
    }
   },
   {
@@ -3763,7 +3753,7 @@
    "ink_ratio_overview": 0.04995,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115211",
+    "run_id": "channel_fix_20261206_083155",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -3771,7 +3761,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r03_c10/channel_fix_20261205_115211.json"
+    "source_json": "qa/work_T_r03_c10/channel_fix_20261206_083155.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3785,14 +3775,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_114314 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115211",
-    "json": "qa/work_T_r03_c10/channel_fix_20261205_115211.json",
-    "skeleton_png": "qa/work_T_r03_c10/skeleton_final_20261205_115211.png",
+    "run_id": "channel_fix_20261206_083155",
+    "json": "qa/work_T_r03_c10/channel_fix_20261206_083155.json",
+    "skeleton_png": "qa/work_T_r03_c10/skeleton_final_20261206_083155.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:52:17"
+    "recorded_at": "2026-12-06T08:31:58"
    }
   },
   {
@@ -3834,7 +3824,7 @@
    "ink_ratio_overview": 0.04278,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115212",
+    "run_id": "channel_fix_20261206_083159",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -3842,7 +3832,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r03_c11/channel_fix_20261205_115212.json"
+    "source_json": "qa/work_T_r03_c11/channel_fix_20261206_083159.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3856,14 +3846,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115212",
-    "json": "qa/work_T_r03_c11/channel_fix_20261205_115212.json",
-    "skeleton_png": "qa/work_T_r03_c11/skeleton_final_20261205_115212.png",
+    "run_id": "channel_fix_20261206_083159",
+    "json": "qa/work_T_r03_c11/channel_fix_20261206_083159.json",
+    "skeleton_png": "qa/work_T_r03_c11/skeleton_final_20261206_083159.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:52:18"
+    "recorded_at": "2026-12-06T08:32:01"
    }
   },
   {
@@ -3905,7 +3895,7 @@
    "ink_ratio_overview": 0.04002,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115220",
+    "run_id": "channel_fix_20261206_083203",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -3913,7 +3903,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r03_c12/channel_fix_20261205_115220.json"
+    "source_json": "qa/work_T_r03_c12/channel_fix_20261206_083203.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3927,14 +3917,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115220",
-    "json": "qa/work_T_r03_c12/channel_fix_20261205_115220.json",
-    "skeleton_png": "qa/work_T_r03_c12/skeleton_final_20261205_115220.png",
+    "run_id": "channel_fix_20261206_083203",
+    "json": "qa/work_T_r03_c12/channel_fix_20261206_083203.json",
+    "skeleton_png": "qa/work_T_r03_c12/skeleton_final_20261206_083203.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:52:27"
+    "recorded_at": "2026-12-06T08:32:05"
    }
   },
   {
@@ -3970,7 +3960,7 @@
    "ink_ratio_overview": 0.01217,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115220",
+    "run_id": "channel_fix_20261206_083206",
     "skeleton_px": 11414,
     "foreground_px": 11422,
     "endpoints_deg1": 4,
@@ -3978,7 +3968,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c00/channel_fix_20261205_115220.json"
+    "source_json": "qa/work_T_r04_c00/channel_fix_20261206_083206.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -3992,14 +3982,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115220",
-    "json": "qa/work_T_r04_c00/channel_fix_20261205_115220.json",
-    "skeleton_png": "qa/work_T_r04_c00/skeleton_final_20261205_115220.png",
+    "run_id": "channel_fix_20261206_083206",
+    "json": "qa/work_T_r04_c00/channel_fix_20261206_083206.json",
+    "skeleton_png": "qa/work_T_r04_c00/skeleton_final_20261206_083206.png",
     "n_crossings": 4,
     "n_boundary_segments": 4,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 4,
-    "recorded_at": "2026-12-05T11:52:29"
+    "recorded_at": "2026-12-06T08:32:09"
    }
   },
   {
@@ -4035,7 +4025,7 @@
    "ink_ratio_overview": 0.03785,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_233846",
+    "run_id": "channel_fix_20261206_083211",
     "skeleton_px": 4127,
     "foreground_px": 4665,
     "endpoints_deg1": 9,
@@ -4046,8 +4036,7 @@
      "已接续": 2,
      "阻断待确认（单侧路径桩）": 1
     },
-    "source_json": "qa/work_T_r04_c01/channel_fix_20261204_233846.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r04_c01/channel_fix_20261206_083211.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4056,14 +4045,14 @@
     "elapsed_s": 30.0
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_233846",
-    "json": "qa/work_T_r04_c01/channel_fix_20261204_233846.json",
-    "skeleton_png": "qa/work_T_r04_c01/skeleton_final_20261204_233846.png",
+    "run_id": "channel_fix_20261206_083211",
+    "json": "qa/work_T_r04_c01/channel_fix_20261206_083211.json",
+    "skeleton_png": "qa/work_T_r04_c01/skeleton_final_20261206_083211.png",
     "n_crossings": 5,
     "n_boundary_segments": 12,
     "n_boundary_nodes": 3,
     "n_overlap_objects": 11,
-    "recorded_at": "2026-12-04T23:38:58"
+    "recorded_at": "2026-12-06T08:32:17"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -4103,7 +4092,7 @@
    "ink_ratio_overview": 0.04815,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261204_233958",
+    "run_id": "channel_fix_20261206_083218",
     "skeleton_px": 7131,
     "foreground_px": 8557,
     "endpoints_deg1": 23,
@@ -4116,8 +4105,7 @@
      "阻断待确认（无路径桩且连通性未证）": 1,
      "阻断待确认（单侧路径桩）": 1
     },
-    "source_json": "qa/work_T_r04_c02/channel_fix_20261204_233958.json",
-    "source_chain": "run_channel_fix"
+    "source_json": "qa/work_T_r04_c02/channel_fix_20261206_083218.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4126,14 +4114,14 @@
     "elapsed_s": 34.0
    },
    "boundary_continuation": {
-    "run_id": "channel_fix_20261204_233958",
-    "json": "qa/work_T_r04_c02/channel_fix_20261204_233958.json",
-    "skeleton_png": "qa/work_T_r04_c02/skeleton_final_20261204_233958.png",
+    "run_id": "channel_fix_20261206_083218",
+    "json": "qa/work_T_r04_c02/channel_fix_20261206_083218.json",
+    "skeleton_png": "qa/work_T_r04_c02/skeleton_final_20261206_083218.png",
     "n_crossings": 2,
     "n_boundary_segments": 22,
     "n_boundary_nodes": 4,
     "n_overlap_objects": 14,
-    "recorded_at": "2026-12-04T23:40:17"
+    "recorded_at": "2026-12-06T08:32:27"
    },
    "render_status": "rendered",
    "review_status": "not_reviewed",
@@ -4185,7 +4173,7 @@
    "ink_ratio_overview": 0.10094,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115230",
+    "run_id": "channel_fix_20261206_083228",
     "skeleton_px": 8519,
     "foreground_px": 9738,
     "endpoints_deg1": 11,
@@ -4196,7 +4184,7 @@
      "已接续": 2,
      "阻断待确认（单侧路径桩）": 1
     },
-    "source_json": "qa/work_T_r04_c03/channel_fix_20261205_115230.json"
+    "source_json": "qa/work_T_r04_c03/channel_fix_20261206_083228.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4210,14 +4198,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115230",
-    "json": "qa/work_T_r04_c03/channel_fix_20261205_115230.json",
-    "skeleton_png": "qa/work_T_r04_c03/skeleton_final_20261205_115230.png",
+    "run_id": "channel_fix_20261206_083228",
+    "json": "qa/work_T_r04_c03/channel_fix_20261206_083228.json",
+    "skeleton_png": "qa/work_T_r04_c03/skeleton_final_20261206_083228.png",
     "n_crossings": 4,
     "n_boundary_segments": 15,
     "n_boundary_nodes": 3,
     "n_overlap_objects": 10,
-    "recorded_at": "2026-12-05T11:52:54"
+    "recorded_at": "2026-12-06T08:32:37"
    }
   },
   {
@@ -4271,7 +4259,7 @@
    "ink_ratio_overview": 0.07936,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115231",
+    "run_id": "channel_fix_20261206_083238",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -4279,7 +4267,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c04/channel_fix_20261205_115231.json"
+    "source_json": "qa/work_T_r04_c04/channel_fix_20261206_083238.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4293,14 +4281,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023724 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115231",
-    "json": "qa/work_T_r04_c04/channel_fix_20261205_115231.json",
-    "skeleton_png": "qa/work_T_r04_c04/skeleton_final_20261205_115231.png",
+    "run_id": "channel_fix_20261206_083238",
+    "json": "qa/work_T_r04_c04/channel_fix_20261206_083238.json",
+    "skeleton_png": "qa/work_T_r04_c04/skeleton_final_20261206_083238.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:52:37"
+    "recorded_at": "2026-12-06T08:32:41"
    }
   },
   {
@@ -4354,7 +4342,7 @@
    "ink_ratio_overview": 0.06509,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115240",
+    "run_id": "channel_fix_20261206_083242",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -4362,7 +4350,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c05/channel_fix_20261205_115240.json"
+    "source_json": "qa/work_T_r04_c05/channel_fix_20261206_083242.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4376,14 +4364,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115240",
-    "json": "qa/work_T_r04_c05/channel_fix_20261205_115240.json",
-    "skeleton_png": "qa/work_T_r04_c05/skeleton_final_20261205_115240.png",
+    "run_id": "channel_fix_20261206_083242",
+    "json": "qa/work_T_r04_c05/channel_fix_20261206_083242.json",
+    "skeleton_png": "qa/work_T_r04_c05/skeleton_final_20261206_083242.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:52:47"
+    "recorded_at": "2026-12-06T08:32:45"
    }
   },
   {
@@ -4437,7 +4425,7 @@
    "ink_ratio_overview": 0.08535,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115250",
+    "run_id": "channel_fix_20261206_083246",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -4445,7 +4433,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c06/channel_fix_20261205_115250.json"
+    "source_json": "qa/work_T_r04_c06/channel_fix_20261206_083246.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4459,14 +4447,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115250",
-    "json": "qa/work_T_r04_c06/channel_fix_20261205_115250.json",
-    "skeleton_png": "qa/work_T_r04_c06/skeleton_final_20261205_115250.png",
+    "run_id": "channel_fix_20261206_083246",
+    "json": "qa/work_T_r04_c06/channel_fix_20261206_083246.json",
+    "skeleton_png": "qa/work_T_r04_c06/skeleton_final_20261206_083246.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:52:56"
+    "recorded_at": "2026-12-06T08:32:48"
    }
   },
   {
@@ -4514,7 +4502,7 @@
    "ink_ratio_overview": 0.08726,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115258",
+    "run_id": "channel_fix_20261206_083250",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -4522,7 +4510,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c07/channel_fix_20261205_115258.json"
+    "source_json": "qa/work_T_r04_c07/channel_fix_20261206_083250.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4536,14 +4524,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115258",
-    "json": "qa/work_T_r04_c07/channel_fix_20261205_115258.json",
-    "skeleton_png": "qa/work_T_r04_c07/skeleton_final_20261205_115258.png",
+    "run_id": "channel_fix_20261206_083250",
+    "json": "qa/work_T_r04_c07/channel_fix_20261206_083250.json",
+    "skeleton_png": "qa/work_T_r04_c07/skeleton_final_20261206_083250.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:53:04"
+    "recorded_at": "2026-12-06T08:32:52"
    }
   },
   {
@@ -4591,7 +4579,7 @@
    "ink_ratio_overview": 0.08534,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115258",
+    "run_id": "channel_fix_20261206_083253",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -4599,7 +4587,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c08/channel_fix_20261205_115258.json"
+    "source_json": "qa/work_T_r04_c08/channel_fix_20261206_083253.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4613,14 +4601,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115258",
-    "json": "qa/work_T_r04_c08/channel_fix_20261205_115258.json",
-    "skeleton_png": "qa/work_T_r04_c08/skeleton_final_20261205_115258.png",
+    "run_id": "channel_fix_20261206_083253",
+    "json": "qa/work_T_r04_c08/channel_fix_20261206_083253.json",
+    "skeleton_png": "qa/work_T_r04_c08/skeleton_final_20261206_083253.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:53:04"
+    "recorded_at": "2026-12-06T08:32:56"
    }
   },
   {
@@ -4674,7 +4662,7 @@
    "ink_ratio_overview": 0.08446,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115306",
+    "run_id": "channel_fix_20261206_083257",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -4682,7 +4670,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c09/channel_fix_20261205_115306.json"
+    "source_json": "qa/work_T_r04_c09/channel_fix_20261206_083257.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4696,14 +4684,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115306",
-    "json": "qa/work_T_r04_c09/channel_fix_20261205_115306.json",
-    "skeleton_png": "qa/work_T_r04_c09/skeleton_final_20261205_115306.png",
+    "run_id": "channel_fix_20261206_083257",
+    "json": "qa/work_T_r04_c09/channel_fix_20261206_083257.json",
+    "skeleton_png": "qa/work_T_r04_c09/skeleton_final_20261206_083257.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:53:12"
+    "recorded_at": "2026-12-06T08:32:59"
    }
   },
   {
@@ -4751,7 +4739,7 @@
    "ink_ratio_overview": 0.08822,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115306",
+    "run_id": "channel_fix_20261206_083301",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -4759,7 +4747,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c10/channel_fix_20261205_115306.json"
+    "source_json": "qa/work_T_r04_c10/channel_fix_20261206_083301.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4773,14 +4761,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115306",
-    "json": "qa/work_T_r04_c10/channel_fix_20261205_115306.json",
-    "skeleton_png": "qa/work_T_r04_c10/skeleton_final_20261205_115306.png",
+    "run_id": "channel_fix_20261206_083301",
+    "json": "qa/work_T_r04_c10/channel_fix_20261206_083301.json",
+    "skeleton_png": "qa/work_T_r04_c10/skeleton_final_20261206_083301.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:53:13"
+    "recorded_at": "2026-12-06T08:33:03"
    }
   },
   {
@@ -4828,7 +4816,7 @@
    "ink_ratio_overview": 0.0931,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115316",
+    "run_id": "channel_fix_20261206_083304",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -4836,7 +4824,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c11/channel_fix_20261205_115316.json"
+    "source_json": "qa/work_T_r04_c11/channel_fix_20261206_083304.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4850,14 +4838,14 @@
    "continuation_status": "recorded",
    "partial_reason": "最新 channel_fix 运行 channel_fix_20261203_023649 为 R53 之前版本，无 boundary_continuation/最终骨架 PNG",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115316",
-    "json": "qa/work_T_r04_c11/channel_fix_20261205_115316.json",
-    "skeleton_png": "qa/work_T_r04_c11/skeleton_final_20261205_115316.png",
+    "run_id": "channel_fix_20261206_083304",
+    "json": "qa/work_T_r04_c11/channel_fix_20261206_083304.json",
+    "skeleton_png": "qa/work_T_r04_c11/skeleton_final_20261206_083304.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:53:21"
+    "recorded_at": "2026-12-06T08:33:07"
    }
   },
   {
@@ -4905,7 +4893,7 @@
    "ink_ratio_overview": 0.09207,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261205_115316",
+    "run_id": "channel_fix_20261206_083308",
     "skeleton_px": 0,
     "foreground_px": 0,
     "endpoints_deg1": 0,
@@ -4913,7 +4901,7 @@
     "n_clip_zones": 0,
     "n_eyelet_nodes": 0,
     "zone_status_counts": {},
-    "source_json": "qa/work_T_r04_c12/channel_fix_20261205_115316.json"
+    "source_json": "qa/work_T_r04_c12/channel_fix_20261206_083308.json"
    },
    "render_meta": {
     "width_px": 3200,
@@ -4927,14 +4915,14 @@
    "continuation_status": "recorded",
    "stats_missing_reason": "已渲染、尚未识别",
    "boundary_continuation": {
-    "run_id": "channel_fix_20261205_115316",
-    "json": "qa/work_T_r04_c12/channel_fix_20261205_115316.json",
-    "skeleton_png": "qa/work_T_r04_c12/skeleton_final_20261205_115316.png",
+    "run_id": "channel_fix_20261206_083308",
+    "json": "qa/work_T_r04_c12/channel_fix_20261206_083308.json",
+    "skeleton_png": "qa/work_T_r04_c12/skeleton_final_20261206_083308.png",
     "n_crossings": 0,
     "n_boundary_segments": 0,
     "n_boundary_nodes": 0,
     "n_overlap_objects": 0,
-    "recorded_at": "2026-12-05T11:53:21"
+    "recorded_at": "2026-12-06T08:33:10"
    }
   }
  ],

@@ -1,0 +1,1843 @@
+{
+ "tile": "T_r02_c02",
+ "ts": "20261206_082756",
+ "run_id": "channel_fix_20261206_082756",
+ "scope": "通道恢复整改：练习2全链+边界交点清单/方向配对/连通核对/节点双存，无OCR/命名/长度/拓扑（第三轮：有序路径证据/沿路径补线/桩三分类）",
+ "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+ "config_snapshot": {
+  "BOUNDARY_ALIGN_TOL_PX": 5,
+  "BOUNDARY_CLUSTER_RUN_MIN_PX": 8,
+  "BOUNDARY_MARGIN_PX": 2,
+  "BOUNDARY_NEAR_PX": 40,
+  "CHANNEL_ALT_ROUTE_DEV_PX": 3.0,
+  "CHANNEL_ALT_TIE_DEV_PX": 1.0,
+  "CHANNEL_ALT_TIE_LEN_PX": 2,
+  "CHANNEL_CHORD_MAX_BACKTRACK_PX": 2.0,
+  "CHANNEL_CHORD_MAX_DEV_PX": 3.0,
+  "CHANNEL_CHORD_MAX_LEN_RATIO": 1.15,
+  "CHANNEL_CHORD_MIN_LEN_PX": 8.0,
+  "CHANNEL_CROSS_SEARCH_PX": 6,
+  "CHANNEL_LINK_TOL_PX": 6,
+  "CHANNEL_PAIR_ANGLE_MAX_DEG": 30.0,
+  "CHANNEL_PAIR_MARGIN": 0.15,
+  "CHANNEL_PAIR_PERP_MAX_PX": 24,
+  "CHANNEL_STUB_END_FAR_PX": 60,
+  "CHANNEL_STUB_STROKE_ARC_MAX_PX": 75,
+  "CHANNEL_STUB_STROKE_DIST_MAX_PX": 55,
+  "CHANNEL_TANGENT_PX": 10,
+  "CHANNEL_VERIFY_PAD_PX": 80,
+  "CHANNEL_WALK_CAP_PX": 4000,
+  "CLIP_CHANNEL_ARC_CAP_PX": 400,
+  "CLIP_CHANNEL_MIN_ARC_PX": 120,
+  "CLIP_CHANNEL_NEAR_PX": 12,
+  "CLIP_CHANNEL_WIDTH_PX": 2,
+  "CLIP_CHANNEL_ZONE_SEARCH_PX": 14
+ },
+ "provenance": {
+  "code_version_full_sha": "7555171e426cf1c69d8f1158d184118109cb6c55",
+  "version_error": null,
+  "code_version_note": "本地 git 完整 SHA；远程提交映射见 docs/提交映射表_本地远程.md",
+  "input_geom_path": "qa/tiles/T_r02_c02/T_r02_c02_geom_8px.png",
+  "input_geom_sha256": "f23ef12b06317772f12308659d47f2cfb77c14a08a3dbdaecb5904e32240f894",
+  "config_py_sha256": "1f450600dc8e3a63396941306567ad7c34d48f5ea751446fa06c0a7a506a2aa1",
+  "config_snapshot_sha256": "5cccda645b041319fe1a1ee40d544addcb8d92162bf486b9f8ba4384adc12ad7",
+  "command": "python3 code/run_channel_fix.py --tile T_r02_c02",
+  "command_note": "仅供审计显示，不用于复现/读取",
+  "python_version": "3.12.7",
+  "deps": {
+   "cv2": "5.0.0",
+   "numpy": "2.5.4",
+   "skimage": "0.26.0"
+  },
+  "started_at": "2026-12-06T08:27:56",
+  "finished_at": "2026-12-06T08:28:15",
+  "exit_code": 0,
+  "outputs": [
+   {
+    "path": "qa/T_r02_c02_channel_fix_mask_overlay_20261206_082756.png",
+    "sha256": "e0a962271648ed860f5a1aa54c61d677c73a9ef55a6174157e73c541861df1a8"
+   },
+   {
+    "path": "qa/T_r02_c02_channel_fix_channel_overlay_20261206_082756.png",
+    "sha256": "bc25acc7d7402522d7f94813d00f9cbe66dacd4864bcd81d3816bf5102995b64"
+   },
+   {
+    "path": "qa/T_r02_c02_channel_fix_channel_overlay_zoom_CZ34_20261206_082756.png",
+    "sha256": "de49a08591e00d53284b5cb9ab334d6608b7f7785f8f381f736aca086eaf9564"
+   },
+   {
+    "path": "qa/T_r02_c02_channel_fix_node_overlay_20261206_082756.png",
+    "sha256": "8c30f4d77c611415d12b423f93a1fbf810af7bf57d6b64f8ba4a5d9cbba43ed7"
+   },
+   {
+    "path": "qa/work_T_r02_c02/skeleton_final_20261206_082756.png",
+    "sha256": "ca3c1d664de147331320891475748f10b809877667ea40e02711d6c51deca292"
+   }
+  ]
+ },
+ "practice1": null,
+ "clip_zones_without_node": [
+  {
+   "zone_id": "CZ05",
+   "best_coverage": 0.213
+  }
+ ],
+ "counts_before_channels": {
+  "foreground_px": 8141,
+  "skeleton_px": 7771,
+  "junction_px_deg3": 65,
+  "endpoints_deg1": 19
+ },
+ "channels": [
+  {
+   "zone_id": "CZ01",
+   "bbox_px": [
+    2659,
+    0,
+    142,
+    62
+   ],
+   "inventory_cut_endpoints": [],
+   "inventory_entry_exit": [],
+   "path_stubs": [],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [],
+   "already_connected_pairs": [],
+   "pairs_drawn": [],
+   "pending": [],
+   "status": "阻断待确认（无路径桩且连通性未证）",
+   "window_before": {
+    "components": 0,
+    "endpoints": 0
+   },
+   "window": [
+    2579,
+    0,
+    2881,
+    142
+   ],
+   "continuity_check": {
+    "band_skeleton_px": 0,
+    "sector_components": {
+     "0": [],
+     "1": [],
+     "2": [],
+     "3": []
+    },
+    "shared_components": [],
+    "extends_outside_band": {},
+    "connected": false
+   },
+   "window_after": {
+    "components": 0,
+    "endpoints": 0
+   }
+  },
+  {
+   "zone_id": "CZ02",
+   "bbox_px": [
+    2234,
+    679,
+    147,
+    97
+   ],
+   "inventory_cut_endpoints": [
+    {
+     "id": "CZ02-X01",
+     "kind": "cut_endpoint",
+     "x": 2260,
+     "y": 677,
+     "drawing": [
+      26512.5,
+      629.4
+     ],
+     "tangent": [
+      0.0,
+      -1.0
+     ],
+     "arc_len_px": 265,
+     "arc_end_type": "junction",
+     "arc_end_px": [
+      2261,
+      412
+     ],
+     "arc_end_dist_to_zone_px": 264.4,
+     "orig_arc_id": 98,
+     "orig_arc": {
+      "end_a": [
+       2261,
+       412
+      ],
+      "end_b": [
+       2259,
+       704
+      ],
+      "orig_arc_len_px": 291
+     },
+     "component": 4,
+     "window_component": 1,
+     "class": "path"
+    },
+    {
+     "id": "CZ02-X02",
+     "kind": "cut_endpoint",
+     "x": 2259,
+     "y": 773,
+     "drawing": [
+      26512.4,
+      617.4
+     ],
+     "tangent": [
+      0.0,
+      1.0
+     ],
+     "arc_len_px": 609,
+     "arc_end_type": "endpoint",
+     "arc_end_px": [
+      2256,
+      1382
+     ],
+     "arc_end_dist_to_zone_px": 606.2,
+     "orig_arc_id": 186,
+     "orig_arc": {
+      "end_a": [
+       2259,
+       750
+      ],
+      "end_b": [
+       2256,
+       1410
+      ],
+      "orig_arc_len_px": 659
+     },
+     "component": 5,
+     "window_component": 2,
+     "class": "path"
+    }
+   ],
+   "inventory_entry_exit": [
+    {
+     "x": 2260.0,
+     "y": 676.0,
+     "outside_arc_px": 264,
+     "arc_end_type": "junction",
+     "arc_end_dist_to_zone_px": 264.4,
+     "class": "path",
+     "linked_cut_endpoint": "CZ02-X01"
+    },
+    {
+     "x": 2259.0,
+     "y": 775.0,
+     "outside_arc_px": 635,
+     "arc_end_type": "junction",
+     "arc_end_dist_to_zone_px": 634.2,
+     "class": "path",
+     "linked_cut_endpoint": "CZ02-X02"
+    }
+   ],
+   "path_stubs": [
+    "CZ02-X01",
+    "CZ02-X02"
+   ],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [
+    {
+     "from": "CZ02-X01",
+     "to": "CZ02-X02",
+     "same_path_ok": true,
+     "alt_route": false,
+     "alt_max_dev_px": 17.0,
+     "alt_len_px": 97,
+     "alt_chord_dev_px": 17.52,
+     "main_chord_dev_px": 1.68,
+     "path_len_px": 97,
+     "path_arc_ids": [
+      98,
+      129,
+      142,
+      174,
+      186
+     ],
+     "reason": "唯一路线连通",
+     "score": 0.979,
+     "local_pair_score": 0.979,
+     "score_scope": "local_stub_pair_only_not_cross_tile_confidence",
+     "score_components": {
+      "angle_term": 1.0,
+      "perp_term": 0.958,
+      "angle_max_deg": 30.0,
+      "perp_max_px": 24
+     },
+     "angle_dev_deg": 0.0,
+     "perp_px": 1.0,
+     "max_dev_px": 1.68,
+     "len_ratio": 1.022,
+     "proj_backtrack_px": 0.0,
+     "chord_ok": true,
+     "draw_reason": "三判据达标，可弦线简化"
+    }
+   ],
+   "already_connected_pairs": [],
+   "pairs_drawn": [
+    {
+     "from": "CZ02-X01",
+     "to": "CZ02-X02",
+     "status": "已接续",
+     "orig_arc_id": 98,
+     "orig_arc_id_b": 186,
+     "path_len_px": 97,
+     "path_arc_ids": [
+      98,
+      129,
+      142,
+      174,
+      186
+     ],
+     "max_dev_px": 1.68,
+     "len_ratio": 1.022,
+     "proj_backtrack_px": 0.0,
+     "draw_reason": "三判据达标，可弦线简化",
+     "draw_mode": "chord",
+     "score": 0.979,
+     "local_pair_score": 0.979,
+     "score_scope": "local_stub_pair_only_not_cross_tile_confidence",
+     "score_components": {
+      "angle_term": 1.0,
+      "perp_term": 0.958,
+      "angle_max_deg": 30.0,
+      "perp_max_px": 24
+     },
+     "angle_dev_deg": 0.0,
+     "perp_px": 1.0
+    }
+   ],
+   "pending": [],
+   "status": "已接续",
+   "window_before": {
+    "components": 2,
+    "endpoints": 2
+   },
+   "window": [
+    2154,
+    599,
+    2461,
+    856
+   ],
+   "window_after": {
+    "components": 1,
+    "endpoints": 0
+   }
+  },
+  {
+   "zone_id": "CZ03",
+   "bbox_px": [
+    2232,
+    1388,
+    135,
+    89
+   ],
+   "inventory_cut_endpoints": [
+    {
+     "id": "CZ03-X01",
+     "kind": "cut_endpoint",
+     "x": 2256,
+     "y": 1382,
+     "drawing": [
+      26512.0,
+      541.2
+     ],
+     "tangent": [
+      0.0,
+      -1.0
+     ],
+     "arc_len_px": 609,
+     "arc_end_type": "endpoint",
+     "arc_end_px": [
+      2259,
+      773
+     ],
+     "arc_end_dist_to_zone_px": 608.4,
+     "orig_arc_id": 186,
+     "orig_arc": {
+      "end_a": [
+       2259,
+       750
+      ],
+      "end_b": [
+       2256,
+       1410
+      ],
+      "orig_arc_len_px": 659
+     },
+     "component": 5,
+     "window_component": 1,
+     "class": "path"
+    },
+    {
+     "id": "CZ03-X02",
+     "kind": "cut_endpoint",
+     "x": 2256,
+     "y": 1484,
+     "drawing": [
+      26512.0,
+      528.5
+     ],
+     "tangent": [
+      0.0,
+      1.0
+     ],
+     "arc_len_px": 233,
+     "arc_end_type": "junction",
+     "arc_end_px": [
+      2256,
+      1717
+     ],
+     "arc_end_dist_to_zone_px": 234.0,
+     "orig_arc_id": 249,
+     "orig_arc": {
+      "end_a": [
+       2256,
+       1451
+      ],
+      "end_b": [
+       2256,
+       1717
+      ],
+      "orig_arc_len_px": 265
+     },
+     "component": 8,
+     "window_component": 2,
+     "class": "path"
+    }
+   ],
+   "inventory_entry_exit": [
+    {
+     "x": 2256.0,
+     "y": 1381.0,
+     "outside_arc_px": 631,
+     "arc_end_type": "junction",
+     "arc_end_dist_to_zone_px": 631.4,
+     "class": "path",
+     "linked_cut_endpoint": "CZ03-X01"
+    },
+    {
+     "x": 2315.0,
+     "y": 1382.5,
+     "outside_arc_px": 13,
+     "arc_end_type": "deadend",
+     "arc_end_dist_to_zone_px": 1.0,
+     "class": "clip_stroke",
+     "linked_cut_endpoint": null
+    },
+    {
+     "x": 2303.5,
+     "y": 1387.5,
+     "outside_arc_px": 14,
+     "arc_end_type": "deadend",
+     "arc_end_dist_to_zone_px": 1.0,
+     "class": "clip_stroke",
+     "linked_cut_endpoint": null
+    },
+    {
+     "x": 2305.5,
+     "y": 1478.5,
+     "outside_arc_px": 13,
+     "arc_end_type": "deadend",
+     "arc_end_dist_to_zone_px": 1.0,
+     "class": "clip_stroke",
+     "linked_cut_endpoint": null
+    },
+    {
+     "x": 2315.3,
+     "y": 1482.0,
+     "outside_arc_px": 12,
+     "arc_end_type": "deadend",
+     "arc_end_dist_to_zone_px": 1.4,
+     "class": "clip_stroke",
+     "linked_cut_endpoint": null
+    },
+    {
+     "x": 2256.0,
+     "y": 1485.0,
+     "outside_arc_px": 232,
+     "arc_end_type": "junction",
+     "arc_end_dist_to_zone_px": 234.0,
+     "class": "path",
+     "linked_cut_endpoint": "CZ03-X02"
+    }
+   ],
+   "path_stubs": [
+    "CZ03-X01",
+    "CZ03-X02"
+   ],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [
+    {
+     "from": "CZ03-X01",
+     "to": "CZ03-X02",
+     "same_path_ok": true,
+     "alt_route": false,
+     "alt_max_dev_px": 11.0,
+     "alt_len_px": 103,
+     "alt_chord_dev_px": 13.0,
+     "main_chord_dev_px": 2.0,
+     "path_len_px": 103,
+     "path_arc_ids": [
+      186,
+      204,
+      210,
+      225,
+      238,
+      249
+     ],
+     "reason": "唯一路线连通",
+     "score": 1.0,
+     "local_pair_score": 1.0,
+     "score_scope": "local_stub_pair_only_not_cross_tile_confidence",
+     "score_components": {
+      "angle_term": 1.0,
+      "perp_term": 1.0,
+      "angle_max_deg": 30.0,
+      "perp_max_px": 24
+     },
+     "angle_dev_deg": 0.0,
+     "perp_px": 0.0,
+     "max_dev_px": 2.0,
+     "len_ratio": 1.016,
+     "proj_backtrack_px": 0.0,
+     "chord_ok": true,
+     "draw_reason": "三判据达标，可弦线简化"
+    }
+   ],
+   "already_connected_pairs": [],
+   "pairs_drawn": [
+    {
+     "from": "CZ03-X01",
+     "to": "CZ03-X02",
+     "status": "已接续",
+     "orig_arc_id": 186,
+     "orig_arc_id_b": 249,
+     "path_len_px": 103,
+     "path_arc_ids": [
+      186,
+      204,
+      210,
+      225,
+      238,
+      249
+     ],
+     "max_dev_px": 2.0,
+     "len_ratio": 1.016,
+     "proj_backtrack_px": 0.0,
+     "draw_reason": "三判据达标，可弦线简化",
+     "draw_mode": "chord",
+     "score": 1.0,
+     "local_pair_score": 1.0,
+     "score_scope": "local_stub_pair_only_not_cross_tile_confidence",
+     "score_components": {
+      "angle_term": 1.0,
+      "perp_term": 1.0,
+      "angle_max_deg": 30.0,
+      "perp_max_px": 24
+     },
+     "angle_dev_deg": 0.0,
+     "perp_px": 0.0
+    }
+   ],
+   "pending": [],
+   "status": "已接续",
+   "window_before": {
+    "components": 2,
+    "endpoints": 2
+   },
+   "window": [
+    2152,
+    1308,
+    2447,
+    1557
+   ],
+   "window_after": {
+    "components": 1,
+    "endpoints": 0
+   }
+  },
+  {
+   "zone_id": "CZ04",
+   "bbox_px": [
+    3009,
+    1625,
+    91,
+    141
+   ],
+   "inventory_cut_endpoints": [
+    {
+     "id": "CZ04-X01",
+     "kind": "cut_endpoint",
+     "x": 3003,
+     "y": 1736,
+     "drawing": [
+      26605.4,
+      497.0
+     ],
+     "tangent": [
+      -1.0,
+      0.0
+     ],
+     "arc_len_px": 729,
+     "arc_end_type": "junction",
+     "arc_end_px": [
+      2274,
+      1736
+     ],
+     "arc_end_dist_to_zone_px": 727.8,
+     "orig_arc_id": 320,
+     "orig_arc": {
+      "end_a": [
+       2274,
+       1736
+      ],
+      "end_b": [
+       3031,
+       1736
+      ],
+      "orig_arc_len_px": 756
+     },
+     "component": 8,
+     "window_component": 1,
+     "class": "path"
+    },
+    {
+     "id": "CZ04-X02",
+     "kind": "cut_endpoint",
+     "x": 3105,
+     "y": 1736,
+     "drawing": [
+      26618.1,
+      497.0
+     ],
+     "tangent": [
+      1.0,
+      0.0
+     ],
+     "arc_len_px": 94,
+     "arc_end_type": "endpoint",
+     "arc_end_px": [
+      3199,
+      1736
+     ],
+     "arc_end_dist_to_zone_px": 94.0,
+     "orig_arc_id": 323,
+     "orig_arc": {
+      "end_a": [
+       3077,
+       1736
+      ],
+      "end_b": [
+       3199,
+       1736
+      ],
+      "orig_arc_len_px": 121
+     },
+     "component": 9,
+     "window_component": 2,
+     "class": "path"
+    }
+   ],
+   "inventory_entry_exit": [
+    {
+     "x": 3005.0,
+     "y": 1680.0,
+     "outside_arc_px": 10,
+     "arc_end_type": "deadend",
+     "arc_end_dist_to_zone_px": 1.4,
+     "class": "clip_stroke",
+     "linked_cut_endpoint": null
+    },
+    {
+     "x": 3104.0,
+     "y": 1680.7,
+     "outside_arc_px": 12,
+     "arc_end_type": "deadend",
+     "arc_end_dist_to_zone_px": 1.0,
+     "class": "clip_stroke",
+     "linked_cut_endpoint": null
+    },
+    {
+     "x": 3005.5,
+     "y": 1687.5,
+     "outside_arc_px": 11,
+     "arc_end_type": "deadend",
+     "arc_end_dist_to_zone_px": 1.0,
+     "class": "clip_stroke",
+     "linked_cut_endpoint": null
+    },
+    {
+     "x": 3100.5,
+     "y": 1690.5,
+     "outside_arc_px": 12,
+     "arc_end_type": "deadend",
+     "arc_end_dist_to_zone_px": 1.0,
+     "class": "clip_stroke",
+     "linked_cut_endpoint": null
+    },
+    {
+     "x": 3001.5,
+     "y": 1736.0,
+     "outside_arc_px": 728,
+     "arc_end_type": "junction",
+     "arc_end_dist_to_zone_px": 727.8,
+     "class": "path",
+     "linked_cut_endpoint": "CZ04-X01"
+    },
+    {
+     "x": 3106.0,
+     "y": 1736.0,
+     "outside_arc_px": 93,
+     "arc_end_type": "endpoint",
+     "arc_end_dist_to_zone_px": 94.0,
+     "class": "path",
+     "linked_cut_endpoint": "CZ04-X02"
+    }
+   ],
+   "path_stubs": [
+    "CZ04-X01",
+    "CZ04-X02"
+   ],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [
+    {
+     "from": "CZ04-X01",
+     "to": "CZ04-X02",
+     "same_path_ok": false,
+     "alt_route": true,
+     "alt_max_dev_px": 12.0,
+     "alt_len_px": 105,
+     "alt_chord_dev_px": 10.0,
+     "main_chord_dev_px": 3.0,
+     "path_len_px": 105,
+     "path_arc_ids": [
+      320,
+      321,
+      327,
+      328,
+      322,
+      323
+     ],
+     "reason": "区内存在多条路线（非唯一）"
+    }
+   ],
+   "already_connected_pairs": [],
+   "pairs_drawn": [],
+   "pending": [
+    {
+     "id": "CZ04-X01",
+     "reason": "无同路且方向/共线达标的配对（弧ID硬约束）"
+    },
+    {
+     "id": "CZ04-X02",
+     "reason": "无同路且方向/共线达标的配对（弧ID硬约束）"
+    }
+   ],
+   "status": "阻断待确认（配对未达标）",
+   "window_before": {
+    "components": 2,
+    "endpoints": 2
+   },
+   "window": [
+    2929,
+    1545,
+    3180,
+    1846
+   ],
+   "window_after": {
+    "components": 2,
+    "endpoints": 2
+   }
+  },
+  {
+   "zone_id": "CZ05",
+   "bbox_px": [
+    3141,
+    2246,
+    27,
+    50
+   ],
+   "inventory_cut_endpoints": [],
+   "inventory_entry_exit": [],
+   "path_stubs": [],
+   "clip_stroke_stubs": [],
+   "pending_stubs": [],
+   "pair_candidates": [],
+   "already_connected_pairs": [],
+   "pairs_drawn": [],
+   "pending": [],
+   "status": "阻断待确认（无路径桩且连通性未证）",
+   "window_before": {
+    "components": 0,
+    "endpoints": 0
+   },
+   "window": [
+    3061,
+    2166,
+    3200,
+    2376
+   ],
+   "continuity_check": null,
+   "window_after": {
+    "components": 0,
+    "endpoints": 0
+   }
+  }
+ ],
+ "counts_after": {
+  "foreground_px": 8737,
+  "skeleton_px": 7967,
+  "junction_px_deg3": 65,
+  "endpoints_deg1": 15,
+  "removed_small": 13
+ },
+ "delta_vs_practice1": null,
+ "clip_eyelet_nodes": [
+  {
+   "node_id": "CLN01",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ01",
+   "cx": 2709,
+   "cy": 0,
+   "x": 26568.6,
+   "y": 714.0,
+   "r_px": 12,
+   "coverage": 0.457,
+   "touch_components": 5,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.46（r=12px）+环外触碰5域，区CZ01",
+   "dist_to_skeleton_px": 390.0,
+   "dist_to_skeleton_units": 48.75,
+   "dist_to_orig_skeleton_px": 0.0,
+   "on_path_line_orig": true,
+   "in_zone_mask": true,
+   "entity_center": {
+    "cx": 2709,
+    "cy": 0,
+    "x": 26568.6,
+    "y": 714.0,
+    "r_px": 12,
+    "note": "节点坐标取中心小圆圆心（用户2026-12-03定）"
+   },
+   "zone_path_crossings": [],
+   "path_crossing_points_px": [],
+   "connection_pairs": [],
+   "continuity_status": "阻断待确认（无路径桩且连通性未证）"
+  },
+  {
+   "node_id": "CLN02",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ02",
+   "cx": 2259,
+   "cy": 725,
+   "x": 26512.4,
+   "y": 623.4,
+   "r_px": 17,
+   "coverage": 0.489,
+   "touch_components": 4,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.49（r=17px）+环外触碰4域，区CZ02",
+   "dist_to_skeleton_px": 0.0,
+   "dist_to_skeleton_units": 0.0,
+   "dist_to_orig_skeleton_px": 0.0,
+   "on_path_line_orig": true,
+   "in_zone_mask": true,
+   "entity_center": {
+    "cx": 2259,
+    "cy": 725,
+    "x": 26512.4,
+    "y": 623.4,
+    "r_px": 17,
+    "note": "节点坐标取中心小圆圆心（用户2026-12-03定）"
+   },
+   "zone_path_crossings": [
+    "CZ02-X01",
+    "CZ02-X02"
+   ],
+   "path_crossing_points_px": [
+    [
+     2260,
+     677
+    ],
+    [
+     2259,
+     773
+    ]
+   ],
+   "connection_pairs": [
+    {
+     "from": "CZ02-X01",
+     "to": "CZ02-X02",
+     "status": "已接续",
+     "orig_arc_id": 98,
+     "orig_arc_id_b": 186,
+     "path_len_px": 97,
+     "path_arc_ids": [
+      98,
+      129,
+      142,
+      174,
+      186
+     ],
+     "max_dev_px": 1.68,
+     "len_ratio": 1.022,
+     "proj_backtrack_px": 0.0,
+     "draw_reason": "三判据达标，可弦线简化",
+     "draw_mode": "chord",
+     "score": 0.979,
+     "local_pair_score": 0.979,
+     "score_scope": "local_stub_pair_only_not_cross_tile_confidence",
+     "score_components": {
+      "angle_term": 1.0,
+      "perp_term": 0.958,
+      "angle_max_deg": 30.0,
+      "perp_max_px": 24
+     },
+     "angle_dev_deg": 0.0,
+     "perp_px": 1.0
+    }
+   ],
+   "continuity_status": "已接续"
+  },
+  {
+   "node_id": "CLN03",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ03",
+   "cx": 2256,
+   "cy": 1432,
+   "x": 26512.0,
+   "y": 535.0,
+   "r_px": 17,
+   "coverage": 0.481,
+   "touch_components": 5,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.48（r=17px）+环外触碰5域，区CZ03",
+   "dist_to_skeleton_px": 0.0,
+   "dist_to_skeleton_units": 0.0,
+   "dist_to_orig_skeleton_px": 2.0,
+   "on_path_line_orig": true,
+   "in_zone_mask": true,
+   "entity_center": {
+    "cx": 2256,
+    "cy": 1432,
+    "x": 26512.0,
+    "y": 535.0,
+    "r_px": 17,
+    "note": "节点坐标取中心小圆圆心（用户2026-12-03定）"
+   },
+   "zone_path_crossings": [
+    "CZ03-X01",
+    "CZ03-X02"
+   ],
+   "path_crossing_points_px": [
+    [
+     2256,
+     1382
+    ],
+    [
+     2256,
+     1484
+    ]
+   ],
+   "connection_pairs": [
+    {
+     "from": "CZ03-X01",
+     "to": "CZ03-X02",
+     "status": "已接续",
+     "orig_arc_id": 186,
+     "orig_arc_id_b": 249,
+     "path_len_px": 103,
+     "path_arc_ids": [
+      186,
+      204,
+      210,
+      225,
+      238,
+      249
+     ],
+     "max_dev_px": 2.0,
+     "len_ratio": 1.016,
+     "proj_backtrack_px": 0.0,
+     "draw_reason": "三判据达标，可弦线简化",
+     "draw_mode": "chord",
+     "score": 1.0,
+     "local_pair_score": 1.0,
+     "score_scope": "local_stub_pair_only_not_cross_tile_confidence",
+     "score_components": {
+      "angle_term": 1.0,
+      "perp_term": 1.0,
+      "angle_max_deg": 30.0,
+      "perp_max_px": 24
+     },
+     "angle_dev_deg": 0.0,
+     "perp_px": 0.0
+    }
+   ],
+   "continuity_status": "已接续"
+  },
+  {
+   "node_id": "CLN04",
+   "category": "clip_eyelet_node",
+   "category_cn": "卡扣中心小圆节点候选",
+   "zone_id": "CZ04",
+   "cx": 3053,
+   "cy": 1735,
+   "x": 26611.6,
+   "y": 497.1,
+   "r_px": 17,
+   "coverage": 0.489,
+   "touch_components": 3,
+   "status": "候选",
+   "evidence": "环核相关覆盖率0.49（r=17px）+环外触碰3域，区CZ04",
+   "dist_to_skeleton_px": 50.2,
+   "dist_to_skeleton_units": 6.27,
+   "dist_to_orig_skeleton_px": 4.0,
+   "on_path_line_orig": false,
+   "in_zone_mask": true,
+   "entity_center": {
+    "cx": 3053,
+    "cy": 1735,
+    "x": 26611.6,
+    "y": 497.1,
+    "r_px": 17,
+    "note": "节点坐标取中心小圆圆心（用户2026-12-03定）"
+   },
+   "zone_path_crossings": [
+    "CZ04-X01",
+    "CZ04-X02"
+   ],
+   "path_crossing_points_px": [
+    [
+     3003,
+     1736
+    ],
+    [
+     3105,
+     1736
+    ]
+   ],
+   "connection_pairs": [],
+   "continuity_status": "阻断待确认（配对未达标）"
+  }
+ ],
+ "skeleton_final_png": "skeleton_final_20261206_082756.png",
+ "boundary_continuation": {
+  "tile_bbox_drawing": [
+   26230.0,
+   414.0,
+   26630.0,
+   714.0
+  ],
+  "tile_bbox_note": "渲染范围（含与相邻块的重叠带）",
+  "overlap_bands": [
+   {
+    "tile_id": "T_r01_c01",
+    "overlap_rect_drawing": [
+     26230.0,
+     654.0,
+     26290.0,
+     714.0
+    ]
+   },
+   {
+    "tile_id": "T_r01_c02",
+    "overlap_rect_drawing": [
+     26230.0,
+     654.0,
+     26630.0,
+     714.0
+    ]
+   },
+   {
+    "tile_id": "T_r01_c03",
+    "overlap_rect_drawing": [
+     26570.0,
+     654.0,
+     26630.0,
+     714.0
+    ]
+   },
+   {
+    "tile_id": "T_r02_c01",
+    "overlap_rect_drawing": [
+     26230.0,
+     414.0,
+     26290.0,
+     714.0
+    ]
+   },
+   {
+    "tile_id": "T_r02_c03",
+    "overlap_rect_drawing": [
+     26570.0,
+     414.0,
+     26630.0,
+     714.0
+    ]
+   },
+   {
+    "tile_id": "T_r03_c01",
+    "overlap_rect_drawing": [
+     26230.0,
+     414.0,
+     26290.0,
+     474.0
+    ]
+   },
+   {
+    "tile_id": "T_r03_c02",
+    "overlap_rect_drawing": [
+     26230.0,
+     414.0,
+     26630.0,
+     474.0
+    ]
+   },
+   {
+    "tile_id": "T_r03_c03",
+    "overlap_rect_drawing": [
+     26570.0,
+     414.0,
+     26630.0,
+     474.0
+    ]
+   }
+  ],
+  "px_to_drawing_transform": {
+   "origin_drawing": [
+    26230.0,
+    714.0
+   ],
+   "px_per_unit": 8.0,
+   "image_size_px": [
+    3200,
+    2400
+   ],
+   "formula": "drawing_x = x1 + px/ppu; drawing_y = y2 - py/ppu（图像 y 向下，图纸 y 向上）",
+   "inverse": "px = (drawing_x - x1)*ppu; py = (y2 - drawing_y)*ppu"
+  },
+  "boundary_crossings": [
+   {
+    "id": "T_r02_c02-BX-001",
+    "sides": [
+     "N"
+    ],
+    "px": [
+     607,
+     0
+    ],
+    "drawing": [
+     26305.9,
+     714.0
+    ],
+    "cluster_kind": "point",
+    "edge_run": null,
+    "tangent_drawing": [
+     -0.0,
+     1.0
+    ],
+    "arc_id_final_skeleton": 1,
+    "arc_side_len_px": 3,
+    "cluster_px": 2
+   },
+   {
+    "id": "T_r02_c02-BX-002",
+    "sides": [
+     "N"
+    ],
+    "px": [
+     616,
+     0
+    ],
+    "drawing": [
+     26307.0,
+     714.0
+    ],
+    "cluster_kind": "point",
+    "edge_run": null,
+    "tangent_drawing": [
+     -0.0,
+     1.0
+    ],
+    "arc_id_final_skeleton": 2,
+    "arc_side_len_px": 24,
+    "cluster_px": 2
+   },
+   {
+    "id": "T_r02_c02-BX-003",
+    "sides": [
+     "N"
+    ],
+    "px": [
+     1701,
+     0
+    ],
+    "drawing": [
+     26442.6,
+     714.0
+    ],
+    "cluster_kind": "point",
+    "edge_run": null,
+    "tangent_drawing": [
+     -0.0,
+     1.0
+    ],
+    "arc_id_final_skeleton": 3,
+    "arc_side_len_px": 550,
+    "cluster_px": 2
+   },
+   {
+    "id": "T_r02_c02-BX-004",
+    "sides": [
+     "N"
+    ],
+    "px": [
+     2256,
+     0
+    ],
+    "drawing": [
+     26512.0,
+     714.0
+    ],
+    "cluster_kind": "point",
+    "edge_run": null,
+    "tangent_drawing": [
+     -0.0,
+     1.0
+    ],
+    "arc_id_final_skeleton": 4,
+    "arc_side_len_px": 108,
+    "cluster_px": 2
+   },
+   {
+    "id": "T_r02_c02-BX-005",
+    "sides": [
+     "E"
+    ],
+    "px": [
+     3198,
+     385
+    ],
+    "drawing": [
+     26629.8,
+     665.9
+    ],
+    "cluster_kind": "point",
+    "edge_run": null,
+    "tangent_drawing": [
+     0.995,
+     0.1
+    ],
+    "arc_id_final_skeleton": 7,
+    "arc_side_len_px": 918,
+    "cluster_px": 2
+   },
+   {
+    "id": "T_r02_c02-BX-006",
+    "sides": [
+     "E"
+    ],
+    "px": [
+     3198,
+     1736
+    ],
+    "drawing": [
+     26629.8,
+     497.0
+    ],
+    "cluster_kind": "point",
+    "edge_run": null,
+    "tangent_drawing": [
+     1.0,
+     0.0
+    ],
+    "arc_id_final_skeleton": 20,
+    "arc_side_len_px": 93,
+    "cluster_px": 2
+   },
+   {
+    "id": "T_r02_c02-BX-007",
+    "sides": [
+     "S"
+    ],
+    "px": [
+     2256,
+     2398
+    ],
+    "drawing": [
+     26512.0,
+     414.2
+    ],
+    "cluster_kind": "point",
+    "edge_run": null,
+    "tangent_drawing": [
+     0.928,
+     -0.371
+    ],
+    "arc_id_final_skeleton": 33,
+    "arc_side_len_px": 47,
+    "cluster_px": 3
+   }
+  ],
+  "boundary_near_segments": [
+   {
+    "id": "T_r02_c02-BSEG-001",
+    "arc_id_final_skeleton": 1,
+    "length_px": 2,
+    "end_a_drawing": [
+     26305.9,
+     714.0
+    ],
+    "end_b_drawing": [
+     26305.9,
+     713.6
+    ],
+    "min_dist_to_border_px": 1,
+    "crossing_ids": [
+     "T_r02_c02-BX-001"
+    ]
+   },
+   {
+    "id": "T_r02_c02-BSEG-002",
+    "arc_id_final_skeleton": 2,
+    "length_px": 23,
+    "end_a_drawing": [
+     26307.0,
+     714.0
+    ],
+    "end_b_drawing": [
+     26305.9,
+     713.4
+    ],
+    "min_dist_to_border_px": 1,
+    "crossing_ids": [
+     "T_r02_c02-BX-002"
+    ]
+   },
+   {
+    "id": "T_r02_c02-BSEG-003",
+    "arc_id_final_skeleton": 3,
+    "length_px": 549,
+    "end_a_drawing": [
+     26442.6,
+     714.0
+    ],
+    "end_b_drawing": [
+     26442.6,
+     645.2
+    ],
+    "min_dist_to_border_px": 1,
+    "crossing_ids": [
+     "T_r02_c02-BX-003"
+    ]
+   },
+   {
+    "id": "T_r02_c02-BSEG-004",
+    "arc_id_final_skeleton": 4,
+    "length_px": 107,
+    "end_a_drawing": [
+     26512.0,
+     714.0
+    ],
+    "end_b_drawing": [
+     26512.0,
+     700.5
+    ],
+    "min_dist_to_border_px": 1,
+    "crossing_ids": [
+     "T_r02_c02-BX-004"
+    ]
+   },
+   {
+    "id": "T_r02_c02-BSEG-005",
+    "arc_id_final_skeleton": 5,
+    "length_px": 2,
+    "end_a_drawing": [
+     26305.4,
+     713.8
+    ],
+    "end_b_drawing": [
+     26305.8,
+     713.5
+    ],
+    "min_dist_to_border_px": 2,
+    "crossing_ids": []
+   },
+   {
+    "id": "T_r02_c02-BSEG-006",
+    "arc_id_final_skeleton": 7,
+    "length_px": 918,
+    "end_a_drawing": [
+     26629.9,
+     665.9
+    ],
+    "end_b_drawing": [
+     26515.0,
+     664.8
+    ],
+    "min_dist_to_border_px": 1,
+    "crossing_ids": [
+     "T_r02_c02-BX-005"
+    ]
+   },
+   {
+    "id": "T_r02_c02-BSEG-007",
+    "arc_id_final_skeleton": 20,
+    "length_px": 93,
+    "end_a_drawing": [
+     26618.1,
+     497.0
+    ],
+    "end_b_drawing": [
+     26629.9,
+     497.0
+    ],
+    "min_dist_to_border_px": 1,
+    "crossing_ids": [
+     "T_r02_c02-BX-006"
+    ]
+   },
+   {
+    "id": "T_r02_c02-BSEG-008",
+    "arc_id_final_skeleton": 31,
+    "length_px": 241,
+    "end_a_drawing": [
+     26512.0,
+     448.9
+    ],
+    "end_b_drawing": [
+     26512.0,
+     418.6
+    ],
+    "min_dist_to_border_px": 37,
+    "crossing_ids": []
+   },
+   {
+    "id": "T_r02_c02-BSEG-009",
+    "arc_id_final_skeleton": 33,
+    "length_px": 92,
+    "end_a_drawing": [
+     26511.9,
+     418.5
+    ],
+    "end_b_drawing": [
+     26512.1,
+     418.5
+    ],
+    "min_dist_to_border_px": 1,
+    "crossing_ids": [
+     "T_r02_c02-BX-007"
+    ]
+   },
+   {
+    "id": "T_r02_c02-BSEG-010",
+    "arc_id_final_skeleton": 35,
+    "length_px": 1283,
+    "end_a_drawing": null,
+    "end_b_drawing": null,
+    "min_dist_to_border_px": 40,
+    "crossing_ids": []
+   }
+  ],
+  "boundary_near_nodes": [
+   {
+    "id": "T_r02_c02-BNODE-001",
+    "node_id": "CLN01",
+    "zone_id": "CZ01",
+    "drawing": [
+     26568.6,
+     714.0
+    ],
+    "min_dist_to_border_px": 0
+   }
+  ],
+  "overlap_objects": [
+   {
+    "kind": "clip_eyelet_node",
+    "ref_id": "CLN01",
+    "drawing": [
+     26568.6,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "clip_eyelet_node",
+    "ref_id": "CLN04",
+    "drawing": [
+     26611.6,
+     497.1
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-001",
+    "drawing": [
+     26305.9,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-002",
+    "drawing": [
+     26307.0,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-003",
+    "drawing": [
+     26442.6,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-004",
+    "drawing": [
+     26512.0,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-005",
+    "drawing": [
+     26629.8,
+     665.9
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r01_c03",
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-006",
+    "drawing": [
+     26629.8,
+     497.0
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-007",
+    "drawing": [
+     26512.0,
+     414.2
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r03_c02"
+    ]
+   },
+   {
+    "kind": "clip_zone",
+    "ref_id": "CZ01",
+    "bbox_drawing": [
+     26562.4,
+     706.2,
+     26580.1,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r01_c03",
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "clip_zone",
+    "ref_id": "CZ04",
+    "bbox_drawing": [
+     26606.1,
+     493.2,
+     26617.5,
+     510.9
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "clip_zone",
+    "ref_id": "CZ05",
+    "bbox_drawing": [
+     26622.6,
+     427.0,
+     26626.0,
+     433.2
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r02_c03",
+     "T_r03_c02",
+     "T_r03_c03"
+    ]
+   }
+  ],
+  "grid_tiles_containing": [
+   {
+    "kind": "clip_eyelet_node",
+    "ref_id": "CLN01",
+    "drawing": [
+     26568.6,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "clip_eyelet_node",
+    "ref_id": "CLN02",
+    "drawing": [
+     26512.4,
+     623.4
+    ],
+    "source_tiles": [
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "clip_eyelet_node",
+    "ref_id": "CLN03",
+    "drawing": [
+     26512.0,
+     535.0
+    ],
+    "source_tiles": [
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "clip_eyelet_node",
+    "ref_id": "CLN04",
+    "drawing": [
+     26611.6,
+     497.1
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-001",
+    "drawing": [
+     26305.9,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-002",
+    "drawing": [
+     26307.0,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-003",
+    "drawing": [
+     26442.6,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-004",
+    "drawing": [
+     26512.0,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-005",
+    "drawing": [
+     26629.8,
+     665.9
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r01_c03",
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-006",
+    "drawing": [
+     26629.8,
+     497.0
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "boundary_crossing",
+    "ref_id": "T_r02_c02-BX-007",
+    "drawing": [
+     26512.0,
+     414.2
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r03_c02"
+    ]
+   },
+   {
+    "kind": "clip_zone",
+    "ref_id": "CZ01",
+    "bbox_drawing": [
+     26562.4,
+     706.2,
+     26580.1,
+     714.0
+    ],
+    "source_tiles": [
+     "T_r01_c02",
+     "T_r01_c03",
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "clip_zone",
+    "ref_id": "CZ02",
+    "bbox_drawing": [
+     26509.2,
+     617.0,
+     26527.6,
+     629.1
+    ],
+    "source_tiles": [
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "clip_zone",
+    "ref_id": "CZ03",
+    "bbox_drawing": [
+     26509.0,
+     529.4,
+     26525.9,
+     540.5
+    ],
+    "source_tiles": [
+     "T_r02_c02"
+    ]
+   },
+   {
+    "kind": "clip_zone",
+    "ref_id": "CZ04",
+    "bbox_drawing": [
+     26606.1,
+     493.2,
+     26617.5,
+     510.9
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r02_c03"
+    ]
+   },
+   {
+    "kind": "clip_zone",
+    "ref_id": "CZ05",
+    "bbox_drawing": [
+     26622.6,
+     427.0,
+     26626.0,
+     433.2
+    ],
+    "source_tiles": [
+     "T_r02_c02",
+     "T_r02_c03",
+     "T_r03_c02",
+     "T_r03_c03"
+    ]
+   }
+  ],
+  "params": {
+   "BOUNDARY_MARGIN_PX": 2,
+   "BOUNDARY_NEAR_PX": 40,
+   "BOUNDARY_CLUSTER_RUN_MIN_PX": 8
+  },
+  "note": "R53 五项记录；只记录不改识别结果。坐标 drawing 为整图坐标（图纸单位），px 为块内像素坐标。tangent_drawing 一律朝块外（按所在边外法线归一，2026-12-05 审查 Y-2）；cluster_kind=edge_run 时位置以 edge_run 沿边起止为准，px/drawing 为簇参考点（Y-1）；arc_side_len_px 为从穿越点出发较长一侧弧长，非整弧长（G-1）；overlap_objects 只收来源块≥2 的真重叠区对象，全部对象见 grid_tiles_containing（Y-3）。距边 3px 处断掉的近边断头不产生穿越候选，靠 boundary_near_segments（40px）兜底（G-2）。"
+ },
+ "overlays": {
+  "mask": "T_r02_c02_channel_fix_mask_overlay_20261206_082756.png",
+  "channel": "T_r02_c02_channel_fix_channel_overlay_20261206_082756.png",
+  "channel_zoom_CZ34": "T_r02_c02_channel_fix_channel_overlay_zoom_CZ34_20261206_082756.png",
+  "node": "T_r02_c02_channel_fix_node_overlay_20261206_082756.png"
+ }
+}
