@@ -1,0 +1,39 @@
+GPT第五轮复审处置 测试原始输出 2026-12-06
+本地 HEAD: 664e6c76214442bc6c893a23eda7332212e11a54
+Python: Python 3.12.3
+命令: PYTHONPATH=~/workspace/.pylibs python3 code/test_stitch_preflight.py / code/test_stitch_eligibility.py（其余 8 文件同命令逐个跑，全绿）
+
+PASS P1-08 git status 失败拒绝（fail-closed） err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 入口实时 git 复核失败（fail-closed）: CalledProcessError: git status 失败（合成）
+PASS P1-08 仅 manifest 自身改动不拒（自引用排除） err=None
+PASS P1-08 manifest 缺 code_tree_sha 拒绝 err=preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest code_tree_sha 缺失或非 40 位十六进制 SHA: None（无代码基线标识，须重建清单）
+PASS P1-08 e2e 真仓库 clean preflight 通过 
+PASS P1-08 e2e 改 tracked code main 拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前工作区有已跟踪改动（manifest 自身除外）: [' M code/x.py']
+PASS P1-08 e2e 拒绝时输出目录不存在 out exists=False
+PASS P1-08 e2e 新增 untracked code 拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前工作区 code/ 下有未跟踪文件: ['code/y.py']
+PASS P1-08 e2e 提交改 code 后指纹不符拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- 当前 code 树指纹 '8f747bddd0ec87d4d6c9d26bc10d748bc15b7393' 与 manife
+PASS P1-08 e2e 全程无部分输出 
+PASS P1-08 e2e 只提交 manifest 后仍通过 
+PASS 🟡-2 指纹未锚定冻结版本拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest code_tree_sha 'ccccccccccccccccccccccccccccccccccccccc
+PASS P1-08 非仓库目录 main 拒绝 preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest code_tree_sha 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+PASS P1-08 非仓库拒绝无输出 
+PASS symlink 根内链接指根内接受（策略正例） err=None
+PASS P2-02 preflight 后改写 JSON load 拒绝 load_tile JSON 哈希与 preflight 登记不符（内容竞态）: qa/work_T_fake1/channel_fix_20261206_090000.json
+PASS P2-02 preflight 后改写 PNG load 拒绝 load_tile 骨架 PNG 哈希与 preflight 登记不符（内容竞态）: 'skeleton_final_20261206_090000.png'
+PASS P2-02 内容未变 load 通过 
+test_stitch_preflight: 90/90 PASS
+
+PASS P1-06 git_clean 类型错误须重跑 got= True want= True
+PASS P1-08 HEAD 前移但 code 树一致无需重跑 got= False want= False
+PASS P1-08 code 树不一致须重跑 got= True want= True
+PASS P1-08 冻结树指纹缺失须重跑（fail-closed） got= True want= True
+PASS Gimi git status 失败判 dirty（fail-closed） got= (['<git status 失败>'], -1) want= (['<git status 失败>'], -1)
+PASS P2-01 input_geom_path 绝对路径拒绝 got= blocked want= blocked
+PASS P2-01 项目根整体迁移后仍可校验 got= eligible want= eligible
+test_stitch_eligibility: 43/43 PASS

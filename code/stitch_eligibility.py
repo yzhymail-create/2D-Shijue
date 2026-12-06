@@ -88,6 +88,23 @@ def current_head():
         return None
 
 
+def code_tree_sha():
+    """当前 HEAD 的 code/ 子树指纹（GPT 第五轮 P1-08）。
+
+    manifest 自身是跟踪文件、生成后会被提交使 HEAD 前移，
+    故正式基线标识改用不自引用的 code 树指纹：只提交
+    manifest/docs 不改变它，改任何 code/ 文件必改变它。
+    取不到（非仓库/无 code 目录/git 失败）返回 None，
+    调用方 fail-closed。"""
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD:code"], cwd=str(ROOT),
+            capture_output=True, text=True, timeout=10,
+            check=True).stdout.strip()
+    except Exception:
+        return None
+
+
 # 正式基线 clean 口径（GPT 第四轮复审 P1-06，2026-12-06）：
 # - 已跟踪文件修改/删除/重命名（porcelain 非 ?? 行）→ dirty；
 # - 未跟踪文件位于 code/ 下（可能被 import 或作配置，HEAD
@@ -138,10 +155,33 @@ def git_status_porcelain():
         return ["<git status 失败>"], [], -1
 
 
-def compute_rerun_required(head, frozen, git_clean):
-    """正式基线有效性（P1-06）：HEAD 与冻结版本一致且工作区
-    clean 才无需重跑；任一不成立（含 HEAD/frozen 缺失、dirty）
-    一律 True（fail-closed，不再用 None 放行）。"""
+def code_tree_sha_of(rev):
+    """指定 rev 的 code/ 子树指纹（P1-08 锚定冻结版本用）。
+
+    rev 非 40 位 SHA 或对象不存在返回 None（调用方
+    fail-closed）。"""
+    if not normalize_sha40(rev):
+        return None
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "%s:code" % rev], cwd=str(ROOT),
+            capture_output=True, text=True, timeout=10,
+            check=True).stdout.strip()
+    except Exception:
+        return None
+
+
+def compute_rerun_required(head, frozen, git_clean,
+                           head_tree=None, frozen_tree=None):
+    """正式基线有效性（P1-06，P1-08 树指纹口径）：工作区
+    clean 且代码基线一致才无需重跑；任一不成立一律 True
+    （fail-closed）。给了树指纹时比 code 树（只提交
+    manifest/docs 的 HEAD 前移不误判重跑，与入口同口径）；
+    未给时退回 HEAD 与冻结版本严格相等。"""
+    if head_tree is not None or frozen_tree is not None:
+        return not (head_tree and frozen_tree
+                    and head_tree == frozen_tree
+                    and git_clean is True)
     return not (head and frozen and head == frozen
                 and git_clean is True)
 
@@ -268,10 +308,15 @@ def check_tile(entry, frozen_version):
             status = "incomplete"
         reasons.append("input_geom_sha256 缺失、为空或非字符串")
         geom_sha = ""
-    if geom_path and geom_sha:
-        gp = Path(geom_path)
-        if not gp.is_absolute():
-            gp = ROOT / geom_path
+    if geom_path and geom_sha and Path(geom_path).is_absolute():
+        # P2-01（GPT 第五轮）：provenance 路径必须相对项目根，
+        # 绝对路径换机即失效，拒绝（旧产物全为原机绝对路径，
+        # 须重跑后才可 eligible，不再放行）。
+        status = "blocked"
+        reasons.append(f"input_geom_path 为绝对路径（须相对项目"
+                       f"根 POSIX 路径）: {geom_path}")
+    elif geom_path and geom_sha:
+        gp = ROOT / geom_path
         # 纵深防御（双查 Gimi REV-02）：解析后必须在项目根内，
         # 挡 ../ 穿越与软链指向项目外（真实数据 65/65 在根内）
         try:
@@ -404,15 +449,24 @@ def main():
     # 另行强制 git_clean=true（stitch_pilot.preflight_tiles）。
     dirty, untracked_code, untracked_n = git_status_porcelain()
     git_clean = not dirty and not untracked_code
-    rerun_required = compute_rerun_required(head, frozen, git_clean)
+    # P1-08（GPT 第五轮）：正式基线标识 = code 树指纹（不自
+    # 引用，提交 manifest 本身不改变它）；取不到即 rerun。
+    ctree = code_tree_sha()
+    frozen_tree = code_tree_sha_of(frozen) if frozen else None
+    rerun_required = compute_rerun_required(
+        head, frozen, git_clean, ctree, frozen_tree) or not ctree
     rerun_reasons = []
     if not head or not frozen:
         rerun_reasons.append("HEAD 或冻结版本缺失，无法证明版本一致")
-    elif head != frozen:
-        rerun_reasons.append("当前代码 HEAD 与本批冻结版本不同")
+    elif not frozen_tree or ctree != frozen_tree:
+        rerun_reasons.append("当前 code 树与本批冻结版本 code 树"
+                             "不同（或冻结对象不可解析）")
     if not git_clean:
         rerun_reasons.append("生成时工作区非 clean（正式基线只接受 "
                              "clean 清单）")
+    if not ctree:
+        rerun_reasons.append("code 树指纹取不到（git 失败），无法"
+                             "证明代码基线")
     import platform
     from datetime import datetime, timezone
     out = {
@@ -422,6 +476,11 @@ def main():
         "frozen_code_version": frozen,
         "code_version_distribution": dict(versions),
         "current_head_sha": head,
+        "code_tree_sha": ctree,
+        "code_tree_sha_note": "正式基线标识：生成时 HEAD 的 code/ "
+                              "子树指纹（git rev-parse HEAD:code）；"
+                              "拼接入口实时复核此指纹与当前工作区"
+                              "（P1-08），提交 manifest 本身不改变它。",
         "git_clean": git_clean,
         "git_clean_definition": CLEAN_DEFINITION,
         "git_dirty_files": dirty,
@@ -430,8 +489,11 @@ def main():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "python_version": platform.python_version(),
         "head_sha_note": "本地 git 提交 SHA；本地历史不进 GitHub，"
-                         "与远程 main 提交靠提交信息中的本地 SHA "
-                         "对应（映射表），不要求两 SHA 相等。",
+                         "与远程 main 提交的对应关系见 "
+                         "docs/提交映射表_本地远程.md（2026-12-06 "
+                         "各批映射与 blob SHA 对照随本轮同批推仓，"
+                         "本轮远程 SHA 推送后回读补记），"
+                         "不要求两 SHA 相等。",
         "rerun_required": rerun_required,
         "rerun_reasons": rerun_reasons,
         "rerun_note": "rerun_required=true 时拼接入口整批拒绝：65 块"

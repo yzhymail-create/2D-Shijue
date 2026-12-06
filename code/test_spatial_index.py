@@ -73,7 +73,9 @@ import stitch_pilot as sp
 
 all_obs = {"arcs": [], "junctions": [], "nodes": [], "zones": [], "bx": []}
 for tid, rel in sp.TILES:
-    t = sp.load_tile(tid, rel)
+    # 测试 oracle 直读真实观测（不经门禁、不写拼接产物），
+    # 显式 allow_unverified（自家审查 🟡-4）
+    t = sp.load_tile(tid, rel, allow_unverified=True)
     o = sp.build_observations(t)
     for k in all_obs:
         all_obs[k].extend(o[k])

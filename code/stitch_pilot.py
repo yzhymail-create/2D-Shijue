@@ -150,6 +150,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -207,7 +208,12 @@ def _resolve_in_root(root, rel):
     符号链接、消解 ..）后必须位于 root.resolve() 之内——用
     Path.is_relative_to 做包含校验，不用字符串前缀；符号链接
     指向根外、.. 穿越、符号链接循环（resolve 抛 RuntimeError）
-    一律拒。校验通过后哈希与加载用同一已验证路径。"""
+    一律拒。校验通过后哈希与加载用同一已验证路径。
+
+    symlink 策略（GPT 第五轮明确口径）：跟随符号链接，解析后
+    仍在根目录内的 symlink 接受（根内正例见 preflight 测试
+    s28），解析后越界的 symlink 拒（s21）；不是「任何 symlink
+    均拒绝」。"""
     if not isinstance(rel, str) or not rel.strip():
         return None, f"路径为空或类型错误: {rel!r}"
     p = Path(rel)
@@ -224,6 +230,57 @@ def _resolve_in_root(root, rel):
     if cand == root_r:
         return None, f"路径指向根目录本身（非文件）: {rel!r}"
     return cand, None
+
+
+def _live_workspace_state(root):
+    """实时工作区状态（GPT 第五轮 P1-08）：当前 HEAD、code/
+    树指纹、git status 分类。任何 git 失败 error 非空，调用
+    方 fail-closed。clean 分类与生成端同一口径
+    （stitch_eligibility.classify_porcelain，名称只在一处
+    定义）。测试可 monkeypatch 本函数模拟状态；main() 永远
+    走真实 git，不接受外部注入。head 仅作排查信息记录，
+    基线比较用 code 树指纹（只提交 manifest/docs 的 HEAD
+    前移不应误拒）。"""
+    state = {"head": None, "code_tree_sha": None,
+             "dirty_tracked": [], "untracked_code": [],
+             "error": None}
+    try:
+        import stitch_eligibility as _se
+        state["head"] = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=str(root),
+            capture_output=True, text=True, timeout=10,
+            check=True).stdout.strip()
+        state["code_tree_sha"] = subprocess.run(
+            ["git", "rev-parse", "HEAD:code"], cwd=str(root),
+            capture_output=True, text=True, timeout=10,
+            check=True).stdout.strip()
+        _porc = subprocess.run(
+            ["git", "status", "--porcelain", "-unormal"],
+            cwd=str(root), capture_output=True, text=True,
+            timeout=10, check=True).stdout.splitlines()
+        _dirty, _ucode, _n = _se.classify_porcelain(_porc)
+        state["dirty_tracked"] = _dirty
+        state["untracked_code"] = _ucode
+    except Exception as e:
+        state["error"] = "%s: %s" % (type(e).__name__, e)
+    return state
+
+
+def _tree_sha_of(root, rev):
+    """指定 rev 的 code/ 子树指纹（P1-08 锚定冻结版本）。
+
+    rev 非 40 位十六进制或对象不存在返回 None。测试可
+    monkeypatch 本函数；main() 永远走真实 git。"""
+    if not isinstance(rev, str) \
+            or not re.fullmatch(r"[0-9a-fA-F]{40}", rev):
+        return None
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "%s:code" % rev], cwd=str(root),
+            capture_output=True, text=True, timeout=10,
+            check=True).stdout.strip()
+    except Exception:
+        return None
 
 
 class PreflightError(RuntimeError):
@@ -252,11 +309,10 @@ def preflight_tiles(requested, manifest_path=None, root=None):
     7. 骨架 PNG（skeleton_png/skeleton_sha256）同口径校验，
        且与 JSON 内 skeleton_final_png 解析后同一文件。
     任一不合格收集全部问题后抛 PreflightError 整批中止。
-    全部通过返回 requested（原样列表）；load_tile 加载时对同一
-    相对路径独立重验（_resolve_in_root+骨架边界），与本函数
-    校验等效且更严，哈希与加载不会落到不同文件（自家审查
-    🟢-5 说明）。本函数只读 manifest 与输入文件哈希，不读
-    拼接数据内容、不写任何输出。
+    全部通过返回 [(tile_id, rel_json, 已验证 manifest 记录),
+    ...]；load_tile 加载前按记录哈希重验 JSON/PNG（P2-02
+    竞态保护）并对同一相对路径独立重验路径边界。本函数只读
+    manifest 与输入文件哈希，不读拼接数据内容、不写任何输出。
     """
     root = Path(root) if root is not None else ROOT
     mpath = Path(manifest_path) if manifest_path is not None else \
@@ -315,6 +371,63 @@ def preflight_tiles(requested, manifest_path=None, root=None):
                         f"untracked_code="
                         f"{man.get('git_untracked_code_files')!r}"
                         f"（自相矛盾）")
+    # 入口实时复核（GPT 第五轮 P1-08）：不只信 manifest 历史
+    # 布尔值。正式拼接前实时取当前 HEAD/code 树指纹/git
+    # status：code 树指纹须与 manifest 基线 code_tree_sha
+    # 一致（只提交 manifest/docs 不改变指纹，改 code 必变，
+    # 解决 manifest 自引用）；已跟踪改动（manifest 自身文件
+    # 一项除外——生成即改写它；其指纹锚定冻结提交防自洽
+    # 绕过，见下，不放宽到其他 QA 文件）与 code/ 未跟踪
+    # 一律拒；git 失败 fail-closed。
+    _cts = man.get("code_tree_sha")
+    _cts_norm = _cts.lower() if isinstance(_cts, str) \
+        and re.fullmatch(r"[0-9a-fA-F]{40}", _cts) else None
+    if _cts_norm is None:
+        problems.append(f"manifest code_tree_sha 缺失或非 40 位"
+                        f"十六进制 SHA: {_cts!r}（无代码基线"
+                        f"标识，须重建清单）")
+    # 锚定冻结版本（自家审查 🟡-2）：manifest 的 code_tree_sha
+    # 必须等于冻结版本提交的 code 树指纹，防止「改 code +
+    # 改 manifest 指纹」自洽绕过（manifest 自身改动被排除，
+    # 故指纹必须锚在不可改的冻结提交上）。
+    if _frozen_norm is not None and _cts_norm is not None:
+        _ftree = _tree_sha_of(root, _frozen_norm)
+        if _ftree is None or _ftree.lower() != _cts_norm:
+            problems.append(
+                f"manifest code_tree_sha {_cts!r} 与冻结版本 "
+                f"{_frozen!r} 的 code 树指纹 {_ftree!r} 不一致"
+                f"（或冻结对象不可解析）")
+    _live = _live_workspace_state(root)
+    if _live.get("error"):
+        problems.append(f"入口实时 git 复核失败（fail-closed）: "
+                        f"{_live['error']}")
+    else:
+        if _cts_norm is not None and \
+                (_live.get("code_tree_sha") or "").lower() \
+                != _cts_norm:
+            problems.append(
+                f"当前 code 树指纹 {_live.get('code_tree_sha')!r} "
+                f"与 manifest 基线 code_tree_sha {_cts!r} 不一致"
+                f"（代码已变更，须重建清单）")
+        _man_rel = None
+        try:
+            _man_rel = mpath.resolve().relative_to(
+                Path(root).resolve()).as_posix()
+        except Exception:
+            pass
+        _dirty_now = []
+        for _l in _live.get("dirty_tracked") or []:
+            _p = _l[3:].strip().strip('"')
+            if _man_rel and (_p == _man_rel
+                             or _p.endswith(" -> " + _man_rel)):
+                continue
+            _dirty_now.append(_l)
+        if _dirty_now:
+            problems.append(f"当前工作区有已跟踪改动（manifest "
+                            f"自身除外）: {_dirty_now}")
+        if _live.get("untracked_code"):
+            problems.append(f"当前工作区 code/ 下有未跟踪文件: "
+                            f"{_live['untracked_code']}")
     by_id = {}
     for rec in tiles:
         if not isinstance(rec, dict) or not rec.get("tile_id"):
@@ -423,7 +536,9 @@ def preflight_tiles(requested, manifest_path=None, root=None):
         raise PreflightError(
             "preflight 门禁未通过，整批中止（未读拼接数据、"
             "未写输出）:\n- " + "\n- ".join(problems))
-    return list(requested)
+    # 返回已验证记录（P2-02）：load_tile 加载前按登记哈希
+    # 重验，防 preflight→load 之间内容被替换（竞态）。
+    return [(tid, rel, by_id[tid][0]) for tid, rel in requested]
 
 
 def px_to_drawing(px, py, bbox):
@@ -769,13 +884,31 @@ def attach_global(point_drawing, rep_pts):
             "fail_reason": None}
 
 
-def load_tile(tile_id, rel_json):
+def load_tile(tile_id, rel_json, expected=None,
+              allow_unverified=False):
     # 与 preflight 同一已验证路径（GPT 第四轮 P1-07）：JSON 与
     # 骨架都解析后须在根目录内，越界直接抛错不读。
+    # expected=preflight 已验证 manifest 记录（P2-02）：加载前
+    # 重验 JSON/PNG 哈希，preflight 后内容被替换即拒（竞态）。
+    # expected 缺省必须显式 allow_unverified=True（仅测试
+    # oracle 用，自家审查 🟡-4），否则抛错——生产路径
+    # main() 永远传 expected。
+    if expected is None and not allow_unverified:
+        raise ValueError("load_tile 未传 preflight 已验证记录"
+                         "（expected），拒绝未验加载；测试直调"
+                         "须显式 allow_unverified=True")
     jp, _perr = _resolve_in_root(ROOT, rel_json)
     if jp is None:
         raise ValueError(f"load_tile JSON 路径不合法: {_perr}")
-    d = json.loads(jp.read_text(encoding="utf-8"))
+    # 单次读：哈希与解析用同一 bytes（🟢-2，关 TOCTOU 窗口）
+    _raw = jp.read_bytes()
+    _jsha = hashlib.sha256(_raw).hexdigest()
+    if expected is not None:
+        _wj = expected.get("json_sha256")
+        if not isinstance(_wj, str) or _jsha != _wj.lower():
+            raise ValueError(f"load_tile JSON 哈希与 preflight "
+                             f"登记不符（内容竞态）: {rel_json}")
+    d = json.loads(_raw.decode("utf-8"))
     bc = d["boundary_continuation"]
     bbox = bc["tile_bbox_drawing"]
     _skn = d.get("skeleton_final_png")
@@ -791,16 +924,25 @@ def load_tile(tile_id, rel_json):
     if not skel_path.is_relative_to(ROOT.resolve()):
         raise ValueError(f"load_tile 骨架路径越界: {_skn!r} "
                          f"-> {skel_path}")
-    skel = cv2.imread(str(skel_path), cv2.IMREAD_GRAYSCALE)
+    _sk_raw = skel_path.read_bytes()
+    _ssha = hashlib.sha256(_sk_raw).hexdigest()
+    if expected is not None:
+        _ws = expected.get("skeleton_sha256")
+        if not isinstance(_ws, str) or _ssha != _ws.lower():
+            raise ValueError(f"load_tile 骨架 PNG 哈希与 "
+                             f"preflight 登记不符（内容竞态）: "
+                             f"{_skn!r}")
+    skel = cv2.imdecode(np.frombuffer(_sk_raw, dtype=np.uint8),
+                        cv2.IMREAD_GRAYSCALE)
     assert skel is not None, skel_path
     skel = (skel > 0).astype(np.uint8)
     deg = trace_tile.neighbor_degree(skel)
     _, arcs = skel_utils.build_arc_table(skel, deg)
     return {
         "tile": tile_id, "run_id": d["run_id"], "json": d,
-        "json_path": rel_json, "json_sha256": sha256_file(jp),
+        "json_path": rel_json, "json_sha256": _jsha,
         "skel_path": str(skel_path.relative_to(ROOT)),
-        "skel_sha256": sha256_file(skel_path),
+        "skel_sha256": _ssha,
         "bbox": bbox, "skel": skel, "deg": deg, "arcs": arcs,
     }
 
@@ -3262,7 +3404,8 @@ def main(tiles=None, manifest_path=None, out_dir=None):
     OUT。门禁失败抛 PreflightError，此时未读拼接数据、未建
     输出目录、未写任何输出。"""
     requested = list(tiles) if tiles is not None else list(TILES)
-    preflight_tiles(requested, manifest_path=manifest_path)
+    verified = preflight_tiles(requested,
+                               manifest_path=manifest_path)
     # registry 记 manifest 哈希（Gimi 补审）：产物可回指门禁清单
     _mp = Path(manifest_path) if manifest_path else \
         ROOT / config.STITCH_ELIGIBILITY_MANIFEST_REL
@@ -3272,15 +3415,28 @@ def main(tiles=None, manifest_path=None, out_dir=None):
     if out_dir is not None:
         OUT = Path(out_dir)
     try:
-        _stitch_main(requested, manifest_sha=_msha,
+        _stitch_main(verified, manifest_sha=_msha,
                      manifest_path=str(_mp))
     finally:
         OUT = _out_old
 
 
-def _stitch_main(requested, manifest_sha=None, manifest_path=None):
+def _stitch_main(verified, manifest_sha=None, manifest_path=None):
+    # verified=[(tile_id, rel_json, 已验证记录)]（preflight
+    # 返回）；load_tile 按记录哈希重验（P2-02 竞态保护）。
+    # 形状校验（自家审查 🟡-4）：畸形 verified 直接拒，
+    # 不许直调传伪造记录绕过 preflight。
+    for _v in verified:
+        if not (isinstance(_v, (list, tuple)) and len(_v) == 3
+                and isinstance(_v[2], dict)
+                and isinstance(_v[2].get("json_sha256"), str)
+                and isinstance(_v[2].get("skeleton_sha256"), str)):
+            raise PreflightError(
+                f"_stitch_main verified 形状畸形（须 preflight "
+                f"返回的三元组）: {_v!r}")
     OUT.mkdir(parents=True, exist_ok=True)
-    tiles = [load_tile(tid, rel) for tid, rel in requested]
+    tiles = [load_tile(tid, rel, expected=rec)
+             for tid, rel, rec in verified]
     registry = {"generated_by": "stitch_pilot.py (R55 原型)",
                 "eligibility_manifest": manifest_path,
                 "eligibility_manifest_sha256": manifest_sha,

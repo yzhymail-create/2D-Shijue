@@ -97,6 +97,7 @@ def build_case(root: Path):
     man = {"kind": "stitch_eligibility_manifest",
            "frozen_code_version": CV, "rerun_required": False,
            "git_clean": True, "git_dirty_files": [],
+           "code_tree_sha": CV,
            "tiles": [rec1, rec2]}
     mp = root / "qa" / "stitch_pilot" / "stitch_eligibility_manifest.json"
     mp.parent.mkdir(parents=True)
@@ -112,11 +113,24 @@ def rewrite_manifest(mp: Path, mutate):
                   encoding="utf-8")
 
 
+def clean_live(root):
+    """合成实时工作区状态（P1-08）：与 build_case 的
+    code_tree_sha=CV 对齐的 clean 状态。真实 git 端到端
+    测试另走真仓库，不用本桩。"""
+    return {"head": CV, "code_tree_sha": CV,
+            "dirty_tracked": [], "untracked_code": [],
+            "error": None}
+
+
 def run_main(root, requested, mp, out):
     old = sp.ROOT
     sp.ROOT = root
     try:
-        sp.main(tiles=requested, manifest_path=mp, out_dir=out)
+        with mock.patch.object(sp, "_live_workspace_state",
+                               clean_live), \
+                mock.patch.object(sp, "_tree_sha_of",
+                                  lambda r, rev: CV):
+            sp.main(tiles=requested, manifest_path=mp, out_dir=out)
         return None
     except sp.PreflightError as e:
         return e
@@ -347,12 +361,21 @@ def main():
         sp.ROOT = root
         try:
             try:
-                sp.load_tile("T_fake1", "../outside.json")
+                sp.load_tile("T_fake1", "../outside.json",
+                             allow_unverified=True)
                 check("Gimi load_tile 直接越界拒绝", False, "未抛错")
             except ValueError as e:
                 check("Gimi load_tile 直接越界拒绝", True, str(e)[:80])
             try:
                 sp.load_tile("T_fake1", requested[0][1])
+                check("🟡-4 load_tile 无 expected 默认拒绝",
+                      False, "未抛错")
+            except ValueError as e:
+                check("🟡-4 load_tile 无 expected 默认拒绝",
+                      "未验加载" in str(e), str(e)[:80])
+            try:
+                sp.load_tile("T_fake1", requested[0][1],
+                             allow_unverified=True)
                 check("Gimi load_tile 正常根内通过", True, "")
             except Exception as e:
                 check("Gimi load_tile 正常根内通过", False, str(e)[:80])
@@ -377,6 +400,241 @@ def main():
         sha3, err3 = rcf.get_code_version()
     check("P1-04 生产端 git 输出非 SHA 置空+记错",
           sha3 == "" and bool(err3), "sha=%r err=%s" % (sha3, err3))
+
+    # ---- GPT 第五轮 P1-08：入口实时复核（合成状态直测） ----
+    def preflight_with_live(root, requested, mp, live):
+        old = sp.ROOT
+        sp.ROOT = root
+        try:
+            with mock.patch.object(sp, "_live_workspace_state",
+                                   lambda r: live), \
+                    mock.patch.object(sp, "_tree_sha_of",
+                                      lambda r, rev: CV):
+                return sp.preflight_tiles(requested,
+                                          manifest_path=mp,
+                                          root=root), None
+        except sp.PreflightError as e:
+            return None, e
+        finally:
+            sp.ROOT = old
+
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        requested, mp, out = build_case(root)
+        ok, err = preflight_with_live(root, requested, mp,
+                                      clean_live(root))
+        check("P1-08 clean 基线 preflight 通过", err is None
+              and ok is not None and len(ok) == 2
+              and ok[0][2]["tile_id"] == "T_fake1",
+              "err=%s" % err)
+        bad = clean_live(root)
+        bad["dirty_tracked"] = [" M code/stitch_pilot.py"]
+        _o, err = preflight_with_live(root, requested, mp, bad)
+        check("P1-08 manifest 生成后改 tracked code 拒绝",
+              err is not None and "已跟踪改动" in str(err),
+              "err=%s" % str(err)[:120])
+        bad = clean_live(root)
+        bad["untracked_code"] = ["code/evil.py"]
+        _o, err = preflight_with_live(root, requested, mp, bad)
+        check("P1-08 新增 untracked code 拒绝",
+              err is not None and "未跟踪" in str(err),
+              "err=%s" % str(err)[:120])
+        bad = clean_live(root)
+        bad["code_tree_sha"] = "b" * 40
+        _o, err = preflight_with_live(root, requested, mp, bad)
+        check("P1-08 code 树指纹不一致（HEAD 已变）拒绝",
+              err is not None and "树指纹" in str(err),
+              "err=%s" % str(err)[:120])
+        bad = clean_live(root)
+        bad["error"] = "CalledProcessError: git status 失败（合成）"
+        _o, err = preflight_with_live(root, requested, mp, bad)
+        check("P1-08 git status 失败拒绝（fail-closed）",
+              err is not None and "实时 git 复核失败" in str(err),
+              "err=%s" % str(err)[:120])
+        # manifest 自身被改写不算 dirty（自引用排除，仅此一项）
+        man_rel = "qa/stitch_pilot/stitch_eligibility_manifest.json"
+        only_man = clean_live(root)
+        only_man["dirty_tracked"] = [" M " + man_rel]
+        ok, err = preflight_with_live(root, requested, mp, only_man)
+        check("P1-08 仅 manifest 自身改动不拒（自引用排除）",
+              err is None and ok is not None, "err=%s" % err)
+        # manifest 缺 code_tree_sha
+        rewrite_manifest(mp, lambda m: m.pop("code_tree_sha"))
+        _o, err = preflight_with_live(root, requested, mp,
+                                      clean_live(root))
+        check("P1-08 manifest 缺 code_tree_sha 拒绝",
+              err is not None and "code_tree_sha" in str(err),
+              "err=%s" % str(err)[:120])
+
+    # ---- P1-08 端到端：真 git 仓库 + 真实 main() ----
+    import subprocess as _sp
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "code").mkdir()
+        (root / "code" / "x.py").write_text("x=1\n", encoding="utf-8")
+        def _git(*a):
+            _sp.run(["git"] + list(a), cwd=str(root), check=True,
+                    capture_output=True, text=True)
+        _git("init", "-q")
+        _git("config", "user.email", "t@t")
+        _git("config", "user.name", "t")
+        _git("add", "-A")
+        _git("commit", "-qm", "init")
+        ctree = _sp.run(["git", "rev-parse", "HEAD:code"],
+                        cwd=str(root), check=True,
+                        capture_output=True, text=True).stdout.strip()
+        head = _sp.run(["git", "rev-parse", "HEAD"], cwd=str(root),
+                       check=True, capture_output=True,
+                       text=True).stdout.strip()
+        requested, mp, out = build_case(root)
+        def _anchor(m):
+            m.update(code_tree_sha=ctree, frozen_code_version=head)
+            for t in m["tiles"]:
+                t["code_version"] = head
+        rewrite_manifest(mp, _anchor)
+        old = sp.ROOT
+        sp.ROOT = root
+        try:
+            ok = sp.preflight_tiles(requested, manifest_path=mp,
+                                    root=root)
+            check("P1-08 e2e 真仓库 clean preflight 通过",
+                  len(ok) == 2, "")
+            # 改 tracked code → 真实 main() 拒绝且无输出目录
+            (root / "code" / "x.py").write_text("x=2\n",
+                                                encoding="utf-8")
+            try:
+                sp.main(tiles=requested, manifest_path=mp,
+                        out_dir=out)
+                check("P1-08 e2e 改 tracked code main 拒绝",
+                      False, "未抛错")
+            except sp.PreflightError as e:
+                check("P1-08 e2e 改 tracked code main 拒绝",
+                      "已跟踪改动" in str(e), str(e)[:100])
+            check("P1-08 e2e 拒绝时输出目录不存在",
+                  not out.exists(), "out exists=%s" % out.exists())
+            _git("checkout", "--", "code/x.py")
+            # 新增 untracked code → 拒绝
+            (root / "code" / "y.py").write_text("y=1\n",
+                                                encoding="utf-8")
+            try:
+                sp.main(tiles=requested, manifest_path=mp,
+                        out_dir=out)
+                check("P1-08 e2e 新增 untracked code 拒绝",
+                      False, "未抛错")
+            except sp.PreflightError as e:
+                check("P1-08 e2e 新增 untracked code 拒绝",
+                      "未跟踪" in str(e), str(e)[:100])
+            (root / "code" / "y.py").unlink()
+            # 提交 code 改动（HEAD 变、树指纹变）→ 拒绝
+            (root / "code" / "x.py").write_text("x=3\n",
+                                                encoding="utf-8")
+            _git("add", "-A")
+            _git("commit", "-qm", "change code")
+            try:
+                sp.main(tiles=requested, manifest_path=mp,
+                        out_dir=out)
+                check("P1-08 e2e 提交改 code 后指纹不符拒绝",
+                      False, "未抛错")
+            except sp.PreflightError as e:
+                check("P1-08 e2e 提交改 code 后指纹不符拒绝",
+                      "树指纹" in str(e), str(e)[:100])
+            check("P1-08 e2e 全程无部分输出", no_outputs(out), "")
+            # 🟢-3 正例：只提交 manifest（HEAD 前移、code 树
+            # 不变）仍通过——P1-08 自引用解法的核心场景
+            # （reset 回旧 HEAD 保留工作区文件，再还原 x.py）
+            _git("reset", "-q", head)
+            _git("checkout", "--", "code/x.py")
+            _git("add", "-f", "qa/stitch_pilot/"
+                 "stitch_eligibility_manifest.json")
+            _git("commit", "-qm", "manifest only")
+            ok = sp.preflight_tiles(requested, manifest_path=mp,
+                                    root=root)
+            check("P1-08 e2e 只提交 manifest 后仍通过",
+                  len(ok) == 2, "")
+            # 🟡-2 负例：改 manifest 指纹与冻结提交不一致→拒
+            rewrite_manifest(mp, lambda m: m.update(
+                code_tree_sha="c" * 40))
+            try:
+                sp.preflight_tiles(requested, manifest_path=mp,
+                                   root=root)
+                check("🟡-2 指纹未锚定冻结版本拒绝", False, "未抛错")
+            except sp.PreflightError as e:
+                check("🟡-2 指纹未锚定冻结版本拒绝",
+                      "冻结版本" in str(e), str(e)[:100])
+        finally:
+            sp.ROOT = old
+
+    # 🟢-3：非 git 仓库目录调真实 main() → 拒绝且无输出
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        requested, mp, out = build_case(root)
+        old = sp.ROOT
+        sp.ROOT = root
+        try:
+            try:
+                sp.main(tiles=requested, manifest_path=mp,
+                        out_dir=out)
+                check("P1-08 非仓库目录 main 拒绝", False, "未抛错")
+            except sp.PreflightError as e:
+                check("P1-08 非仓库目录 main 拒绝",
+                      "实时 git 复核失败" in str(e), str(e)[:100])
+            check("P1-08 非仓库拒绝无输出", not out.exists(), "")
+        finally:
+            sp.ROOT = old
+
+    # ---- symlink 策略：根内 symlink 接受（正例） ----
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        requested, mp, out = build_case(root)
+        man = json.loads(mp.read_text(encoding="utf-8"))
+        sk_rel = man["tiles"][0]["skeleton_png"]
+        real = root / sk_rel
+        moved = root / "qa" / "work_T_fake1" / "real_skel.png"
+        moved.write_bytes(real.read_bytes())
+        real.unlink()
+        real.symlink_to(moved)
+        ok, err = preflight_with_live(root, requested, mp,
+                                      clean_live(root))
+        check("symlink 根内链接指根内接受（策略正例）",
+              err is None and ok is not None, "err=%s" % err)
+
+    # ---- P2-02：preflight→load 内容竞态 ----
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        requested, mp, out = build_case(root)
+        ok, err = preflight_with_live(root, requested, mp,
+                                      clean_live(root))
+        old = sp.ROOT
+        sp.ROOT = root
+        try:
+            tid, rel, rec = ok[0]
+            jp = root / rel
+            orig = jp.read_bytes()
+            jp.write_bytes(orig + b" ")
+            try:
+                sp.load_tile(tid, rel, expected=rec)
+                check("P2-02 preflight 后改写 JSON load 拒绝",
+                      False, "未抛错")
+            except ValueError as e:
+                check("P2-02 preflight 后改写 JSON load 拒绝",
+                      "竞态" in str(e), str(e)[:100])
+            jp.write_bytes(orig)
+            skp = root / rec["skeleton_png"]
+            sk_orig = skp.read_bytes()
+            skp.write_bytes(sk_orig + b"x")
+            try:
+                sp.load_tile(tid, rel, expected=rec)
+                check("P2-02 preflight 后改写 PNG load 拒绝",
+                      False, "未抛错")
+            except ValueError as e:
+                check("P2-02 preflight 后改写 PNG load 拒绝",
+                      "竞态" in str(e), str(e)[:100])
+            skp.write_bytes(sk_orig)
+            t = sp.load_tile(tid, rel, expected=rec)
+            check("P2-02 内容未变 load 通过",
+                  t["tile"] == tid, "")
+        finally:
+            sp.ROOT = old
 
     print(f"test_stitch_preflight: {PASS}/{PASS + FAIL} PASS")
     return 1 if FAIL else 0

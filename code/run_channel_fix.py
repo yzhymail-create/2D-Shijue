@@ -278,18 +278,30 @@ def main():
         k: v for k, v in sorted(vars(config).items())
         if k.startswith(("CHANNEL_", "CLIP_CHANNEL", "BOUNDARY_"))
         and isinstance(v, (int, float, str))}
+    # P2-01（GPT 第五轮）：input_geom_path 写相对项目根的
+    # POSIX 路径（旧版写原机绝对路径，异地 checkout 全
+    # blocked）；geom 不在项目根内直接报错，不写不可移植路径。
+    try:
+        geom_rel = Path(geom_path).resolve().relative_to(
+            config.ROOT.resolve()).as_posix()
+    except ValueError:
+        raise ValueError("input geom 不在项目根内，拒绝写入不可"
+                         "移植路径: %s" % geom_path)
     provenance = {
         "code_version_full_sha": code_version,
         "version_error": version_error,
         "code_version_note": "本地 git 完整 SHA；远程提交映射见 "
                              "docs/提交映射表_本地远程.md",
-        "input_geom_path": str(geom_path),
+        "input_geom_path": geom_rel,
         "input_geom_sha256": _sha256_file(geom_path),
         "config_py_sha256": _sha256_file(
             Path(__file__).resolve().parent / "config.py"),
         "config_snapshot_sha256": hashlib.sha256(json.dumps(
             config_snapshot, sort_keys=True).encode("utf-8")).hexdigest(),
+        # command 仅供审计显示（P2-01 顺查）：含调用时 argv
+        # 原文，不用于复现读取，门禁不消费此字段。
         "command": "python3 " + " ".join(sys.argv),
+        "command_note": "仅供审计显示，不用于复现/读取",
         "python_version": platform.python_version(),
         "deps": {"cv2": cv2.__version__, "numpy": np.__version__,
                  "skimage": __import__("skimage").__version__},

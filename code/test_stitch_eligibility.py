@@ -55,7 +55,7 @@ def build(root: Path):
         "config_snapshot": snap,
         "provenance": {
             "code_version_full_sha": CV,
-            "input_geom_path": str(geom),
+            "input_geom_path": "input/geom.dxf",
             "input_geom_sha256": se.sha256_file(geom),
             "config_snapshot_sha256": snap_sha,
             "config_py_sha256": "d" * 64,
@@ -243,6 +243,17 @@ def main():
           se.compute_rerun_required(CV, None, True), True)
     check("P1-06 git_clean 类型错误须重跑",
           se.compute_rerun_required(CV, CV, "true"), True)
+    # P1-08 树指纹口径（自家审查 🟡-3）：HEAD 前移但 code
+    # 树一致 → 无需重跑；树不同/指纹缺失 → 须重跑
+    check("P1-08 HEAD 前移但 code 树一致无需重跑",
+          se.compute_rerun_required("b" * 40, CV, True,
+                                    "c" * 40, "c" * 40), False)
+    check("P1-08 code 树不一致须重跑",
+          se.compute_rerun_required(CV, CV, True,
+                                    "c" * 40, "d" * 40), True)
+    check("P1-08 冻结树指纹缺失须重跑（fail-closed）",
+          se.compute_rerun_required(CV, CV, True, "c" * 40, None),
+          True)
     # Gimi 双查高严重：git status 非零退出不得静默判 clean
     import subprocess as _sp
     from unittest import mock as _mock
@@ -252,6 +263,26 @@ def main():
         _d, _u, _n = se.git_status_porcelain()
     check("Gimi git status 失败判 dirty（fail-closed）",
           (_d, _n), (["<git status 失败>"], -1))
+
+    # P2-01（GPT 第五轮）：绝对路径拒绝 + 项目根整体迁移复现
+    r = run_case(lambda d, root: d["provenance"].update(
+        input_geom_path=str(root / "input" / "geom.dxf")))
+    check("P2-01 input_geom_path 绝对路径拒绝", r["status"],
+          "blocked")
+    import shutil
+    with tempfile.TemporaryDirectory() as td:
+        root_a = Path(td) / "proj_a"
+        entry, jp, geom = build(root_a)
+        root_b = Path(td) / "elsewhere" / "proj_b"
+        shutil.copytree(root_a, root_b)
+        old = se.ROOT
+        se.ROOT = root_b
+        try:
+            r = se.check_tile(entry, CV)
+        finally:
+            se.ROOT = old
+        check("P2-01 项目根整体迁移后仍可校验",
+              r["status"], "eligible")
 
     print(f"test_stitch_eligibility: {PASS}/{PASS + FAIL} PASS")
     return 1 if FAIL else 0
