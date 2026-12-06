@@ -1,0 +1,30 @@
+# GPT 第七轮复审 fresh clone 原始日志（2026-12-06）
+命令: PYTHONPATH=/home/hatch/workspace/.pylibs python3 code/fresh_clone_check.py
+Python: Python 3.12.3
+本地 HEAD: d942984a8674be52aa8037b5f45f6a22d4d954bd
+---
+clone rc=0
+clone HEAD: 3c4fd8a50f973cb80a3a9e583956b0e1c0119707
+
+== A. 冻结锚定单项 ==
+冻结 commit 对象存在: False (预期 False)
+见证 :code 树: d224feea46c85ee013b9ff04e2b3140b84a137db == 冻结树: True
+锚定 (clone 原样): True 结构化映射+远程对象锚定
+
+== A2. overlay 本轮文件后锚定（模拟推仓后 main） ==
+锚定 (overlay 后): True 结构化映射+冻结树远程见证锚定（远程批次核对通过）
+
+== B. eligibility manifest 状态 ==
+counts: {'blocked': 65}
+rerun_required: True git_clean: False
+
+== C. 正式 preflight ==
+preflight: 拒绝（预期）
+preflight 门禁未通过，整批中止（未读拼接数据、未写输出）:
+- manifest rerun_required 非明确 False: True（清单已过期或状态不可证明，须重跑重建后才能拼接）
+- manifest git_clean 非明确 True: False（dirty/缺字段/类型错误，正式拼接只接受 clean 清单）
+- manifest code_tree_sha 'c5469e6b4d6f512dbba743dec57092d8b2cdb432' 与冻结版本 '62f61a1fc45a9176f4cef04e0113e27944ff3282' 的 code 树指纹（frozen_code_tree_sha 'd224feea46c85ee013b9ff04e2b3140b84a137db'）不一致
+- 映射文件哈希与 manifest 登记不符（映射已变更，须重建清单）: 0d22603708899651ff446dfa87ba70a178fb4734bc39cefc0403692c2dbfe1d9 != d716425ec28024b5cd85cb15747c52615c5f8b60888e8f0d5435cf79bb196d69
+- 当前 code 树指纹 '4502320b634fd4e96ed4caf390ce9b21272cd870' 与 ma
+
+结果: OK

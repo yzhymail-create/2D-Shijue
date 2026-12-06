@@ -1,151 +1,152 @@
 {
- "kind": "commit_mapping",
- "generated_by": "qa/stitch_pilot/commit_mapping.json 手工维护（GPT 第六轮 P1-09）",
- "note": "本地 git 历史不进 GitHub，push-files 远程提交 SHA 与本地不同；本表为门禁实际消费的结构化映射（放 qa/stitch_pilot/，不进 code/ 树，避免映射更新改变 code 树指纹）。code_tree_sha=本地提交 git rev-parse <local_sha>:code（内容寻址对象标识，可独立复算）；remote_sha/remote_code_tree_sha 于 2026-12-06 在 GitHub clone 中逐条解析回填（git rev-parse <remote>:code）。门禁在冻结 commit 对象缺失时以本表唯一条目+冻结树对象本地存在+远程对象存在时远程树比对为锚定，见 stitch_pilot._verify_frozen_anchor。维护要求：remote_sha 非空的条目必须同时填 remote_code_tree_sha（门禁在远程对象存在时缺此字段 fail-closed）；下批冻结换版时须先补新条目再走 fresh clone 路径。",
- "entries": [
-  {
-   "local_sha": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "remote_sha": "f67de90ca862dd77164832f142e4985628a1ef16",
-   "remote_sha_short": null,
-   "code_tree_sha": "d224feea46c85ee013b9ff04e2b3140b84a137db",
-   "remote_code_tree_sha": "ceb6772c19b601095971eb991307da71df789f28",
-   "note": "本批冻结版本（49 块产物 code_version 众数，2026-12-05 批量识别）；远程完整 SHA 与远程 code 树指纹于 2026-12-06 在 GitHub clone 中解析回填（remote_code_tree_sha=ceb6772c 与本地冻结树 d224feea 不同：本地冻结提交含未推送文件，远程树为推送批次树）"
-  },
-  {
-   "local_sha": "0135292b5dd745799bff14abf8071663e30b2aa1",
-   "remote_sha": "f67de90ca862dd77164832f142e4985628a1ef16",
-   "remote_sha_short": null,
-   "code_tree_sha": "ceb6772c19b601095971eb991307da71df789f28",
-   "remote_code_tree_sha": "ceb6772c19b601095971eb991307da71df789f28",
-   "note": "Q5-Q11 定版处置（需求 v8，2026-12-05）"
-  },
-  {
-   "local_sha": "7f30b3d2dd281e9be61b8d7d78e15cb36f905159",
-   "remote_sha": "c5f2e383f46dc551307e1d2a028febafafbc8184",
-   "remote_sha_short": null,
-   "code_tree_sha": "5a48fee00a9a4b973db3b63f4141065365fbb4c8",
-   "remote_code_tree_sha": "5a48fee00a9a4b973db3b63f4141065365fbb4c8",
-   "note": "逐图确认 8 项定版落地（需求 v9，2026-12-05）"
-  },
-  {
-   "local_sha": "047671f1a3c0d837b4f7b9f5a16060b8a19500d0",
-   "remote_sha": "0a837c6bdc178f5b198390315b96bd71d9ab0886",
-   "remote_sha_short": null,
-   "code_tree_sha": "81004b6d24aec223835ed301fa5e5986a6f13e87",
-   "remote_code_tree_sha": "81004b6d24aec223835ed301fa5e5986a6f13e87",
-   "note": "GPT 方案审核处置：空间索引一阶段+eligibility 门禁（2026-12-05）"
-  },
-  {
-   "local_sha": "39ce6fca8545267abbdd8a7e7870fb40e174d2b3",
-   "remote_sha": "b520122c067218986c0963d6f93441bb48cdfa86",
-   "remote_sha_short": null,
-   "code_tree_sha": "3306e2f4396b344acf75592fd9de203891bf54cd",
-   "remote_code_tree_sha": "3306e2f4396b344acf75592fd9de203891bf54cd",
-   "note": "GPT 第二轮处置 P1-01/02/03（2026-12-06）"
-  },
-  {
-   "local_sha": "e01d12c73e6d757e4b0de70002ff3b319fbbcfc9",
-   "remote_sha": "3f2a7cf5242e6e6a4cdcd180d0e482a84749a182",
-   "remote_sha_short": null,
-   "code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
-   "remote_code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
-   "note": "GPT 第三轮处置 P1-04/05/06（2026-12-06，与 cf53083 同批推送）"
-  },
-  {
-   "local_sha": "cf53083e15630578c3d6283b2cf587333b1e9572",
-   "remote_sha": "3f2a7cf5242e6e6a4cdcd180d0e482a84749a182",
-   "remote_sha_short": null,
-   "code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
-   "remote_code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
-   "note": "GPT 第三轮处置同批（2026-12-06）"
-  },
-  {
-   "local_sha": "c557e353a0b527f08fad68e44cafc95560f77656",
-   "remote_sha": "8c71851385e4eee703329fc19b73d16ba4682b4f",
-   "remote_sha_short": null,
-   "code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
-   "remote_code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
-   "note": "问题整改台账建账+R59（2026-12-06，与 2324326 同批）"
-  },
-  {
-   "local_sha": "2324326d9d6da57a6b4e705b62f1e08ac2994ddf",
-   "remote_sha": "8c71851385e4eee703329fc19b73d16ba4682b4f",
-   "remote_sha_short": null,
-   "code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
-   "remote_code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
-   "note": "台账建账同批（2026-12-06）"
-  },
-  {
-   "local_sha": "155e3729fc968b7f07f347f3d10234ea4f19ed9c",
-   "remote_sha": "b8df0c0ce7f7444e8aa7830936c81b19c6ff53ac",
-   "remote_sha_short": null,
-   "code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
-   "remote_code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
-   "note": "GPT 第四轮处置中间代码提交/测试快照（2026-12-06）"
-  },
-  {
-   "local_sha": "6fa8e3c5fceea52e640af84e2148605db9a55ef9",
-   "remote_sha": "b8df0c0ce7f7444e8aa7830936c81b19c6ff53ac",
-   "remote_sha_short": null,
-   "code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
-   "remote_code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
-   "note": "第四轮 manifest 生成快照（2026-12-06）"
-  },
-  {
-   "local_sha": "553b745105d51e4297837274889f98a065a31a16",
-   "remote_sha": "b8df0c0ce7f7444e8aa7830936c81b19c6ff53ac",
-   "remote_sha_short": null,
-   "code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
-   "remote_code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
-   "note": "GPT 第四轮处置最终推送树（2026-12-06）"
-  },
-  {
-   "local_sha": "a16dcd4b2aa95e59d6cc919a31291be97e9ba8c2",
-   "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
-   "remote_sha_short": null,
-   "code_tree_sha": "b3be3d8a4c825e367ed39812447564aefb96975a",
-   "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "note": "GPT 第五轮处置 P1-08+P2-01/02/03（2026-12-06）"
-  },
-  {
-   "local_sha": "9b0674e2fd858a80abb3ad6c338c935d9b3fdd01",
-   "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
-   "remote_sha_short": null,
-   "code_tree_sha": "b3be3d8a4c825e367ed39812447564aefb96975a",
-   "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "note": "第五轮清单重建（2026-12-06）"
-  },
-  {
-   "local_sha": "6004cd244ca47fb71fabe1191e381d04ab53ec55",
-   "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
-   "remote_sha_short": null,
-   "code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "note": "第五轮双查整改/manifest 生成快照（2026-12-06）"
-  },
-  {
-   "local_sha": "664e6c76214442bc6c893a23eda7332212e11a54",
-   "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
-   "remote_sha_short": null,
-   "code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "note": "第五轮测试运行快照/清单重建（2026-12-06）"
-  },
-  {
-   "local_sha": "580d98ab3fa652475b4586bb13f7ec6781714102",
-   "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
-   "remote_sha_short": null,
-   "code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "note": "第五轮测试原始输出更新（2026-12-06）"
-  },
-  {
-   "local_sha": "89bfd1e9ab1f05277105c29f770ca7d5d6b45f26",
-   "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
-   "remote_sha_short": null,
-   "code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
-   "note": "GPT 第五轮处置最终推送树（2026-12-06）"
-  }
- ]
+    "kind": "commit_mapping",
+    "generated_by": "qa/stitch_pilot/commit_mapping.json \u624b\u5de5\u7ef4\u62a4\uff08GPT \u7b2c\u516d\u8f6e P1-09\uff09",
+    "note": "\u672c\u5730 git \u5386\u53f2\u4e0d\u8fdb GitHub\uff0cpush-files \u8fdc\u7a0b\u63d0\u4ea4 SHA \u4e0e\u672c\u5730\u4e0d\u540c\uff1b\u672c\u8868\u4e3a\u95e8\u7981\u5b9e\u9645\u6d88\u8d39\u7684\u7ed3\u6784\u5316\u6620\u5c04\uff08\u653e qa/stitch_pilot/\uff0c\u4e0d\u8fdb code/ \u6811\uff0c\u907f\u514d\u6620\u5c04\u66f4\u65b0\u6539\u53d8 code \u6811\u6307\u7eb9\uff09\u3002code_tree_sha=\u672c\u5730\u63d0\u4ea4 git rev-parse <local_sha>:code\uff08\u5185\u5bb9\u5bfb\u5740\u5bf9\u8c61\u6807\u8bc6\uff0c\u53ef\u72ec\u7acb\u590d\u7b97\uff09\uff1bremote_sha/remote_code_tree_sha \u4e8e 2026-12-06 \u5728 GitHub clone \u4e2d\u9010\u6761\u89e3\u6790\u56de\u586b\uff08git rev-parse <remote>:code\uff09\u3002\u95e8\u7981\u5728\u51bb\u7ed3 commit \u5bf9\u8c61\u7f3a\u5931\u65f6\u4ee5\u672c\u8868\u552f\u4e00\u6761\u76ee+\u51bb\u7ed3\u6811\u5bf9\u8c61\u672c\u5730\u5b58\u5728+\u8fdc\u7a0b\u5bf9\u8c61\u5b58\u5728\u65f6\u8fdc\u7a0b\u6811\u6bd4\u5bf9\u4e3a\u951a\u5b9a\uff0c\u89c1 stitch_pilot._verify_frozen_anchor\u3002\u7ef4\u62a4\u8981\u6c42\uff1aremote_sha \u975e\u7a7a\u7684\u6761\u76ee\u5fc5\u987b\u540c\u65f6\u586b remote_code_tree_sha\uff08\u95e8\u7981\u5728\u8fdc\u7a0b\u5bf9\u8c61\u5b58\u5728\u65f6\u7f3a\u6b64\u5b57\u6bb5 fail-closed\uff09\uff1b\u4e0b\u6279\u51bb\u7ed3\u6362\u7248\u65f6\u987b\u5148\u8865\u65b0\u6761\u76ee\u518d\u8d70 fresh clone \u8def\u5f84\u3002",
+    "entries": [
+        {
+            "local_sha": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
+            "remote_sha": "f67de90ca862dd77164832f142e4985628a1ef16",
+            "remote_sha_short": null,
+            "code_tree_sha": "d224feea46c85ee013b9ff04e2b3140b84a137db",
+            "remote_code_tree_sha": "ceb6772c19b601095971eb991307da71df789f28",
+            "note": "\u672c\u6279\u51bb\u7ed3\u7248\u672c\uff0849 \u5757\u4ea7\u7269 code_version \u4f17\u6570\uff0c2026-12-05 \u6279\u91cf\u8bc6\u522b\uff09\uff1b\u8fdc\u7a0b\u5b8c\u6574 SHA \u4e0e\u8fdc\u7a0b code \u6811\u6307\u7eb9\u4e8e 2026-12-06 \u5728 GitHub clone \u4e2d\u89e3\u6790\u56de\u586b\uff08remote_code_tree_sha=ceb6772c \u4e0e\u672c\u5730\u51bb\u7ed3\u6811 d224feea \u4e0d\u540c\uff1a\u672c\u5730\u51bb\u7ed3\u63d0\u4ea4\u542b\u672a\u63a8\u9001\u6587\u4ef6\uff0c\u8fdc\u7a0b\u6811\u4e3a\u63a8\u9001\u6279\u6b21\u6811\uff09\uff1bGPT\u7b2c\u4e03\u8f6eP2-10\u8865\u89c1\u8bc1\uff1a\u8fdc\u7a0b\u63d0\u4ea4236aae1997404af72c575f00bafe193ea912f4d9\uff0865\u5757\u6279\u91cf\u8bc6\u522b\u63a8\u9001\uff09\u5176code\u6811\u7ecf2026-12-06\u771f\u5b9eGitHub clone\u6838\u5b9e\u7b49\u4e8e\u51bb\u7ed3\u6811d224feea\uff0c\u95e8\u7981\u8fd0\u884c\u65f6\u6821\u9a8crev-parse <witness>:code==\u51bb\u7ed3\u6811\uff1bremote_sha/remote_code_tree_sha\u4ec5\u4e3a\u63a8\u9001\u6279\u6b21\u6838\u5bf9\uff0c\u4e0d\u4ee3\u8868\u51bb\u7ed3\u6811\u89c1\u8bc1",
+            "frozen_tree_witness_remote_sha": "236aae1997404af72c575f00bafe193ea912f4d9"
+        },
+        {
+            "local_sha": "0135292b5dd745799bff14abf8071663e30b2aa1",
+            "remote_sha": "f67de90ca862dd77164832f142e4985628a1ef16",
+            "remote_sha_short": null,
+            "code_tree_sha": "ceb6772c19b601095971eb991307da71df789f28",
+            "remote_code_tree_sha": "ceb6772c19b601095971eb991307da71df789f28",
+            "note": "Q5-Q11 \u5b9a\u7248\u5904\u7f6e\uff08\u9700\u6c42 v8\uff0c2026-12-05\uff09"
+        },
+        {
+            "local_sha": "7f30b3d2dd281e9be61b8d7d78e15cb36f905159",
+            "remote_sha": "c5f2e383f46dc551307e1d2a028febafafbc8184",
+            "remote_sha_short": null,
+            "code_tree_sha": "5a48fee00a9a4b973db3b63f4141065365fbb4c8",
+            "remote_code_tree_sha": "5a48fee00a9a4b973db3b63f4141065365fbb4c8",
+            "note": "\u9010\u56fe\u786e\u8ba4 8 \u9879\u5b9a\u7248\u843d\u5730\uff08\u9700\u6c42 v9\uff0c2026-12-05\uff09"
+        },
+        {
+            "local_sha": "047671f1a3c0d837b4f7b9f5a16060b8a19500d0",
+            "remote_sha": "0a837c6bdc178f5b198390315b96bd71d9ab0886",
+            "remote_sha_short": null,
+            "code_tree_sha": "81004b6d24aec223835ed301fa5e5986a6f13e87",
+            "remote_code_tree_sha": "81004b6d24aec223835ed301fa5e5986a6f13e87",
+            "note": "GPT \u65b9\u6848\u5ba1\u6838\u5904\u7f6e\uff1a\u7a7a\u95f4\u7d22\u5f15\u4e00\u9636\u6bb5+eligibility \u95e8\u7981\uff082026-12-05\uff09"
+        },
+        {
+            "local_sha": "39ce6fca8545267abbdd8a7e7870fb40e174d2b3",
+            "remote_sha": "b520122c067218986c0963d6f93441bb48cdfa86",
+            "remote_sha_short": null,
+            "code_tree_sha": "3306e2f4396b344acf75592fd9de203891bf54cd",
+            "remote_code_tree_sha": "3306e2f4396b344acf75592fd9de203891bf54cd",
+            "note": "GPT \u7b2c\u4e8c\u8f6e\u5904\u7f6e P1-01/02/03\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "e01d12c73e6d757e4b0de70002ff3b319fbbcfc9",
+            "remote_sha": "3f2a7cf5242e6e6a4cdcd180d0e482a84749a182",
+            "remote_sha_short": null,
+            "code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
+            "remote_code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
+            "note": "GPT \u7b2c\u4e09\u8f6e\u5904\u7f6e P1-04/05/06\uff082026-12-06\uff0c\u4e0e cf53083 \u540c\u6279\u63a8\u9001\uff09"
+        },
+        {
+            "local_sha": "cf53083e15630578c3d6283b2cf587333b1e9572",
+            "remote_sha": "3f2a7cf5242e6e6a4cdcd180d0e482a84749a182",
+            "remote_sha_short": null,
+            "code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
+            "remote_code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
+            "note": "GPT \u7b2c\u4e09\u8f6e\u5904\u7f6e\u540c\u6279\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "c557e353a0b527f08fad68e44cafc95560f77656",
+            "remote_sha": "8c71851385e4eee703329fc19b73d16ba4682b4f",
+            "remote_sha_short": null,
+            "code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
+            "remote_code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
+            "note": "\u95ee\u9898\u6574\u6539\u53f0\u8d26\u5efa\u8d26+R59\uff082026-12-06\uff0c\u4e0e 2324326 \u540c\u6279\uff09"
+        },
+        {
+            "local_sha": "2324326d9d6da57a6b4e705b62f1e08ac2994ddf",
+            "remote_sha": "8c71851385e4eee703329fc19b73d16ba4682b4f",
+            "remote_sha_short": null,
+            "code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
+            "remote_code_tree_sha": "59cb77e8256582f689707441a1199740f25d66b5",
+            "note": "\u53f0\u8d26\u5efa\u8d26\u540c\u6279\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "155e3729fc968b7f07f347f3d10234ea4f19ed9c",
+            "remote_sha": "b8df0c0ce7f7444e8aa7830936c81b19c6ff53ac",
+            "remote_sha_short": null,
+            "code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
+            "remote_code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
+            "note": "GPT \u7b2c\u56db\u8f6e\u5904\u7f6e\u4e2d\u95f4\u4ee3\u7801\u63d0\u4ea4/\u6d4b\u8bd5\u5feb\u7167\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "6fa8e3c5fceea52e640af84e2148605db9a55ef9",
+            "remote_sha": "b8df0c0ce7f7444e8aa7830936c81b19c6ff53ac",
+            "remote_sha_short": null,
+            "code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
+            "remote_code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
+            "note": "\u7b2c\u56db\u8f6e manifest \u751f\u6210\u5feb\u7167\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "553b745105d51e4297837274889f98a065a31a16",
+            "remote_sha": "b8df0c0ce7f7444e8aa7830936c81b19c6ff53ac",
+            "remote_sha_short": null,
+            "code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
+            "remote_code_tree_sha": "ff699c12b2f3b7f684ea2dbd25db365199a43a93",
+            "note": "GPT \u7b2c\u56db\u8f6e\u5904\u7f6e\u6700\u7ec8\u63a8\u9001\u6811\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "a16dcd4b2aa95e59d6cc919a31291be97e9ba8c2",
+            "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
+            "remote_sha_short": null,
+            "code_tree_sha": "b3be3d8a4c825e367ed39812447564aefb96975a",
+            "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "note": "GPT \u7b2c\u4e94\u8f6e\u5904\u7f6e P1-08+P2-01/02/03\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "9b0674e2fd858a80abb3ad6c338c935d9b3fdd01",
+            "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
+            "remote_sha_short": null,
+            "code_tree_sha": "b3be3d8a4c825e367ed39812447564aefb96975a",
+            "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "note": "\u7b2c\u4e94\u8f6e\u6e05\u5355\u91cd\u5efa\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "6004cd244ca47fb71fabe1191e381d04ab53ec55",
+            "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
+            "remote_sha_short": null,
+            "code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "note": "\u7b2c\u4e94\u8f6e\u53cc\u67e5\u6574\u6539/manifest \u751f\u6210\u5feb\u7167\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "664e6c76214442bc6c893a23eda7332212e11a54",
+            "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
+            "remote_sha_short": null,
+            "code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "note": "\u7b2c\u4e94\u8f6e\u6d4b\u8bd5\u8fd0\u884c\u5feb\u7167/\u6e05\u5355\u91cd\u5efa\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "580d98ab3fa652475b4586bb13f7ec6781714102",
+            "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
+            "remote_sha_short": null,
+            "code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "note": "\u7b2c\u4e94\u8f6e\u6d4b\u8bd5\u539f\u59cb\u8f93\u51fa\u66f4\u65b0\uff082026-12-06\uff09"
+        },
+        {
+            "local_sha": "89bfd1e9ab1f05277105c29f770ca7d5d6b45f26",
+            "remote_sha": "034ddbe749a56930248fa641677256b1149e7602",
+            "remote_sha_short": null,
+            "code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "remote_code_tree_sha": "00dd897a249da90a2791baaf3b67ffe896919773",
+            "note": "GPT \u7b2c\u4e94\u8f6e\u5904\u7f6e\u6700\u7ec8\u63a8\u9001\u6811\uff082026-12-06\uff09"
+        }
+    ]
 }

@@ -188,8 +188,10 @@ def load_commit_mapping(root=None):
     entries=None、error 非空，调用方 fail-closed。全表
     预校验（双查整改）：每条须为 dict 且 local_sha/
     code_tree_sha 为 40 位、local_sha 全表唯一、remote_sha
-    与 remote_code_tree_sha 非空时须 40 位，任一不合整表
-    拒绝。生成端与门禁端共用本函数，名称只在此一处定义。"""
+    与 remote_code_tree_sha 及 frozen_tree_witness_remote_sha
+    （GPT 第七轮 P2-10 冻结树见证远程提交）非空时须 40 位，
+    任一不合整表拒绝。生成端与门禁端共用本函数，名称只
+    在此一处定义。"""
     try:
         import config
         base = Path(root) if root is not None else ROOT
@@ -212,7 +214,8 @@ def load_commit_mapping(root=None):
         if _ls in seen:
             return None, "映射 local_sha 重复（歧义）: %s" % _ls
         seen.add(_ls)
-        for _k in ("remote_sha", "remote_code_tree_sha"):
+        for _k in ("remote_sha", "remote_code_tree_sha",
+                   "frozen_tree_witness_remote_sha"):
             _v = ent.get(_k)
             if _v is not None and not normalize_sha40(_v):
                 return None, "映射条目 %s 非 40 位: %r" % (_k, _v)
@@ -559,9 +562,15 @@ def main():
         if not _eerr:
             _frozen_entry, _eerr = lookup_mapping_entry(
                 _ents, frozen)
+    frozen_witness = None
     if _frozen_entry is not None:
         frozen_remote = normalize_sha40(
             _frozen_entry.get("remote_sha"))
+        # P2-10（GPT 第七轮）：冻结树见证远程提交（其 :code
+        # 树经核实等于冻结树指纹），门禁端运行时校验；
+        # remote_sha 只是推送批次核对，不代表冻结树见证。
+        frozen_witness = normalize_sha40(
+            _frozen_entry.get("frozen_tree_witness_remote_sha"))
     # 映射文件哈希+冻结树对象本地存在性（双查整改：映射
     # 完整性钉住、生成端诊断字段；门禁端比对哈希且保持
     # 更严口径）。
@@ -613,6 +622,17 @@ def main():
                               "入口以此锚定 manifest code_tree_sha，"
                               "不再要求新机器本地存在冻结 commit。",
         "frozen_commit_remote_sha": frozen_remote,
+        "frozen_tree_witness_remote_sha": frozen_witness,
+        "frozen_tree_witness_note": "冻结树远程见证提交"
+                              "（GPT 第七轮 P2-10）：已核实其 "
+                              ":code 树等于 frozen_code_tree_sha；"
+                              "拼接入口运行时校验该关系，见证"
+                              "对象缺失默认 fail-closed（显式"
+                              "降级开关见 config."
+                              "ALLOW_UNVERIFIED_REMOTE_MAPPING）。",
+        "allow_unverified_remote_mapping": bool(getattr(
+            __import__("config"),
+            "ALLOW_UNVERIFIED_REMOTE_MAPPING", False)),
         "commit_mapping_rel": __import__("config").COMMIT_MAPPING_REL,
         "commit_mapping_sha256": _map_sha,
         "frozen_tree_object_local": _tree_local,

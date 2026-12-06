@@ -534,6 +534,15 @@ STITCH_ELIGIBILITY_MANIFEST_REL = "qa/stitch_pilot/stitch_eligibility_manifest.j
 # 缺失/歧义/不匹配 fail-closed。生成端 stitch_eligibility.py
 # 与门禁端 stitch_pilot.py 共用同一文件，名称只在此一处定义。
 COMMIT_MAPPING_REL = "qa/stitch_pilot/commit_mapping.json"
+# 远程映射未校验降级开关（GPT 第七轮复审 P2-10/P2-11，
+# 2026-12-06）：默认 False=fail-closed——映射条目登记了
+# remote_sha 或 frozen_tree_witness_remote_sha 但本机对象库
+# 缺该对象（shallow/过滤克隆）时锚定拒绝，不得静默跳过；
+# remote_sha 与见证均为空的纯映射信任路径同样拒绝。仅当
+# 显式置 True 时才允许降级通过，且降级状态必须在锚定
+# detail、eligibility manifest 与反馈报告中记录，不得与
+# 远程校验成功同状态。
+ALLOW_UNVERIFIED_REMOTE_MAPPING = False
 # stitch_pilot 入口 fail-closed preflight 默认消费的 eligibility
 # 清单（相对项目根）；--eligibility-manifest 可改路径但不可跳过
 # 门禁。清单由 code/stitch_eligibility.py 生成（65 块逐块门禁）。

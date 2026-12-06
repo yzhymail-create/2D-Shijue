@@ -704,10 +704,18 @@ def main():
         t0 = _sp.run(["git", "rev-parse", "HEAD:code"],
                      cwd=str(root), check=True, capture_output=True,
                      text=True).stdout.strip()
+        c_init = _sp.run(["git", "rev-parse", "HEAD"],
+                         cwd=str(root), check=True,
+                         capture_output=True,
+                         text=True).stdout.strip()
         fake_frozen = "d" * 40
         requested, mp, out = build_case(root)
+        # P2-10：见证=首提交（其 :code 树即冻结树 t0），
+        # 锚定走运行时见证校验（纯映射信任默认拒绝后，
+        # remote=None 且无见证不再放行）。
         map_doc = {"kind": "commit_mapping", "entries": [
             {"local_sha": fake_frozen, "remote_sha": None,
+             "frozen_tree_witness_remote_sha": c_init,
              "code_tree_sha": t0}]}
         (mp.parent / "commit_mapping.json").write_text(
             json.dumps(map_doc, ensure_ascii=False), encoding="utf-8")
@@ -952,6 +960,128 @@ def main():
         check("P1-09 远程对象存在但树不对拒绝",
               err is not None and "远程" in str(err),
               "err=%s" % str(err)[:140])
+
+    # ---- GPT 第七轮 P2-10/P2-11：见证锚定与缺对象策略 ----
+    # 真仓库：c1（树 tA）→ c2（树 tB）。冻结=fake（对象
+    # 不存在），冻结树=tA。直接调 _verify_frozen_anchor
+    # 断言 detail 状态（见证成功/降级/纯映射信任互不混同）。
+    import config as _cfg7
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "code").mkdir()
+        (root / "code" / "x.py").write_text("x=1\n", encoding="utf-8")
+        def _git7(*a):
+            _sp.run(["git"] + list(a), cwd=str(root), check=True,
+                    capture_output=True, text=True)
+        _git7("init", "-q")
+        _git7("config", "user.email", "t@t")
+        _git7("config", "user.name", "t")
+        _git7("add", "-A")
+        _git7("commit", "-qm", "c1")
+        c1 = _sp.run(["git", "rev-parse", "HEAD"], cwd=str(root),
+                     check=True, capture_output=True,
+                     text=True).stdout.strip()
+        tA = _sp.run(["git", "rev-parse", "HEAD:code"],
+                     cwd=str(root), check=True, capture_output=True,
+                     text=True).stdout.strip()
+        (root / "code" / "x.py").write_text("x=2\n", encoding="utf-8")
+        _git7("add", "-A")
+        _git7("commit", "-qm", "c2")
+        c2 = _sp.run(["git", "rev-parse", "HEAD"], cwd=str(root),
+                     check=True, capture_output=True,
+                     text=True).stdout.strip()
+        tB = _sp.run(["git", "rev-parse", "HEAD:code"],
+                     cwd=str(root), check=True, capture_output=True,
+                     text=True).stdout.strip()
+        fake_frozen = "d" * 40
+        missing_sha = "f" * 40
+        mp7 = root / "qa" / "stitch_pilot" / "commit_mapping.json"
+        mp7.parent.mkdir(parents=True)
+        def _write_map7(ent):
+            mp7.write_text(json.dumps(
+                {"kind": "commit_mapping", "entries": [ent]},
+                ensure_ascii=False), encoding="utf-8")
+            _git7("add", "-f", "qa/stitch_pilot/commit_mapping.json")
+            _git7("commit", "-qm", "mapping", "--allow-empty")
+        def _anchor7(ent, allow=False):
+            _write_map7(ent)
+            old_allow = _cfg7.ALLOW_UNVERIFIED_REMOTE_MAPPING
+            _cfg7.ALLOW_UNVERIFIED_REMOTE_MAPPING = allow
+            try:
+                return sp._verify_frozen_anchor(root, fake_frozen, tA)
+            finally:
+                _cfg7.ALLOW_UNVERIFIED_REMOTE_MAPPING = old_allow
+        base_ent = {"local_sha": fake_frozen, "remote_sha": None,
+                    "code_tree_sha": tA}
+        # 见证存在且树等 → 过，状态=见证锚定
+        ok, det = _anchor7(dict(base_ent,
+                                frozen_tree_witness_remote_sha=c1))
+        check("P2-10 见证存在且树等通过",
+              ok and "见证锚定" in det, "det=%s" % det)
+        # 见证 SHA 错（c2 树 tB≠tA）→ 拒
+        ok, det = _anchor7(dict(base_ent,
+                                frozen_tree_witness_remote_sha=c2))
+        check("P2-10 见证树不符拒绝",
+              not ok and "见证" in det, "det=%s" % det)
+        # 见证对象缺失 → 默认拒；显式降级 → 过且单独状态
+        ok, det = _anchor7(dict(
+            base_ent, frozen_tree_witness_remote_sha=missing_sha))
+        check("P2-10 见证对象缺失默认拒绝",
+              not ok and "见证" in det, "det=%s" % det)
+        ok, det = _anchor7(dict(
+            base_ent, frozen_tree_witness_remote_sha=missing_sha),
+            allow=True)
+        check("P2-10 见证缺失显式降级单独状态",
+              ok and "未完成远程见证" in det, "det=%s" % det)
+        # remote 非空但对象缺失 → 默认拒（不静默跳过）；
+        # 显式降级 → 过且记录降级（见证 c1 仍校验）
+        ok, det = _anchor7(dict(
+            base_ent, remote_sha=missing_sha,
+            remote_code_tree_sha=tB,
+            frozen_tree_witness_remote_sha=c1))
+        check("P2-11 远程对象缺失默认拒绝",
+              not ok and "拒绝静默跳过" in det, "det=%s" % det)
+        ok, det = _anchor7(dict(
+            base_ent, remote_sha=missing_sha,
+            remote_code_tree_sha=tB,
+            frozen_tree_witness_remote_sha=c1), allow=True)
+        check("P2-11 远程缺失显式降级记录",
+              ok and "显式降级未校验" in det
+              and "见证锚定" in det, "det=%s" % det)
+        # remote 存在且批次树对 + 无见证 → 过（远程对象锚定）
+        ok, det = _anchor7(dict(base_ent, remote_sha=c2,
+                                remote_code_tree_sha=tB))
+        check("P2-11 远程存在批次核对通过",
+              ok and "远程对象锚定" in det, "det=%s" % det)
+        # 纯映射信任（remote/见证均空）→ 默认拒；降级单独状态
+        ok, det = _anchor7(dict(base_ent))
+        check("P2-11 纯映射信任默认拒绝",
+              not ok and "纯映射信任" in det, "det=%s" % det)
+        ok, det = _anchor7(dict(base_ent), allow=True)
+        check("P2-11 纯映射信任显式降级单独状态",
+              ok and det.startswith("纯映射信任路径"),
+              "det=%s" % det)
+        # shallow clone：冻结树=tB（tip 树，对象在），见证
+        # =c1（depth1 缺该对象）→ 见证缺失拒（P2-11）。
+        _write_map7({"local_sha": fake_frozen, "remote_sha": None,
+                     "code_tree_sha": tB,
+                     "frozen_tree_witness_remote_sha": c1})
+        with tempfile.TemporaryDirectory() as td_sh:
+            sh = Path(td_sh) / "sh"
+            _sp.run(["git", "clone", "-q", "--depth", "1",
+                     "file://%s" % root, str(sh)], check=True,
+                    capture_output=True, text=True)
+            shp = sh / "qa" / "stitch_pilot" / "commit_mapping.json"
+            if not shp.is_file():
+                shp.parent.mkdir(parents=True, exist_ok=True)
+                shp.write_text(mp7.read_text(encoding="utf-8"),
+                               encoding="utf-8")
+                _sp.run(["git", "add", "-f",
+                         "qa/stitch_pilot/commit_mapping.json"],
+                        cwd=str(sh), capture_output=True)
+            ok, det = sp._verify_frozen_anchor(sh, fake_frozen, tB)
+            check("P2-11 shallow clone 见证对象缺失拒绝",
+                  not ok and "见证" in det, "det=%s" % det)
 
     print(f"test_stitch_preflight: {PASS}/{PASS + FAIL} PASS")
     return 1 if FAIL else 0

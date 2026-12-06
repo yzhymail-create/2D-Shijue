@@ -352,7 +352,17 @@ def _verify_frozen_anchor(root, frozen_norm, frozen_tree_norm):
         库存在（内容寻址，只证明「是真树对象」）；条目
         remote_sha 为完整 40 位且该对象本地存在时，其
         :code 树须等于条目 remote_code_tree_sha（该字段
-        缺失/非 40 位 → fail-closed）。
+        缺失/非 40 位 → fail-closed）；remote_sha 非空但
+        对象缺失（shallow/过滤克隆）默认 fail-closed，
+        不静默跳过（GPT 第七轮 P2-11），仅
+        config.ALLOW_UNVERIFIED_REMOTE_MAPPING 显式打开
+        时降级放行并记录。条目另登记
+        frozen_tree_witness_remote_sha（已核实 :code 树
+        等于冻结树的远程提交，P2-10）时，见证对象存在
+        必须运行时校验其 :code 树等于冻结树指纹，对象
+        缺失默认拒绝、降级时单独状态「仅映射信任、未
+        完成远程见证」。remote_sha 与见证均为空为纯
+        映射信任路径，单独状态，同样须显式降级批准。
     信任边界（双查整改如实标注）：本锚定防的是代码漂移
     与误改（改 code+改 manifest 指纹、不改映射时必拒）；
     映射文件本身是经审查推仓的工件，能改映射并提交者
@@ -394,19 +404,64 @@ def _verify_frozen_anchor(root, frozen_norm, frozen_tree_norm):
             return False, ("冻结树对象 %s 在本地对象库不存在"
                            "（无法独立验证冻结 code 树）"
                            % frozen_tree_norm)
+        _allow = bool(getattr(
+            config, "ALLOW_UNVERIFIED_REMOTE_MAPPING", False))
+        _notes = []
+        # 远程推送批次核对（GPT 第七轮 P2-11）：remote_sha
+        # 非空但对象缺失（shallow/过滤克隆）不得静默跳过——
+        # 默认 fail-closed，仅显式降级开关打开时放行并在
+        # detail 记录降级，不得与远程校验成功同状态。
         _remote = _se.normalize_sha40(ent.get("remote_sha"))
-        if _remote and _commit_exists(root, _remote):
-            _rt = _se.normalize_sha40(
-                ent.get("remote_code_tree_sha"))
-            if not _rt:
-                return False, ("映射条目远程对象存在但缺 "
-                               "remote_code_tree_sha，无法比对")
-            _actual = _tree_sha_of(root, _remote)
-            if _actual is None or _actual.lower() != _rt:
-                return False, ("远程 commit 的 code 树指纹 %r "
-                               "与映射登记不一致" % (_actual,))
-            return True, "结构化映射+远程对象锚定"
-        return True, "结构化映射+冻结树对象锚定"
+        if _remote:
+            if _commit_exists(root, _remote):
+                _rt = _se.normalize_sha40(
+                    ent.get("remote_code_tree_sha"))
+                if not _rt:
+                    return False, ("映射条目远程对象存在但缺 "
+                                   "remote_code_tree_sha，无法比对")
+                _actual = _tree_sha_of(root, _remote)
+                if _actual is None or _actual.lower() != _rt:
+                    return False, ("远程 commit 的 code 树指纹 %r "
+                                   "与映射登记不一致" % (_actual,))
+                _notes.append("远程批次核对通过")
+            elif _allow:
+                _notes.append("远程批次对象缺失，显式降级未校验")
+            else:
+                return False, ("映射登记远程 commit %s 但本机"
+                               "对象库缺失（shallow/过滤克隆），"
+                               "未显式批准降级，拒绝静默跳过"
+                               % _remote)
+        # 冻结树远程见证（GPT 第七轮 P2-10）：见证提交的
+        # :code 树必须运行时等于冻结树指纹；对象缺失默认
+        # 拒绝，显式降级时单独状态「仅映射信任、未完成
+        # 远程见证」，不与见证成功混同。
+        _witness = _se.normalize_sha40(
+            ent.get("frozen_tree_witness_remote_sha"))
+        if _witness:
+            if _commit_exists(root, _witness):
+                _wt = _tree_sha_of(root, _witness)
+                if _wt is None or _wt.lower() != frozen_tree_norm:
+                    return False, ("见证 commit 的 code 树指纹 %r "
+                                   "与冻结树指纹不一致" % (_wt,))
+                return True, "结构化映射+冻结树远程见证锚定" \
+                    + ("（" + "；".join(_notes) + "）" if _notes else "")
+            if _allow:
+                return True, ("结构化映射锚定（见证对象缺失，"
+                              "显式降级：仅映射信任、未完成"
+                              "远程见证）") \
+                    + ("（" + "；".join(_notes) + "）" if _notes else "")
+            return False, ("映射登记见证 commit %s 但本机对象库"
+                           "缺失，未显式批准降级，拒绝"
+                           % _witness)
+        if _remote:
+            return True, "结构化映射+远程对象锚定（无冻结树见证）" \
+                + ("（" + "；".join(_notes) + "）" if _notes else "")
+        # 纯映射信任路径（P2-11 单独状态）：无远程登记、无
+        # 见证登记，仅显式降级开关打开时放行。
+        if _allow:
+            return True, "纯映射信任路径（显式降级，无远程校验）"
+        return False, ("纯映射信任路径未获显式批准"
+                       "（remote_sha 与见证均为空）")
     except Exception as e:
         return False, "锚定验证异常: %s: %s" \
             % (type(e).__name__, e)
