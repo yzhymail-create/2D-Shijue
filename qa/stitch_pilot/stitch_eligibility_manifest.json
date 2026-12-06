@@ -10,7 +10,7 @@
   "a76417b5741482ef9c614f36fdf6e518a2943cc0": 5,
   "7ffbb526cfae7f90e551a94791d158d4a27071d5": 1
  },
- "current_head_sha": "7f30b3d2dd281e9be61b8d7d78e15cb36f905159",
+ "current_head_sha": "047671f1a3c0d837b4f7b9f5a16060b8a19500d0",
  "rerun_required": true,
  "rerun_note": "当前代码 HEAD 与本批冻结版本不同：65 块扩围拼接前须按 GPT 顺序第 2 步重跑基线块并重新生成本清单（旧产物不与新代码混跑）。",
  "counts": {

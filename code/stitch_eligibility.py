@@ -7,7 +7,11 @@
 3. tile bbox：boundary_continuation.tile_bbox_drawing 与
    manifest bbox_drawing 一致；
 4. 输入/代码/配置溯源齐全（provenance 含输入哈希、代码完整
-   SHA、配置快照哈希）；
+   SHA、配置快照哈希）；input geometry 路径/哈希字段缺失或
+   为空=incomplete、文件不存在=blocked、哈希不符=blocked
+   （GPT 第二轮复审 P1-01，2026-12-06）；顶层 code_version
+   与 provenance.code_version_full_sha 必须严格相等（生产端
+   同一变量写入），不一致=blocked（P1-02）；
 5. boundary_continuation 必需字段（6 项）与 channels/clip_eyelet_nodes
    等 schema 字段齐全；
 6. 版本一致：code_version 与本批冻结版本（65 块众数）一致，
@@ -81,6 +85,15 @@ def check_tile(entry, frozen_version):
     if missing:
         status = "incomplete"
         reasons.append(f"JSON 缺字段: {missing}")
+    # 顶层字符串字段值为空同样不算通过（双查整改 2026-12-06：
+    # code_version="" 时交叉校验会跳过、frozen=None 时曾真放行）
+    empty_top = [k for k in ("run_id", "code_version",
+                             "skeleton_final_png")
+                 if k in d and (not isinstance(d[k], str) or not d[k])]
+    if empty_top:
+        if status == "eligible":
+            status = "incomplete"
+        reasons.append(f"JSON 字段值为空或非字符串: {empty_top}")
     bc = d.get("boundary_continuation") or {}
     bc_missing = [k for k in BC_REQUIRED if k not in bc]
     if bc_missing:
@@ -92,10 +105,25 @@ def check_tile(entry, frozen_version):
                        f"{bc.get('tile_bbox_drawing')} vs "
                        f"{entry.get('bbox_drawing')}")
     prov = d.get("provenance") or {}
-    prov_missing = [k for k in PROV_REQUIRED if k not in prov]
+    prov_missing = [k for k in PROV_REQUIRED
+                    if k not in prov or prov[k] in (None, "")
+                    or (k != "outputs"
+                        and not isinstance(prov[k], str))]
     if prov_missing:
-        status = "incomplete"
-        reasons.append(f"provenance 缺字段: {prov_missing}")
+        if status == "eligible":
+            status = "incomplete"
+        reasons.append(f"provenance 缺字段或值为空: {prov_missing}")
+    # 版本字段交叉校验（GPT 第二轮复审 P1-02）：生产端
+    # run_channel_fix.py 同一变量 code_version 同时写入顶层
+    # code_version 与 provenance.code_version_full_sha，两者必须
+    # 严格相等；不一致说明产物被篡改或混版，blocked。
+    cv_top = d.get("code_version")
+    cv_prov = prov.get("code_version_full_sha")
+    if cv_top and cv_prov and cv_top != cv_prov:
+        status = "blocked"
+        reasons.append(f"code_version 与 provenance."
+                       f"code_version_full_sha 不一致: "
+                       f"{cv_top} vs {cv_prov}")
     # 坐标变换与 bbox 一致性（审查 2026-12-05 🟡-2：不只查存在）
     tr = bc.get("px_to_drawing_transform") or {}
     bb = entry.get("bbox_drawing") or [None] * 4
@@ -113,21 +141,59 @@ def check_tile(entry, frozen_version):
         if calc != prov["config_snapshot_sha256"]:
             status = "blocked"
             reasons.append("config_snapshot_sha256 重算不符")
-    geom_path = prov.get("input_geom_path") or ""
-    gp = Path(geom_path)
-    if not gp.is_absolute():
-        gp = ROOT / geom_path
-    if gp.is_file() and prov.get("input_geom_sha256"):
-        if sha256_file(gp) != prov["input_geom_sha256"]:
+    # input geometry 门禁（GPT 第二轮复审 P1-01）：分支完整，
+    # 口径固定为——路径/哈希字段缺失或为空=incomplete；
+    # 文件不存在或不是普通文件=blocked；哈希不符=blocked；
+    # 文件存在且哈希重算一致才通过。不得因缺失跳过校验放行。
+    geom_path = prov.get("input_geom_path")
+    geom_sha = prov.get("input_geom_sha256")
+    if not isinstance(geom_path, str) or not geom_path:
+        if status == "eligible":
+            status = "incomplete"
+        reasons.append("input_geom_path 缺失、为空或非字符串")
+        geom_path = ""
+    if not isinstance(geom_sha, str) or not geom_sha:
+        if status == "eligible":
+            status = "incomplete"
+        reasons.append("input_geom_sha256 缺失、为空或非字符串")
+        geom_sha = ""
+    if geom_path and geom_sha:
+        gp = Path(geom_path)
+        if not gp.is_absolute():
+            gp = ROOT / geom_path
+        # 纵深防御（双查 Gimi REV-02）：解析后必须在项目根内，
+        # 挡 ../ 穿越与软链指向项目外（真实数据 65/65 在根内）
+        try:
+            inside = gp.resolve().is_relative_to(ROOT.resolve())
+        except Exception:
+            inside = False
+        if not inside:
+            status = "blocked"
+            reasons.append(f"input_geom_path 解析后不在项目根内: "
+                           f"{geom_path}")
+        elif not gp.is_file():
+            status = "blocked"
+            reasons.append(f"input_geom_path 文件不存在或非普通文件: "
+                           f"{geom_path}")
+        elif sha256_file(gp) != geom_sha.lower():
             status = "blocked"
             reasons.append("input_geom_sha256 重算不符")
     for o in prov.get("outputs") or []:
-        op = ROOT / (o.get("path") or "")
+        if not isinstance(o, dict) or not isinstance(o.get("path"), str):
+            if status == "eligible":
+                status = "incomplete"
+            reasons.append(f"outputs 项畸形（非对象或 path 非字符串）: {o!r}")
+            continue
+        op = ROOT / o["path"]
         if not op.is_file():
             if status == "eligible":
                 status = "incomplete"
             reasons.append(f"outputs 文件缺失: {o.get('path')}")
-        elif o.get("sha256") and sha256_file(op) != o["sha256"]:
+        elif not isinstance(o.get("sha256"), str) or not o["sha256"]:
+            if status == "eligible":
+                status = "incomplete"
+            reasons.append(f"outputs 哈希字段缺失或为空: {o.get('path')}")
+        elif sha256_file(op) != o["sha256"].lower():
             status = "blocked"
             reasons.append(f"outputs 哈希不符: {o.get('path')}")
     skel_name = d.get("skeleton_final_png") or ""
@@ -163,7 +229,16 @@ def main():
             except Exception:
                 pass
     frozen = versions.most_common(1)[0][0] if versions else None
-    results = [check_tile(t, frozen) for t in tiles]
+    results = []
+    for t in tiles:
+        try:
+            results.append(check_tile(t, frozen))
+        except Exception as e:  # 单块畸形不得拖垮整批清单
+            results.append({
+                "tile_id": t.get("tile_id"),
+                "source_json": (t.get("stats") or {}).get("source_json"),
+                "status": "blocked",
+                "reasons": [f"门禁检查异常: {type(e).__name__}: {e}"]})
     counts = Counter(r["status"] for r in results)
     head = current_head()
     out = {
