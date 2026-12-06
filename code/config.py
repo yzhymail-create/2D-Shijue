@@ -524,6 +524,12 @@ SEM_ANCHOR_LABEL_BIND_MAX_PX = 160    # IPS/C标签绑锚点切点节点半径�
 SEM_CUT_END_MARGIN_PX = 5             # 切段点距弧端像素数下限（太近端不切，
 # 与 trace4 TERM 切弧 pi<5 同口径，8px/单位基准，scale 缩放）
 
+# ---- 拼接入口 eligibility 门禁（GPT 第三轮复审 P1-05，2026-12-06）----
+STITCH_ELIGIBILITY_MANIFEST_REL = "qa/stitch_pilot/stitch_eligibility_manifest.json"
+# stitch_pilot 入口 fail-closed preflight 默认消费的 eligibility
+# 清单（相对项目根）；--eligibility-manifest 可改路径但不可跳过
+# 门禁。清单由 code/stitch_eligibility.py 生成（65 块逐块门禁）。
+
 STITCH_OVERLAP_TANGENT_MAX_DEG = 60.0  # 弧重叠投影切向一致性（GPT P1-4
 # 全面复核 P1-4）：源采样点局部方向与目标折线投影段切线方向差（方向无关
 # 取锐角）超过此值视为投影落到交叉分支、不算覆盖。骨架 8 邻域步进方向

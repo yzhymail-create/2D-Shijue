@@ -129,11 +129,27 @@ GPT 32de1444 后续复核整改（2026-12-05）：
 
 产物落 qa/stitch_pilot/，原始观测不可变（本脚本只读上游 JSON/PNG）。
 用法：PYTHONPATH=<pylibs> python3 stitch_pilot.py
+
+GPT 第三轮复审 P1-05（2026-12-06）入口门禁：main() 开始、读
+任何拼接数据/写任何输出之前，先跑 fail-closed preflight
+（preflight_tiles）：加载 eligibility manifest（默认
+config.STITCH_ELIGIBILITY_MANIFEST_REL，--eligibility-manifest
+可改路径、不可跳过），对请求 tile 逐项校验——manifest 存在
+可解析非空、每 tile 唯一记录、status=eligible、登记的输入
+JSON 路径与哈希（及骨架 PNG 路径与哈希）与实际文件一致；
+任一不合格整批中止（PreflightError），不读数据、不写部分
+结果。静态 TILES 只是默认请求列表，逐项强制校验，无旁路；
+STITCH_USE_SPATIAL_INDEX（oracle 开关）只管候选召回，不管
+门禁。注意：当前默认 manifest（65 网格块）不含 tileA/T2 偏移
+块且 4 个网格基线块为 version_mismatch，故默认 TILES 14 块
+会被门禁拒绝（fail-closed 预期行为，待 16 块重跑+清单重建
+后才可跑）；测试用临时 manifest（code/test_stitch_preflight.py）。
 """
 import hashlib
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -152,6 +168,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "qa" / "stitch_pilot"
 PPU = config.PX_PER_UNIT
 
+# 默认请求列表（P1-05：只是请求，main() 逐项过 preflight
+# 门禁才用；不在 manifest 或非 eligible 的块会被整批拒绝）
 TILES = [
     ("tileA", "qa/work_tileA/channel_fix_20261204_233711.json"),
     ("T2_r02_c02", "qa/work_T2_r02_c02/channel_fix_20261204_235927.json"),
@@ -179,6 +197,149 @@ def sha256_file(p):
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+class PreflightError(RuntimeError):
+    """拼接入口 eligibility 门禁失败（fail-closed，P1-05）。
+
+    抛出时整批中止：尚未读任何拼接数据、尚未写任何输出。"""
+
+
+def preflight_tiles(requested, manifest_path=None, root=None):
+    """拼接入口 fail-closed 门禁（GPT 第三轮复审 P1-05）。
+
+    requested=[(tile_id, rel_json), ...]。逐项校验：
+    1. manifest 存在、可解析、tiles 非空；
+    2. 请求列表非空且 tile_id 不重复；
+    3. 每 tile 在 manifest 中有且仅有一条记录；
+    4. 记录 status 必须为 eligible（version_mismatch/blocked/
+       incomplete/未知状态一律拒）；
+    5. 请求的输入 JSON 相对路径与 manifest 登记 source_json
+       一致，文件存在且 sha256 与登记 json_sha256 一致；
+    6. manifest 登记了骨架 PNG（skeleton_png/skeleton_sha256）
+       时一并校验文件存在与哈希（load_tile 实际读该 PNG）。
+    任一不合格收集全部问题后抛 PreflightError 整批中止。
+    全部通过返回 requested（原样列表）。本函数只读 manifest 与
+    输入文件哈希，不读拼接数据内容、不写任何输出。
+    """
+    root = Path(root) if root is not None else ROOT
+    mpath = Path(manifest_path) if manifest_path is not None else \
+        (root / config.STITCH_ELIGIBILITY_MANIFEST_REL)
+    if not requested:
+        raise PreflightError("preflight: 请求 tile 列表为空，整批中止")
+    problems = []
+    req_ids = [tid for tid, _rel in requested]
+    if len(set(req_ids)) != len(req_ids):
+        problems.append(f"请求 tile_id 重复: {req_ids}")
+    try:
+        raw = mpath.read_text(encoding="utf-8")
+    except Exception as e:
+        raise PreflightError(
+            f"preflight: eligibility manifest 不可读 {mpath}: "
+            f"{type(e).__name__}: {e}，整批中止")
+    try:
+        man = json.loads(raw)
+    except Exception as e:
+        raise PreflightError(
+            f"preflight: eligibility manifest 不可解析 {mpath}: "
+            f"{type(e).__name__}: {e}，整批中止")
+    tiles = man.get("tiles") if isinstance(man, dict) else None
+    if not isinstance(tiles, list) or not tiles:
+        raise PreflightError(
+            f"preflight: eligibility manifest 无 tiles 或为空 "
+            f"{mpath}，整批中止")
+    # manifest 级版本绑定（自家审查 🟡-1，GPT P1-05 要求 3）：
+    # kind/frozen 格式/rerun_required 不过关整批拒，过期清单
+    # 不得放行。
+    if man.get("kind") != "stitch_eligibility_manifest":
+        problems.append(f"manifest kind 非 stitch_eligibility_"
+                        f"manifest: {man.get('kind')!r}")
+    _frozen = man.get("frozen_code_version")
+    _frozen_norm = _frozen.lower() if isinstance(_frozen, str) \
+        and re.fullmatch(r"[0-9a-fA-F]{40}", _frozen) else None
+    if _frozen_norm is None:
+        problems.append(f"manifest frozen_code_version 非 40 位"
+                        f"十六进制 SHA: {_frozen!r}")
+    if man.get("rerun_required") is True:
+        problems.append("manifest rerun_required=true（清单已过期，"
+                        "须重跑重建后才能拼接）")
+    by_id = {}
+    for rec in tiles:
+        if not isinstance(rec, dict) or not rec.get("tile_id"):
+            problems.append(f"manifest 记录畸形（无 tile_id）: {rec!r}")
+            continue
+        by_id.setdefault(rec["tile_id"], []).append(rec)
+    for tid, rel in requested:
+        recs = by_id.get(tid)
+        if not recs:
+            problems.append(f"{tid}: 不在 eligibility manifest 中")
+            continue
+        if len(recs) > 1:
+            problems.append(f"{tid}: manifest 中有 {len(recs)} 条"
+                            f"记录（须唯一）")
+            continue
+        rec = recs[0]
+        if rec.get("status") != "eligible":
+            problems.append(f"{tid}: status={rec.get('status')!r} "
+                            f"非 eligible，reasons={rec.get('reasons')}")
+            continue
+        _cv = rec.get("code_version")
+        _cv_norm = _cv.lower() if isinstance(_cv, str) \
+            and re.fullmatch(r"[0-9a-fA-F]{40}", _cv) else None
+        if _frozen_norm is None or _cv_norm != _frozen_norm:
+            problems.append(f"{tid}: 记录 code_version {_cv!r} 与 "
+                            f"manifest frozen 不一致")
+            continue
+        if rec.get("reasons"):
+            problems.append(f"{tid}: eligible 但 reasons 非空: "
+                            f"{rec.get('reasons')}")
+            continue
+        src = rec.get("source_json")
+        if not isinstance(src, str) or \
+                Path(src).as_posix() != Path(rel).as_posix():
+            problems.append(f"{tid}: 请求路径 {rel} 与 manifest "
+                            f"登记 source_json {src!r} 不一致")
+            continue
+        jp = root / rel
+        if not jp.is_file():
+            problems.append(f"{tid}: 输入 JSON 不存在: {rel}")
+            continue
+        want = rec.get("json_sha256")
+        if not isinstance(want, str) or not want:
+            problems.append(f"{tid}: manifest 缺 json_sha256 登记")
+            continue
+        got = sha256_file(jp)
+        if got.lower() != want.lower():
+            problems.append(f"{tid}: 输入 JSON 哈希不符（登记 "
+                            f"{want}，实际 {got}）")
+            continue
+        sk, skh = rec.get("skeleton_png"), rec.get("skeleton_sha256")
+        if not sk or not skh:
+            problems.append(f"{tid}: eligible 记录缺骨架登记字段 "
+                            f"skeleton_png/skeleton_sha256")
+            continue
+        sp = root / sk
+        if not sp.is_file():
+            problems.append(f"{tid}: 骨架 PNG 不存在: {sk}")
+        elif sha256_file(sp).lower() != str(skh).lower():
+            problems.append(f"{tid}: 骨架 PNG 哈希不符: {sk}")
+        else:
+            # 登记骨架须与 load_tile 实际读取的一致（审查 🟡-2）
+            try:
+                _d = json.loads(jp.read_text(encoding="utf-8"))
+                _want = (jp.parent / str(
+                    _d.get("skeleton_final_png") or "")).resolve()
+                if _want != sp.resolve():
+                    problems.append(
+                        f"{tid}: 登记骨架 {sk} 与 JSON 实际骨架 "
+                        f"{_d.get('skeleton_final_png')!r} 不一致")
+            except Exception as e:
+                problems.append(f"{tid}: 输入 JSON 不可解析: {e}")
+    if problems:
+        raise PreflightError(
+            "preflight 门禁未通过，整批中止（未读拼接数据、"
+            "未写输出）:\n- " + "\n- ".join(problems))
+    return list(requested)
 
 
 def px_to_drawing(px, py, bbox):
@@ -2992,10 +3153,37 @@ def _recall_zone_pairs(items):
     return sorted(out)
 
 
-def main():
+def main(tiles=None, manifest_path=None, out_dir=None):
+    """拼接入口（P1-05）：先 preflight 门禁，通过才进拼接。
+
+    tiles=[(tile_id, rel_json), ...]，缺省用静态 TILES（逐项
+    强制校验，无旁路）；manifest_path 缺省
+    config.STITCH_ELIGIBILITY_MANIFEST_REL；out_dir 缺省模块
+    OUT。门禁失败抛 PreflightError，此时未读拼接数据、未建
+    输出目录、未写任何输出。"""
+    requested = list(tiles) if tiles is not None else list(TILES)
+    preflight_tiles(requested, manifest_path=manifest_path)
+    # registry 记 manifest 哈希（Gimi 补审）：产物可回指门禁清单
+    _mp = Path(manifest_path) if manifest_path else \
+        ROOT / config.STITCH_ELIGIBILITY_MANIFEST_REL
+    _msha = hashlib.sha256(_mp.read_bytes()).hexdigest()
+    global OUT
+    _out_old = OUT
+    if out_dir is not None:
+        OUT = Path(out_dir)
+    try:
+        _stitch_main(requested, manifest_sha=_msha,
+                     manifest_path=str(_mp))
+    finally:
+        OUT = _out_old
+
+
+def _stitch_main(requested, manifest_sha=None, manifest_path=None):
     OUT.mkdir(parents=True, exist_ok=True)
-    tiles = [load_tile(tid, rel) for tid, rel in TILES]
+    tiles = [load_tile(tid, rel) for tid, rel in requested]
     registry = {"generated_by": "stitch_pilot.py (R55 原型)",
+                "eligibility_manifest": manifest_path,
+                "eligibility_manifest_sha256": manifest_sha,
                 "tiles": [], "observations": []}
     all_obs = {"arcs": [], "junctions": [], "nodes": [], "zones": [], "bx": []}
     for t in tiles:
@@ -3728,4 +3916,31 @@ def draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    _ap = argparse.ArgumentParser(
+        description="R55 跨块拼接原型（入口带 eligibility "
+                    "fail-closed 门禁，GPT 第三轮复审 P1-05）")
+    _ap.add_argument("--eligibility-manifest", default=None,
+                     help="eligibility manifest 路径（缺省 "
+                          "config.STITCH_ELIGIBILITY_MANIFEST_REL；"
+                          "只改路径，不可跳过门禁）")
+    _ap.add_argument("--out-dir", default=None,
+                     help="输出目录（缺省 qa/stitch_pilot/）")
+    _ap.add_argument("--tile", action="append", default=None,
+                     help="tile_id（须在 TILES 中），可重复；"
+                          "缺省请求全部 TILES")
+    _args = _ap.parse_args()
+    _req = None
+    if _args.tile:
+        _map = dict(TILES)
+        _unknown = [t for t in _args.tile if t not in _map]
+        if _unknown:
+            raise SystemExit("未知 tile（不在 TILES）: %s" % _unknown)
+        _req = [(t, _map[t]) for t in _args.tile]
+    try:
+        main(tiles=_req,
+             manifest_path=_args.eligibility_manifest,
+             out_dir=_args.out_dir)
+    except PreflightError as _e:
+        print(str(_e), file=sys.stderr)
+        raise SystemExit(2)

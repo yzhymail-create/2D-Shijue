@@ -42,6 +42,7 @@ import argparse
 import json
 import math
 import os
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -64,6 +65,7 @@ from skimage.morphology import skeletonize
 import config
 import objects as objects_mod
 import skel_utils
+import stitch_eligibility
 import trace_tile
 import zone
 
@@ -81,6 +83,34 @@ TILE_SPECS = {
     "val": {"bbox": (26800.0, 550.0, 27200.0, 850.0),
             "work": "work_val", "geom": "val_geom_8px.png"},
 }
+
+
+def get_code_version():
+    """取当前 git HEAD 完整 SHA，返回 (sha, error)。
+
+    成功：sha 为 40 位十六进制（小写规范化，校验定义在
+    stitch_eligibility.normalize_sha40）、error=None。
+    失败（非 git 环境/命令失败/输出非 40 位 SHA）：sha=""、
+    error 为原因串——绝不回退 "unknown" 之类可通过非空校验
+    的假版本（GPT 第三轮复审 P1-04）；调用方把 error 写进
+    provenance.version_error，eligibility 门禁必然拦截
+    （code_version 空=incomplete，version_error 非空=blocked）。
+    """
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(Path(__file__).resolve().parent.parent),
+             "rev-parse", "HEAD"],
+            capture_output=True, text=True, timeout=10)
+        sha = stitch_eligibility.normalize_sha40(r.stdout.strip())
+        if r.returncode == 0 and sha:
+            return sha, None
+        return "", ("git rev-parse HEAD 失败或输出非 40 位十六进制 "
+                    "SHA: rc=%s stdout=%r stderr=%r"
+                    % (r.returncode, r.stdout.strip(),
+                       r.stderr.strip()))
+    except Exception as e:
+        return "", ("git rev-parse HEAD 异常: %s: %s"
+                    % (type(e).__name__, e))
 
 
 def tile_spec(name):
@@ -241,20 +271,16 @@ def main():
                 h.update(chunk)
         return h.hexdigest()
 
-    try:
-        code_version = subprocess.run(
-            ["git", "-C", str(Path(__file__).resolve().parent.parent),
-             "rev-parse", "HEAD"],
-            capture_output=True, text=True, timeout=10).stdout.strip() \
-            or "unknown"
-    except Exception:
-        code_version = "unknown"
+    # P1-04：取不到有效 SHA 时 code_version 置空 + provenance
+    # 记 version_error（见 get_code_version），不写 "unknown"。
+    code_version, version_error = get_code_version()
     config_snapshot = {
         k: v for k, v in sorted(vars(config).items())
         if k.startswith(("CHANNEL_", "CLIP_CHANNEL", "BOUNDARY_"))
         and isinstance(v, (int, float, str))}
     provenance = {
         "code_version_full_sha": code_version,
+        "version_error": version_error,
         "code_version_note": "本地 git 完整 SHA；远程提交映射见 "
                              "docs/提交映射表_本地远程.md",
         "input_geom_path": str(geom_path),

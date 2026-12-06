@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """stitch_eligibility 门禁负向测试（GPT 第二轮复审 P1-01/P1-02，
-2026-12-06）。
+2026-12-06；第三轮复审 P1-04 严格 SHA 格式，2026-12-06）。
 
 合成最小 tile 夹具（tmp 目录，不碰真实数据），覆盖：
 - 正向：字段齐全、哈希一致、版本两字段一致 → eligible；
@@ -8,7 +8,10 @@
   incomplete、geom_sha256 改空→incomplete、哈希篡改→blocked；
 - P1-02 负例：顶层 code_version 与 provenance.
   code_version_full_sha 不一致→blocked；
-- 附加：provenance 字段值为空字符串→incomplete。
+- 附加：provenance 字段值为空字符串→incomplete；
+- P1-04 六例：双 unknown/双短串/双非十六进制/一有效一无效/
+  双有效不一致→blocked，双有效一致（大小写规范化）→eligible；
+  另 version_error 非空→blocked。
 
 运行：python3 code/test_stitch_eligibility.py（项目根目录）
 """
@@ -41,7 +44,7 @@ def build(root: Path):
     geom = root / "input" / "geom.dxf"
     geom.parent.mkdir(parents=True)
     geom.write_bytes(b"fake-geom-content")
-    skel_name = "skel_20261206_090000.png"
+    skel_name = "skeleton_final_20261206_090000.png"
     (tile_dir / skel_name).write_bytes(b"\x89PNG-fake")
     snap = {"CHANNEL_X": 1}
     snap_sha = hashlib.sha256(json.dumps(
@@ -55,7 +58,12 @@ def build(root: Path):
             "input_geom_path": str(geom),
             "input_geom_sha256": se.sha256_file(geom),
             "config_snapshot_sha256": snap_sha,
-            "outputs": [],
+            "config_py_sha256": "d" * 64,
+            "exit_code": 0,
+            "finished_at": "2026-12-06T09:00:00",
+            "outputs": [{"path": "qa/tiles/T_test/" + skel_name,
+                         "sha256": hashlib.sha256(
+                             b"\x89PNG-fake").hexdigest()}],
         },
         "channels": [],
         "clip_eyelet_nodes": [],
@@ -159,6 +167,59 @@ def main():
 
     r = run_case(delete_geom=True)
     check("双查 负例 reasons 非空", bool(r["reasons"]), True)
+
+    # P1-04 严格 SHA 格式六例（GPT 第三轮复审，2026-12-06）：
+    # 字段相等不等于版本身份有效；空=incomplete（上方已覆盖），
+    # 非空格式无效=blocked，比较在小写规范化后做。
+    def _set_cv(top, prov):
+        def f(d):
+            d["code_version"] = top
+            d["provenance"]["code_version_full_sha"] = prov
+        return f
+
+    r = run_case(_set_cv("unknown", "unknown"))
+    check("P1-04 双 unknown", r["status"], "blocked")
+
+    r = run_case(_set_cv("abc123", "abc123"))
+    check("P1-04 双短串", r["status"], "blocked")
+
+    r = run_case(_set_cv("g" * 40, "g" * 40))
+    check("P1-04 双非十六进制（40 位含 g）", r["status"], "blocked")
+
+    r = run_case(_set_cv(CV, "unknown"))
+    check("P1-04 一有效一无效", r["status"], "blocked")
+
+    r = run_case(_set_cv("b" * 40, "c" * 40))
+    check("P1-04 双有效不一致", r["status"], "blocked")
+
+    r = run_case(_set_cv("A" * 40, "a" * 40))
+    check("P1-04 双有效一致（大小写规范化）", r["status"], "eligible")
+
+    r = run_case(lambda d: d["provenance"].update(
+        version_error="git rev-parse HEAD 失败（合成）"))
+    check("P1-04 version_error 非空", r["status"], "blocked")
+
+    # Gimi 补审高严重 a/b（2026-12-06）：路径越界与崩溃产物
+    r = run_case(lambda d: d["provenance"].update(exit_code=1))
+    check("Gimi exit_code 非 0（崩溃产物）", r["status"], "blocked")
+
+    r = run_case(lambda d: d["provenance"].update(exit_code=None))
+    check("Gimi exit_code 缺失（未正常结束）", r["status"], "blocked")
+
+    r = run_case(lambda d: d["provenance"].update(outputs=[]))
+    check("Gimi outputs 为空", r["status"], "incomplete")
+
+    r = run_case(lambda d: d["provenance"].update(
+        outputs=[{"path": "../outside.png", "sha256": "e" * 64}]))
+    check("Gimi outputs 路径越界", r["status"], "blocked")
+
+    r = run_case(lambda d: d.update(
+        skeleton_final_png="../skeleton_final_20261206_090000.png"))
+    check("Gimi 骨架名带路径越界", r["status"], "blocked")
+
+    r = run_case(lambda d: d["provenance"].update(
+        config_py_sha256="not-hex"))
+    check("Gimi config_py_sha256 格式无效", r["status"], "incomplete")
 
     print(f"test_stitch_eligibility: {PASS}/{PASS + FAIL} PASS")
     return 1 if FAIL else 0

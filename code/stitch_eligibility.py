@@ -11,7 +11,12 @@
    为空=incomplete、文件不存在=blocked、哈希不符=blocked
    （GPT 第二轮复审 P1-01，2026-12-06）；顶层 code_version
    与 provenance.code_version_full_sha 必须严格相等（生产端
-   同一变量写入），不一致=blocked（P1-02）；
+   同一变量写入），不一致=blocked（P1-02）；两字段还须分别
+   是 40 位十六进制 SHA（GPT 第三轮复审 P1-04，2026-12-06）：
+   空/缺失=incomplete（同上口径），非空但格式无效（unknown/
+   短串/非十六进制）=blocked，大小写规范化（小写）后比较；
+   provenance.version_error 非空（生产端取版本失败标记）
+   =blocked；
 5. boundary_continuation 必需字段（6 项）与 channels/clip_eyelet_nodes
    等 schema 字段齐全；
 6. 版本一致：code_version 与本批冻结版本（65 块众数）一致，
@@ -27,6 +32,7 @@
 """
 import hashlib
 import json
+import re
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -51,6 +57,28 @@ def sha256_file(p):
     return h.hexdigest()
 
 
+# 代码版本严格格式（GPT 第三轮复审 P1-04）：必须是 40 位十六
+# 进制 Git commit SHA。生产端 run_channel_fix.get_code_version
+# 与本门禁共用此定义（名称只在一处定义）。
+SHA40_RE = re.compile(r"^[0-9a-fA-F]{40}$")
+
+
+def normalize_sha40(v):
+    """v 是 40 位十六进制 SHA 时返回小写规范化串，否则 None。"""
+    if isinstance(v, str) and SHA40_RE.fullmatch(v):
+        return v.lower()
+    return None
+
+
+def inside_root(p):
+    """路径解析后是否在项目根内（Gimi 补审高严重 a：outputs/
+    skeleton/source_json 与 input_geom_path 同口径防越界）。"""
+    try:
+        return Path(p).resolve().is_relative_to(ROOT.resolve())
+    except Exception:
+        return False
+
+
 def current_head():
     try:
         return subprocess.run(
@@ -70,6 +98,9 @@ def check_tile(entry, frozen_version):
         return {**info, "status": "incomplete",
                 "reasons": ["manifest 无 source_json"]}
     jp = ROOT / sj
+    if not inside_root(jp):
+        return {**info, "status": "blocked",
+                "reasons": [f"source_json 解析后不在项目根内: {sj}"]}
     if not jp.is_file():
         return {**info, "status": "blocked",
                 "reasons": ["channel_fix JSON 不存在"]}
@@ -117,13 +148,35 @@ def check_tile(entry, frozen_version):
     # run_channel_fix.py 同一变量 code_version 同时写入顶层
     # code_version 与 provenance.code_version_full_sha，两者必须
     # 严格相等；不一致说明产物被篡改或混版，blocked。
+    # 严格格式校验（GPT 第三轮复审 P1-04）：两字段分别须是
+    # 40 位十六进制 SHA；空/缺失已由上方 incomplete 口径拦截，
+    # 非空但格式无效（unknown/短串/非十六进制）=blocked；
+    # 相等比较在小写规范化后做。字段相等不等于版本身份有效。
     cv_top = d.get("code_version")
     cv_prov = prov.get("code_version_full_sha")
-    if cv_top and cv_prov and cv_top != cv_prov:
+    norm_top = normalize_sha40(cv_top)
+    norm_prov = normalize_sha40(cv_prov)
+    if isinstance(cv_top, str) and cv_top and norm_top is None:
+        status = "blocked"
+        reasons.append(f"code_version 不是 40 位十六进制 SHA: "
+                       f"{cv_top!r}")
+    if isinstance(cv_prov, str) and cv_prov and norm_prov is None:
+        status = "blocked"
+        reasons.append(f"provenance.code_version_full_sha 不是 "
+                       f"40 位十六进制 SHA: {cv_prov!r}")
+    if norm_top and norm_prov and norm_top != norm_prov:
         status = "blocked"
         reasons.append(f"code_version 与 provenance."
                        f"code_version_full_sha 不一致: "
                        f"{cv_top} vs {cv_prov}")
+    # 生产端取版本失败标记（P1-04：run_channel_fix 取 SHA 失败
+    # 时 code_version 置空并记 version_error）；标记非空说明
+    # 产物无可追溯代码版本，blocked（纵深防御：即便版本字段
+    # 后来被填上，失败标记未清也不放行）。
+    if prov.get("version_error"):
+        status = "blocked"
+        reasons.append(f"provenance.version_error 非空（生产端取"
+                       f"代码版本失败）: {prov['version_error']}")
     # 坐标变换与 bbox 一致性（审查 2026-12-05 🟡-2：不只查存在）
     tr = bc.get("px_to_drawing_transform") or {}
     bb = entry.get("bbox_drawing") or [None] * 4
@@ -178,6 +231,29 @@ def check_tile(entry, frozen_version):
         elif sha256_file(gp) != geom_sha.lower():
             status = "blocked"
             reasons.append("input_geom_sha256 重算不符")
+    # 崩溃产物拦截（Gimi 补审高严重 b）：生产端正常结束才写
+    # exit_code=0/finished_at/outputs，崩溃时三者为空，不得放行。
+    if isinstance(prov.get("exit_code"), bool) \
+            or prov.get("exit_code") != 0:
+        status = "blocked"
+        reasons.append(f"provenance.exit_code 非 0（崩溃或未正常"
+                       f"结束）: {prov.get('exit_code')!r}")
+    if not prov.get("finished_at"):
+        if status == "eligible":
+            status = "incomplete"
+        reasons.append("provenance.finished_at 缺失或为空")
+    if not prov.get("outputs"):
+        if status == "eligible":
+            status = "incomplete"
+        reasons.append("provenance.outputs 为空（无产物登记）")
+    # config_py_sha256 格式校验（Gimi 补审：记录了但从不核验；
+    # 与当前 config.py 全等校验排后——旧批次 config 本就不同，
+    # 版本一致性已由冻结版本门禁覆盖，此处先验格式）。
+    cpy = prov.get("config_py_sha256")
+    if not (isinstance(cpy, str) and re.fullmatch(r"[0-9a-fA-F]{64}", cpy)):
+        if status == "eligible":
+            status = "incomplete"
+        reasons.append(f"config_py_sha256 缺失或非 64 位十六进制: {cpy!r}")
     for o in prov.get("outputs") or []:
         if not isinstance(o, dict) or not isinstance(o.get("path"), str):
             if status == "eligible":
@@ -185,7 +261,10 @@ def check_tile(entry, frozen_version):
             reasons.append(f"outputs 项畸形（非对象或 path 非字符串）: {o!r}")
             continue
         op = ROOT / o["path"]
-        if not op.is_file():
+        if not inside_root(op):
+            status = "blocked"
+            reasons.append(f"outputs 路径解析后不在项目根内: {o['path']}")
+        elif not op.is_file():
             if status == "eligible":
                 status = "incomplete"
             reasons.append(f"outputs 文件缺失: {o.get('path')}")
@@ -198,17 +277,26 @@ def check_tile(entry, frozen_version):
             reasons.append(f"outputs 哈希不符: {o.get('path')}")
     skel_name = d.get("skeleton_final_png") or ""
     skel = jp.parent / skel_name
-    if not skel_name or not skel.is_file() or skel.stat().st_size == 0:
+    if skel_name and (Path(skel_name).name != skel_name
+                      or not inside_root(skel)):
+        status = "blocked"
+        reasons.append(f"skeleton_final_png 不是纯文件名或越出"
+                       f"项目根: {skel_name!r}")
+    elif not skel_name or not skel.is_file() or skel.stat().st_size == 0:
         status = "blocked"
         reasons.append("骨架 PNG 不存在或为空")
     else:
         info["skeleton_png"] = str(skel.relative_to(ROOT))
         info["skeleton_sha256"] = sha256_file(skel)
         ts = (d.get("run_id") or "").replace("channel_fix_", "")
-        if ts and ts not in skel_name:
+        if ts and skel_name != f"skeleton_final_{ts}.png":
             status = "blocked"
-            reasons.append("骨架 PNG 时间戳与 run_id 不对应")
-    if frozen_version and d.get("code_version") != frozen_version:
+            reasons.append("骨架 PNG 文件名与 run_id 不严格对应: "
+                           f"{skel_name} vs skeleton_final_{ts}.png")
+    # 冻结版本比较同样在小写规范化后做（P1-04）；冻结版本本
+    # 身格式无效时不判 mismatch（各块已按格式校验逐块拦截）。
+    norm_frozen = normalize_sha40(frozen_version)
+    if norm_frozen and norm_top != norm_frozen:
         if status == "eligible":
             status = "version_mismatch"
         reasons.append(f"code_version {d.get('code_version')} "
@@ -224,10 +312,16 @@ def main():
         sj = (t.get("stats") or {}).get("source_json")
         if sj and (ROOT / sj).is_file():
             try:
-                versions[json.loads((ROOT / sj).read_text(
-                    encoding="utf-8")).get("code_version")] += 1
+                # 冻结众数只数合法 40 位 SHA（Gimi 补审：None/
+                # unknown 不得污染选举）
+                v = normalize_sha40(json.loads((ROOT / sj).read_text(
+                    encoding="utf-8")).get("code_version"))
+                if v:
+                    versions[v] += 1
             except Exception:
                 pass
+    dup_ids = [tid for tid, n in Counter(
+        t.get("tile_id") for t in tiles).items() if n > 1]
     frozen = versions.most_common(1)[0][0] if versions else None
     results = []
     for t in tiles:
@@ -239,8 +333,28 @@ def main():
                 "source_json": (t.get("stats") or {}).get("source_json"),
                 "status": "blocked",
                 "reasons": [f"门禁检查异常: {type(e).__name__}: {e}"]})
+    for r in results:  # 重复 tile_id 整批污染，重复者全 blocked
+        if r.get("tile_id") in dup_ids:
+            r["status"] = "blocked"
+            r.setdefault("reasons", []).append(
+                f"tile_id 在源 manifest 中重复: {r.get('tile_id')}")
     counts = Counter(r["status"] for r in results)
     head = current_head()
+    # P1-06：生成时工作区状态必须记录（只读 rev-parse 不查脏
+    # 是真缺陷，Gimi 补审核对成立）。正式基线要求 clean；
+    # dirty 时如实记录文件清单，不得假装可复现。
+    try:
+        _porc = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=str(ROOT),
+            capture_output=True, text=True, timeout=10).stdout.splitlines()
+        # 只列已跟踪文件的改动（未跟踪的 qa 产物数百个，只记数）
+        dirty = [l for l in _porc if not l.startswith("??")]
+        untracked_n = sum(1 for l in _porc if l.startswith("??"))
+    except Exception:
+        dirty = ["<git status 失败>"]
+        untracked_n = -1
+    import platform
+    from datetime import datetime, timezone
     out = {
         "kind": "stitch_eligibility_manifest",
         "generated_by": "code/stitch_eligibility.py",
@@ -248,6 +362,14 @@ def main():
         "frozen_code_version": frozen,
         "code_version_distribution": dict(versions),
         "current_head_sha": head,
+        "git_clean": not dirty,
+        "git_dirty_files": dirty,
+        "git_untracked_count": untracked_n,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "python_version": platform.python_version(),
+        "head_sha_note": "本地 git 提交 SHA；本地历史不进 GitHub，"
+                         "与远程 main 提交靠提交信息中的本地 SHA "
+                         "对应（映射表），不要求两 SHA 相等。",
         "rerun_required": (head != frozen) if (head and frozen) else None,
         "rerun_note": "当前代码 HEAD 与本批冻结版本不同：65 块扩围"
                       "拼接前须按 GPT 顺序第 2 步重跑基线块并重新"
