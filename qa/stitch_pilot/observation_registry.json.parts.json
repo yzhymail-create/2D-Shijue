@@ -1,0 +1,1 @@
+{"parts": ["qa/stitch_pilot/observation_registry.json.part1.txt", "qa/stitch_pilot/observation_registry.json.part2.txt"], "target": "qa/stitch_pilot/observation_registry.json", "note": "observation_registry.json 1.4MB超单文件推送上限，拆2片；按序拼接还原"}

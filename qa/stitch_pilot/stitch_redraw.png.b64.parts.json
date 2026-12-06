@@ -1,0 +1,1 @@
+{"parts": ["qa/stitch_pilot/stitch_redraw.png.b64.txt.part1.txt", "qa/stitch_pilot/stitch_redraw.png.b64.txt.part2.txt", "qa/stitch_pilot/stitch_redraw.png.b64.txt.part3.txt", "qa/stitch_pilot/stitch_redraw.png.b64.txt.part4.txt"], "target": "qa/stitch_pilot/stitch_redraw.png.b64.txt", "note": "stitch_redraw.png的base64 3.8MB超单文件推送上限，拆4片；按序拼接还原后base64解码得PNG"}

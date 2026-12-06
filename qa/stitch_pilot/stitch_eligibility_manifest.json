@@ -2,911 +2,752 @@
  "kind": "stitch_eligibility_manifest",
  "generated_by": "code/stitch_eligibility.py",
  "source_manifest": "qa/tiles/manifest.json",
- "frozen_code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
- "frozen_code_tree_sha": "d224feea46c85ee013b9ff04e2b3140b84a137db",
+ "frozen_code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+ "frozen_code_tree_sha": "f97b69777a09325062b0f430984d40f1205cbd01",
  "frozen_code_tree_sha_note": "冻结版本 code/ 子树指纹（内容寻址对象标识，GPT 第六轮 P1-09）：本地冻结 commit 对象存在时为 git rev-parse <frozen>:code；对象不存在（全新 clone）时取结构化映射唯一条目的 code_tree_sha；拼接入口以此锚定 manifest code_tree_sha，不再要求新机器本地存在冻结 commit。",
- "frozen_commit_remote_sha": "f67de90ca862dd77164832f142e4985628a1ef16",
- "frozen_tree_witness_remote_sha": "236aae1997404af72c575f00bafe193ea912f4d9",
+ "frozen_commit_remote_sha": "347f82f4bbf9748409e23a7373e98170f2494018",
+ "frozen_tree_witness_remote_sha": "347f82f4bbf9748409e23a7373e98170f2494018",
  "frozen_tree_witness_note": "冻结树远程见证提交（GPT 第七轮 P2-10）：已核实其 :code 树等于 frozen_code_tree_sha；拼接入口运行时校验该关系，见证对象缺失默认 fail-closed（显式降级开关见 config.ALLOW_UNVERIFIED_REMOTE_MAPPING）。",
  "allow_unverified_remote_mapping": false,
  "commit_mapping_rel": "qa/stitch_pilot/commit_mapping.json",
- "commit_mapping_sha256": "0d22603708899651ff446dfa87ba70a178fb4734bc39cefc0403692c2dbfe1d9",
+ "commit_mapping_sha256": "78b4059cde8a4fb77c5945619c10389bc08c5c12720be000e897dc3caa33be81",
  "frozen_tree_object_local": true,
  "frozen_tree_resolve_error": null,
  "code_version_distribution": {
-  "62f61a1fc45a9176f4cef04e0113e27944ff3282": 49,
-  "6498264aaa5211abacadb917c1c3ae784f900818": 6,
-  "4bbebaabc9226bfcd2d46f6e889594a08708cf27": 4,
-  "a76417b5741482ef9c614f36fdf6e518a2943cc0": 5,
-  "7ffbb526cfae7f90e551a94791d158d4a27071d5": 1
+  "7555171e426cf1c69d8f1158d184118109cb6c55": 65
  },
- "current_head_sha": "d942984a8674be52aa8037b5f45f6a22d4d954bd",
- "code_tree_sha": "a8c037e498ba0573eb4b8d13be02d3d66b327ed2",
+ "current_head_sha": "e79de1a226f69d5edfdc81505d56652ca575d242",
+ "code_tree_sha": "f97b69777a09325062b0f430984d40f1205cbd01",
  "code_tree_sha_note": "正式基线标识：生成时 HEAD 的 code/ 子树指纹（git rev-parse HEAD:code）；拼接入口实时复核此指纹与当前工作区（P1-08），提交 manifest 本身不改变它。",
- "git_clean": false,
+ "git_clean": true,
  "git_clean_definition": "已跟踪修改/删除/重命名=dirty；未跟踪且位于 code/ 下=dirty（逐个列 git_untracked_code_files）；其余未跟踪（qa/output 产物，含 qa 驱动脚本——仅选 tile/输出目录，tile 仍经拼接入口 preflight逐项校验）只计数不判 dirty；git_untracked_count 只计非 code/ 未跟踪，与旧口径（全部 ??）不可直接比",
- "git_dirty_files": [
-  " M code/bind3.py",
-  " M code/ocr_rot.py",
-  " M \"docs/GPT\\347\\254\\254\\344\\270\\203\\350\\275\\256\\345\\244\\215\\345\\256\\241_fresh_clone\\345\\216\\237\\345\\247\\213\\346\\227\\245\\345\\277\\227_20261206.txt\"",
-  " M \"docs/\\351\\227\\256\\351\\242\\230\\346\\225\\264\\346\\224\\271\\345\\217\\260\\350\\264\\246.md\"",
-  " M qa/stitch_pilot/stitch_result.json"
- ],
+ "git_dirty_files": [],
  "git_untracked_code_files": [],
- "git_untracked_count": 364,
- "generated_at": "2026-12-06T06:53:50.806841+00:00",
- "python_version": "3.12.3",
+ "git_untracked_count": 68,
+ "generated_at": "2026-12-06T08:33:56.456517+00:00",
+ "python_version": "3.12.7",
  "head_sha_note": "本地 git 提交 SHA；本地历史不进 GitHub，与远程 main 提交的对应关系见 docs/提交映射表_本地远程.md（2026-12-06 各批映射与 blob SHA 对照随本轮同批推仓，本轮远程 SHA 推送后回读补记），不要求两 SHA 相等。",
- "rerun_required": true,
- "rerun_reasons": [
-  "当前 code 树与本批冻结版本 code 树不同（或冻结对象不可解析）",
-  "生成时工作区非 clean（正式基线只接受 clean 清单）"
- ],
+ "rerun_required": false,
+ "rerun_reasons": [],
  "rerun_note": "rerun_required=true 时拼接入口整批拒绝：65 块扩围拼接前须按 GPT 顺序重跑基线块、在 clean 工作区重新生成本清单（旧产物不与新代码混跑，dirty 清单不作正式基线）。",
  "counts": {
-  "blocked": 65
+  "eligible": 65
  },
  "tiles": [
   {
    "tile_id": "T_r00_c00",
-   "source_json": "qa/work_T_r00_c00/channel_fix_20261205_114801.json",
-   "run_id": "channel_fix_20261205_114801",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "17ad6a5f038b11c6aadbaf18b0f1192d694cf818b2f34e209a2fe34f1bb3850f",
-   "skeleton_png": "qa/work_T_r00_c00/skeleton_final_20261205_114801.png",
+   "source_json": "qa/work_T_r00_c00/channel_fix_20261206_082448.json",
+   "run_id": "channel_fix_20261206_082448",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "4531edda419665b7dad9f412e2471adcf5006cecc9d4825ceafbf0b9504d7ec8",
+   "skeleton_png": "qa/work_T_r00_c00/skeleton_final_20261206_082448.png",
    "skeleton_sha256": "168652c5a90e7347c45eff7484583fd691af30d1f13ae75dff2bd4925be78b83",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c00/T_r00_c00_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c01",
-   "source_json": "qa/work_T_r00_c01/channel_fix_20261204_234554.json",
-   "run_id": "channel_fix_20261204_234554",
-   "code_version": "6498264aaa5211abacadb917c1c3ae784f900818",
-   "json_sha256": "5021dab4d9452e41a57e63459281f6dc72c7f74d9d9a83cd9d9efaf94c8fbd45",
-   "skeleton_png": "qa/work_T_r00_c01/skeleton_final_20261204_234554.png",
+   "source_json": "qa/work_T_r00_c01/channel_fix_20261206_082453.json",
+   "run_id": "channel_fix_20261206_082453",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "cb442f7c1a45b05b9e6f5c79a155a814fc249a4fc8e90dcadb8f7ab9212cd84b",
+   "skeleton_png": "qa/work_T_r00_c01/skeleton_final_20261206_082453.png",
    "skeleton_sha256": "e04f72875b118174fcb260f5286ec4535360b24817b7afd152fd37e9087815e1",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c01/T_r00_c01_geom_8px.png",
-    "code_version 6498264aaa5211abacadb917c1c3ae784f900818 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c02",
-   "source_json": "qa/work_T_r00_c02/channel_fix_20261205_114801.json",
-   "run_id": "channel_fix_20261205_114801",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "e139035e38bdfd538423e7e18fc18c3994e570732aaae4220e46731339a23875",
-   "skeleton_png": "qa/work_T_r00_c02/skeleton_final_20261205_114801.png",
+   "source_json": "qa/work_T_r00_c02/channel_fix_20261206_082458.json",
+   "run_id": "channel_fix_20261206_082458",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "31e60ed9aa791e97972b9f00b7d948ed1456f2b3206e126efef4333f6b1d9f83",
+   "skeleton_png": "qa/work_T_r00_c02/skeleton_final_20261206_082458.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c02/T_r00_c02_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c03",
-   "source_json": "qa/work_T_r00_c03/channel_fix_20261205_114813.json",
-   "run_id": "channel_fix_20261205_114813",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "6926f53730f8a4989644a4b9913cef68834331bb56e556171c9e0effe65a0d52",
-   "skeleton_png": "qa/work_T_r00_c03/skeleton_final_20261205_114813.png",
+   "source_json": "qa/work_T_r00_c03/channel_fix_20261206_082502.json",
+   "run_id": "channel_fix_20261206_082502",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "5db6e2e01babd8a84b5f9a27ba9fff50d420834068007ec3a4123d2b8c8174e1",
+   "skeleton_png": "qa/work_T_r00_c03/skeleton_final_20261206_082502.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c03/T_r00_c03_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c04",
-   "source_json": "qa/work_T_r00_c04/channel_fix_20261205_114813.json",
-   "run_id": "channel_fix_20261205_114813",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "43fad33a29adeeacd8614dac6be5bebe1aeb0cdf7262a4e52a6171e1edd256ac",
-   "skeleton_png": "qa/work_T_r00_c04/skeleton_final_20261205_114813.png",
+   "source_json": "qa/work_T_r00_c04/channel_fix_20261206_082507.json",
+   "run_id": "channel_fix_20261206_082507",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "804afa3a4847b01f446ec26adc901780b2868ebe87a9a8360daeb777a0c00ff8",
+   "skeleton_png": "qa/work_T_r00_c04/skeleton_final_20261206_082507.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c04/T_r00_c04_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c05",
-   "source_json": "qa/work_T_r00_c05/channel_fix_20261205_114716.json",
-   "run_id": "channel_fix_20261205_114716",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "1653b35d6327cf29afe55e698404212d6af7c2ef151bf3d38b9f7b3552ae0737",
-   "skeleton_png": "qa/work_T_r00_c05/skeleton_final_20261205_114716.png",
+   "source_json": "qa/work_T_r00_c05/channel_fix_20261206_082512.json",
+   "run_id": "channel_fix_20261206_082512",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "da131a4864d8f269f2c96efb0d620dd96097a86a4563b9b1b279c7621cd425d9",
+   "skeleton_png": "qa/work_T_r00_c05/skeleton_final_20261206_082512.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c05/T_r00_c05_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c06",
-   "source_json": "qa/work_T_r00_c06/channel_fix_20261205_114826.json",
-   "run_id": "channel_fix_20261205_114826",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "f67477d8370a0ebe1b9f86cb27af4cef9e1757dc152b33e39e69c152a7ab638a",
-   "skeleton_png": "qa/work_T_r00_c06/skeleton_final_20261205_114826.png",
+   "source_json": "qa/work_T_r00_c06/channel_fix_20261206_082517.json",
+   "run_id": "channel_fix_20261206_082517",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "47721cf8dae09199e8e09e64bc222a3ee1ca17214b66e0293b64f8ff64bc3cc8",
+   "skeleton_png": "qa/work_T_r00_c06/skeleton_final_20261206_082517.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c06/T_r00_c06_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c07",
-   "source_json": "qa/work_T_r00_c07/channel_fix_20261205_114826.json",
-   "run_id": "channel_fix_20261205_114826",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "3d00313bc2ce28eaa7ed58a6a6d5768b6856e7ed45b78969379fbd8de8ddc64e",
-   "skeleton_png": "qa/work_T_r00_c07/skeleton_final_20261205_114826.png",
+   "source_json": "qa/work_T_r00_c07/channel_fix_20261206_082522.json",
+   "run_id": "channel_fix_20261206_082522",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "27a20e6d621a909b76d75fdf8f1cf397d8039a1302b53367ef46472e2eaab12d",
+   "skeleton_png": "qa/work_T_r00_c07/skeleton_final_20261206_082522.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c07/T_r00_c07_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c08",
-   "source_json": "qa/work_T_r00_c08/channel_fix_20261205_114835.json",
-   "run_id": "channel_fix_20261205_114835",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "b91a99db7c41e3b072bd9876bcc87db97a4aba7eec6dc25ae95de94874b9d82d",
-   "skeleton_png": "qa/work_T_r00_c08/skeleton_final_20261205_114835.png",
+   "source_json": "qa/work_T_r00_c08/channel_fix_20261206_082526.json",
+   "run_id": "channel_fix_20261206_082526",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "ff9fdf857023697a8f76a83412678291d2e27fe2ebc0c9e808410761e36b59ba",
+   "skeleton_png": "qa/work_T_r00_c08/skeleton_final_20261206_082526.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c08/T_r00_c08_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c09",
-   "source_json": "qa/work_T_r00_c09/channel_fix_20261205_114838.json",
-   "run_id": "channel_fix_20261205_114838",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "d86827f14dd06e2f300d5c78b3c85ed707afc86d13721c322eab581941402bfb",
-   "skeleton_png": "qa/work_T_r00_c09/skeleton_final_20261205_114838.png",
+   "source_json": "qa/work_T_r00_c09/channel_fix_20261206_082529.json",
+   "run_id": "channel_fix_20261206_082529",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "7e05c4dfc9f839b1a3934e59fbfaa47a5db9d730f9884ca91672f5cd58311552",
+   "skeleton_png": "qa/work_T_r00_c09/skeleton_final_20261206_082529.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c09/T_r00_c09_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c10",
-   "source_json": "qa/work_T_r00_c10/channel_fix_20261205_114844.json",
-   "run_id": "channel_fix_20261205_114844",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "b270801f2cba2a8640688f60539c630400500e847025aeda7197c26107f931bd",
-   "skeleton_png": "qa/work_T_r00_c10/skeleton_final_20261205_114844.png",
+   "source_json": "qa/work_T_r00_c10/channel_fix_20261206_082534.json",
+   "run_id": "channel_fix_20261206_082534",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "4742890bf8d3a8839fe72ae601f5af47f4f170ae5ea359b0f9d1b3beb4a5f6a8",
+   "skeleton_png": "qa/work_T_r00_c10/skeleton_final_20261206_082534.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c10/T_r00_c10_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c11",
-   "source_json": "qa/work_T_r00_c11/channel_fix_20261205_114848.json",
-   "run_id": "channel_fix_20261205_114848",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "b35b6c42a5b861c5b393e62986915086332f79cc2c322e6047fdc121db0dc54a",
-   "skeleton_png": "qa/work_T_r00_c11/skeleton_final_20261205_114848.png",
+   "source_json": "qa/work_T_r00_c11/channel_fix_20261206_082538.json",
+   "run_id": "channel_fix_20261206_082538",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "277adbd8002bb0dd53fd5d3093b1a4deda3ca6c6b796f078c96e2f6a8e4d4db7",
+   "skeleton_png": "qa/work_T_r00_c11/skeleton_final_20261206_082538.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c11/T_r00_c11_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r00_c12",
-   "source_json": "qa/work_T_r00_c12/channel_fix_20261205_114853.json",
-   "run_id": "channel_fix_20261205_114853",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "5f12e96784162fc932aa9605775fc5529cffc3cb6d1571be00b45fe75a2e046b",
-   "skeleton_png": "qa/work_T_r00_c12/skeleton_final_20261205_114853.png",
+   "source_json": "qa/work_T_r00_c12/channel_fix_20261206_082541.json",
+   "run_id": "channel_fix_20261206_082541",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "5637dc0a2f2c98f125bec3dff04a44c677052e4611daadb9e2bbabf8a589a626",
+   "skeleton_png": "qa/work_T_r00_c12/skeleton_final_20261206_082541.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r00_c12/T_r00_c12_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c00",
-   "source_json": "qa/work_T_r01_c00/channel_fix_20261205_114857.json",
-   "run_id": "channel_fix_20261205_114857",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "448e2f134a8aebdb61ae26a2ea403b84c512c38682913f4dfa2ec29fe7b1bbc6",
-   "skeleton_png": "qa/work_T_r01_c00/skeleton_final_20261205_114857.png",
+   "source_json": "qa/work_T_r01_c00/channel_fix_20261206_082545.json",
+   "run_id": "channel_fix_20261206_082545",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "c228cdc3bd98ccc330037f7e5c13edda33e5d401cd85f1d85c8b2077e54fed0f",
+   "skeleton_png": "qa/work_T_r01_c00/skeleton_final_20261206_082545.png",
    "skeleton_sha256": "8c0faa4e82c8cb8b3f364ea8d2be1c8d1bfc0e50b706c76a04572f5d2f5c8baa",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c00/T_r01_c00_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c01",
-   "source_json": "qa/work_T_r01_c01/channel_fix_20261205_114734.json",
-   "run_id": "channel_fix_20261205_114734",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "f32857c9399b148c1805c0eef69e11f84fd2aa7c01cf7a411ab243965c6eac33",
-   "skeleton_png": "qa/work_T_r01_c01/skeleton_final_20261205_114734.png",
+   "source_json": "qa/work_T_r01_c01/channel_fix_20261206_082551.json",
+   "run_id": "channel_fix_20261206_082551",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "92af75d4df4cec3a5d6b6638e33790c8bb8747bb86b0bd7a32ee7cf675778928",
+   "skeleton_png": "qa/work_T_r01_c01/skeleton_final_20261206_082551.png",
    "skeleton_sha256": "a1995745f95d6eff965002bb60cf32eeff10913d7a9b066a47493654bb7ad2fa",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c01/T_r01_c01_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c02",
-   "source_json": "qa/work_T_r01_c02/channel_fix_20261205_102418.json",
-   "run_id": "channel_fix_20261205_102418",
-   "code_version": "4bbebaabc9226bfcd2d46f6e889594a08708cf27",
-   "json_sha256": "cd656cedee07161825ea98fa3953e293ffcc78e615f801be18f832a1a8a75a06",
-   "skeleton_png": "qa/work_T_r01_c02/skeleton_final_20261205_102418.png",
+   "source_json": "qa/work_T_r01_c02/channel_fix_20261206_082601.json",
+   "run_id": "channel_fix_20261206_082601",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "81d091cee3a081e4022b29fe7be9d9cb8731563dc9c2d99a08a1c95c3acc37b8",
+   "skeleton_png": "qa/work_T_r01_c02/skeleton_final_20261206_082601.png",
    "skeleton_sha256": "50a23473dad74fcdd44f084b779741db5a4c2c363b2ec8833917f291498d9163",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c02/T_r01_c02_geom_8px.png",
-    "code_version 4bbebaabc9226bfcd2d46f6e889594a08708cf27 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c03",
-   "source_json": "qa/work_T_r01_c03/channel_fix_20261205_102438.json",
-   "run_id": "channel_fix_20261205_102438",
-   "code_version": "4bbebaabc9226bfcd2d46f6e889594a08708cf27",
-   "json_sha256": "7a7bb3792229a61ce4d50b76712b85a6939e1ff954c99b8345cb56e96735c1f1",
-   "skeleton_png": "qa/work_T_r01_c03/skeleton_final_20261205_102438.png",
+   "source_json": "qa/work_T_r01_c03/channel_fix_20261206_082617.json",
+   "run_id": "channel_fix_20261206_082617",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "a3af51961f7d52b3cc87860e1e4004fd3278bed7815671d0ea1947c183b28da0",
+   "skeleton_png": "qa/work_T_r01_c03/skeleton_final_20261206_082617.png",
    "skeleton_sha256": "aa2a03edd3dc361b119615336c04af7838ed9b2ce25c117373624294f23a942a",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c03/T_r01_c03_geom_8px.png",
-    "code_version 4bbebaabc9226bfcd2d46f6e889594a08708cf27 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c04",
-   "source_json": "qa/work_T_r01_c04/channel_fix_20261205_114902.json",
-   "run_id": "channel_fix_20261205_114902",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "d5517784d63e5ca79e0d7d53bac1c7ee156b495c22a9c3067f422e7828be9fd2",
-   "skeleton_png": "qa/work_T_r01_c04/skeleton_final_20261205_114902.png",
+   "source_json": "qa/work_T_r01_c04/channel_fix_20261206_082631.json",
+   "run_id": "channel_fix_20261206_082631",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "14faf8d9a9cd9c337a303ddf95486e185b679df8a1717d52e1854d4c5ee26245",
+   "skeleton_png": "qa/work_T_r01_c04/skeleton_final_20261206_082631.png",
    "skeleton_sha256": "0ac5a2ef7eb4ee7e7486f3127bc42da037343aa518018c553edffc878edfba81",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c04/T_r01_c04_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c05",
-   "source_json": "qa/work_T_r01_c05/channel_fix_20261204_234610.json",
-   "run_id": "channel_fix_20261204_234610",
-   "code_version": "6498264aaa5211abacadb917c1c3ae784f900818",
-   "json_sha256": "5ff28c8070970d55cf206ac118ff219481cae79670972d0080f15602438d7cb9",
-   "skeleton_png": "qa/work_T_r01_c05/skeleton_final_20261204_234610.png",
+   "source_json": "qa/work_T_r01_c05/channel_fix_20261206_082648.json",
+   "run_id": "channel_fix_20261206_082648",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "17d2f70e3d2e28184fd49e970e8eba9f0b690b772119afa04fb280426b8a48e0",
+   "skeleton_png": "qa/work_T_r01_c05/skeleton_final_20261206_082648.png",
    "skeleton_sha256": "4478ad1bd89508cf0ef3620e4212c93725c941e550aea2ae226967840c0e0363",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c05/T_r01_c05_geom_8px.png",
-    "code_version 6498264aaa5211abacadb917c1c3ae784f900818 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c06",
-   "source_json": "qa/work_T_r01_c06/channel_fix_20261204_233900.json",
-   "run_id": "channel_fix_20261204_233900",
-   "code_version": "a76417b5741482ef9c614f36fdf6e518a2943cc0",
-   "json_sha256": "ab30db282ae73e63033a1938048ba4aff636ab1963d31589e289a5b502a9ad2d",
-   "skeleton_png": "qa/work_T_r01_c06/skeleton_final_20261204_233900.png",
+   "source_json": "qa/work_T_r01_c06/channel_fix_20261206_082701.json",
+   "run_id": "channel_fix_20261206_082701",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "922dfc0d1ba48bbf5aefd85c47d0d9e70c36c0379af682f51f0fd4bf0b9aa479",
+   "skeleton_png": "qa/work_T_r01_c06/skeleton_final_20261206_082701.png",
    "skeleton_sha256": "0bbc9e2ec5dafed96f363c066509d387c3b3d17f99c0a508f92ff53117bf5135",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c06/T_r01_c06_geom_8px.png",
-    "code_version a76417b5741482ef9c614f36fdf6e518a2943cc0 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c07",
-   "source_json": "qa/work_T_r01_c07/channel_fix_20261204_234502.json",
-   "run_id": "channel_fix_20261204_234502",
-   "code_version": "6498264aaa5211abacadb917c1c3ae784f900818",
-   "json_sha256": "adf536540369b0d9fc1fad208029ca76685532bd10b67469510e230d883ce02f",
-   "skeleton_png": "qa/work_T_r01_c07/skeleton_final_20261204_234502.png",
+   "source_json": "qa/work_T_r01_c07/channel_fix_20261206_082719.json",
+   "run_id": "channel_fix_20261206_082719",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "6774f4318106df4def91b8b016758f548b270ce350f0a0e58613ad9cd74d721f",
+   "skeleton_png": "qa/work_T_r01_c07/skeleton_final_20261206_082719.png",
    "skeleton_sha256": "0fe57e156fa1ab2ea14a5d92e3c74989d4fac437d14c2f38ac308ad744d3881d",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c07/T_r01_c07_geom_8px.png",
-    "code_version 6498264aaa5211abacadb917c1c3ae784f900818 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c08",
-   "source_json": "qa/work_T_r01_c08/channel_fix_20261205_114911.json",
-   "run_id": "channel_fix_20261205_114911",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "5e8bfd33dc1bce2b8e6b0ca4cda943d6879db7fba4b7ce6042c6a75dc80890ad",
-   "skeleton_png": "qa/work_T_r01_c08/skeleton_final_20261205_114911.png",
+   "source_json": "qa/work_T_r01_c08/channel_fix_20261206_082726.json",
+   "run_id": "channel_fix_20261206_082726",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "17073cb542d48bea074400edb7a31bd86155d9470c1cbcc026637d6cc2cdfb45",
+   "skeleton_png": "qa/work_T_r01_c08/skeleton_final_20261206_082726.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c08/T_r01_c08_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c09",
-   "source_json": "qa/work_T_r01_c09/channel_fix_20261204_234523.json",
-   "run_id": "channel_fix_20261204_234523",
-   "code_version": "6498264aaa5211abacadb917c1c3ae784f900818",
-   "json_sha256": "16d8cc405cbbd15aa5c8bfa86a59390164415a55adba06a5c40f0c3503854ac9",
-   "skeleton_png": "qa/work_T_r01_c09/skeleton_final_20261204_234523.png",
+   "source_json": "qa/work_T_r01_c09/channel_fix_20261206_082729.json",
+   "run_id": "channel_fix_20261206_082729",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "ca75a92b1052017e81efa011ca8cccdbbf4c3da4f494dc02ed710169dbbb2175",
+   "skeleton_png": "qa/work_T_r01_c09/skeleton_final_20261206_082729.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c09/T_r01_c09_geom_8px.png",
-    "code_version 6498264aaa5211abacadb917c1c3ae784f900818 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c10",
-   "source_json": "qa/work_T_r01_c10/channel_fix_20261205_114919.json",
-   "run_id": "channel_fix_20261205_114919",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "ecc8ca1c3de48a681fc996839bae81c0533ed2df126f3401c61d514ce4595dac",
-   "skeleton_png": "qa/work_T_r01_c10/skeleton_final_20261205_114919.png",
+   "source_json": "qa/work_T_r01_c10/channel_fix_20261206_082733.json",
+   "run_id": "channel_fix_20261206_082733",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "9e438e388ab476b42933f369b090c8365f3f3d4d9a1dc6c2ff3d8f6054a14852",
+   "skeleton_png": "qa/work_T_r01_c10/skeleton_final_20261206_082733.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c10/T_r01_c10_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c11",
-   "source_json": "qa/work_T_r01_c11/channel_fix_20261205_114929.json",
-   "run_id": "channel_fix_20261205_114929",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "571917b8274b2eb6a7e927568a97ce0cd34cb3195ff15f431b5f1f5cd322126c",
-   "skeleton_png": "qa/work_T_r01_c11/skeleton_final_20261205_114929.png",
+   "source_json": "qa/work_T_r01_c11/channel_fix_20261206_082736.json",
+   "run_id": "channel_fix_20261206_082736",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "71224eb1e0b6f725a32f720d3f9a2dd674524e82339bbeadddf940cf093ca12a",
+   "skeleton_png": "qa/work_T_r01_c11/skeleton_final_20261206_082736.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c11/T_r01_c11_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r01_c12",
-   "source_json": "qa/work_T_r01_c12/channel_fix_20261205_114938.json",
-   "run_id": "channel_fix_20261205_114938",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "fb42648fd55883377f69060ca0a7b85cbbb61cf5ace12dec3311df68a546ed86",
-   "skeleton_png": "qa/work_T_r01_c12/skeleton_final_20261205_114938.png",
+   "source_json": "qa/work_T_r01_c12/channel_fix_20261206_082740.json",
+   "run_id": "channel_fix_20261206_082740",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "2142252cffd68b802127cb7b06a55a05c487739066ce08458331db7b86ecb22d",
+   "skeleton_png": "qa/work_T_r01_c12/skeleton_final_20261206_082740.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r01_c12/T_r01_c12_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c00",
-   "source_json": "qa/work_T_r02_c00/channel_fix_20261205_114945.json",
-   "run_id": "channel_fix_20261205_114945",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "543744fb40d45e2c23a013e2bb3794eea016ec1919e4244f305b1c1111e46171",
-   "skeleton_png": "qa/work_T_r02_c00/skeleton_final_20261205_114945.png",
+   "source_json": "qa/work_T_r02_c00/channel_fix_20261206_082744.json",
+   "run_id": "channel_fix_20261206_082744",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "3a743d9d57d558613d593e468580d0b6dade0024f0d25abc39067137f099b334",
+   "skeleton_png": "qa/work_T_r02_c00/skeleton_final_20261206_082744.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c00/T_r02_c00_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c01",
-   "source_json": "qa/work_T_r02_c01/channel_fix_20261205_114945.json",
-   "run_id": "channel_fix_20261205_114945",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "bb782c38b29c1db30a988ea452f1cdeadc0396ec91e3cf227e9d7ac03f924873",
-   "skeleton_png": "qa/work_T_r02_c01/skeleton_final_20261205_114945.png",
+   "source_json": "qa/work_T_r02_c01/channel_fix_20261206_082748.json",
+   "run_id": "channel_fix_20261206_082748",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "3593808c684a35de8364c9c187093476e55155b0c324e1d99472c8b67df38764",
+   "skeleton_png": "qa/work_T_r02_c01/skeleton_final_20261206_082748.png",
    "skeleton_sha256": "6595fa539e530c0145216ae7d7da3a29a8f8354c9ac2ff31acceb2b3bc41110c",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c01/T_r02_c01_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c02",
-   "source_json": "qa/work_T_r02_c02/channel_fix_20261205_102454.json",
-   "run_id": "channel_fix_20261205_102454",
-   "code_version": "4bbebaabc9226bfcd2d46f6e889594a08708cf27",
-   "json_sha256": "decd43a3ce72aef8f85f5de472b4ddec56a024d0d2376fc7f0207675c364cb4c",
-   "skeleton_png": "qa/work_T_r02_c02/skeleton_final_20261205_102454.png",
+   "source_json": "qa/work_T_r02_c02/channel_fix_20261206_082756.json",
+   "run_id": "channel_fix_20261206_082756",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "f0411584287afced409118de4f4df5237ce50a55207934e249c0911b9bc8da20",
+   "skeleton_png": "qa/work_T_r02_c02/skeleton_final_20261206_082756.png",
    "skeleton_sha256": "ca3c1d664de147331320891475748f10b809877667ea40e02711d6c51deca292",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c02/T_r02_c02_geom_8px.png",
-    "code_version 4bbebaabc9226bfcd2d46f6e889594a08708cf27 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c03",
-   "source_json": "qa/work_T_r02_c03/channel_fix_20261205_102513.json",
-   "run_id": "channel_fix_20261205_102513",
-   "code_version": "4bbebaabc9226bfcd2d46f6e889594a08708cf27",
-   "json_sha256": "a71b99015197d1f3a7c7ef404c1cbdcac84d5be48ed138d8a6db22fdfad298f3",
-   "skeleton_png": "qa/work_T_r02_c03/skeleton_final_20261205_102513.png",
+   "source_json": "qa/work_T_r02_c03/channel_fix_20261206_082816.json",
+   "run_id": "channel_fix_20261206_082816",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "6ec46fdfb60618f32594dbacdc9ac7c1f52d4323c877b0dc6d17c1b070035b54",
+   "skeleton_png": "qa/work_T_r02_c03/skeleton_final_20261206_082816.png",
    "skeleton_sha256": "30d977580e862e5c46ced7d9ad6447be6db7d89d90328ee166ffd72ed35ef1e6",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c03/T_r02_c03_geom_8px.png",
-    "code_version 4bbebaabc9226bfcd2d46f6e889594a08708cf27 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c04",
-   "source_json": "qa/work_T_r02_c04/channel_fix_20261205_114954.json",
-   "run_id": "channel_fix_20261205_114954",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "ac6e36f19b2b492071f7194d0761c5597936755d2594a9fbfe74548e2a992529",
-   "skeleton_png": "qa/work_T_r02_c04/skeleton_final_20261205_114954.png",
+   "source_json": "qa/work_T_r02_c04/channel_fix_20261206_082833.json",
+   "run_id": "channel_fix_20261206_082833",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "2498ce315c4dc9506f8d3268e11b929ce6f0965eb6a65ab05840be21db4ca546",
+   "skeleton_png": "qa/work_T_r02_c04/skeleton_final_20261206_082833.png",
    "skeleton_sha256": "7c4efcd24a8d223e7a1a0b5ae790829ec9ad0db4d0a454c0df4351674f72a4ee",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c04/T_r02_c04_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c05",
-   "source_json": "qa/work_T_r02_c05/channel_fix_20261204_234019.json",
-   "run_id": "channel_fix_20261204_234019",
-   "code_version": "a76417b5741482ef9c614f36fdf6e518a2943cc0",
-   "json_sha256": "c2c435739d9905956b4f394f86b647ff37ab2fda32295f660f36733d138779b7",
-   "skeleton_png": "qa/work_T_r02_c05/skeleton_final_20261204_234019.png",
+   "source_json": "qa/work_T_r02_c05/channel_fix_20261206_082903.json",
+   "run_id": "channel_fix_20261206_082903",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "a6ed6a8c02a625f0ff82a2c02226708f3fc10f577dd41809848594a28d627468",
+   "skeleton_png": "qa/work_T_r02_c05/skeleton_final_20261206_082903.png",
    "skeleton_sha256": "baed4fb24754c6f8e09f13695f9a0583ae5446418c46d2fa31d4afd9242ee002",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c05/T_r02_c05_geom_8px.png",
-    "code_version a76417b5741482ef9c614f36fdf6e518a2943cc0 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c06",
-   "source_json": "qa/work_T_r02_c06/channel_fix_20261205_115005.json",
-   "run_id": "channel_fix_20261205_115005",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "6aaefa8f23318d7b8d6fae17f4462c86f24a4312df73d7aa02848f926159622b",
-   "skeleton_png": "qa/work_T_r02_c06/skeleton_final_20261205_115005.png",
+   "source_json": "qa/work_T_r02_c06/channel_fix_20261206_082923.json",
+   "run_id": "channel_fix_20261206_082923",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "3d5f115848a9d1561e4b62d97164244596debaa8e28cc911553457ea750df057",
+   "skeleton_png": "qa/work_T_r02_c06/skeleton_final_20261206_082923.png",
    "skeleton_sha256": "43a4c5233de9da303b0f7b739f338fa2139acce98afb72bf7524c6ef43587212",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c06/T_r02_c06_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c07",
-   "source_json": "qa/work_T_r02_c07/channel_fix_20261204_234532.json",
-   "run_id": "channel_fix_20261204_234532",
-   "code_version": "6498264aaa5211abacadb917c1c3ae784f900818",
-   "json_sha256": "60e7b19d13b1553452a135a8ea1b1e6e1d041bdd58c1ac9b015c7d2eb10951ed",
-   "skeleton_png": "qa/work_T_r02_c07/skeleton_final_20261204_234532.png",
+   "source_json": "qa/work_T_r02_c07/channel_fix_20261206_082940.json",
+   "run_id": "channel_fix_20261206_082940",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "d009c255c0521ab38c56f73dd994ba1a8741fdad1ca76ce501d1b1b8df9502c2",
+   "skeleton_png": "qa/work_T_r02_c07/skeleton_final_20261206_082940.png",
    "skeleton_sha256": "798fd8771c1e12e86ba086b64901fc3c5c027cf648620e0a6e1711346d12afa3",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c07/T_r02_c07_geom_8px.png",
-    "code_version 6498264aaa5211abacadb917c1c3ae784f900818 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c08",
-   "source_json": "qa/work_T_r02_c08/channel_fix_20261205_115032.json",
-   "run_id": "channel_fix_20261205_115032",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "158b97c1329b795719788d1aa3f215f78fda7ee66782348bd1ea42bebbc4ef48",
-   "skeleton_png": "qa/work_T_r02_c08/skeleton_final_20261205_115032.png",
+   "source_json": "qa/work_T_r02_c08/channel_fix_20261206_082947.json",
+   "run_id": "channel_fix_20261206_082947",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "3f000d19337b92d62f8576fb913b4e219641cd26f2fe1323e34bdcaf4e0927fd",
+   "skeleton_png": "qa/work_T_r02_c08/skeleton_final_20261206_082947.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c08/T_r02_c08_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c09",
-   "source_json": "qa/work_T_r02_c09/channel_fix_20261205_115042.json",
-   "run_id": "channel_fix_20261205_115042",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "03bb3670dd75f2e95930085b9d74307e181a5bb7850f6e13183a1bf752d5589a",
-   "skeleton_png": "qa/work_T_r02_c09/skeleton_final_20261205_115042.png",
+   "source_json": "qa/work_T_r02_c09/channel_fix_20261206_082953.json",
+   "run_id": "channel_fix_20261206_082953",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "f97e96cc8949894345ebdc0ad0a526cec4eb55491a324375865f83decf69ed2c",
+   "skeleton_png": "qa/work_T_r02_c09/skeleton_final_20261206_082953.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c09/T_r02_c09_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c10",
-   "source_json": "qa/work_T_r02_c10/channel_fix_20261205_115051.json",
-   "run_id": "channel_fix_20261205_115051",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "9e33599500794cc8091e702982d0f17ac8aab91de8e7415f66d32574eeed515f",
-   "skeleton_png": "qa/work_T_r02_c10/skeleton_final_20261205_115051.png",
+   "source_json": "qa/work_T_r02_c10/channel_fix_20261206_082958.json",
+   "run_id": "channel_fix_20261206_082958",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "4874bc34972dd3700a5d36633f7d73129bf4ccb84b2c7615b95c37227956b704",
+   "skeleton_png": "qa/work_T_r02_c10/skeleton_final_20261206_082958.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c10/T_r02_c10_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c11",
-   "source_json": "qa/work_T_r02_c11/channel_fix_20261205_115056.json",
-   "run_id": "channel_fix_20261205_115056",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "8d13384db6eb9a98b78362a8d716059fc00b8d4572f8cda3a2e20c2aeb44b686",
-   "skeleton_png": "qa/work_T_r02_c11/skeleton_final_20261205_115056.png",
+   "source_json": "qa/work_T_r02_c11/channel_fix_20261206_083003.json",
+   "run_id": "channel_fix_20261206_083003",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "96c232f309b7c47c805e236439905c2d09ab8c11f4762d994542e5dfb4c854fa",
+   "skeleton_png": "qa/work_T_r02_c11/skeleton_final_20261206_083003.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c11/T_r02_c11_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r02_c12",
-   "source_json": "qa/work_T_r02_c12/channel_fix_20261204_234543.json",
-   "run_id": "channel_fix_20261204_234543",
-   "code_version": "6498264aaa5211abacadb917c1c3ae784f900818",
-   "json_sha256": "7a1b777201b48f10baddb89a702e9f5a22fdf144e4f4e1fae274d973f9bf10b7",
-   "skeleton_png": "qa/work_T_r02_c12/skeleton_final_20261204_234543.png",
+   "source_json": "qa/work_T_r02_c12/channel_fix_20261206_083009.json",
+   "run_id": "channel_fix_20261206_083009",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "94b74ff62a7b254e81f2e411afdb7e17c83bbcbb37c11b75d9990cf1a52b871a",
+   "skeleton_png": "qa/work_T_r02_c12/skeleton_final_20261206_083009.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r02_c12/T_r02_c12_geom_8px.png",
-    "code_version 6498264aaa5211abacadb917c1c3ae784f900818 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c00",
-   "source_json": "qa/work_T_r03_c00/channel_fix_20261205_115059.json",
-   "run_id": "channel_fix_20261205_115059",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "ea665a1839ba85a880e9341a15f7cecca19c7090819bde2fd328684cf5bd5b10",
-   "skeleton_png": "qa/work_T_r03_c00/skeleton_final_20261205_115059.png",
+   "source_json": "qa/work_T_r03_c00/channel_fix_20261206_083014.json",
+   "run_id": "channel_fix_20261206_083014",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "95a1adb3fbf60901fd96621374f1c5a0c338db70e6e6f2d7e5ffef3cf73462e8",
+   "skeleton_png": "qa/work_T_r03_c00/skeleton_final_20261206_083014.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c00/T_r03_c00_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c01",
-   "source_json": "qa/work_T_r03_c01/channel_fix_20261204_233940.json",
-   "run_id": "channel_fix_20261204_233940",
-   "code_version": "a76417b5741482ef9c614f36fdf6e518a2943cc0",
-   "json_sha256": "ae3ea663af7c9cc4c2b4b37043815360f91fb029ae8c4ac3d27ba93db8293910",
-   "skeleton_png": "qa/work_T_r03_c01/skeleton_final_20261204_233940.png",
+   "source_json": "qa/work_T_r03_c01/channel_fix_20261206_083019.json",
+   "run_id": "channel_fix_20261206_083019",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "3148d6c377176f71cded8e52eb768c3d9b70472c6967539843be3d487b17bcd4",
+   "skeleton_png": "qa/work_T_r03_c01/skeleton_final_20261206_083019.png",
    "skeleton_sha256": "28b7f5b1c57bd4eb7b00d5e713c60869bb27732c5e5a0c4984d3b68efcb69374",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c01/T_r03_c01_geom_8px.png",
-    "code_version a76417b5741482ef9c614f36fdf6e518a2943cc0 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c02",
-   "source_json": "qa/work_T_r03_c02/channel_fix_20261205_115105.json",
-   "run_id": "channel_fix_20261205_115105",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "df409429aa249c0b512ee5bc0c169d228805a0711fa51d7d291f077ca04c76ae",
-   "skeleton_png": "qa/work_T_r03_c02/skeleton_final_20261205_115105.png",
+   "source_json": "qa/work_T_r03_c02/channel_fix_20261206_083030.json",
+   "run_id": "channel_fix_20261206_083030",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "b919c39a49f179dedf5ada171fc90b1fb3c0b632a5f601d4b968d5aeeaa70f31",
+   "skeleton_png": "qa/work_T_r03_c02/skeleton_final_20261206_083030.png",
    "skeleton_sha256": "57570923472fd054abb0842a7e832b174e00828f101ebe161cc862d8e82f8bb6",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c02/T_r03_c02_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c03",
-   "source_json": "qa/work_T_r03_c03/channel_fix_20261205_115109.json",
-   "run_id": "channel_fix_20261205_115109",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "45180fcd5c91716f762dc8d918b0ed0e0617a39ea9d3d8489058b8dd8cf2fb8d",
-   "skeleton_png": "qa/work_T_r03_c03/skeleton_final_20261205_115109.png",
+   "source_json": "qa/work_T_r03_c03/channel_fix_20261206_083046.json",
+   "run_id": "channel_fix_20261206_083046",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "bfb49e75f1554d72358f85b1fcb967d223e6d6a61d93114e70ee20442640c92b",
+   "skeleton_png": "qa/work_T_r03_c03/skeleton_final_20261206_083046.png",
    "skeleton_sha256": "95fb450d3659700afc3c63cf61249ab973bd8c851357cee35a18e9a3df26f514",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c03/T_r03_c03_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c04",
-   "source_json": "qa/work_T_r03_c04/channel_fix_20261205_115132.json",
-   "run_id": "channel_fix_20261205_115132",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "b8746b7ef469f8b7ee171fccbe6f87f60b71f0d9c1079bbf1c4503ad66ccb9f9",
-   "skeleton_png": "qa/work_T_r03_c04/skeleton_final_20261205_115132.png",
+   "source_json": "qa/work_T_r03_c04/channel_fix_20261206_083108.json",
+   "run_id": "channel_fix_20261206_083108",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "8e2e269976858cf9e9f8c4fa314e14a5418ad82e7b94280f94d4aecf6c5ec1bf",
+   "skeleton_png": "qa/work_T_r03_c04/skeleton_final_20261206_083108.png",
    "skeleton_sha256": "e2137ed76f2b3dbae917bf68b45001451e8367432cb3e3caf2e04f8cc538712d",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c04/T_r03_c04_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c05",
-   "source_json": "qa/work_T_r03_c05/channel_fix_20261204_234051.json",
-   "run_id": "channel_fix_20261204_234051",
-   "code_version": "7ffbb526cfae7f90e551a94791d158d4a27071d5",
-   "json_sha256": "c8250088e65cb2aeae580a3d7b3ed9b98efbe58c650857b9c3e713992de2aa2d",
-   "skeleton_png": "qa/work_T_r03_c05/skeleton_final_20261204_234051.png",
+   "source_json": "qa/work_T_r03_c05/channel_fix_20261206_083127.json",
+   "run_id": "channel_fix_20261206_083127",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "30a728a950d02a6e7644c0c31ef6ddc0697c36d8727b2681aa6720978c0bcb85",
+   "skeleton_png": "qa/work_T_r03_c05/skeleton_final_20261206_083127.png",
    "skeleton_sha256": "2b2e40c4dff1ddf60afd8cddc09851cc97100f734865bbaf88db7e8d3a4680e8",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c05/T_r03_c05_geom_8px.png",
-    "code_version 7ffbb526cfae7f90e551a94791d158d4a27071d5 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c06",
-   "source_json": "qa/work_T_r03_c06/channel_fix_20261205_115144.json",
-   "run_id": "channel_fix_20261205_115144",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "02375ffb0fb87c6ba572f13f662372f9263d3e038e8f139d7b2b8d0a74e489f6",
-   "skeleton_png": "qa/work_T_r03_c06/skeleton_final_20261205_115144.png",
+   "source_json": "qa/work_T_r03_c06/channel_fix_20261206_083137.json",
+   "run_id": "channel_fix_20261206_083137",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "8d1b932a3b7181a25a5b7721453705419caf97fd5aa8fa845db6cd94c1e63fc7",
+   "skeleton_png": "qa/work_T_r03_c06/skeleton_final_20261206_083137.png",
    "skeleton_sha256": "2447111fc28a85c140badb68632eb262390138aea6cd47b2acda96d38b4db7c4",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c06/T_r03_c06_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c07",
-   "source_json": "qa/work_T_r03_c07/channel_fix_20261205_115155.json",
-   "run_id": "channel_fix_20261205_115155",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "153d01ffe595071c0aceb4d87a14a61b8947f4434fb3284ae59f6845072402a5",
-   "skeleton_png": "qa/work_T_r03_c07/skeleton_final_20261205_115155.png",
+   "source_json": "qa/work_T_r03_c07/channel_fix_20261206_083144.json",
+   "run_id": "channel_fix_20261206_083144",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "d0c83b22db6dc058160cce17174fc27258ff8b8edd2e2ffa584b47934bf3e2ce",
+   "skeleton_png": "qa/work_T_r03_c07/skeleton_final_20261206_083144.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c07/T_r03_c07_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c08",
-   "source_json": "qa/work_T_r03_c08/channel_fix_20261205_115202.json",
-   "run_id": "channel_fix_20261205_115202",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "0665ac570394f993c2e666383ad44f143e8997700ae5349e6ac5ff50abbffb70",
-   "skeleton_png": "qa/work_T_r03_c08/skeleton_final_20261205_115202.png",
+   "source_json": "qa/work_T_r03_c08/channel_fix_20261206_083148.json",
+   "run_id": "channel_fix_20261206_083148",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "f214f79bf621f56b6a8b1a4324e547faa436093a96553b6e72a31ab8eb165b6c",
+   "skeleton_png": "qa/work_T_r03_c08/skeleton_final_20261206_083148.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c08/T_r03_c08_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c09",
-   "source_json": "qa/work_T_r03_c09/channel_fix_20261205_115204.json",
-   "run_id": "channel_fix_20261205_115204",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "9b31e6b770605170bf8afcb3e1e8bad752db735715d1a44bbdd038560bd35dbe",
-   "skeleton_png": "qa/work_T_r03_c09/skeleton_final_20261205_115204.png",
+   "source_json": "qa/work_T_r03_c09/channel_fix_20261206_083152.json",
+   "run_id": "channel_fix_20261206_083152",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "8aa1ff9314b4048c0aae2e1ba09be37f0a11b86e08cefff34506e064bf2ed0a6",
+   "skeleton_png": "qa/work_T_r03_c09/skeleton_final_20261206_083152.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c09/T_r03_c09_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c10",
-   "source_json": "qa/work_T_r03_c10/channel_fix_20261205_115211.json",
-   "run_id": "channel_fix_20261205_115211",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "b1ad2fb2c27b068b8af88f7e0fe9920556d3fe01efeeae0591faea5188d4b639",
-   "skeleton_png": "qa/work_T_r03_c10/skeleton_final_20261205_115211.png",
+   "source_json": "qa/work_T_r03_c10/channel_fix_20261206_083155.json",
+   "run_id": "channel_fix_20261206_083155",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "10a1fdf3153a2959022266fc93dc4651ec0c3dc38d7727f6681f748d50e48191",
+   "skeleton_png": "qa/work_T_r03_c10/skeleton_final_20261206_083155.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c10/T_r03_c10_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c11",
-   "source_json": "qa/work_T_r03_c11/channel_fix_20261205_115212.json",
-   "run_id": "channel_fix_20261205_115212",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "7123475b5035db9856315bad6e61c72ef72e096ea0cd505d7c573379bb9aa201",
-   "skeleton_png": "qa/work_T_r03_c11/skeleton_final_20261205_115212.png",
+   "source_json": "qa/work_T_r03_c11/channel_fix_20261206_083159.json",
+   "run_id": "channel_fix_20261206_083159",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "6f6c6e2465102ec4de58cdb3df8ebef5fa130fa4f4735314502850fc485baab4",
+   "skeleton_png": "qa/work_T_r03_c11/skeleton_final_20261206_083159.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c11/T_r03_c11_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r03_c12",
-   "source_json": "qa/work_T_r03_c12/channel_fix_20261205_115220.json",
-   "run_id": "channel_fix_20261205_115220",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "5300e428e87af3b234a5603983126ffddc20e611bfe413b5dd36d20387a5a0f5",
-   "skeleton_png": "qa/work_T_r03_c12/skeleton_final_20261205_115220.png",
+   "source_json": "qa/work_T_r03_c12/channel_fix_20261206_083203.json",
+   "run_id": "channel_fix_20261206_083203",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "b4e8073388feb179fb4928d7ddf45431e6088651ee06b1c26f07f219d0632d15",
+   "skeleton_png": "qa/work_T_r03_c12/skeleton_final_20261206_083203.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c12/T_r03_c12_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c00",
-   "source_json": "qa/work_T_r04_c00/channel_fix_20261205_115220.json",
-   "run_id": "channel_fix_20261205_115220",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "953a1203a861020f9b64ff46b5bf0db1ce1d3015e0c4954203de1ccf22d04386",
-   "skeleton_png": "qa/work_T_r04_c00/skeleton_final_20261205_115220.png",
+   "source_json": "qa/work_T_r04_c00/channel_fix_20261206_083206.json",
+   "run_id": "channel_fix_20261206_083206",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "5b9ea8493392961df9b76f01ef90601459d10e42ea390678f7c62af251001736",
+   "skeleton_png": "qa/work_T_r04_c00/skeleton_final_20261206_083206.png",
    "skeleton_sha256": "12b9f38bad45841ad41d0d26a022b59ed78b5d300735c9d635a5fa687c4a5e55",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c00/T_r04_c00_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c01",
-   "source_json": "qa/work_T_r04_c01/channel_fix_20261204_233846.json",
-   "run_id": "channel_fix_20261204_233846",
-   "code_version": "a76417b5741482ef9c614f36fdf6e518a2943cc0",
-   "json_sha256": "93571f295259d4721b4da2514a3c006e7d424c3a6377b44066e36927bc04e3a2",
-   "skeleton_png": "qa/work_T_r04_c01/skeleton_final_20261204_233846.png",
+   "source_json": "qa/work_T_r04_c01/channel_fix_20261206_083211.json",
+   "run_id": "channel_fix_20261206_083211",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "9bb0f0704cfa808043dc48d433075a2f95fa7e4f4f407fee49bc12fa3ef015a4",
+   "skeleton_png": "qa/work_T_r04_c01/skeleton_final_20261206_083211.png",
    "skeleton_sha256": "65f1bc41b852bbe67837c894a078321230353cf25f3e06a80e9a4871545a180b",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c01/T_r04_c01_geom_8px.png",
-    "code_version a76417b5741482ef9c614f36fdf6e518a2943cc0 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c02",
-   "source_json": "qa/work_T_r04_c02/channel_fix_20261204_233958.json",
-   "run_id": "channel_fix_20261204_233958",
-   "code_version": "a76417b5741482ef9c614f36fdf6e518a2943cc0",
-   "json_sha256": "193859aa9ae06abf1188766f083b08aae9bc00b71ae81951c6f4bc1341c436fe",
-   "skeleton_png": "qa/work_T_r04_c02/skeleton_final_20261204_233958.png",
+   "source_json": "qa/work_T_r04_c02/channel_fix_20261206_083218.json",
+   "run_id": "channel_fix_20261206_083218",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "b6a3d1ca7d5b486a0af74cae487d6310a83a02f1cdbb33985577692e32799ce4",
+   "skeleton_png": "qa/work_T_r04_c02/skeleton_final_20261206_083218.png",
    "skeleton_sha256": "61cf7ce583acb9f8f634dd354b18d97390e5864de35340b907245c9537700f76",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c02/T_r04_c02_geom_8px.png",
-    "code_version a76417b5741482ef9c614f36fdf6e518a2943cc0 != 本批冻结版本 62f61a1fc45a9176f4cef04e0113e27944ff3282，须重跑"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c03",
-   "source_json": "qa/work_T_r04_c03/channel_fix_20261205_115230.json",
-   "run_id": "channel_fix_20261205_115230",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "aebbfcb49ec777c29b6095678a1a363d9a0f11bab88fa19c9bed9e935a1fd15c",
-   "skeleton_png": "qa/work_T_r04_c03/skeleton_final_20261205_115230.png",
+   "source_json": "qa/work_T_r04_c03/channel_fix_20261206_083228.json",
+   "run_id": "channel_fix_20261206_083228",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "ac315a1b0f50bf61933a5c11f0fcbf2ccc24beaea2a17f3a0e5efe788dac079e",
+   "skeleton_png": "qa/work_T_r04_c03/skeleton_final_20261206_083228.png",
    "skeleton_sha256": "afd0df49e364f61a179f017464f3e203d7a50f92748f95c147bd06f1bd0bf098",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c03/T_r04_c03_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c04",
-   "source_json": "qa/work_T_r04_c04/channel_fix_20261205_115231.json",
-   "run_id": "channel_fix_20261205_115231",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "a9de5cb97337abc20fe5e7cda7af4f3b5ae3434b4bc99868d4f954097c2bc1db",
-   "skeleton_png": "qa/work_T_r04_c04/skeleton_final_20261205_115231.png",
+   "source_json": "qa/work_T_r04_c04/channel_fix_20261206_083238.json",
+   "run_id": "channel_fix_20261206_083238",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "2e58a1446cc422281cc1d1ce44044d9edc7efdacdbf1966ea845982913b6269b",
+   "skeleton_png": "qa/work_T_r04_c04/skeleton_final_20261206_083238.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c04/T_r04_c04_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c05",
-   "source_json": "qa/work_T_r04_c05/channel_fix_20261205_115240.json",
-   "run_id": "channel_fix_20261205_115240",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "ddcad22c3639f9fdf9e8b3d2483388be51223c0e3bcef562f4b26e0d649f1dd3",
-   "skeleton_png": "qa/work_T_r04_c05/skeleton_final_20261205_115240.png",
+   "source_json": "qa/work_T_r04_c05/channel_fix_20261206_083242.json",
+   "run_id": "channel_fix_20261206_083242",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "c8d0f622ef9e93ed6cf100e723e31fe870e695591df88432d61597fab4d7351e",
+   "skeleton_png": "qa/work_T_r04_c05/skeleton_final_20261206_083242.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c05/T_r04_c05_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c06",
-   "source_json": "qa/work_T_r04_c06/channel_fix_20261205_115250.json",
-   "run_id": "channel_fix_20261205_115250",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "ce4ad870ada7ffbea333f3fac1f958a2f7dfee403b87fa5fd3a548fb4988ad7b",
-   "skeleton_png": "qa/work_T_r04_c06/skeleton_final_20261205_115250.png",
+   "source_json": "qa/work_T_r04_c06/channel_fix_20261206_083246.json",
+   "run_id": "channel_fix_20261206_083246",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "5b5e041821fb5248e5b6728247454ba81dc58ec1184d658f402a148cb8a69467",
+   "skeleton_png": "qa/work_T_r04_c06/skeleton_final_20261206_083246.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c06/T_r04_c06_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c07",
-   "source_json": "qa/work_T_r04_c07/channel_fix_20261205_115258.json",
-   "run_id": "channel_fix_20261205_115258",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "4d75b539e64ded333cae8541efb6fffc2a11d5c731ca71347c6cf3c8440f7f43",
-   "skeleton_png": "qa/work_T_r04_c07/skeleton_final_20261205_115258.png",
+   "source_json": "qa/work_T_r04_c07/channel_fix_20261206_083250.json",
+   "run_id": "channel_fix_20261206_083250",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "e4857c33d177b261b06a07ffa7c3b5c10650b9f84ad0f1d2074dc47f36765aa1",
+   "skeleton_png": "qa/work_T_r04_c07/skeleton_final_20261206_083250.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c07/T_r04_c07_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c08",
-   "source_json": "qa/work_T_r04_c08/channel_fix_20261205_115258.json",
-   "run_id": "channel_fix_20261205_115258",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "356f06cc4b5609a376547ec727ba066f8ac6c645ab772c5cf093f0f90e07b47e",
-   "skeleton_png": "qa/work_T_r04_c08/skeleton_final_20261205_115258.png",
+   "source_json": "qa/work_T_r04_c08/channel_fix_20261206_083253.json",
+   "run_id": "channel_fix_20261206_083253",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "0a418b082be03a0b73a5a1f9e9736039c6dd4d9053b9542b07bd8e896c21d64c",
+   "skeleton_png": "qa/work_T_r04_c08/skeleton_final_20261206_083253.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c08/T_r04_c08_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c09",
-   "source_json": "qa/work_T_r04_c09/channel_fix_20261205_115306.json",
-   "run_id": "channel_fix_20261205_115306",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "39a54cbf03ff55607ad66366bbefbbee521ca9fc0894d377ad4cca91a8e73276",
-   "skeleton_png": "qa/work_T_r04_c09/skeleton_final_20261205_115306.png",
+   "source_json": "qa/work_T_r04_c09/channel_fix_20261206_083257.json",
+   "run_id": "channel_fix_20261206_083257",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "66174722b5c34bc3783288e290c9a455e7ceeba1168f5a3d8ffadba2108ee2db",
+   "skeleton_png": "qa/work_T_r04_c09/skeleton_final_20261206_083257.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c09/T_r04_c09_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c10",
-   "source_json": "qa/work_T_r04_c10/channel_fix_20261205_115306.json",
-   "run_id": "channel_fix_20261205_115306",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "542cb106c792717c500bd71760e5b502fa831a7455e4031030d074c75e30c836",
-   "skeleton_png": "qa/work_T_r04_c10/skeleton_final_20261205_115306.png",
+   "source_json": "qa/work_T_r04_c10/channel_fix_20261206_083301.json",
+   "run_id": "channel_fix_20261206_083301",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "c00c4fa5684e57c3c863f89419feff346bb528ef3b81deedf6ef438d2b3ffb54",
+   "skeleton_png": "qa/work_T_r04_c10/skeleton_final_20261206_083301.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c10/T_r04_c10_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c11",
-   "source_json": "qa/work_T_r04_c11/channel_fix_20261205_115316.json",
-   "run_id": "channel_fix_20261205_115316",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "67bfefaea63e279946e5114c9790d58ed7b9313ea6f7838c63b8fb3ff4b5905d",
-   "skeleton_png": "qa/work_T_r04_c11/skeleton_final_20261205_115316.png",
+   "source_json": "qa/work_T_r04_c11/channel_fix_20261206_083304.json",
+   "run_id": "channel_fix_20261206_083304",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "c4f74bb84dd76862e711e087252ad7d5ca16f55b447e1a3b36c852179687f0e2",
+   "skeleton_png": "qa/work_T_r04_c11/skeleton_final_20261206_083304.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c11/T_r04_c11_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   },
   {
    "tile_id": "T_r04_c12",
-   "source_json": "qa/work_T_r04_c12/channel_fix_20261205_115316.json",
-   "run_id": "channel_fix_20261205_115316",
-   "code_version": "62f61a1fc45a9176f4cef04e0113e27944ff3282",
-   "json_sha256": "600fdeafe9b22ac08b29cf3ace8dd44fa0fc758ca1ca51fd83d0f54228246cea",
-   "skeleton_png": "qa/work_T_r04_c12/skeleton_final_20261205_115316.png",
+   "source_json": "qa/work_T_r04_c12/channel_fix_20261206_083308.json",
+   "run_id": "channel_fix_20261206_083308",
+   "code_version": "7555171e426cf1c69d8f1158d184118109cb6c55",
+   "json_sha256": "28b0e8bb2bb64206d68050af1962f8b979c612867fe2ac41309fc7f84ab15a40",
+   "skeleton_png": "qa/work_T_r04_c12/skeleton_final_20261206_083308.png",
    "skeleton_sha256": "e2e53b7e41116b2cb399b99adae23621d3821c0a539d96668fee22bb13ef7866",
-   "status": "blocked",
-   "reasons": [
-    "input_geom_path 为绝对路径（须相对项目根 POSIX 路径）: /home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r04_c12/T_r04_c12_geom_8px.png"
-   ]
+   "status": "eligible",
+   "reasons": []
   }
  ]
 }
