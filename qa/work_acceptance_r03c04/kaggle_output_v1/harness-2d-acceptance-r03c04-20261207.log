@@ -1,0 +1,64 @@
+[{"stream_name":"stderr","time":8.184212404,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.184272733,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.300504723,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.300544876,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.300550522,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.300554804,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.076715842,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.076752451,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.076757815,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.076762056,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.424307912,"data":"Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\n"}
+,{"stream_name":"stdout","time":11.424341418000001,"data":"CPU cores: 4\n"}
+,{"stream_name":"stdout","time":11.424346739,"data":"MemTotal:       32869292 kB\n"}
+,{"stream_name":"stdout","time":11.424350999,"data":"MemAvailable:   31784928 kB\n"}
+,{"stream_name":"stdout","time":11.424355439,"data":"disk free /kaggle/working: 19970 MB\n"}
+,{"stream_name":"stdout","time":12.772039199,"data":"acceptance_pack.zip: OK\r\n"}
+,{"stream_name":"stdout","time":12.821938096,"data":"-rw-rw---- 1 root root 3.5K Dec  7 13:08 code/run_acceptance.py\r\n"}
+,{"stream_name":"stdout","time":12.821976599,"data":"\r\n"}
+,{"stream_name":"stdout","time":12.821980272,"data":"qa/tiles/T_r03_c04/:\r\n"}
+,{"stream_name":"stdout","time":12.821983013,"data":"total 1.5M\r\n"}
+,{"stream_name":"stdout","time":12.821985708,"data":"-rw-rw---- 1 root root 1.3M Dec  7 13:08 T_r03_c04_full_8px.png\r\n"}
+,{"stream_name":"stdout","time":12.821988547,"data":"-rw-rw---- 1 root root 228K Dec  7 13:08 T_r03_c04_geom_8px.png\r\n"}
+,{"stream_name":"stdout","time":14.744941958,"data":"ERROR: Ignored the following yanked versions: 3.4.11.39, 3.4.17.61, 4.4.0.42, 4.4.0.44, 4.5.4.58, 4.5.5.62, 4.7.0.68\r\n"}
+,{"stream_name":"stdout","time":14.744983952,"data":"ERROR: Could not find a version that satisfies the requirement opencv-python==5.0.0 (from versions: 3.4.0.14, 3.4.10.37, 3.4.11.41, 3.4.11.43, 3.4.11.45, 3.4.13.47, 3.4.15.55, 3.4.16.57, 3.4.16.59, 3.4.17.63, 3.4.18.65, 4.3.0.38, 4.4.0.40, 4.4.0.46, 4.5.1.48, 4.5.3.56, 4.5.4.60, 4.5.5.64, 4.6.0.66, 4.7.0.72, 4.8.0.74, 4.8.0.76, 4.8.1.78, 4.9.0.80, 4.10.0.82, 4.10.0.84, 4.11.0.86, 4.12.0.88, 4.13.0.90, 4.13.0.92, 4.14.0.94, 5.0.0.93, 5.1.0.95)\r\n"}
+,{"stream_name":"stdout","time":14.744992196,"data":"ERROR: No matching distribution found for opencv-python==5.0.0\r\n"}
+,{"stream_name":"stdout","time":14.847333793,"data":"pip install done\n"}
+,{"stream_name":"stdout","time":16.90722325,"data":"matplotlib==3.10.0\r\n"}
+,{"stream_name":"stdout","time":16.907260878,"data":"numpy==2.1.3\r\n"}
+,{"stream_name":"stdout","time":16.907284144,"data":"opencv-python==4.14.0.94\r\n"}
+,{"stream_name":"stdout","time":16.907288611,"data":"openpyxl==3.1.5\r\n"}
+,{"stream_name":"stdout","time":16.907292768,"data":"pillow==13.0.0\r\n"}
+,{"stream_name":"stdout","time":16.907296392,"data":"scikit-image==0.25.2\r\n"}
+,{"stream_name":"stderr","time":18.135673755,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":18.136381729,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":18.136398215,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":18.136404246,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18.136409514,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":18.136413753,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":18.136417969,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18.13642162,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":18.136425498,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":18.136429637,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":18.1364335,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":18.136437653,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":18.136440567,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":18.136443089,"data":"ModuleNotFoundError                       Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":18.136445562,"data":"/tmp/ipykernel_16/269476645.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":18.136448136,"data":"----\u003e 1 import cv2, numpy, PIL, rapidocr_onnxruntime, ezdxf, skimage\n"}
+,{"stream_name":"stderr","time":18.136450717,"data":"      2 print('cv2', cv2.__version__)\n"}
+,{"stream_name":"stderr","time":18.136453096,"data":"      3 print('numpy', numpy.__version__)\n"}
+,{"stream_name":"stderr","time":18.136455466,"data":"      4 print('Pillow', PIL.__version__)\n"}
+,{"stream_name":"stderr","time":18.136457833,"data":"      5 print('ezdxf', ezdxf.__version__)\n"}
+,{"stream_name":"stderr","time":18.136460883,"data":"\n"}
+,{"stream_name":"stderr","time":18.136463296,"data":"ModuleNotFoundError: No module named 'rapidocr_onnxruntime'\n"}
+,{"stream_name":"stderr","time":18.136465807,"data":"\n"}
+,{"stream_name":"stderr","time":21.09836588,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21.098407743,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21.281488268,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21.281514576,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22.22546937,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":22.322150932,"data":"[NbConvertApp] Writing 12773 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":25.583339181,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26.229892314,"data":"[NbConvertApp] Writing 292495 bytes to __results__.html\n"}
+]

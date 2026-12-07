@@ -1,0 +1,24 @@
+# Kaggle 验收跑依赖（2026-12-07，Python 3.13）。
+# 与 code/requirements.txt 的差别（两处，原因见 notebook）：
+# ① opencv-python==5.0.0 在 PyPI 上不存在（5.x 真实版本号是
+#    5.0.0.93 / 5.1.0.95），v1 因此整单安装失败；改用
+#    opencv-python-headless（不牵 libGL，代码只用 cv2 做图像处理不用 GUI），pin 5.0.0.93
+#    与本地 .pylibs 的 cv2 5.0.0 同版。
+# ② rapidocr_onnxruntime==1.4.4 声明 Requires-Python <3.13，Kaggle 跑
+#    Python 3.13 装不上（v2 失败）；本文件不含它，notebook 里单独下
+#    载 1.4.4 纯 Python wheel 校验后解进 site-packages（与本地同版本，
+#    只是绕过 pip 的 Python 上限检查）；它的依赖 pyclipper / Shapely /
+#    PyYAML / six / tqdm 在此列出。
+ezdxf==1.4.5
+opencv-python-headless==5.0.0.93
+numpy==2.5.4
+Pillow==13.0.0
+matplotlib==3.11.2
+onnxruntime==1.31.0
+scikit-image==0.26.0
+openpyxl==3.1.5
+pyclipper
+Shapely
+PyYAML
+six
+tqdm

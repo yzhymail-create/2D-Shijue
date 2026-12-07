@@ -1,0 +1,14 @@
+{
+ "id": "yzhymail/harness-2d-acceptance-r03c04-20261207",
+ "title": "Harness 2D Acceptance R03C04 20261207",
+ "code_file": "acceptance_notebook.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

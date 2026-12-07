@@ -6,21 +6,21 @@
   27310.0,
   474.0
  ],
- "elapsed_s": 435.2,
+ "elapsed_s": 336.1,
  "ink_ratio_overview": 0.12634,
  "nonformboard_frac": 0.0,
  "tables_masked": 2,
  "risk_rects": 0,
  "objects_by_category": {
   "cavity_table": 2,
-  "path_like": 33,
-  "symbol_cluster": 22,
+  "path_like": 31,
+  "symbol_cluster": 23,
   "small_fragment": 10,
   "connector_outline": 13,
   "connector_internal": 5,
   "port_candidate": 9
  },
- "corridor_px": 6276892,
+ "corridor_px": 6273572,
  "anchors_total": 19,
  "anchors_by_kind": {
   "N": 8,
@@ -30,15 +30,15 @@
  "ocr_base_items": 564,
  "ocr_merged_items": 964,
  "formal": {
-  "nodes": 27,
-  "segments": 23,
+  "nodes": 25,
+  "segments": 22,
   "connectors": 8,
   "ports": 8,
-  "length_candidate_bound": 7,
-  "length_conflict_segs": 4,
+  "length_candidate_bound": 8,
+  "length_conflict_segs": 3,
   "length_lowconf_segs": 0,
-  "texts_rejected": 13,
-  "pending_total": 10,
+  "texts_rejected": 5,
+  "pending_total": 12,
   "checks_pass": {
    "R4_two_ends": true,
    "R5_branch_degree": true,
@@ -52,20 +52,20 @@
   "segments": 21,
   "connectors": 8,
   "ports": 8,
-  "length_candidate_bound": 8,
-  "length_conflict_segs": 3,
+  "length_candidate_bound": 9,
+  "length_conflict_segs": 2,
   "length_lowconf_segs": 0,
-  "texts_rejected": 16,
-  "pending_total": 10,
+  "texts_rejected": 7,
+  "pending_total": 12,
   "checks_pass": {
    "R4_two_ends": true,
-   "R5_branch_degree": false,
+   "R5_branch_degree": true,
    "R6_no_self_loop": true,
    "R7_length_source": true,
    "R8_label_unique": true
   }
  },
- "params": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c04/params.json",
- "compare_overlay_formal": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c04/compare_overlay_formal.png",
- "compare_overlay_candidate": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c04/compare_overlay_candidate.png"
+ "params": "/kaggle/working/qa/tiles/T_r03_c04/params.json",
+ "compare_overlay_formal": "/kaggle/working/qa/tiles/T_r03_c04/compare_overlay_formal.png",
+ "compare_overlay_candidate": "/kaggle/working/qa/tiles/T_r03_c04/compare_overlay_candidate.png"
 }

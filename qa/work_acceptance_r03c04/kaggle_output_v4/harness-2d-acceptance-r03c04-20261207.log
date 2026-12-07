@@ -1,0 +1,145 @@
+[{"stream_name":"stderr","time":8.674027428,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.674099813,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.674109462,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.674113406,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.445086502,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.445124168,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.445129984,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.445134532,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.768464409,"data":"Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\n"}
+,{"stream_name":"stdout","time":10.768502445,"data":"CPU cores: 4\n"}
+,{"stream_name":"stdout","time":10.768507881,"data":"MemTotal:       32869292 kB\n"}
+,{"stream_name":"stdout","time":10.768512006,"data":"MemAvailable:   31795440 kB\n"}
+,{"stream_name":"stdout","time":10.7685153,"data":"disk free /kaggle/working: 19970 MB\n"}
+,{"stream_name":"stdout","time":12.115249852,"data":"acceptance_pack.zip: OK\r\n"}
+,{"stream_name":"stdout","time":12.139937246,"data":"-rw-rw---- 1 root root 3.5K Dec  7 13:08 code/run_acceptance.py\r\n"}
+,{"stream_name":"stdout","time":12.139972909,"data":"\r\n"}
+,{"stream_name":"stdout","time":12.139977691,"data":"qa/tiles/T_r03_c04/:\r\n"}
+,{"stream_name":"stdout","time":12.139981689,"data":"total 1.5M\r\n"}
+,{"stream_name":"stdout","time":12.139985506,"data":"-rw-rw---- 1 root root 1.3M Dec  7 13:08 T_r03_c04_full_8px.png\r\n"}
+,{"stream_name":"stdout","time":12.139989373,"data":"-rw-rw---- 1 root root 228K Dec  7 13:08 T_r03_c04_geom_8px.png\r\n"}
+,{"stream_name":"stderr","time":50.685967419,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":50.68600524,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":50.686012649,"data":"ydata-profiling 4.18.4 requires matplotlib\u003c=3.10,\u003e=3.5, but you have matplotlib 3.11.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.686018286,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.5.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.686023429,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.686055623,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.68606095,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.686086583,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.5.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.686094708,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.8902737,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":50.890319038,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":50.890325468,"data":"ydata-profiling 4.18.4 requires matplotlib\u003c=3.10,\u003e=3.5, but you have matplotlib 3.11.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890329496,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.5.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890333539,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890337273,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890340922,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890345441,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.5.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890348219,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890350859,"data":"\n"}
+,{"stream_name":"stderr","time":50.890353166,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":50.890355845,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":50.890358556,"data":"ydata-profiling 4.18.4 requires matplotlib\u003c=3.10,\u003e=3.5, but you have matplotlib 3.11.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890361433,"data":"ydata-profiling 4.18.4 requires numpy\u003c2.4,\u003e=1.22, but you have numpy 2.5.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890363974,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890366442,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890369052,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890371604,"data":"numba 0.61.2 requires numpy\u003c2.3,\u003e=1.24, but you have numpy 2.5.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":50.890374526,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":51.133659646,"data":"pip install done\n"}
+,{"stream_name":"stdout","time":51.688009403,"data":"rapidocr 1.4.4 extracted to /usr/local/lib/python3.13/dist-packages\n"}
+,{"stream_name":"stdout","time":51.919245357,"data":"rapidocr import OK\n"}
+,{"stream_name":"stdout","time":53.03917112,"data":"ezdxf==1.4.5\n"}
+,{"stream_name":"stdout","time":53.039207651,"data":"matplotlib==3.11.2\n"}
+,{"stream_name":"stdout","time":53.039212331,"data":"matplotlib-inline==0.2.2\n"}
+,{"stream_name":"stdout","time":53.039216288,"data":"matplotlib-venn==1.1.2\n"}
+,{"stream_name":"stdout","time":53.039219982,"data":"numpy==2.5.4\n"}
+,{"stream_name":"stdout","time":53.039239343,"data":"onnxruntime==1.31.0\n"}
+,{"stream_name":"stdout","time":53.039241936,"data":"opencv-python==4.14.0.94\n"}
+,{"stream_name":"stdout","time":53.039244249,"data":"opencv-python-headless==5.0.0.93\n"}
+,{"stream_name":"stdout","time":53.039246598,"data":"openpyxl==3.1.5\n"}
+,{"stream_name":"stdout","time":53.039249051,"data":"pillow==13.0.0\n"}
+,{"stream_name":"stdout","time":53.039251422,"data":"rapidocr-onnxruntime==1.4.4\n"}
+,{"stream_name":"stdout","time":53.039253757,"data":"scikit-image==0.26.0\n"}
+,{"stream_name":"stdout","time":53.734908915,"data":"exe /usr/bin/python3\n"}
+,{"stream_name":"stdout","time":53.734941639,"data":"cv2 5.0.0 /usr/local/lib/python3.13/dist-packages/cv2/__init__.py\n"}
+,{"stream_name":"stdout","time":53.734947882,"data":"numpy 2.1.3 /usr/local/lib/python3.13/dist-packages/numpy/__init__.py\n"}
+,{"stream_name":"stdout","time":53.734950743,"data":"Pillow 13.0.0\n"}
+,{"stream_name":"stdout","time":53.734953315,"data":"ezdxf 1.4.5\n"}
+,{"stream_name":"stdout","time":53.734956228,"data":"scikit-image 0.26.0\n"}
+,{"stream_name":"stdout","time":53.734958819,"data":"imports OK\n"}
+,{"stream_name":"stdout","time":53.765461502,"data":"code/truth_T_r03_c04.json: OK\r\n"}
+,{"stream_name":"stdout","time":53.880432503,"data":"d3aa3a17f8c629d10da889f5489f7708519f24fb4367b4c39a6f14fdd314c0d2  code/config.py\r\n"}
+,{"stream_name":"stdout","time":53.880476018,"data":"1cf4fa71785401a8ff1e46f14b9c21a669682f9f6f1f7ff43673806321e990ad  code/bind3.py\r\n"}
+,{"stream_name":"stdout","time":53.880479998,"data":"85f48c0d071b93528e4ec7e652dd68b7ddd78b0821e959579d31f4b291f7881e  code/ocr_rot.py\r\n"}
+,{"stream_name":"stdout","time":53.880483986,"data":"c6ce63532f2a2fbc84fa5d3e9b5eed65b671c9f22f1a8218ea2e4fc5e7de4947  code/run_acceptance.py\r\n"}
+,{"stream_name":"stdout","time":53.880486935,"data":"e1e26ead562180d17d0b35458eb2342006d3102e59a9d7167b02af0a3272dd3d  code/run_tiling.py\r\n"}
+,{"stream_name":"stdout","time":56.714139195,"data":"\n"}
+,{"stream_name":"stderr","time":56.71532222,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":56.715348919,"data":"  File \"/kaggle/working/code/run_acceptance.py\", line 83, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":56.71535466,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":56.715358441,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":56.715362219,"data":"  File \"/kaggle/working/code/run_acceptance.py\", line 46, in main\n"}
+,{"stream_name":"stderr","time":56.715366279,"data":"    stats = run_tiling.recognize_tile(man, tid, layout)\n"}
+,{"stream_name":"stderr","time":56.71537013,"data":"  File \"/kaggle/working/code/run_tiling.py\", line 299, in recognize_tile\n"}
+,{"stream_name":"stderr","time":56.715374368,"data":"    gf = load_gray(t[\"images\"][\"full\"])\n"}
+,{"stream_name":"stderr","time":56.715378375,"data":"  File \"/kaggle/working/code/run_tiling.py\", line 72, in load_gray\n"}
+,{"stream_name":"stderr","time":56.715382352,"data":"    return np.array(Image.open(str(p)).convert(\"L\"))\n"}
+,{"stream_name":"stderr","time":56.7153862,"data":"                    ~~~~~~~~~~^^^^^^^^\n"}
+,{"stream_name":"stderr","time":56.715389964,"data":"  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n"}
+,{"stream_name":"stderr","time":56.715393927,"data":"    fp = builtins.open(filename, \"rb\")\n"}
+,{"stream_name":"stderr","time":56.715397823,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c04/T_r03_c04_full_8px.png'\n"}
+,{"stream_name":"stderr","time":56.715416989,"data":"\n"}
+,{"stream_name":"stderr","time":56.715420763,"data":"\n"}
+,{"stream_name":"stderr","time":56.71542396,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":56.715427538,"data":"  File \"/kaggle/working/code/run_acceptance.py\", line 83, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":56.715431054,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":56.71543418,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":56.715437385,"data":"  File \"/kaggle/working/code/run_acceptance.py\", line 46, in main\n"}
+,{"stream_name":"stderr","time":56.71544079,"data":"    stats = run_tiling.recognize_tile(man, tid, layout)\n"}
+,{"stream_name":"stderr","time":56.715444106,"data":"  File \"/kaggle/working/code/run_tiling.py\", line 299, in recognize_tile\n"}
+,{"stream_name":"stderr","time":56.715448288,"data":"    gf = load_gray(t[\"images\"][\"full\"])\n"}
+,{"stream_name":"stderr","time":56.715451766,"data":"  File \"/kaggle/working/code/run_tiling.py\", line 72, in load_gray\n"}
+,{"stream_name":"stderr","time":56.715455788,"data":"    return np.array(Image.open(str(p)).convert(\"L\"))\n"}
+,{"stream_name":"stderr","time":56.71545948,"data":"                    ~~~~~~~~~~^^^^^^^^\n"}
+,{"stream_name":"stderr","time":56.715463462,"data":"  File \"/usr/local/lib/python3.13/dist-packages/PIL/Image.py\", line 3654, in open\n"}
+,{"stream_name":"stderr","time":56.715467538,"data":"    fp = builtins.open(filename, \"rb\")\n"}
+,{"stream_name":"stderr","time":56.715471858,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c04/T_r03_c04_full_8px.png'\n"}
+,{"stream_name":"stderr","time":56.715475932,"data":"\n"}
+,{"stream_name":"stderr","time":57.347096507,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":57.347720762,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":57.347738565,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":57.347746307,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":57.347751256,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":57.347755694,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":57.347759432,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":57.347763199,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":57.347768434,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":57.347813631,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":57.347821341,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":57.347825442,"data":"Exception encountered at \"In [8]\":\n"}
+,{"stream_name":"stderr","time":57.347829242,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":57.347833531,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":57.347850834,"data":"/tmp/ipykernel_16/2874125645.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":57.347855184,"data":"      9 print(r.stdout[-6000:])\n"}
+,{"stream_name":"stderr","time":57.347858866,"data":"     10 print(r.stderr[-6000:], file=sys.stderr)\n"}
+,{"stream_name":"stderr","time":57.347862639,"data":"---\u003e 11 r.check_returncode()\n"}
+,{"stream_name":"stderr","time":57.347866586,"data":"\n"}
+,{"stream_name":"stderr","time":57.347870131,"data":"/usr/lib/python3.13/subprocess.py in check_returncode(self)\n"}
+,{"stream_name":"stderr","time":57.347873172999996,"data":"    507         \"\"\"Raise CalledProcessError if the exit code is non-zero.\"\"\"\n"}
+,{"stream_name":"stderr","time":57.347879163,"data":"    508         if self.returncode:\n"}
+,{"stream_name":"stderr","time":57.347881752,"data":"--\u003e 509             raise CalledProcessError(self.returncode, self.args, self.stdout,\n"}
+,{"stream_name":"stderr","time":57.347884318,"data":"    510                                      self.stderr)\n"}
+,{"stream_name":"stderr","time":57.347886832,"data":"    511 \n"}
+,{"stream_name":"stderr","time":57.347889161,"data":"\n"}
+,{"stream_name":"stderr","time":57.347891702,"data":"CalledProcessError: Command '['/usr/bin/python3', 'code/run_acceptance.py', 'T_r03_c04']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":57.347894238,"data":"\n"}
+,{"stream_name":"stderr","time":60.310060726,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":60.310118154,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":60.494201944,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":60.494234554,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":61.413130614,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":61.512679033,"data":"[NbConvertApp] Writing 19876 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":64.821448066,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":65.471494195,"data":"[NbConvertApp] Writing 304873 bytes to __results__.html\n"}
+]

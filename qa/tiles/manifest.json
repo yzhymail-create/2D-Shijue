@@ -3310,20 +3310,75 @@
    "ink_ratio_overview": 0.12634,
    "status": "recognized",
    "stats": {
-    "run_id": "channel_fix_20261206_083108",
-    "skeleton_px": 9996,
-    "foreground_px": 12167,
-    "endpoints_deg1": 21,
-    "junction_px_deg3": 174,
-    "n_clip_zones": 5,
-    "n_eyelet_nodes": 4,
-    "zone_status_counts": {
-     "已接续": 2,
-     "阻断待确认（配对未达标）": 1,
-     "阻断待确认（无路径桩且连通性未证）": 1,
-     "阻断待确认（单侧路径桩）": 1
+    "tile_id": "T_r03_c04",
+    "bbox_drawing": [
+     26910.0,
+     174.0,
+     27310.0,
+     474.0
+    ],
+    "elapsed_s": 336.1,
+    "ink_ratio_overview": 0.12634,
+    "nonformboard_frac": 0.0,
+    "tables_masked": 2,
+    "risk_rects": 0,
+    "objects_by_category": {
+     "cavity_table": 2,
+     "path_like": 31,
+     "symbol_cluster": 23,
+     "small_fragment": 10,
+     "connector_outline": 13,
+     "connector_internal": 5,
+     "port_candidate": 9
     },
-    "source_json": "qa/work_T_r03_c04/channel_fix_20261206_083108.json"
+    "corridor_px": 6273572,
+    "anchors_total": 19,
+    "anchors_by_kind": {
+     "N": 8,
+     "TERM": 9,
+     "IPS": 2
+    },
+    "ocr_base_items": 564,
+    "ocr_merged_items": 964,
+    "formal": {
+     "nodes": 25,
+     "segments": 22,
+     "connectors": 8,
+     "ports": 8,
+     "length_candidate_bound": 8,
+     "length_conflict_segs": 3,
+     "length_lowconf_segs": 0,
+     "texts_rejected": 5,
+     "pending_total": 12,
+     "checks_pass": {
+      "R4_two_ends": true,
+      "R5_branch_degree": true,
+      "R6_no_self_loop": true,
+      "R7_length_source": true,
+      "R8_label_unique": true
+     }
+    },
+    "candidate": {
+     "nodes": 24,
+     "segments": 21,
+     "connectors": 8,
+     "ports": 8,
+     "length_candidate_bound": 9,
+     "length_conflict_segs": 2,
+     "length_lowconf_segs": 0,
+     "texts_rejected": 7,
+     "pending_total": 12,
+     "checks_pass": {
+      "R4_two_ends": true,
+      "R5_branch_degree": true,
+      "R6_no_self_loop": true,
+      "R7_length_source": true,
+      "R8_label_unique": true
+     }
+    },
+    "params": "/kaggle/working/qa/tiles/T_r03_c04/params.json",
+    "compare_overlay_formal": "/kaggle/working/qa/tiles/T_r03_c04/compare_overlay_formal.png",
+    "compare_overlay_candidate": "/kaggle/working/qa/tiles/T_r03_c04/compare_overlay_candidate.png"
    },
    "render_meta": {
     "width_px": 3200,

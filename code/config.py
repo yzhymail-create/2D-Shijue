@@ -528,10 +528,11 @@ SEM_CUT_END_MARGIN_PX = 5             # 切段点距弧端像素数下限（太�
 # Q3：独立验收区选 T_r03_c04（用户「R03 C04这份区域」，图
 # qa/confirm_q34_20261206/Q3_65tiles_pick_20261206_095129.png）。
 # 验收块编号只在此一处定义；冻真值流程见需求 R32（v10）。
-# 本轮只定口径：真值未冻结、验收未跑（ACCEPTANCE_TRUTH_FROZEN
-#=False），冻真值与只跑一次验收是下一步，等用户/GPT 轮次安排。
+# 2026-12-07 真值已冻结（code/truth_T_r03_c04.json，本地提交锁定，
+# 人工看图逐条标注、算法运行前冻结）；冻结后不改真值迁就结果，
+# 改真值须新版本并记录原因（R29）。验收只跑一次（本轮）。
 ACCEPTANCE_TILE_ID = "T_r03_c04"      # Q3 已定：独立验收区块号（唯一定义）
-ACCEPTANCE_TRUTH_FROZEN = False       # 验收区真值尚未冻结（本轮不冻）
+ACCEPTANCE_TRUTH_FROZEN = True        # 验收区真值已冻结（2026-12-07）
 # Q4：中文功能名称要提取；技术要求文字不提取（图
 # qa/confirm_q34_20261206/Q4_chinese_names_20261206_095129.png）。
 SEM_Q4_FUNCTION_NAME_EXTRACT = True   # Q4 已定：中文功能名纳入识别范围
