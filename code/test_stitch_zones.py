@@ -17,7 +17,7 @@
 - T5 负样本真实数据：T_r02_c05/T_r03_c05 连接器视图误报区
   （无眼圈节点/无路径桩）→ non_path_region_suspected；同 tile
   有节点的区 → clip_zone；
-- T6 CZ07 回归（读 qa/stitch_pilot/stitch_result.json）：四观测
+- T6 CZ07 回归（读 qa/stitch_pilot/stitch_result_14tiles_baseline.json）：四观测
   同一全局区 probable、关联眼圈全局节点、竖线穿过关系；第五
   观测（T2_r02_c03，不在拼接 tile 集）与 GZ009 代表成员证据
   compatible；confirmed 恒 0；排除区入未接通清单且无接续。
@@ -225,7 +225,7 @@ for zid in ("CZ02", "CZ04"):
     check("T5 T_r02_c05/%s 有节点 → clip_zone" % zid, t == "clip_zone")
 
 # ---------- T6 CZ07 回归（真实结果） ----------
-res = json.loads((_PROJECT_ROOT / "qa/stitch_pilot/stitch_result.json")
+res = json.loads((_PROJECT_ROOT / config.STITCH_RESULT_14TILES_BASELINE_REL)
                  .read_text(encoding="utf-8"))
 cz07 = [g for g in res["global_zones"]
         if any(m["tile"] == "tileA" and m["local_id"] == "CZ07"

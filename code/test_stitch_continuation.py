@@ -9,7 +9,7 @@
 - T3 BX 关联弧端点：端点处 BX 关联对端、远处 BX 无关联；
 - T4 BX 接续三段式 + 平行线负样本：对侧穿过弧建接续、平行邻线
   不误接、重合 BX 建接续、同全局弧记 duplicate 不建边；
-- T5 CZ07 几何真值回归（读 qa/stitch_pilot/stitch_result.json）：
+- T5 CZ07 几何真值回归（读 qa/stitch_pilot/stitch_result_14tiles_baseline.json）：
   虚拟节点/子段切分、子段顺序与端点连续、方向一致、重叠覆盖
   长度不重复累计、每子段只消费一次、平行邻线不混入；
 - T6 节点挂弧：超最大关联距离 unattached 不强挂（结果 JSON 核对）；
@@ -165,7 +165,7 @@ check("T4 接续边证据齐", all(
     and e["endpoint_a_to_bx_dist_units"] is not None for e in edges))
 
 # ---------- T5 CZ07 几何真值回归（结果 JSON，GPT a0cf9ff P0-1/P1-4）----------
-res = json.loads((_PROJECT_ROOT / "qa/stitch_pilot/stitch_result.json")
+res = json.loads((_PROJECT_ROOT / config.STITCH_RESULT_14TILES_BASELINE_REL)
                  .read_text(encoding="utf-8"))
 cz_ids = set()
 cz_by_src = {}
@@ -1213,7 +1213,7 @@ check("T25 每条 CE 恰回指一条 overlap relation（不丢不重）",
 # ⑧ JSON 与回绘图几何一致：按 tiles bbox 重建变换，子段采样点
 #    与 VJ 点须落在图上非白像素（不只比哈希）
 import cv2 as _cv2
-img = _cv2.imread(str(_PROJECT_ROOT / "qa/stitch_pilot/stitch_redraw.png"))
+img = _cv2.imread(str(_PROJECT_ROOT / config.STITCH_REDRAW_14TILES_BASELINE_REL))
 bbs = [t["bbox_drawing"] for t in res["tiles"]]
 _x1 = min(b[0] for b in bbs)
 _x2 = max(b[2] for b in bbs)

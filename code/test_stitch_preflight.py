@@ -34,8 +34,10 @@ import stitch_pilot as sp  # noqa: E402
 PASS = 0
 FAIL = 0
 CV = "a" * 40
-OUTPUT_NAMES = ("stitch_result.json", "observation_registry.json",
-                "stitch_redraw.png", "stitch_redraw_cz07_crop.png")
+# 输出名按块数定（GPT 第九轮 P2-02 冷读🟡-2）：合成用例块数见
+# build_case（2 块），结果名经 sp.result_filename 唯一口径。
+OUTPUT_NAMES = (sp.result_filename(2), "observation_registry.json",
+                sp.redraw_filename(2), "stitch_redraw_cz07_crop.png")
 
 
 def check(name, ok, detail=""):
@@ -181,7 +183,7 @@ def main():
         check("1 正常 eligible 通过门禁并跑通", err is None,
               ("err=%s" % err) if err else "")
         check("1 输出文件产生",
-              (out / "stitch_result.json").is_file()
+              (out / sp.result_filename(len(requested))).is_file()
               and (out / "observation_registry.json").is_file())
 
     # 2. version_mismatch

@@ -583,6 +583,14 @@ STITCH_ELIGIBILITY_MANIFEST_REL = "qa/stitch_pilot/stitch_eligibility_manifest.j
 # 缺失/歧义/不匹配 fail-closed。生成端 stitch_eligibility.py
 # 与门禁端 stitch_pilot.py 共用同一文件，名称只在此一处定义。
 COMMIT_MAPPING_REL = "qa/stitch_pilot/commit_mapping.json"
+# 65 块拼接结果权威文件名（GPT 第九轮 P2-02，2026-12-06）：与旧
+# 4 块 stitch_result.json 同名歧义消除；stitch_result.json 只留
+# 指向权威文件的存根说明，不再承载数据。
+STITCH_RESULT_65_REL = "qa/stitch_pilot/stitch_result_65tiles.json"
+STITCH_RESULT_14TILES_BASELINE_REL = \
+    "qa/stitch_pilot/stitch_result_14tiles_baseline.json"  # 历史基线（CZ07 回归用）
+STITCH_REDRAW_14TILES_BASELINE_REL = \
+    "qa/stitch_pilot/stitch_redraw_14tiles_baseline.png"  # 14 块基线回绘图
 # 远程映射未校验降级开关（GPT 第七轮复审 P2-10/P2-11，
 # 2026-12-06）：默认 False=fail-closed——映射条目登记了
 # remote_sha 或 frozen_tree_witness_remote_sha 但本机对象库

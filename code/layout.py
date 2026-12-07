@@ -496,14 +496,16 @@ def tile_risk_zones(geom_gray, rects_px, px_per_unit):
     return risks
 
 
-def zones_for_tile(layout, tile_bbox, px_per_unit, shape):
-    """把 layout 中与 tile 相交的大表/标题栏/孔位小表区映射为 tile
-    像素矩形。返回 (rects_px, zone_ids)。坐标换算与渲染一致。"""
+def zones_for_tile(layout, tile_bbox, px_per_unit, shape,
+                   categories=(CAT_BIG_TABLE, CAT_TITLE, CAT_CAVITY)):
+    """把 layout 中与 tile 相交的指定类区映射为 tile 像素矩形
+    （默认大表/标题栏/孔位小表区）。返回 (rects_px, zone_ids)。
+    坐标换算与渲染一致。"""
     tx1, ty1, tx2, ty2 = tile_bbox
     h_px = shape[0]
     rects, ids = [], []
     for z in layout["zones"]:
-        if z["category"] not in (CAT_BIG_TABLE, CAT_TITLE, CAT_CAVITY):
+        if z["category"] not in categories:
             continue
         zx1, zy1, zx2, zy2 = z["bbox_drawing"]
         ix1, iy1 = max(zx1, tx1), max(zy1, ty1)
@@ -517,6 +519,14 @@ def zones_for_tile(layout, tile_bbox, px_per_unit, shape):
         rects.append((px, py, pw, ph))
         ids.append(z["zone_id"])
     return rects, ids
+
+
+def notes_for_tile(layout, tile_bbox, px_per_unit, shape):
+    """技术要求区（CAT_NOTES）映射为 tile 像素矩形（GPT 第九轮
+    P1-02，2026-12-06）：Q4「技术要求文字不提取」按区域排除，
+    不只靠关键词。返回 (rects_px, zone_ids)。"""
+    return zones_for_tile(layout, tile_bbox, px_per_unit, shape,
+                          categories=(CAT_NOTES,))
 
 
 def save_zone_overlay(gray_png, zones, out_path, risks=None, scale=1.0):

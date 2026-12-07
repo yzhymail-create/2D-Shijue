@@ -303,7 +303,9 @@ def recognize_tile(man, tid, layout):
 
     # S2 layout 遮表
     rects, rect_ids = zone.tables_from_layout(layout, bbox, ppu, gg.shape)
-    mask = zone.make_mask(gg.shape, rects)
+    notes_rects, notes_ids = zone.notes_from_layout(
+        layout, bbox, ppu, gg.shape)  # 技术要求区（GPT 第九轮 P1-02）
+    mask = zone.make_mask(gg.shape, list(rects) + list(notes_rects))
     risks = zone.risks_from_layout(layout, bbox, ppu, gg.shape)
     steps.append(step_record("S2", True,
                              "rects=%d risk=%d（未确认只许候选门控不变）" % (len(rects), len(risks))))
@@ -336,9 +338,11 @@ def recognize_tile(man, tid, layout):
     (work / "ocr_base.json").write_text(json.dumps(base_ocr, ensure_ascii=False, indent=1),
                                         encoding="utf-8")
     entities_f = bind2.build_entities2(tr_formal, base_ocr, ppu, table_rects=rects,
-                                       topology_kind="正式拓扑")
+                                       topology_kind="正式拓扑",
+                                       notes_rects=notes_rects)
     entities_c = bind2.build_entities2(tr_cand, base_ocr, ppu, table_rects=rects,
-                                       topology_kind="候选拓扑（未确认语义）")
+                                       topology_kind="候选拓扑（未确认语义）",
+                                       notes_rects=notes_rects)
     steps.append(step_record("S5+S6", len(base_ocr) > 0,
                              "ocr=%d 正式nodes=%d/segs=%d 候选nodes=%d/segs=%d" % (
                                  len(base_ocr), len(entities_f["nodes"]),

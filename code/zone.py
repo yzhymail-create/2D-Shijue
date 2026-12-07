@@ -20,6 +20,11 @@ def load_layout(layout_path):
         return json.load(f)
 
 
+def notes_from_layout(layout, tile_bbox, px_per_unit, shape):
+    """技术要求区矩形（GPT 第九轮 P1-02）：功能名绑定按区域排除。"""
+    return layout_mod.notes_for_tile(layout, tile_bbox, px_per_unit, shape)
+
+
 def tables_from_layout(layout, tile_bbox, px_per_unit, shape):
     """layout 表区 → tile 像素矩形。返回 (rects_px, zone_ids)。"""
     return layout_mod.zones_for_tile(layout, tile_bbox, px_per_unit, shape)

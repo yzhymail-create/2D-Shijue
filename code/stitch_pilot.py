@@ -4278,7 +4278,7 @@ def _stitch_main(verified, manifest_sha=None, manifest_path=None):
     }
     (OUT / "observation_registry.json").write_text(
         json.dumps(registry, ensure_ascii=False, indent=1), encoding="utf-8")
-    (OUT / "stitch_result.json").write_text(
+    (OUT / result_filename(len(tiles))).write_text(
         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
                 bxs, continuation_edges, arc_segments, virtual_junctions,
@@ -4297,6 +4297,24 @@ def _count_status(items):
 COLORS = {"confirmed_match": (0, 180, 0), "probable_match": (255, 120, 0),
           "ambiguous": (0, 200, 220), "conflict": (0, 0, 255),
           "unmatched": (150, 150, 150)}
+
+
+def result_filename(n_tiles):
+    """拼接结果文件名按块数定权威名（GPT 第九轮 P2-02 冷读🟡-2）：
+    65 块→STITCH_RESULT_65_REL、14 块→基线名、其余按块数命名；
+    不再写旧同名 stitch_result.json（现为存根）。"""
+    if n_tiles == 65:
+        return Path(config.STITCH_RESULT_65_REL).name
+    if n_tiles == 14:
+        return Path(config.STITCH_RESULT_14TILES_BASELINE_REL).name
+    return "stitch_result_%dtiles.json" % n_tiles
+
+
+def redraw_filename(n_tiles):
+    """回绘图文件名：14 块→基线名，其余 stitch_redraw.png。"""
+    if n_tiles == 14:
+        return Path(config.STITCH_REDRAW_14TILES_BASELINE_REL).name
+    return "stitch_redraw.png"
 
 
 def draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
@@ -4385,7 +4403,7 @@ def draw_redraw(tiles, global_arcs, global_junctions, global_nodes,
         cv2.line(canvas, (10, y), (50, y), col, 3)
         cv2.putText(canvas, name, (56, y + 5), cv2.FONT_HERSHEY_SIMPLEX,
                     0.6, (0, 0, 0), 1)
-    cv2.imwrite(str(OUT / "stitch_redraw.png"), canvas)
+    cv2.imwrite(str(OUT / redraw_filename(len(tiles))), canvas)
     # CZ07 区域放大裁图（眼圈节点整图坐标 26778.0, 547.9 ±60 单位，
     # 含 CE005(y534)/CE006(y594) 两接续点）
     cx, cy = to_px([26778.0, 547.9])

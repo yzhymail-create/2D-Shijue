@@ -195,7 +195,12 @@ def main():
         return finish(tile, T, ts, steps, None)
     lay = zone.load_layout(layout_path)
     rects, rect_zone_ids = zone.tables_from_layout(lay, T["bbox"], ppu, gg.shape)
-    mask = zone.make_mask(gg.shape, rects)
+    notes_rects, notes_zone_ids = zone.notes_from_layout(
+        lay, T["bbox"], ppu, gg.shape)  # 技术要求区（GPT 第九轮 P1-02）
+    # R49：技术要求区与大表/标题栏/孔位小表同属先摘除区，路径
+    # 遮罩一并包含（GPT 第九轮 P1-02 核对 R49 时发现原遮罩缺
+    # CAT_NOTES，与「技术要求文字不提取」口径统一）。
+    mask = zone.make_mask(gg.shape, list(rects) + list(notes_rects))
     risk_rects = [{"risk_id": r["risk_id"], "rect_px": r["bbox_px"],
                    "reason": r["reason"], "human_status": r["status"]}
                   for r in zone.risks_from_layout(lay, T["bbox"], ppu, gg.shape)]
@@ -364,9 +369,11 @@ def main():
 
     # ---------- S6 绑定（两份拓扑分别绑定）----------
     entities_f = bind2.build_entities2(tr_formal, ocr_items, ppu, table_rects=rects,
-                                       topology_kind="正式拓扑")
+                                       topology_kind="正式拓扑",
+                                       notes_rects=notes_rects)
     entities_c = bind2.build_entities2(tr_cand, ocr_items, ppu, table_rects=rects,
-                                       topology_kind="候选拓扑（未确认语义）")
+                                       topology_kind="候选拓扑（未确认语义）",
+                                       notes_rects=notes_rects)
     s6_ok = len(entities_f["nodes"]) > 0 and len(entities_c["nodes"]) > 0
     steps.append(step_record("S6", s6_ok,
                              "正式: nodes=%d segs=%d conn=%d port=%d 长度候选绑定=%d | 候选: nodes=%d segs=%d conn=%d port=%d 长度候选绑定=%d" % (

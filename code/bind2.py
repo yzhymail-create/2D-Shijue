@@ -88,13 +88,15 @@ def _in_rects(cx, cy, rects):
     return any(x <= cx <= x + w and y <= cy <= y + h for (x, y, w, h) in rects)
 
 
-def _bind_function_names(classified, scale=1.0, table_rects=None):
+def _bind_function_names(classified, scale=1.0, table_rects=None,
+                         notes_rects=None):
     """中文功能名绑定（Q4 已定 2026-12-06，需求 v10）。
 
     输入 classified（bind1.classify 分类结果，含 category/
     normalized/cx/cy/low_conf）；scale=px_per_unit/8（阈值按
     渲染尺度缩放，与本文件其它阈值同口径）；table_rects 为
-    表格/标题栏矩形（表内中文不参与绑定）。返回
+    表格/标题栏矩形（表内中文不参与绑定）；notes_rects 为
+    技术要求区矩形（区内文字按 Q4 不提取，留 pending 痕）。返回
     (bound, pending_items)：
     - bound: {IP标签文本: {"text": 功能名, "dist_px": 距离}}
     - pending_items: 待确认记录（function_name_unbound /
@@ -130,6 +132,15 @@ def _bind_function_names(classified, scale=1.0, table_rects=None):
             continue
         if _in_rects(it["cx"], it["cy"], table_rects):
             continue  # 表格/标题栏内中文不绑（双审🟡-1）
+        if _in_rects(it["cx"], it["cy"], notes_rects):
+            # 技术要求区内文字一律不提取（Q4；GPT 第九轮 P1-02：
+            # 按区域排除，不只靠 TECHREQ 关键词），留痕不静默。
+            pending_items.append({
+                "kind": "function_name_excluded_notes_zone",
+                "text": it["normalized"],
+                "reason": "位于技术要求区（CAT_NOTES），按 Q4 不提取",
+                "cx": it["cx"], "cy": it["cy"]})
+            continue
         per_label = []
         for lab, pts in ip_dists.items():
             d = min(math.hypot(it["cx"] - x, it["cy"] - y) for x, y in pts)
@@ -202,7 +213,7 @@ def _bind_function_names(classified, scale=1.0, table_rects=None):
 
 
 def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
-                    topology_kind="正式拓扑"):
+                    topology_kind="正式拓扑", notes_rects=None):
     """建参数化实体（第二轮，第五轮按v4整改）。返回 dict + bind_stats。
 
     topology_kind："正式拓扑" 或 "候选拓扑（未确认语义）"（需求R41）。
@@ -794,11 +805,30 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
     # 与长度候选绑定同纪律（R42 思路）；绑不上保持未识别。
     if config.SEM_Q4_FUNCTION_NAME_EXTRACT:
         func_bound, func_pending = _bind_function_names(
-            classified, scale=scale, table_rects=table_rects)
+            classified, scale=scale, table_rects=table_rects,
+            notes_rects=notes_rects)
     else:
         func_bound, func_pending = {}, []
     pending.extend(func_pending)
+    # 重复 IP 编号阻断（GPT 第九轮 P2-01）：功能名按标签文本绑定，
+    # 同编号对应多个 Connector 时不得把一个功能名复制到多个连接器；
+    # 实例级关联完成前整编号阻断并记录冲突。
+    _lab_count = {}
     for c in connectors:
+        _lab_count[c["drawing_label"]] = \
+            _lab_count.get(c["drawing_label"], 0) + 1
+    for _lab, _hit in func_bound.items():
+        if _lab_count.get(_lab, 0) > 1:
+            pending.append({
+                "kind": "function_name_blocked_multi_connector",
+                "label": _lab, "text": _hit["text"],
+                "connector_count": _lab_count[_lab],
+                "reason": "同 IP 编号对应多个连接器，功能名按标签文本"
+                          "绑定会复制，实例级关联前阻断（GPT 第九轮 "
+                          "P2-01）"})
+    for c in connectors:
+        if _lab_count.get(c["drawing_label"], 0) > 1:
+            continue
         hit = func_bound.get(c["drawing_label"])
         if hit:
             c["function_name"] = hit["text"]

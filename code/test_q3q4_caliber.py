@@ -3,7 +3,7 @@
 
 覆盖：Q3 验收区唯一定义与未冻真值状态；Q4 中文分类
 （FUNCNAME/TECHREQ）与功能名绑定判据（唯一绑/太远/相近/冲突/
-低置信）；tileA 真实 OCR 回归（4 个功能名绑对、2 个非功能
+低置信）；tileA 真实 OCR 回归（5 个功能名绑对、2 个非功能
 中文不绑）。只验口径，不跑 T_r03_c04 验收（冻真值是下一步）。
 """
 import json
@@ -168,15 +168,123 @@ check("T5.8 链式三名不全并", not bound
       and any(p["kind"] == "function_name_conflict" for p in pend),
       str((bound, pend)))
 
+# ---- T6 GPT 第九轮 P1-02/P2-01 反例（2026-12-06）----
+# P1-02：技术要求区内不含关键词的句子（「连接器应安装牢固」，
+# classify 归 FUNCNAME）近 IP 也不绑，且留区域排除痕。
+check("T6.0 反例句 classify 归 FUNCNAME",
+      bind1.classify("连接器应安装牢固")[0] == "FUNCNAME")
+bound, pend = bind2._bind_function_names(
+    [_item("IP80", 0, 0), _item("连接器应安装牢固", 100, 0)],
+    notes_rects=[(50, -50, 200, 100)])
+check("T6.1 技术要求区内近 IP 不绑+留痕",
+      not bound and len(pend) == 1
+      and pend[0]["kind"] == "function_name_excluded_notes_zone",
+      str((bound, pend)))
+# 对照：同一句不在技术要求区 → 正常候选绑定（证明排除靠区域）
+bound, pend = bind2._bind_function_names(
+    [_item("IP80", 0, 0), _item("连接器应安装牢固", 100, 0)])
+check("T6.2 区外同句可绑（对照）",
+      bound.get("IP80", {}).get("text") == "连接器应安装牢固",
+      str((bound, pend)))
+
+# P2-01：两处 IP80、仅一处附近有功能名 → 两连接器都不填，记冲突
+def _ocr6(text, cx, cy, conf=0.99):
+    return {"text": text, "cx": cx, "cy": cy, "confidence": conf,
+            "angle_deg": 0.0,
+            "box4": [[cx - 5, cy - 5], [cx + 5, cy - 5],
+                     [cx + 5, cy + 5], [cx - 5, cy + 5]]}
+
+
+_log6 = [
+    {"key": ("L", 0), "kind": "J", "y": 100.0, "x": 0.0,
+     "n_junction_px": 1, "diameter_px": 4.0, "member_clusters": []},
+    {"key": ("L", 1), "kind": "J", "y": 100.0, "x": 200.0,
+     "n_junction_px": 1, "diameter_px": 4.0, "member_clusters": []},
+    {"key": ("L", 2), "kind": "J", "y": 300.0, "x": 0.0,
+     "n_junction_px": 1, "diameter_px": 4.0, "member_clusters": []},
+    {"key": ("L", 3), "kind": "J", "y": 300.0, "x": 200.0,
+     "n_junction_px": 1, "diameter_px": 4.0, "member_clusters": []},
+]
+_arc6 = [
+    {"pixels": [(100, x) for x in range(0, 201)],
+     "keys": [("L", 0), ("L", 1)], "n_px": 201, "spur": False},
+    {"pixels": [(300, x) for x in range(0, 201)],
+     "keys": [("L", 2), ("L", 3)], "n_px": 201, "spur": False},
+]
+_ent6 = bind2.build_entities2(
+    {"logical_nodes": _log6, "arcs": _arc6},
+    [_ocr6("IP80", 0, 100), _ocr6("IP80", 0, 300),
+     _ocr6("组合仪表", 100, 100)],
+    8.0, topology_kind="候选拓扑（未确认语义）")
+_ip80_conns = [c for c in _ent6["connectors"]
+               if c["drawing_label"] == "IP80"]
+check("T6.3 两处 IP80 建出两连接器", len(_ip80_conns) == 2,
+      str(_ent6["connectors"]))
+check("T6.4 功能名不复制到任一 IP80 连接器",
+      all(c["function_name_status"] == "未识别" for c in _ip80_conns),
+      str(_ip80_conns))
+check("T6.5 阻断冲突留痕",
+      any(x.get("kind") == "function_name_blocked_multi_connector"
+          for x in _ent6["pending"]), str(_ent6["pending"][-3:]))
+
+# T6.6 阻断计数：function_names_bound 派生计数须为 0（冷读🟡-4）
+check("T6.6 阻断后 function_names_bound==0",
+      _ent6["bind_stats"]["function_names_bound"] == 0,
+      str(_ent6["bind_stats"]))
+
+# T6.7 build_entities2 notes 透传端到端（冷读🟡-4）：单 IP80，
+# 功能名落 notes 区 → 连接器未识别 + 排除 pending + 计数 0
+_ent7 = bind2.build_entities2(
+    {"logical_nodes": _log6[:2], "arcs": _arc6[:1]},
+    [_ocr6("IP80", 0, 100), _ocr6("连接器应安装牢固", 100, 100)],
+    8.0, topology_kind="候选拓扑（未确认语义）",
+    notes_rects=[(50, 50, 200, 100)])
+_c7 = [c for c in _ent7["connectors"] if c["drawing_label"] == "IP80"]
+check("T6.7 notes 区功能名端到端不绑",
+      len(_c7) == 1 and _c7[0]["function_name_status"] == "未识别"
+      and _ent7["bind_stats"]["function_names_bound"] == 0
+      and any(x.get("kind") == "function_name_excluded_notes_zone"
+              for x in _ent7["pending"]),
+      str((_c7, _ent7["pending"][-2:])))
+# T6.8 边界：功能名中心在 notes 区外 1px → 正常绑（Gimi 方案审建议）
+_ent8 = bind2.build_entities2(
+    {"logical_nodes": _log6[:2], "arcs": _arc6[:1]},
+    [_ocr6("IP80", 0, 100), _ocr6("连接器应安装牢固", 100, 100)],
+    8.0, topology_kind="候选拓扑（未确认语义）",
+    notes_rects=[(101, 50, 200, 100)])
+_c8 = [c for c in _ent8["connectors"] if c["drawing_label"] == "IP80"]
+check("T6.8 notes 区外 1px 正常绑（边界）",
+      len(_c8) == 1 and _c8[0]["function_name"] == "连接器应安装牢固",
+      str(_c8))
+
+# T6.9 zones_for_tile categories 单元（冷读🟡-4）
+import layout as _layout_mod  # noqa: E402
+_lay9 = {"zones": [
+    {"zone_id": "ZN", "category": "notes",
+     "bbox_drawing": [10, 10, 50, 50]},
+    {"zone_id": "ZT", "category": "big_table",
+     "bbox_drawing": [60, 10, 90, 50]}]}
+_r9, _i9 = _layout_mod.zones_for_tile(
+    _lay9, (0, 0, 100, 100), 1.0, (100, 100),
+    categories=(_layout_mod.CAT_NOTES,))
+check("T6.9 zones_for_tile 只取 notes 区",
+      _i9 == ["ZN"] and len(_r9) == 1, str((_r9, _i9)))
+_r9b, _i9b = _layout_mod.zones_for_tile(_lay9, (0, 0, 100, 100), 1.0,
+                                        (100, 100))
+check("T6.10 zones_for_tile 默认口径不变（只取大表）",
+      _i9b == ["ZT"], str((_r9b, _i9b)))
+
 # ---- T4 tileA 真实 OCR 回归（2026-12-06 实测距离口径）----
 # 依赖文件随本轮入仓（qa/work_tileA/ocr_7_20261202_075222.json，
-# tileA 第 7 轮 OCR 原始输出）；缺失时明确 SKIP 不静默 PASS。
+# tileA 第 7 轮 OCR 原始输出）；缺失时 FAIL 非零退出（P3-01）。
 ocr_path = (Path(__file__).resolve().parent.parent
             / "qa" / "work_tileA" / "ocr_7_20261202_075222.json")
 if not ocr_path.is_file():
-    print("SKIP T4 真实 OCR 回归：依赖文件缺失", ocr_path)
-    print(f"\n{PASS} PASS / {FAIL} FAIL (T4 skipped)")
-    sys.exit(1 if FAIL else 0)
+    # fixture 是必需证据（随仓入仓），缺失不得以 0 退出冒充通过
+    # （GPT 第九轮 P3-01）：非零退出，汇总标明未执行。
+    print("FAIL T4 真实 OCR 回归未执行：依赖文件缺失", ocr_path)
+    print(f"\n{PASS} PASS / {FAIL + 1} FAIL (T4 not executed)")
+    sys.exit(2)
 items = json.loads(ocr_path.read_text(encoding="utf-8"))
 classified = []
 for it in items:
