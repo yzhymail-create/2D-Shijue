@@ -57,7 +57,6 @@ def main():
     tile = sys.argv[1] if len(sys.argv) > 1 else "tileA"
     T = TILES[tile]
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    config.BBOX = T["bbox"]
     config.WORK_DIR = config.QA_DIR / T["work"]
     config.WORK_DIR.mkdir(parents=True, exist_ok=True)
     steps = []
@@ -180,7 +179,7 @@ def main():
         return finish(tile, T, ts, steps, None)
 
     # ---------- S6 绑定 ----------
-    entities = bind2.build_entities2(tr, ocr_items, ppu, table_rects=rects)
+    entities = bind2.build_entities2(tr, ocr_items, ppu, bbox=T["bbox"], table_rects=rects)
     n_bound_len = sum(1 for s in entities["segments"] if s["length_source"] == "标注")
     n_conflict = sum(1 for p in entities["pending"] if p["kind"] == "length_conflict")
     s6_ok = len(entities["nodes"]) > 0 and len(entities["segments"]) > 0
@@ -196,7 +195,7 @@ def main():
     checks = check.check_entities(entities)
     evalmod = __import__(T["evalmod"])
     metrics_old = evalmod.evaluate(entities, ocr_items)
-    metrics_spec = eval3.evaluate_spec(entities, config.CODE_DIR / T["truth"], ppu)
+    metrics_spec = eval3.evaluate_spec(entities, config.CODE_DIR / T["truth"], ppu, bbox=T["bbox"])
     full_png = config.QA_DIR / ("%s_overlay3_full_%s.png" % (T["prefix"], ts))
     zoom_png = config.QA_DIR / ("%s_overlay3_zoom_%s_%s.png" % (T["prefix"], T["zoom_name"], ts))
     run_pilot2.draw_overlay2(gf, entities, full_png)

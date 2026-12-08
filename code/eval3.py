@@ -73,9 +73,9 @@ def match_nodes_spec(entities, truth):
     return pos_pairs, complete, label_missing, type_bad, ties, key_nodes
 
 
-def _chain_drawing(seg, px_per_unit):
+def _chain_drawing(seg, px_per_unit, bbox):
     """段像素链转图纸坐标点列（path_px为[x,y]像素）。"""
-    return [bind1.px_to_drawing(x, y, px_per_unit) for x, y in seg["path_px"]]
+    return [bind1.px_to_drawing(x, y, px_per_unit, bbox) for x, y in seg["path_px"]]
 
 
 def _passes_other_truth_node(chain_xy, truth_nodes, own_labels):
@@ -96,7 +96,9 @@ def _passes_other_truth_node(chain_xy, truth_nodes, own_labels):
     return None
 
 
-def evaluate_spec(entities, truth_path, px_per_unit):
+def evaluate_spec(entities, truth_path, px_per_unit, bbox=None):
+    if bbox is None:
+        raise ValueError("evaluate_spec: bbox 必传（ACC-1）")
     """按指标规范算五项+双门槛量。返回 dict（与旧口径并列报告）。"""
     truth = load_truth(truth_path)
     mnodes = entities["nodes"]
@@ -124,7 +126,7 @@ def evaluate_spec(entities, truth_path, px_per_unit):
         ok = False
         if te is not None:
             bad = _passes_other_truth_node(
-                _chain_drawing(s, px_per_unit), truth["nodes"], {te["a"], te["b"]})
+                _chain_drawing(s, px_per_unit, bbox), truth["nodes"], {te["a"], te["b"]})
             if bad is None:
                 ok = True
             else:
@@ -176,7 +178,7 @@ def evaluate_spec(entities, truth_path, px_per_unit):
         tn = onseg_truth.get(o["label"])
         if tn is None:
             continue
-        dx, dy = bind1.px_to_drawing(o["cx"], o["cy"], px_per_unit)
+        dx, dy = bind1.px_to_drawing(o["cx"], o["cy"], px_per_unit, bbox)
         if math.hypot(dx - tn["x"], dy - tn["y"]) <= config.MATCH_TOL_UNITS:
             lab_bound += 1
     # 拒识率（真值分母，规范6.1）

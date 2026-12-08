@@ -187,7 +187,6 @@ def main():
     T = TILES[tile]
     S3 = STAGE3[tile]
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    config.BBOX = T["bbox"]
     config.WORK_DIR = config.QA_DIR / T["work"]
     ppu = config.PX_PER_UNIT
     steps = []
@@ -264,7 +263,7 @@ def main():
         checks = check.check_entities(entities)
         m_old = evalmod.evaluate(entities, merged_ocr)
         fstats = blk3.get("anchor_filter_stats") if tag == "candidate" else None
-        m_spec = eval5.evaluate_spec(entities, config.CODE_DIR / T["truth"], ppu,
+        m_spec = eval5.evaluate_spec(entities, config.CODE_DIR / T["truth"], ppu, bbox=T["bbox"],
                                      filter_stats=fstats)
         full_png = config.QA_DIR / ("%s_len_overlay7_%s_full_%s.png" % (T["prefix"], tag, ts))
         zoom_png = config.QA_DIR / ("%s_len_overlay7_%s_zoom_%s_%s.png" % (

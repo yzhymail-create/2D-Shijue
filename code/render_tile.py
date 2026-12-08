@@ -32,13 +32,13 @@ def render_tile(px_per_unit, tag):
     config.WORK_DIR.mkdir(parents=True, exist_ok=True)
     png_path = config.WORK_DIR / ("tileA_%s.png" % tag)
     w_px, h_px = render_dxf(
-        str(config.DXF_PATH), str(png_path), bbox=config.BBOX,
+        str(config.DXF_PATH), str(png_path), bbox=config.TILEA_BBOX,
         px_per_unit=px_per_unit, off_layers=config.OFF_LAYERS,
         margin=config.RENDER_MARGIN)
     meta = {
         "source_dxf": str(config.DXF_PATH),
         "source_sha256": file_sha256(config.DXF_PATH),
-        "bbox_drawing": list(config.BBOX),
+        "bbox_drawing": list(config.TILEA_BBOX),
         "px_per_unit": px_per_unit,
         "width_px": w_px,
         "height_px": h_px,

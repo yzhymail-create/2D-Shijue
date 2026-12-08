@@ -64,8 +64,8 @@ def match_nodes_spec(entities, truth):
     return pos_pairs, complete, label_missing, type_bad, ties, key_nodes
 
 
-def _chain_drawing(seg, px_per_unit):
-    return [bind1.px_to_drawing(x, y, px_per_unit) for x, y in seg["path_px"]]
+def _chain_drawing(seg, px_per_unit, bbox):
+    return [bind1.px_to_drawing(x, y, px_per_unit, bbox) for x, y in seg["path_px"]]
 
 
 def _passes_other_truth_node(chain_xy, truth_nodes, own_labels):
@@ -119,7 +119,9 @@ def anchor_topology_errors(entities, filter_stats, truth, px_per_unit):
             "wrong_snap_count": len(wrong_snap), "wrong_cut_count": len(wrong_cut)}
 
 
-def evaluate_spec(entities, truth_path, px_per_unit, filter_stats=None):
+def evaluate_spec(entities, truth_path, px_per_unit, bbox=None, filter_stats=None):
+    if bbox is None:
+        raise ValueError("evaluate_spec: bbox 必传（ACC-1）")
     """按指标规范v2算五项+双门槛量（+候选拓扑锚点错误清单）。"""
     truth = load_truth(truth_path)
     mnodes = entities["nodes"]
@@ -145,7 +147,7 @@ def evaluate_spec(entities, truth_path, px_per_unit, filter_stats=None):
         ok = False
         if te is not None:
             bad = _passes_other_truth_node(
-                _chain_drawing(s, px_per_unit), truth["nodes"], {te["a"], te["b"]})
+                _chain_drawing(s, px_per_unit, bbox), truth["nodes"], {te["a"], te["b"]})
             if bad is None:
                 ok = True
             else:
@@ -197,7 +199,7 @@ def evaluate_spec(entities, truth_path, px_per_unit, filter_stats=None):
         tn = onseg_truth.get(o["label"])
         if tn is None:
             continue
-        dx, dy = bind1.px_to_drawing(o["cx"], o["cy"], px_per_unit)
+        dx, dy = bind1.px_to_drawing(o["cx"], o["cy"], px_per_unit, bbox)
         if math.hypot(dx - tn["x"], dy - tn["y"]) <= config.MATCH_TOL_UNITS:
             lab_bound += 1
     # 拒识率（真值分母，规范6.1）

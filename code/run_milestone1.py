@@ -114,7 +114,6 @@ def main():
     tile = sys.argv[1] if len(sys.argv) > 1 else "tileA"
     T = TILES[tile]
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    config.BBOX = T["bbox"]
     config.WORK_DIR = config.QA_DIR / T["work"]
     config.WORK_DIR.mkdir(parents=True, exist_ok=True)
     ppu = config.PX_PER_UNIT
@@ -183,8 +182,8 @@ def main():
 
     for tag, tr, kind in (("formal", tr_formal, "正式拓扑"),
                           ("candidate", tr_cand, "候选拓扑（未确认语义）")):
-        entities = bind2.build_entities2(tr, [], ppu, table_rects=rects, topology_kind=kind)
-        metrics = eval5.evaluate_spec(entities, config.CODE_DIR / T["truth"], ppu,
+        entities = bind2.build_entities2(tr, [], ppu, bbox=T["bbox"], table_rects=rects, topology_kind=kind)
+        metrics = eval5.evaluate_spec(entities, config.CODE_DIR / T["truth"], ppu, bbox=T["bbox"],
                                       filter_stats=fstats if tag == "candidate" else None)
         out["eval_" + tag] = metrics
         out["dangling_" + tag] = dangling_stats(entities, config.CODE_DIR / T["truth"])

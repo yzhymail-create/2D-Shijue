@@ -56,12 +56,14 @@ def draw_overlay2(gray, entities, out_path, crop_px=None):
     return out_path
 
 
-def run_once(gray, mask, ocr_items, px_per_unit, fixed_threshold=None, table_rects=None):
-    """跑一遍trace2+bind2+校验+真值，返回 (entities, checks, metrics, trace_res)。"""
+def run_once(gray, mask, ocr_items, px_per_unit, bbox=None, fixed_threshold=None, table_rects=None):
+    """跑一遍trace2+bind2+校验+真值，返回 (entities, checks, metrics, trace_res)。bbox 必传（ACC-1）。"""
+    if bbox is None:
+        raise ValueError("run_once: bbox 必传（ACC-1）")
     scale = px_per_unit / 8.0
     tr = trace2.trace2(gray, mask=mask, ocr_items=ocr_items,
                        fixed_threshold=fixed_threshold, scale=scale)
-    entities = bind2.build_entities2(tr, ocr_items, px_per_unit, table_rects=table_rects)
+    entities = bind2.build_entities2(tr, ocr_items, px_per_unit, bbox=bbox, table_rects=table_rects)
     checks = check.check_entities(entities)
     metrics = truth_eval.evaluate(entities, ocr_items)
     return entities, checks, metrics, tr
@@ -102,7 +104,7 @@ def main():
     print("tables:", len(rects), flush=True)
     print("== 3 主跑 trace2+bind2（8px Otsu）==", flush=True)
     entities, checks, metrics, tr = run_once(gray, mask, ocr_items, config.PX_PER_UNIT,
-                                             table_rects=rects)
+                                             bbox=config.TILEA_BBOX, table_rects=rects)
     print("trace stats:", tr["stats"], flush=True)
     print("bind stats:", entities["bind_stats"], flush=True)
     print("nodes", len(entities["nodes"]), "segs", len(entities["segments"]),
@@ -112,6 +114,7 @@ def main():
     cv2.imwrite(str(config.WORK_DIR / "erase_mask_8px.png"), tr["erase_mask"])
     print("== 4 稳定性组T：固定8px变阈值170 ==", flush=True)
     ent_t, _, met_t, tr_t = run_once(gray, mask, ocr_items, config.PX_PER_UNIT,
+                                     bbox=config.TILEA_BBOX,
                                      fixed_threshold=config.ALT_THRESHOLD, table_rects=rects)
     stab_t = {"trace_stats": tr_t["stats"], "nodes": len(ent_t["nodes"]),
               "segments": len(ent_t["segments"]), "metrics": metrics_brief(met_t)}
@@ -129,7 +132,7 @@ def main():
               for (x, y, w, h) in rects]
     mask4 = zone.make_mask(gray4.shape, rects4)
     ent_r, _, met_r, tr_r = run_once(gray4, mask4, ocr4, config.PX_PER_UNIT_ALT,
-                                     table_rects=rects4)
+                                     bbox=config.TILEA_BBOX, table_rects=rects4)
     stab_r = {"trace_stats": tr_r["stats"], "nodes": len(ent_r["nodes"]),
               "segments": len(ent_r["segments"]), "metrics": metrics_brief(met_r),
               "ocr_items_4px": len(ocr4), "tables_4px": len(rects4)}
@@ -140,7 +143,7 @@ def main():
     zoom_png = config.QA_DIR / ("tileA_overlay2_zoom_N6_%s.png" % ts)
     draw_overlay2(gray, entities, full_png)
     ppu = config.PX_PER_UNIT
-    x1, y1, x2, y2 = config.BBOX
+    x1, y1, x2, y2 = config.TILEA_BBOX
     cx1, cx2 = int((26480 - x1) * ppu), int((26620 - x1) * ppu)
     cy1, cy2 = int((y2 - 800) * ppu), int((y2 - 700) * ppu)
     draw_overlay2(gray, entities, zoom_png, crop_px=(cx1, cy1, cx2, cy2))

@@ -57,9 +57,12 @@ def classify(text):
     return "OTHER", t
 
 
-def px_to_drawing(px, py, px_per_unit):
-    """像素坐标->图纸坐标（图像y向下，图纸y向上）。"""
-    x1, y1, x2, y2 = config.BBOX
+def px_to_drawing(px, py, px_per_unit, bbox=None):
+    """像素坐标->图纸坐标（图像y向下，图纸y向上）。bbox 必传（ACC-1：
+    全局 config.BBOX 已删，默认 tileA 框曾让 65 块全错位）。"""
+    if bbox is None:
+        raise ValueError("px_to_drawing: bbox 必传，不许用全局默认值（ACC-1）")
+    x1, y1, x2, y2 = bbox
     return (x1 + px / px_per_unit, y2 - py / px_per_unit)
 
 
@@ -95,8 +98,11 @@ def angle_diff(a, b):
     return min(d, 180 - d)
 
 
-def build_entities(trace_res, ocr_items, px_per_unit):
-    """建参数化实体。返回 dict(nodes, segments, on_segment, pending, ocr_classified)。"""
+def build_entities(trace_res, ocr_items, px_per_unit, bbox=None):
+    """建参数化实体。返回 dict(nodes, segments, on_segment, pending, ocr_classified)。
+    bbox 必传（ACC-1），不许读全局。"""
+    if bbox is None:
+        raise ValueError("build_entities: bbox 必传（ACC-1）")
     jclusters = trace_res["junction_clusters"]
     endpoints = trace_res["endpoints"]
     arcs = [a for a in trace_res["arcs"] if not a["spur"]]
@@ -163,13 +169,13 @@ def build_entities(trace_res, ocr_items, px_per_unit):
         label_of[key] = (it["normalized"], cat, it)
     # 节点表：只保留有弧关联的候选；机器编号按图纸坐标排序确定性生成
     node_keys = [k for k, _, _ in cand if degree.get(k, 0) > 0]
-    node_keys.sort(key=lambda k: (px_to_drawing(cand_xy[k][1], cand_xy[k][0], px_per_unit)[0],
-                                  px_to_drawing(cand_xy[k][1], cand_xy[k][0], px_per_unit)[1]))
+    node_keys.sort(key=lambda k: (px_to_drawing(cand_xy[k][1], cand_xy[k][0], px_per_unit, bbox)[0],
+                                  px_to_drawing(cand_xy[k][1], cand_xy[k][0], px_per_unit, bbox)[1]))
     mid = {k: "ND%03d" % (i + 1) for i, k in enumerate(node_keys)}
     nodes = []
     for k in node_keys:
         y, x = cand_xy[k]
-        dx, dy = px_to_drawing(x, y, px_per_unit)
+        dx, dy = px_to_drawing(x, y, px_per_unit, bbox)
         lab = label_of.get(k)
         if lab and lab[1] == "N":
             ntype, status = "分支点", "自动通过"

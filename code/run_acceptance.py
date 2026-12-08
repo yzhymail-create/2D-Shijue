@@ -79,8 +79,8 @@ def main():
         "truth_frozen": True,
         "run_at": datetime.now().isoformat(),
         "code_head_note": "当前工作树代码跑验收；参数未改（config 除 ACCEPTANCE_TRUTH_FROZEN 外不动）",
-        "formal": eval5.evaluate_spec(formal, truth_path, ppu),
-        "candidate": eval5.evaluate_spec(candidate, truth_path, ppu),
+        "formal": eval5.evaluate_spec(formal, truth_path, ppu, bbox=bbox),
+        "candidate": eval5.evaluate_spec(candidate, truth_path, ppu, bbox=bbox),
         "anchors": anchors.anchor_metrics_one_to_one(
             params["anchors"], truth_path, bbox, ppu),
     }

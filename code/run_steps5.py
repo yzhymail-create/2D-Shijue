@@ -155,7 +155,6 @@ def main():
     tile = sys.argv[1] if len(sys.argv) > 1 else "tileA"
     T = TILES[tile]
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    config.BBOX = T["bbox"]
     config.WORK_DIR = config.QA_DIR / T["work"]
     config.WORK_DIR.mkdir(parents=True, exist_ok=True)
     steps = []
@@ -368,10 +367,10 @@ def main():
         return finish(tile, T, ts, steps, None)
 
     # ---------- S6 绑定（两份拓扑分别绑定）----------
-    entities_f = bind2.build_entities2(tr_formal, ocr_items, ppu, table_rects=rects,
+    entities_f = bind2.build_entities2(tr_formal, ocr_items, ppu, bbox=T["bbox"], table_rects=rects,
                                        topology_kind="正式拓扑",
                                        notes_rects=notes_rects)
-    entities_c = bind2.build_entities2(tr_cand, ocr_items, ppu, table_rects=rects,
+    entities_c = bind2.build_entities2(tr_cand, ocr_items, ppu, bbox=T["bbox"], table_rects=rects,
                                        topology_kind="候选拓扑（未确认语义）",
                                        notes_rects=notes_rects)
     s6_ok = len(entities_f["nodes"]) > 0 and len(entities_c["nodes"]) > 0
@@ -392,8 +391,8 @@ def main():
     evalmod = __import__(T["evalmod"])
     metrics_old_f = evalmod.evaluate(entities_f, ocr_items)
     metrics_old_c = evalmod.evaluate(entities_c, ocr_items)
-    metrics_spec_f = eval5.evaluate_spec(entities_f, config.CODE_DIR / T["truth"], ppu)
-    metrics_spec_c = eval5.evaluate_spec(entities_c, config.CODE_DIR / T["truth"], ppu,
+    metrics_spec_f = eval5.evaluate_spec(entities_f, config.CODE_DIR / T["truth"], ppu, bbox=T["bbox"])
+    metrics_spec_c = eval5.evaluate_spec(entities_c, config.CODE_DIR / T["truth"], ppu, bbox=T["bbox"],
                                          filter_stats=fstats)
     full_f_png = config.QA_DIR / ("%s_overlay5_formal_full_%s.png" % (T["prefix"], ts))
     zoom_f_png = config.QA_DIR / ("%s_overlay5_formal_zoom_%s_%s.png" % (T["prefix"], T["zoom_name"], ts))

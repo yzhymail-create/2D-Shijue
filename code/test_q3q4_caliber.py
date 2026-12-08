@@ -33,8 +33,8 @@ def check(name, cond, detail=""):
 # ---- T1 Q3/Q4 config 口径 ----
 check("T1.1 验收区=T_r03_c04（唯一定义）",
       config.ACCEPTANCE_TILE_ID == "T_r03_c04")
-check("T1.2 验收区真值未冻结（本轮不冻）",
-      config.ACCEPTANCE_TRUTH_FROZEN is False)
+check("T1.2 验收区真值已冻结（2026-12-07 冻，28节点/26边）",
+      config.ACCEPTANCE_TRUTH_FROZEN is True)
 check("T1.3 Q4 功能名提取开/技术要求提取关",
       config.SEM_Q4_FUNCTION_NAME_EXTRACT is True
       and config.SEM_Q4_TECH_REQ_EXTRACT is False)
@@ -215,7 +215,7 @@ _ent6 = bind2.build_entities2(
     {"logical_nodes": _log6, "arcs": _arc6},
     [_ocr6("IP80", 0, 100), _ocr6("IP80", 0, 300),
      _ocr6("组合仪表", 100, 100)],
-    8.0, topology_kind="候选拓扑（未确认语义）")
+    8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）")
 _ip80_conns = [c for c in _ent6["connectors"]
                if c["drawing_label"] == "IP80"]
 check("T6.3 两处 IP80 建出两连接器", len(_ip80_conns) == 2,
@@ -237,7 +237,7 @@ check("T6.6 阻断后 function_names_bound==0",
 _ent7 = bind2.build_entities2(
     {"logical_nodes": _log6[:2], "arcs": _arc6[:1]},
     [_ocr6("IP80", 0, 100), _ocr6("连接器应安装牢固", 100, 100)],
-    8.0, topology_kind="候选拓扑（未确认语义）",
+    8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）",
     notes_rects=[(50, 50, 200, 100)])
 _c7 = [c for c in _ent7["connectors"] if c["drawing_label"] == "IP80"]
 check("T6.7 notes 区功能名端到端不绑",
@@ -250,7 +250,7 @@ check("T6.7 notes 区功能名端到端不绑",
 _ent8 = bind2.build_entities2(
     {"logical_nodes": _log6[:2], "arcs": _arc6[:1]},
     [_ocr6("IP80", 0, 100), _ocr6("连接器应安装牢固", 100, 100)],
-    8.0, topology_kind="候选拓扑（未确认语义）",
+    8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）",
     notes_rects=[(101, 50, 200, 100)])
 _c8 = [c for c in _ent8["connectors"] if c["drawing_label"] == "IP80"]
 check("T6.8 notes 区外 1px 正常绑（边界）",

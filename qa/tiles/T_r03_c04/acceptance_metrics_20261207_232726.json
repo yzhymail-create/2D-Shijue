@@ -1,0 +1,414 @@
+{
+ "tile": "T_r03_c04",
+ "truth": "/kaggle/working/code/truth_T_r03_c04.json",
+ "truth_frozen": true,
+ "run_at": "2026-12-07T23:27:26.252527",
+ "code_head_note": "当前工作树代码跑验收；参数未改（config 除 ACCEPTANCE_TRUTH_FROZEN 外不动）",
+ "formal": {
+  "caliber": "试点指标计算规范v2（节点三条件/边端点对+走向/长度候选绑定判绑对/拒识真值分母）",
+  "topology_kind": "正式拓扑",
+  "node_precision": 0.458,
+  "node_recall": 0.846,
+  "node_tp": 11,
+  "node_fp": 13,
+  "node_fn": 2,
+  "node_position_matched": 12,
+  "edge_precision": 0.273,
+  "edge_recall": 0.857,
+  "edge_tp": 6,
+  "edge_fp_false_connections": 16,
+  "edge_fn": 1,
+  "comparable_truth_edges": 7,
+  "machine_edges": 22,
+  "length_label_accuracy": 0.944,
+  "length_hit": 17,
+  "length_total": 18,
+  "length_bound": 4,
+  "length_edges_total": 7,
+  "ocr_label_accuracy": 1.0,
+  "ocr_label_hit": 19,
+  "ocr_label_total": 19,
+  "ocr_label_bound": 16,
+  "refusal_truth_denominator": {
+   "node": 0.615,
+   "node_determined": 5,
+   "node_total": 13,
+   "edge": 1.0,
+   "edge_determined": 0,
+   "edge_comparable": 7,
+   "length": 0.778,
+   "label": 0.158
+  },
+  "gates": {
+   "auto_edge_false_rate": null,
+   "auto_edges": 0,
+   "auto_fp": 0,
+   "auto_coverage": 0.0
+  },
+  "machine_pending_ratio": 0.894,
+  "node_pairs_position": {
+   "N15": "ND007",
+   "N49": "ND016",
+   "N50": "ND011",
+   "IP35B": "ND022",
+   "IP38": "ND024",
+   "IP55": "ND010",
+   "N40": "ND021",
+   "N25": "ND019",
+   "IP20": "ND018",
+   "N26": "ND020",
+   "IP34": "ND014",
+   "IP37": "ND015"
+  },
+  "node_pairs_complete": {
+   "N49": "ND016",
+   "N50": "ND011",
+   "IP35B": "ND022",
+   "IP38": "ND024",
+   "IP55": "ND010",
+   "N40": "ND021",
+   "N25": "ND019",
+   "IP20": "ND018",
+   "N26": "ND020",
+   "IP34": "ND014",
+   "IP37": "ND015"
+  },
+  "errors": {
+   "missed_truth_nodes": [
+    "IP53",
+    "N15"
+   ],
+   "position_matched_label_missing": 0,
+   "position_matched_type_bad": 1,
+   "extra_machine_nodes": [
+    "ND001",
+    "ND002",
+    "ND003",
+    "ND004",
+    "ND005",
+    "ND006",
+    "ND008",
+    "ND009",
+    "ND012",
+    "ND013",
+    "ND017",
+    "ND023",
+    "ND025"
+   ],
+   "wrong_route_edges": [
+    {
+     "seg_id": "SEG012",
+     "truth_edge": "N40-IP38",
+     "passes": "IP35B"
+    }
+   ],
+   "missed_comparable_edges": [
+    "N40-IP38"
+   ],
+   "length_labels_missed": [
+    "60"
+   ],
+   "ocr_labels_missed": []
+  },
+  "anchor_topology_errors": {
+   "wrong_snaps": [],
+   "wrong_cuts": [],
+   "wrong_snap_count": 0,
+   "wrong_cut_count": 0
+  }
+ },
+ "candidate": {
+  "caliber": "试点指标计算规范v2（节点三条件/边端点对+走向/长度候选绑定判绑对/拒识真值分母）",
+  "topology_kind": "候选拓扑（未确认语义）",
+  "node_precision": 0.429,
+  "node_recall": 0.692,
+  "node_tp": 9,
+  "node_fp": 12,
+  "node_fn": 4,
+  "node_position_matched": 12,
+  "edge_precision": 0.286,
+  "edge_recall": 0.857,
+  "edge_tp": 6,
+  "edge_fp_false_connections": 15,
+  "edge_fn": 1,
+  "comparable_truth_edges": 7,
+  "machine_edges": 21,
+  "length_label_accuracy": 0.944,
+  "length_hit": 17,
+  "length_total": 18,
+  "length_bound": 4,
+  "length_edges_total": 7,
+  "ocr_label_accuracy": 1.0,
+  "ocr_label_hit": 19,
+  "ocr_label_total": 19,
+  "ocr_label_bound": 14,
+  "refusal_truth_denominator": {
+   "node": 1.0,
+   "node_determined": 0,
+   "node_total": 13,
+   "edge": 1.0,
+   "edge_determined": 0,
+   "edge_comparable": 7,
+   "length": 0.778,
+   "label": 0.263
+  },
+  "gates": {
+   "auto_edge_false_rate": null,
+   "auto_edges": 0,
+   "auto_fp": 0,
+   "auto_coverage": 0.0
+  },
+  "machine_pending_ratio": 1.0,
+  "node_pairs_position": {
+   "N15": "ND005",
+   "N49": "ND015",
+   "N50": "ND009",
+   "IP38": "ND023",
+   "IP35B": "ND021",
+   "IP55": "ND008",
+   "N40": "ND017",
+   "IP20": "ND018",
+   "N26": "ND019",
+   "IP34": "ND013",
+   "IP37": "ND014",
+   "N25": "ND020"
+  },
+  "node_pairs_complete": {
+   "N50": "ND009",
+   "IP38": "ND023",
+   "IP35B": "ND021",
+   "IP55": "ND008",
+   "N40": "ND017",
+   "IP20": "ND018",
+   "N26": "ND019",
+   "IP34": "ND013",
+   "IP37": "ND014"
+  },
+  "errors": {
+   "missed_truth_nodes": [
+    "IP53",
+    "N15",
+    "N25",
+    "N49"
+   ],
+   "position_matched_label_missing": 0,
+   "position_matched_type_bad": 3,
+   "extra_machine_nodes": [
+    "ND001",
+    "ND002",
+    "ND003",
+    "ND004",
+    "ND006",
+    "ND007",
+    "ND010",
+    "ND011",
+    "ND012",
+    "ND016",
+    "ND022",
+    "ND024"
+   ],
+   "wrong_route_edges": [
+    {
+     "seg_id": "SEG013",
+     "truth_edge": "N40-IP38",
+     "passes": "IP35B"
+    }
+   ],
+   "missed_comparable_edges": [
+    "N40-IP38"
+   ],
+   "length_labels_missed": [
+    "60"
+   ],
+   "ocr_labels_missed": []
+  },
+  "anchor_topology_errors": {
+   "wrong_snaps": [],
+   "wrong_cuts": [],
+   "wrong_snap_count": 0,
+   "wrong_cut_count": 0
+  }
+ },
+ "anchors": {
+  "caliber": "指标规范v2 2.4（一对一、分类、冲突不配）",
+  "tol_units": 25.0,
+  "tie_diff_units": 1.0,
+  "per_class": {
+   "N": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "truth_total": 6,
+    "anchor_total": 8,
+    "missed_truth": [],
+    "false_positive_anchors": [
+     "A009",
+     "A012"
+    ]
+   },
+   "TERM": {
+    "tp": 6,
+    "fp": 3,
+    "fn": 1,
+    "precision": 0.667,
+    "recall": 0.857,
+    "truth_total": 7,
+    "anchor_total": 9,
+    "missed_truth": [
+     "IP53"
+    ],
+    "false_positive_anchors": [
+     "A007",
+     "A008",
+     "A013"
+    ]
+   },
+   "IPS": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "truth_total": 2,
+    "anchor_total": 2,
+    "missed_truth": [],
+    "false_positive_anchors": []
+   }
+  },
+  "matches": [
+   {
+    "anchor_id": "A001",
+    "truth_label": "N15",
+    "cls": "N",
+    "dist_units": 1.1
+   },
+   {
+    "anchor_id": "A004",
+    "truth_label": "N49",
+    "cls": "N",
+    "dist_units": 1.5
+   },
+   {
+    "anchor_id": "A015",
+    "truth_label": "N50",
+    "cls": "N",
+    "dist_units": 2.5
+   },
+   {
+    "anchor_id": "A002",
+    "truth_label": "IPS26",
+    "cls": "IPS",
+    "dist_units": 3.4
+   },
+   {
+    "anchor_id": "A011",
+    "truth_label": "IP38",
+    "cls": "TERM",
+    "dist_units": 5.1
+   },
+   {
+    "anchor_id": "A006",
+    "truth_label": "IP35B",
+    "cls": "TERM",
+    "dist_units": 5.6
+   },
+   {
+    "anchor_id": "A018",
+    "truth_label": "IP55",
+    "cls": "TERM",
+    "dist_units": 6.9
+   },
+   {
+    "anchor_id": "A010",
+    "truth_label": "N40",
+    "cls": "N",
+    "dist_units": 8.1
+   },
+   {
+    "anchor_id": "A003",
+    "truth_label": "IPS27",
+    "cls": "IPS",
+    "dist_units": 8.2
+   },
+   {
+    "anchor_id": "A005",
+    "truth_label": "N25",
+    "cls": "N",
+    "dist_units": 9.1
+   },
+   {
+    "anchor_id": "A017",
+    "truth_label": "IP20",
+    "cls": "TERM",
+    "dist_units": 11.2
+   },
+   {
+    "anchor_id": "A014",
+    "truth_label": "N26",
+    "cls": "N",
+    "dist_units": 11.2
+   },
+   {
+    "anchor_id": "A019",
+    "truth_label": "IP34",
+    "cls": "TERM",
+    "dist_units": 18.8
+   },
+   {
+    "anchor_id": "A016",
+    "truth_label": "IP37",
+    "cls": "TERM",
+    "dist_units": 21.4
+   }
+  ],
+  "detection_coverage": 0.933,
+  "truth_anchor_total": 15,
+  "anchor_total": 19,
+  "topology_usable_rate": 0.0,
+  "confirmed_anchor_count": 0,
+  "false_positives": [
+   "A007",
+   "A008",
+   "A009",
+   "A012",
+   "A013"
+  ],
+  "duplicates": [
+   {
+    "truth_label": "N40",
+    "anchors": [
+     {
+      "anchor_id": "A010",
+      "dist_units": 8.1
+     },
+     {
+      "anchor_id": "A009",
+      "dist_units": 15.4
+     }
+    ]
+   }
+  ],
+  "category_errors": [
+   {
+    "anchor_id": "A007",
+    "anchor_kind": "TERM",
+    "truth_label": "N25",
+    "truth_cls": "N",
+    "dist_units": 23.0
+   },
+   {
+    "anchor_id": "A008",
+    "anchor_kind": "TERM",
+    "truth_label": "N40",
+    "truth_cls": "N",
+    "dist_units": 19.1
+   }
+  ],
+  "conflicts_pending": [],
+  "missed_truth": [
+   "IP53"
+  ]
+ }
+}

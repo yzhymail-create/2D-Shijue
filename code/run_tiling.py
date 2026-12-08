@@ -337,10 +337,10 @@ def recognize_tile(man, tid, layout):
     base_ocr = ocr_tile.recognize_with_angle(gf)
     (work / "ocr_base.json").write_text(json.dumps(base_ocr, ensure_ascii=False, indent=1),
                                         encoding="utf-8")
-    entities_f = bind2.build_entities2(tr_formal, base_ocr, ppu, table_rects=rects,
+    entities_f = bind2.build_entities2(tr_formal, base_ocr, ppu, bbox=bbox, table_rects=rects,
                                        topology_kind="正式拓扑",
                                        notes_rects=notes_rects)
-    entities_c = bind2.build_entities2(tr_cand, base_ocr, ppu, table_rects=rects,
+    entities_c = bind2.build_entities2(tr_cand, base_ocr, ppu, bbox=bbox, table_rects=rects,
                                        topology_kind="候选拓扑（未确认语义）",
                                        notes_rects=notes_rects)
     steps.append(step_record("S5+S6", len(base_ocr) > 0,

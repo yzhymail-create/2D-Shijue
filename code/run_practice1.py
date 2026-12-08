@@ -35,7 +35,7 @@ import objects as objects_mod
 import trace_tile
 import zone
 
-BBOX = config.BBOX  # tileA（与config同值，审查G-4去重：只在config定义）
+BBOX = config.TILEA_BBOX  # tileA（只在 config 定义）
 ZOOM_DRAWING = (26480, 700, 26620, 800)  # N6放大区（与里程碑实验同）
 # 里程碑实验同口径基线（milestone1_20261202_132250.json s4a_geometry）
 BASELINE = {"endpoints_deg1": 47, "junction_px_deg3": 1246,
@@ -55,7 +55,6 @@ def skel_counts(fg):
 
 def main():
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    config.BBOX = BBOX
     config.WORK_DIR = config.QA_DIR / "work_tileA"
     ppu = config.PX_PER_UNIT
     x1, y1, x2, y2 = BBOX

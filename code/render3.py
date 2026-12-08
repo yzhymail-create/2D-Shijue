@@ -489,4 +489,4 @@ def render_dual(bbox, work_dir, prefix, px_per_unit=8.0, tag="8px"):
 
 
 if __name__ == "__main__":
-    render_dual(config.BBOX, config.WORK_DIR, "tileA", config.PX_PER_UNIT, "8px")
+    render_dual(config.TILEA_BBOX, config.WORK_DIR, "tileA", config.PX_PER_UNIT, "8px")

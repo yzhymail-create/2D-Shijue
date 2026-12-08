@@ -143,7 +143,7 @@ trace_b = _synthetic_trace()
 # N 标签绑两端（J 节点），IPS15 在弧中点上方 1px
 ocr_items = [_ocr("N4", 0, 100), _ocr("N6", 200, 100), _ocr("IPS15", 100, 101),
              _ocr("25", 50, 110), _ocr("25", 150, 110)]
-ent = bind2.build_entities2(trace_b, ocr_items, 8.0, topology_kind="候选拓扑（未确认语义）")
+ent = bind2.build_entities2(trace_b, ocr_items, 8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）")
 labels = {n["drawing_label"]: n for n in ent["nodes"]}
 ok("IPS15" in labels and labels["IPS15"]["type"] == "分段点",
    "T6 IPS15分段点节点建出")
@@ -156,7 +156,7 @@ ok(len(ent["bind_stats"]["segment_point_cuts"]) == 1, "T6 切段统计1次")
 # C1 反例：C1 在弧中点不切
 trace_c1 = _synthetic_trace()
 ocr_c1 = [_ocr("N4", 0, 100), _ocr("N6", 200, 100), _ocr("C1", 100, 101)]
-ent_c1 = bind2.build_entities2(trace_c1, ocr_c1, 8.0,
+ent_c1 = bind2.build_entities2(trace_c1, ocr_c1, 8.0, bbox=config.TILEA_BBOX,
                                topology_kind="候选拓扑（未确认语义）")
 ok(len(ent_c1["bind_stats"]["segment_point_cuts"]) == 0
    and len(ent_c1["segments"]) == 1, "T6 C1不切段(反例)")
@@ -178,7 +178,7 @@ arcs58 = [
 ]
 trace58 = {"logical_nodes": logical58, "arcs": arcs58}
 ocr58 = [_ocr("N6", 0, 100), _ocr("N58", 100, 100), _ocr("N7", 200, 100)]
-ent58 = bind2.build_entities2(trace58, ocr58, 8.0,
+ent58 = bind2.build_entities2(trace58, ocr58, 8.0, bbox=config.TILEA_BBOX,
                               topology_kind="候选拓扑（未确认语义）")
 labels58 = {n["drawing_label"]: n for n in ent58["nodes"]}
 ok("N58" in labels58 and labels58["N58"]["type"] == "分段点",
@@ -257,7 +257,7 @@ tr_chain, _ = trace4.filter_by_anchors(
 ocr_chain = [_ocr("N4", 0, 100), _ocr("N6", 200, 100),
              _ocr("IPS15", 100, 160)]
 ent_chain = bind2.build_entities2(
-    tr_chain, ocr_chain, 8.0, topology_kind="候选拓扑（未确认语义）")
+    tr_chain, ocr_chain, 8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）")
 labels_chain = {n["drawing_label"]: n for n in ent_chain["nodes"]}
 ok("IPS15" in labels_chain and labels_chain["IPS15"]["type"] == "分段点",
    "T9 链路IPS分段点存活并绑标签(审查🔴-1)")
@@ -267,7 +267,7 @@ ok(len(ent_chain["segments"]) == 2, "T9 链路切后2段未被合并撤销")
 trace_formal_b = _synthetic_trace()
 ocr_formal = [_ocr("N4", 0, 100), _ocr("N6", 200, 100),
               _ocr("IPS15", 100, 101)]
-ent_formal = bind2.build_entities2(trace_formal_b, ocr_formal, 8.0,
+ent_formal = bind2.build_entities2(trace_formal_b, ocr_formal, 8.0, bbox=config.TILEA_BBOX,
                                    topology_kind="正式拓扑")
 ok(len(ent_formal["segments"]) == 1
    and len(ent_formal["bind_stats"]["segment_point_cuts"]) == 0,
@@ -289,7 +289,7 @@ ok(any(nc["global_node_id"] == "GN002" and nc["merged_with_existing"]
 # 几何归属：bind2 切后每段 path_px 落在自家两端之间（审查🔴R-1）
 trace_g = _synthetic_trace()
 ocr_g = [_ocr("N4", 0, 100), _ocr("N6", 200, 100), _ocr("IPS15", 60, 101)]
-ent_g = bind2.build_entities2(trace_g, ocr_g, 8.0,
+ent_g = bind2.build_entities2(trace_g, ocr_g, 8.0, bbox=config.TILEA_BBOX,
                               topology_kind="候选拓扑（未确认语义）")
 node_x = {n["machine_id"]: n["px"][0] for n in ent_g["nodes"]}
 attr_ok = True
@@ -306,7 +306,7 @@ ok(attr_ok and len(ent_g["segments"]) == 2,
 # 两端不放 N 标签，否则一节点一标签先占位）
 trace_nb = _synthetic_trace()
 ocr_nb = [_ocr("C67", 2, 101)]
-ent_nb = bind2.build_entities2(trace_nb, ocr_nb, 8.0,
+ent_nb = bind2.build_entities2(trace_nb, ocr_nb, 8.0, bbox=config.TILEA_BBOX,
                                topology_kind="候选拓扑（未确认语义）")
 rec_nb = [o for o in ent_nb["on_segment"] if o["label"] == "C67"]
 left_key = None
@@ -335,7 +335,7 @@ arcs_p = [
 ]
 ent_p = bind2.build_entities2(
     {"logical_nodes": logical_p, "arcs": arcs_p},
-    [_ocr("IPS15", 100, 105)], 8.0, topology_kind="候选拓扑（未确认语义）")
+    [_ocr("IPS15", 100, 105)], 8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）")
 ok(len(ent_p["bind_stats"]["segment_point_cuts"]) == 0,
    "T10 两弧相近拒识不切(审查🟡R-5反例)")
 
@@ -384,7 +384,7 @@ arcs_2n = [{"pixels": [(100, x) for x in range(0, 201)],
 ent_2n = bind2.build_entities2(
     {"logical_nodes": logical_2n, "arcs": arcs_2n},
     [_ocr("N4", 0, 100), _ocr("IP21", 200, 100), _ocr("IPS04", 198, 101)],
-    8.0, topology_kind="候选拓扑（未确认语义）")
+    8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）")
 two_name = [n for n in ent_2n["nodes"] if len(n.get("labels", [])) == 2]
 ok(len(two_name) == 1 and set(two_name[0]["labels"]) == {"IP21", "IPS04"}
    and two_name[0]["alias_labels"] == ["IPS04"],
@@ -410,7 +410,7 @@ for _n in logical_term:
 ent_term = bind2.build_entities2(
     {"logical_nodes": logical_term, "arcs": arcs_2n},
     [_ocr("N4", 0, 100), _ocr("IP21", 200, 100)],
-    8.0, topology_kind="候选拓扑（未确认语义）")
+    8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）")
 ok(ent_term["ports"] and "小圈⊙圆心" in ent_term["ports"][0]["position_basis"]
    and "现场判断" in ent_term["ports"][0]["port_count_basis"],
    "T11 TERM锚点Port依据=圆心+现场判断(复审R-1)")
@@ -419,7 +419,7 @@ ent_2n2 = bind2.build_entities2(
     {"logical_nodes": logical_2n, "arcs": arcs_2n},
     [_ocr("N4", 0, 100), _ocr("IP21", 200, 100), _ocr("IPS04", 198, 101),
      _ocr("IPS05", 197, 99)],
-    8.0, topology_kind="候选拓扑（未确认语义）")
+    8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）")
 node_2n2 = [n for n in ent_2n2["nodes"] if "IP21" in n.get("labels", [])]
 ok(len(node_2n2) == 1 and set(node_2n2[0]["labels"]) == {"IP21", "IPS04"}
    and any(p["kind"] == "end_node_multi_label" for p in ent_2n2["pending"]),
@@ -428,7 +428,7 @@ ok(len(node_2n2) == 1 and set(node_2n2[0]["labels"]) == {"IP21", "IPS04"}
 ent_nips = bind2.build_entities2(
     {"logical_nodes": logical_2n, "arcs": arcs_2n},
     [_ocr("N4", 0, 100), _ocr("N6", 200, 100), _ocr("IPS04", 198, 101)],
-    8.0, topology_kind="候选拓扑（未确认语义）")
+    8.0, bbox=config.TILEA_BBOX, topology_kind="候选拓扑（未确认语义）")
 ok(all(len(n.get("labels", [])) <= 1 for n in ent_nips["nodes"])
    and any(p["kind"] == "end_node_multi_label" for p in ent_nips["pending"]),
    "T11 N+IPS回绑冲突不alias(双审反例)")

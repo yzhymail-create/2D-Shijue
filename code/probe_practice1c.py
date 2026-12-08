@@ -29,7 +29,7 @@ def main():
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     config.WORK_DIR = config.QA_DIR / "work_tileA"
     ppu = config.PX_PER_UNIT
-    BBOX = config.BBOX
+    BBOX = config.TILEA_BBOX
     gg = cv2.imread(str(config.WORK_DIR / "tileA_geom_8px.png"),
                     cv2.IMREAD_GRAYSCALE)
     assert gg is not None, "缺 tileA_geom_8px.png，先跑渲染"

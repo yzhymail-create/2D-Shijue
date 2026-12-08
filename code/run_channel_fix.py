@@ -69,7 +69,7 @@ import stitch_eligibility
 import trace_tile
 import zone
 
-BBOX = config.BBOX  # tileA（与 config 同值，只在 config 定义）
+BBOX = config.TILEA_BBOX  # tileA（只在 config 定义）
 # 练习1同口径结果（practice1_20261202_135527.json counts_after）
 PRACTICE1 = {"endpoints_deg1": 22, "junction_px_deg3": 235,
              "skeleton_px": 13085, "foreground_px": 17502}
@@ -243,7 +243,6 @@ def main():
     tile_name = args.tile
     bbox = spec["bbox"]
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    config.BBOX = bbox
     config.WORK_DIR = config.QA_DIR / spec["work"]
     config.WORK_DIR.mkdir(parents=True, exist_ok=True)
     ppu = config.PX_PER_UNIT

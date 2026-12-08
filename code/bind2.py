@@ -212,12 +212,14 @@ def _bind_function_names(classified, scale=1.0, table_rects=None,
     return bound, pending_items
 
 
-def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
+def build_entities2(trace_res, ocr_items, px_per_unit, bbox=None, table_rects=None,
                     topology_kind="正式拓扑", notes_rects=None):
     """建参数化实体（第二轮，第五轮按v4整改）。返回 dict + bind_stats。
 
     topology_kind："正式拓扑" 或 "候选拓扑（未确认语义）"（需求R41）。
     候选拓扑下全部节点/边状态封顶待确认，不生成确定边。"""
+    if bbox is None:
+        raise ValueError("build_entities2: bbox 必传（ACC-1），不许读全局")
     scale = px_per_unit / 8.0
     logical = list(trace_res["logical_nodes"])  # 浅拷贝：切段要追加新节点，不改输入
     arcs_all = trace_res["arcs"]
@@ -564,12 +566,12 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
             deg[k] = deg.get(k, 0) + 1
     node_keys = [n["key"] for n in logical if n["key"] in keep_keys and deg.get(n["key"], 0) > 0]
     by_key = {n["key"]: n for n in logical}
-    node_keys.sort(key=lambda k: bind1.px_to_drawing(by_key[k]["x"], by_key[k]["y"], px_per_unit))
+    node_keys.sort(key=lambda k: bind1.px_to_drawing(by_key[k]["x"], by_key[k]["y"], px_per_unit, bbox))
     mid = {k: "ND%03d" % (i + 1) for i, k in enumerate(node_keys)}
     nodes = []
     for k in node_keys:
         n = by_key[k]
-        dx, dy = bind1.px_to_drawing(n["x"], n["y"], px_per_unit)
+        dx, dy = bind1.px_to_drawing(n["x"], n["y"], px_per_unit, bbox)
         lab = label_of.get(k)
         if lab and lab[1] == "N":
             # Q5：汇合点是分支点；度数2带N编号是分段点（N58/N7）；
@@ -755,13 +757,13 @@ def build_entities2(trace_res, ocr_items, px_per_unit, table_rects=None,
         ci += 1
         n = by_key[k]
         nid = mid[k]
-        dx, dy = bind1.px_to_drawing(n["x"], n["y"], px_per_unit)
+        dx, dy = bind1.px_to_drawing(n["x"], n["y"], px_per_unit, bbox)
         diam = float(n.get("diameter_px") or 0.0)
         half = diam / 2.0
         bbox_px = [round(float(n["x"]) - half, 1), round(float(n["y"]) - half, 1),
                    round(float(n["x"]) + half, 1), round(float(n["y"]) + half, 1)]
-        bx1, by1 = bind1.px_to_drawing(bbox_px[0], bbox_px[3], px_per_unit)
-        bx2, by2 = bind1.px_to_drawing(bbox_px[2], bbox_px[1], px_per_unit)
+        bx1, by1 = bind1.px_to_drawing(bbox_px[0], bbox_px[3], px_per_unit, bbox)
+        bx2, by2 = bind1.px_to_drawing(bbox_px[2], bbox_px[1], px_per_unit, bbox)
         conn_id = "CON%03d" % ci
         port_id = "PORT%03d" % ci
         basis = ("小圈⊙圆心（候选锚点%s，Q6有圆已定2026-12-05）" % n["anchor_id"]

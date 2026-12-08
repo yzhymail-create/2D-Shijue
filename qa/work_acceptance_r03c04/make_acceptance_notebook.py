@@ -19,11 +19,12 @@ from pathlib import Path
 
 KERNEL_DIR = Path(__file__).resolve().parent / "kaggle_kernel"
 TRUTH_SHA = "543382a260abf850c3ad0051ce379b5c7a2cbf6e535f9b61a378a79359e610d4"
-PACK_URL = "https://muse.ai/files/1323333887531869/29375195058815946/5ujk9x3r3ct4ng2wz34uno45/acceptance_pack.zip"
-PACK_SHA = "55d8ee91c0f4b0e45c6072372d282f11c01fbf8ae46ae9fa19e825b303bc7dd0"
-# 包有效期至 2026-12-09T13:47:02Z（Muse 临时存储，48 小时）；v4 包：
-# 补 visual_tracer/ocr.py（ocr_tile.py 的外部依赖，v3 失败根因）+
-# requirements_kaggle.txt pin opencv headless 5.0.0.93。v3 包已作废。
+PACK_URL = "https://muse.ai/files/1323333887531869/1833368711282002/fg021jq8sd6d5x2i940sw6ek/acceptance_pack_v6.zip"
+PACK_SHA = "190cee965abdea5809e14c94fc850daf0144cd1bede3d4ca61137cac341ca2ac"
+# 包有效期至 2026-12-09T23:19:51Z（Muse 临时存储，48 小时）；v6 包：
+# ACC-1 修完后（bind.px_to_drawing 等换算 bbox 必传，config.BBOX 全局
+# 默认值已删，run_tiling.recognize_tile 每块传 T["bbox"]），code/ 为修完
+# 后的当前工作树。v4 包已作废。
 
 
 def md(src):

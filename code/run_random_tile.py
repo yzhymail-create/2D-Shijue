@@ -52,7 +52,6 @@ def skel_counts(fg):
 
 def main():
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    config.BBOX = BBOX
     config.WORK_DIR = config.QA_DIR / ("work_" + TILE_ID)
     config.WORK_DIR.mkdir(parents=True, exist_ok=True)
     ppu = config.PX_PER_UNIT

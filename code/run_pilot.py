@@ -109,7 +109,7 @@ def main():
     with open(config.WORK_DIR / "ocr_raw.json", "w", encoding="utf-8") as f:
         json.dump(ocr_items, f, ensure_ascii=False, indent=1)
     print("== 5 绑定参数化 ==", flush=True)
-    entities = bind.build_entities(tr, ocr_items, config.PX_PER_UNIT)
+    entities = bind.build_entities(tr, ocr_items, config.PX_PER_UNIT, bbox=config.TILEA_BBOX)
     print("nodes", len(entities["nodes"]), "segs", len(entities["segments"]),
           "onseg", len(entities["on_segment"]), "pending", len(entities["pending"]), flush=True)
     print("== 6 校验 ==", flush=True)
@@ -118,7 +118,7 @@ def main():
                      ensure_ascii=False)[:1500], flush=True)
     print("== 7 稳定性对比（固定阈值）==", flush=True)
     tr_alt = trace_tile.trace(gray, mask=mask, fixed_threshold=config.ALT_THRESHOLD)
-    ent_alt = bind.build_entities(tr_alt, ocr_items, config.PX_PER_UNIT)
+    ent_alt = bind.build_entities(tr_alt, ocr_items, config.PX_PER_UNIT, bbox=config.TILEA_BBOX)
     stab = {
         "main": tr["stats"], "alt_fixed_threshold": tr_alt["stats"],
         "alt_nodes": len(ent_alt["nodes"]), "alt_segments": len(ent_alt["segments"]),
@@ -134,7 +134,7 @@ def main():
     draw_overlay(gray, entities, config.QA_DIR / "tileA_overlay_full.png")
     # 放大：N6周边（图纸26480~26620, 700~800 -> 像素）
     ppu = config.PX_PER_UNIT
-    x1, y1, x2, y2 = config.BBOX
+    x1, y1, x2, y2 = config.TILEA_BBOX
     cx1, cx2 = int((26480 - x1) * ppu), int((26620 - x1) * ppu)
     cy1, cy2 = int((y2 - 800) * ppu), int((y2 - 700) * ppu)
     draw_overlay(gray, entities, config.QA_DIR / "tileA_overlay_zoom_N6.png",

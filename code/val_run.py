@@ -2,7 +2,7 @@
 """独立验证区单次验收主入口（R32）：第二轮管线原参数只跑一次，不调参。
 
 流程同run_pilot2主跑：OCR->遮表->trace2->bind2->校验->真值对比->出图出表。
-运行时仅切换config.BBOX/WORK_DIR到验证区（config.py文件与全部阈值不动）。
+运行时仅切换 WORK_DIR 到验证区、换算显式传 val_render.VAL_BBOX（config.py 文件与全部阈值不动；全局 config.BBOX 已删，ACC-1）。
 用法：PYTHONPATH=/home/hatch/workspace/.pylibs python3 val_run.py
 """
 import json
@@ -29,7 +29,6 @@ import val_truth_eval
 import zone
 
 # ---- 运行时切换到验证区（不改config.py文件、不改阈值）----
-config.BBOX = val_render.VAL_BBOX
 config.WORK_DIR = val_render.VAL_WORK
 
 
@@ -65,7 +64,7 @@ def main():
     print("== 3 单次主跑 trace2+bind2（8px Otsu，原参数）==", flush=True)
     tr = trace2.trace2(gray, mask=mask, ocr_items=ocr_items,
                        fixed_threshold=None, scale=1.0)
-    entities = bind2.build_entities2(tr, ocr_items, config.PX_PER_UNIT, table_rects=rects)
+    entities = bind2.build_entities2(tr, ocr_items, config.PX_PER_UNIT, bbox=val_render.VAL_BBOX, table_rects=rects)
     checks = check.check_entities(entities)
     metrics = val_truth_eval.evaluate(entities, ocr_items)
     print("trace stats:", tr["stats"], flush=True)
@@ -82,7 +81,7 @@ def main():
     run_pilot2.draw_overlay2(gray, entities, full_png)
     # 放大：N71扇形分支周边（图纸26880~27020, 680~780 -> 像素）
     ppu = config.PX_PER_UNIT
-    x1, y1, x2, y2 = config.BBOX
+    x1, y1, x2, y2 = val_render.VAL_BBOX
     cx1, cx2 = int((26880 - x1) * ppu), int((27020 - x1) * ppu)
     cy1, cy2 = int((y2 - 780) * ppu), int((y2 - 680) * ppu)
     run_pilot2.draw_overlay2(gray, entities, zoom_png, crop_px=(cx1, cy1, cx2, cy2))
