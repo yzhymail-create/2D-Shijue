@@ -1,0 +1,1294 @@
+{
+ "generated_at": "2026-12-08T00:05:36.155859",
+ "round": 6,
+ "stage": "tiling",
+ "tile": "T_r01_c12",
+ "bbox_drawing": [
+  29310.0,
+  654.0,
+  29710.0,
+  954.0
+ ],
+ "px_per_unit": 8.0,
+ "provenance": {
+  "render": "qa/tiles/T_r01_c12/render_8px.json（render3三通道）",
+  "layout": "/kaggle/working/qa/work_overview/layout.json",
+  "algorithm": "run_tiling 单块全链：S2 layout遮表+S2b对象走廊+S4双拓扑+S5基线OCR+S6编号绑定+S5b旋转OCR+S6b长度打分绑定（同run_steps5/run_stage4）",
+  "truth": "本块无冻结真值，不跑真值指标（不冒充验证）",
+  "gate": "Q5~Q11未确认：正式拓扑仅程序产物，长度只候选绑定（R41/R42）"
+ },
+ "steps": [
+  {
+   "step": "S1",
+   "program_status": "完成",
+   "program_evidence": "复用分块渲染 T_r01_c12 shape=(2400, 3200)",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S2",
+   "program_status": "完成",
+   "program_evidence": "rects=1 risk=0（未确认只许候选门控不变）",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S2b",
+   "program_status": "完成",
+   "program_evidence": "objects=1 连接器0 符号0 端口候选0 走廊px=1228800",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S4",
+   "program_status": "失败",
+   "program_evidence": "正式弧0 候选弧0(过滤前0) anchors=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S5+S6",
+   "program_status": "完成",
+   "program_evidence": "ocr=385 正式nodes=0/segs=0 候选nodes=0/segs=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S5b",
+   "program_status": "完成",
+   "program_evidence": "angles=[-90.0, 90.0] merged=393",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S6b-formal",
+   "program_status": "完成",
+   "program_evidence": "候选绑定=0 冲突段=0 低置信段=0 文字未绑=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S6b-candidate",
+   "program_status": "完成",
+   "program_evidence": "候选绑定=0 冲突段=0 低置信段=0 文字未绑=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  }
+ ],
+ "tables_masked": [
+  [
+   0,
+   0,
+   2688,
+   2400
+  ]
+ ],
+ "risk_rects": [],
+ "objects": [
+  {
+   "object_id": "OBJ001",
+   "category": "cavity_table",
+   "category_cn": "孔位小表",
+   "bbox_px": [
+    0,
+    0,
+    2688,
+    2400
+   ],
+   "bbox_drawing": [
+    29310.0,
+    654.0,
+    29646.0,
+    954.0
+   ],
+   "area_px": 6451200,
+   "confidence": 0.97,
+   "evidence": "layout分区Z004（大表区）",
+   "masked": true,
+   "status": "候选",
+   "zone_id": "Z004",
+   "layout_evidence": {
+    "geom": 0.1865,
+    "text": 0.0001,
+    "grid": 0.1873,
+    "h": 0.1437,
+    "v": 0.0538,
+    "title_rule_hit": false,
+    "ring_form_frac": 1.0
+   }
+  }
+ ],
+ "object_stats": {
+  "components_total": 0,
+  "removed_small_before": 0,
+  "objects_by_category": {
+   "cavity_table": 1
+  },
+  "objects_masked": 1,
+  "table_mask_px": 6451200,
+  "table_ink_completed_components": 2,
+  "table_ink_completed_px": 0,
+  "object_mask_px": 0,
+  "object_mask_dilated_px": 0,
+  "path_px_protected_from_dilation": 0,
+  "port_discs_protected": 0,
+  "port_disc_px_unmasked": 0,
+  "anchors_on_table_fg": 0,
+  "nonformboard_mask_px": 0,
+  "formboard_note": "排板区1个",
+  "corridor_mask_px": 6451200,
+  "corridor_px": 1228800,
+  "anchor_stats_on_corridor": {
+   "anchors_total": 0,
+   "n_circle": 0,
+   "term": 0,
+   "ips": 0,
+   "c1_ignored": 0,
+   "holes_examined": 0
+  },
+  "params": {
+   "OBJ_PATH_FILL_MAX": 0.02,
+   "OBJ_CONN_MIN_AREA_PX": 2000,
+   "OBJ_MIN_AREA_PX": 200,
+   "OBJ_ARC_JPX_MAX": 6,
+   "OBJ_ARC_EP_MAX": 3,
+   "OBJ_LINE_MAXDIST_MAX": 2.0,
+   "OBJ_LINE_RESCUE_FILL_MAX": 0.05,
+   "OBJ_LINE_RESCUE_ASPECT_MIN": 6.0,
+   "OBJ_LINE_RESCUE_ARC1_MIN_PX": 350,
+   "OBJ_LINE_RESCUE_SPAN_RATIO": 0.75,
+   "OBJ_LINE_RESCUE_TOP2_RATIO": 0.6,
+   "OBJ_LINE_RESCUE_COLLINEAR_PX": 12,
+   "OBJ_MASK_DILATE_PX": 3,
+   "OBJ_PORT_PROTECT_PAD_PX": 8,
+   "TABLE_INK_COMPLETE_RATIO": 0.5
+  }
+ },
+ "anchors": [],
+ "stage4_ocr": {
+  "angles": [
+   -90.0,
+   90.0
+  ],
+  "segment_dir_hist": {},
+  "merged_total": 393
+ },
+ "formal_topology": {
+  "gate_note": "正式拓扑（无锚点依赖）；Q5/Q6/Q7未确认+风险区未逐项确认，仅作程序产物，未经人工工程确认不得作正式交付（R41/R44）。",
+  "bind_stats": {
+   "degree2_merged": 0,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
+   "labels_bound": 0,
+   "two_name_nodes": 0,
+   "arcs_before_merge": 0,
+   "arcs_after_merge": 0,
+   "connectors": 0,
+   "ports": 0,
+   "function_names_bound": 0,
+   "length_candidate_bound": 0,
+   "length_bind_stage4": {
+    "int_items_outside_tables": 0,
+    "int_excluded_in_connector_bbox": 0,
+    "int_excluded_label_filter": [],
+    "texts_chosen": 0,
+    "segs_candidate_bound": 0,
+    "segs_conflict": 0,
+    "segs_lowconf_pending": 0
+   }
+  },
+  "nodes": [],
+  "segments": [],
+  "connectors": [],
+  "ports": [],
+  "on_segment": [
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 833.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 992.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS160",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1476.0,
+    "cy": 593.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
+   },
+   {
+    "label": "IPS161",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1709.0,
+    "cy": 633.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
+   },
+   {
+    "label": "IPS161",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1475.5,
+    "cy": 673.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS160",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1709.0,
+    "cy": 513.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 1073.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 913.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS11",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 353.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
+   },
+   {
+    "label": "IPS11",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 393.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS11",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 553.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS11",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 473.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.0,
+    "cy": 953.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS08",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1833.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
+   },
+   {
+    "label": "IPS08",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1913.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS08",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 1993.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS160",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1475.5,
+    "cy": 553.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS03",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1233.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
+   },
+   {
+    "label": "IPS161",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1476.5,
+    "cy": 713.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS03",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1153.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS03",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1193.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS08",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1793.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS04",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1553.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.0,
+    "cy": 1032.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS04",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 1593.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS48",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 713.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
+   },
+   {
+    "label": "IPS48",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 753.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   }
+  ],
+  "pending": [
+   {
+    "kind": "label_no_node",
+    "text": "IP167",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP167",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP167",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP58",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP66",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP66",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP80",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP66",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP63",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP59",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP83",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP76",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP66",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP167",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP12",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP05",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP12",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP09",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP09",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP09",
+    "nearest_px": null
+   }
+  ],
+  "checks": {
+   "R4_two_ends": {
+    "pass": true,
+    "bad": []
+   },
+   "R5_branch_degree": {
+    "pass": true,
+    "bad": [],
+    "degree2_retained_q5": []
+   },
+   "R6_no_self_loop": {
+    "pass": true,
+    "bad": []
+   },
+   "R7_length_source": {
+    "pass": true,
+    "bad": []
+   },
+   "R8_label_unique": {
+    "pass": true,
+    "duplicates": []
+   },
+   "R19_dangling_ends": {
+    "count": 0,
+    "nodes": []
+   },
+   "R19_duplicate_edges": {
+    "count": 0,
+    "segs": []
+   },
+   "R19_components": {
+    "count": 0,
+    "sizes": []
+   },
+   "R20_unlabeled_junctions": {
+    "count": 0,
+    "nodes": []
+   },
+   "node_degrees": {}
+  },
+  "length_bind_stats": {
+   "int_items_outside_tables": 0,
+   "int_excluded_in_connector_bbox": 0,
+   "int_excluded_label_filter": [],
+   "texts_chosen": 0,
+   "texts_rejected": [],
+   "segs_candidate_bound": 0,
+   "segs_conflict": 0,
+   "segs_lowconf_pending": 0
+  },
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r01_c12/compare_overlay_formal.png"
+ },
+ "candidate_topology": {
+  "gate_note": "候选拓扑（未确认语义）：锚点吸附/切段仅作观察，不生成确定边，不覆盖正式拓扑（R41）。",
+  "bind_stats": {
+   "degree2_merged": 0,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
+   "labels_bound": 0,
+   "two_name_nodes": 0,
+   "arcs_before_merge": 0,
+   "arcs_after_merge": 0,
+   "connectors": 0,
+   "ports": 0,
+   "function_names_bound": 0,
+   "length_candidate_bound": 0,
+   "length_bind_stage4": {
+    "int_items_outside_tables": 0,
+    "int_excluded_in_connector_bbox": 0,
+    "int_excluded_label_filter": [],
+    "texts_chosen": 0,
+    "segs_candidate_bound": 0,
+    "segs_conflict": 0,
+    "segs_lowconf_pending": 0
+   }
+  },
+  "nodes": [],
+  "segments": [],
+  "connectors": [],
+  "ports": [],
+  "on_segment": [
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 833.5,
+    "status": "待确认",
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 992.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS160",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1476.0,
+    "cy": 593.0,
+    "status": "待确认",
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
+   },
+   {
+    "label": "IPS161",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1709.0,
+    "cy": 633.0,
+    "status": "待确认",
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
+   },
+   {
+    "label": "IPS161",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1475.5,
+    "cy": 673.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS160",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1709.0,
+    "cy": 513.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 1073.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 913.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS11",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 353.0,
+    "status": "待确认",
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
+   },
+   {
+    "label": "IPS11",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 393.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS11",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 553.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS11",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 473.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.0,
+    "cy": 953.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS08",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1833.5,
+    "status": "待确认",
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
+   },
+   {
+    "label": "IPS08",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1913.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS08",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 1993.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS160",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1475.5,
+    "cy": 553.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS03",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1233.5,
+    "status": "待确认",
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
+   },
+   {
+    "label": "IPS161",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 1476.5,
+    "cy": 713.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS03",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1153.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS03",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1193.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS08",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1793.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS04",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 1553.5,
+    "status": "待确认",
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
+   },
+   {
+    "label": "IPS10",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.0,
+    "cy": 1032.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS04",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 67.0,
+    "cy": 1593.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   },
+   {
+    "label": "IPS48",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 713.0,
+    "status": "待确认",
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
+   },
+   {
+    "label": "IPS48",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 66.5,
+    "cy": 753.0,
+    "status": "待确认",
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
+   }
+  ],
+  "pending": [
+   {
+    "kind": "label_no_node",
+    "text": "IP167",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP167",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP167",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP58",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP66",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP66",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP80",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP66",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP63",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP59",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP83",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP76",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP66",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP167",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP12",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP05",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP21",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP12",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP09",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP09",
+    "nearest_px": null
+   },
+   {
+    "kind": "label_no_node",
+    "text": "IP09",
+    "nearest_px": null
+   }
+  ],
+  "checks": {
+   "R4_two_ends": {
+    "pass": true,
+    "bad": []
+   },
+   "R5_branch_degree": {
+    "pass": true,
+    "bad": [],
+    "degree2_retained_q5": []
+   },
+   "R6_no_self_loop": {
+    "pass": true,
+    "bad": []
+   },
+   "R7_length_source": {
+    "pass": true,
+    "bad": []
+   },
+   "R8_label_unique": {
+    "pass": true,
+    "duplicates": []
+   },
+   "R19_dangling_ends": {
+    "count": 0,
+    "nodes": []
+   },
+   "R19_duplicate_edges": {
+    "count": 0,
+    "segs": []
+   },
+   "R19_components": {
+    "count": 0,
+    "sizes": []
+   },
+   "R20_unlabeled_junctions": {
+    "count": 0,
+    "nodes": []
+   },
+   "node_degrees": {}
+  },
+  "length_bind_stats": {
+   "int_items_outside_tables": 0,
+   "int_excluded_in_connector_bbox": 0,
+   "int_excluded_label_filter": [],
+   "texts_chosen": 0,
+   "texts_rejected": [],
+   "segs_candidate_bound": 0,
+   "segs_conflict": 0,
+   "segs_lowconf_pending": 0
+  },
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r01_c12/compare_overlay_candidate.png"
+ }
+}
