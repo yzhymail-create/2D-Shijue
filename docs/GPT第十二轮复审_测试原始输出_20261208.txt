@@ -1,0 +1,51 @@
+== GPT第十二轮处置测试原始输出 2026-12-08 ==
+环境：.py312 python3.12 + PYTHONPATH=.pylibs（系统 python3.12 stdlib 缺 json，见台账）；基线远程 main ef3046d4；含冷读 Y-1 修补 + 复审 R-1/G-1 修补后终跑
+
+### test_bbox_regression
+PASS T6.10c 正式弧字段重复 必须 fail-closed
+PASS T6.10d S4 证据缺正式弧字段 必须 fail-closed
+PASS T6.10e 走廊px=-5 必须 fail-closed
+== 44/44 passed ==
+exit=0
+
+### test_semantics_q5q11
+PASS T11 双生弧投影重合切最近弧
+PASS T11 最近弧明确切段
+PASS T11 眼距弧超上限不切(反例)
+== 82/82 passed ==
+exit=0
+
+### test_q3q4_caliber
+PASS T4.3 单汉字碎片未绑（IP76 无功能名）
+PASS T4.2 非功能中文不绑（尺寸测量点/出线方向归 OTHER 排除）
+
+39 PASS / 0 FAIL
+exit=0
+
+### test_stitch_continuation
+PASS T28 折返触发 ambiguity 且覆盖超阈值→不消费（端到端）
+PASS T28 对照无歧义 duplicate 正常消费（歧义门不误伤）
+
+142/142 PASS
+exit=0
+
+### test_stitch_zones
+PASS T6 全局区 confirmed 恒 0
+PASS T6 排除区入未接通清单且无经区接续
+
+35/35 PASS
+exit=0
+
+### test_stitch_preflight
+PASS P2-11 纯映射信任默认拒绝 det=纯映射信任路径未获显式批准（remote_sha 与见证均为空）
+PASS P2-11 纯映射信任显式降级单独状态 det=纯映射信任路径（显式降级，无远程校验）
+PASS P2-11 shallow clone 见证对象缺失拒绝 det=映射登记见证 commit 6adc41ce9a8e0ca2b3635c6b09cc9235d077108a 但本机对象库缺失，未显式批准降级，拒绝
+test_stitch_preflight: 117/117 PASS
+exit=0
+
+### test_stitch_eligibility
+PASS P1-09 对象缺失走映射唯一条目 got= ('eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', None) want= ('eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', None)
+PASS P1-09 映射条目带远程 SHA got= ffffffffffffffffffffffffffffffffffffffff want= ffffffffffffffffffffffffffffffffffffffff
+PASS P1-09 映射条目树指纹畸形拒绝 got= (None, True) want= (None, True)
+test_stitch_eligibility: 47/47 PASS
+exit=0

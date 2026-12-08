@@ -16,6 +16,7 @@ t5_gate_tile）；连接器 bbox_drawing 纳入入框检查；失败时输出全
 """
 import copy
 import json
+import math
 import re
 import sys
 import time
@@ -91,10 +92,28 @@ ok(len(ent["nodes"]) == 2 and inside, "T4 合成两节点落在 R03C04 框内",
    [n["drawing_xy"] for n in ent["nodes"]])
 
 
+_EVIDENCE_END_OK = set(" \t\r\n()[]，、；;:/,：")  # 证据数字后允许的字段边界字符
+
+
 def _evidence_int(evidence, pattern):
-    """从 program_evidence 证据串取整数；取不到返回 None（fail-closed）。"""
-    m = re.search(pattern, evidence or "")
-    return int(m.group(1)) if m else None
+    """从 program_evidence 证据串取整数；取不到/格式异常返回 None（fail-closed）。
+
+    锚定规则（第十二轮 P2-02）：同一字段在串中只能出现一次；字段须在字段
+    边界开始（串首或空白后）；数字后须跟字段边界（串尾、空白或 ()[]，、；;:/,：
+    之一）。数字后跟字母/小数点等尾缀（如 走廊px=0oops、正式弧0x）、字段
+    重复、字段缺失，均视为格式异常，返回 None。生产端 %d 只产非负整数，
+    不接受负数/浮点。"""
+    ev = evidence or ""
+    matches = list(re.finditer(pattern, ev))
+    if len(matches) != 1:
+        return None
+    m = matches[0]
+    if m.start() > 0 and ev[m.start() - 1] not in " \t\r\n":
+        return None
+    end = m.end(1)
+    if end < len(ev) and ev[end] not in _EVIDENCE_END_OK:
+        return None
+    return int(m.group(1))
 
 
 # 条件步骤证据解析表（步骤、证据正则、证据名、为 0 判定、合法空块原因）。
@@ -106,7 +125,7 @@ _T5_COND = (
      "S2b失败合法空块：走廊px=0、节点0"),
     ("S4", r"正式弧(\d+)", "正式弧",
      lambda v: v == 0,
-     "S4失败合法空块：正式弧0、节点0"),
+     "S4失败合法空块：正式弧0、候选弧0、节点0"),
     ("S5+S6", r"ocr=(\d+)", "OCR条数",
      lambda v: v == 0,
      "S5+S6失败合法空块：OCR=0、节点0"),
@@ -117,7 +136,8 @@ _T5_COND = (
 
 
 def t5_gate_tile(params, bbox, tid):
-    """单块 T5 门禁（口径唯一定义见 config.T5_*，2026-12-08 第十一轮处置）。
+    """单块 T5 门禁（口径唯一定义见 config.T5_*，2026-12-08 第十一轮
+    处置、第十二轮处置）。
 
     返回 (bad, empty_reason, counts)：bad 为该块失败原因串列表（空=通过）；
     empty_reason 为合法空块原因串（非空块为 None）；counts=(节点数, 对象数,
@@ -130,7 +150,31 @@ def t5_gate_tile(params, bbox, tid):
                    % (params.get("bbox_drawing"), bbox))
     if params.get("tile") != tid:
         bad.append("自记 tile %s 不等于块号 %s" % (params.get("tile"), tid))
-    steps = {s["step"]: s for s in params.get("steps", [])}
+    # P1-01（第十二轮）：构造映射前先统一步骤名；任何重复步骤均 fail，
+    # 不取 first-wins/last-wins；缺 step 字段、非字符串/空步骤名等畸形
+    # 记录给可追溯失败原因，不许异常中断。旧字典推导式会静默后写覆盖
+    # 前写，一条“失败”可被另一条“完成”掩盖。
+    raw_steps = params.get("steps", [])
+    if not isinstance(raw_steps, list):
+        bad.append("steps 不是列表（%r），fail-closed" % (raw_steps,))
+        raw_steps = []
+    steps = {}
+    _seen = {}
+    for rec in raw_steps:
+        if not isinstance(rec, dict):
+            bad.append("steps 含非对象记录 %r，fail-closed" % (rec,))
+            continue
+        name = rec.get("step")
+        if not isinstance(name, str) or not name:
+            bad.append("steps 含缺失/空/非字符串步骤名记录 %r，fail-closed"
+                       % (rec,))
+            continue
+        if name in _seen:
+            bad.append("steps 重复 %s（第 %d 次出现），拒绝后写覆盖" % (name, _seen[name] + 1))
+            _seen[name] += 1
+            continue
+        _seen[name] = 1
+        steps[name] = rec
     for s in config.T5_EXPECTED_STEPS:
         if s not in steps:
             bad.append("steps 缺 %s" % s)
@@ -145,6 +189,24 @@ def t5_gate_tile(params, bbox, tid):
     n_formal = len(params.get("formal_topology", {}).get("nodes", []))
     n_cand = len(params.get("candidate_topology", {}).get("nodes", []))
     tile_nodes = n_formal + n_cand
+
+    def _s4_empty_ok(ev):
+        """S4 零节点空块的弧约束（第十二轮 P1-02）：正式弧与候选弧计数
+        必须同时为 0，且两套 segments 为空。返回 None=通过，否则返回
+        失败原因。params.json 不存 arcs 列表，segments 是弧的落盘结构
+        （40/40 真实 0 节点块 segments 全空，2026-12-08 实测）。"""
+        fa = _evidence_int(ev, r"正式弧(\d+)")
+        ca = _evidence_int(ev, r"候选弧(\d+)")
+        if fa is None or ca is None:
+            return "S4 证据串无法解析正式弧/候选弧（%s），fail-closed" % ev
+        if fa != 0 or ca != 0:
+            return "S4 正式弧=%d、候选弧=%d，不满足合法空块条件（须均为 0）" % (fa, ca)
+        n_seg = (len(params.get("formal_topology", {}).get("segments", []))
+                 + len(params.get("candidate_topology", {}).get("segments", [])))
+        if n_seg != 0:
+            return "S4 正式弧/候选弧均为 0 但 segments=%d>0，矛盾，必须 fail" % n_seg
+        return None
+
     n_objects = len(params.get("objects", []))
     n_connectors = 0
     # 条件步骤失败：仅当满足合法空块条件才放行，否则 fail；证据取不到 fail-closed。
@@ -163,6 +225,11 @@ def t5_gate_tile(params, bbox, tid):
         elif tile_nodes != 0:
             bad.append("%s 失败但节点数=%d>0，矛盾，必须 fail" % (step, tile_nodes))
         else:
+            if step == "S4":
+                why = _s4_empty_ok(ev)
+                if why is not None:
+                    bad.append("%s 失败但%s" % (step, why))
+                    continue
             empty_reasons.append("%s（证据：%s）" % (reason_tpl, ev))
     # 0 节点块：只允许合法空块原因，逐块记原因。
     empty_reason = None
@@ -170,18 +237,16 @@ def t5_gate_tile(params, bbox, tid):
         if empty_reasons:
             empty_reason = "; ".join(empty_reasons)
         else:
-            fa = _evidence_int((steps.get("S4") or {}).get("program_evidence", ""),
-                               r"正式弧(\d+)")
-            if fa == 0:
-                # T_r03_c06 一例：S4 记“完成”但正式弧 0、节点 0（仅毛刺弧、
-                # 无主干），与 S4 失败空块同属无主干空块，单列原因，不判 fail。
-                empty_reason = ("0节点合法空块：S4完成但正式弧0（仅毛刺弧/无主干）、"
-                                "节点0（证据：%s）"
-                                % (steps.get("S4") or {}).get("program_evidence", ""))
-            elif fa is None:
-                bad.append("0节点块且 S4 证据串无法解析，fail-closed")
+            s4_ev = (steps.get("S4") or {}).get("program_evidence", "")
+            why = _s4_empty_ok(s4_ev)
+            if why is None:
+                # T_r03_c06 一例：S4 记“完成”但正式弧 0、候选弧 0、节点 0
+                # （仅毛刺弧、无主干），与 S4 失败空块同属无主干空块，单列
+                # 原因，不判 fail。
+                empty_reason = ("0节点合法空块：S4完成但正式弧0、候选弧0"
+                                "（仅毛刺弧/无主干）、节点0（证据：%s）" % s4_ev)
             else:
-                bad.append("0节点块无合法空块原因（正式弧=%d，各步均完成但无节点）" % fa)
+                bad.append("0节点块无合法空块原因（%s）" % why)
     # 节点 / 对象 / 连接器框入框（容差 config.T5_BBOX_TOL_MM，单位 mm）。
     for tag in ("formal_topology", "candidate_topology"):
         for n in params.get(tag, {}).get("nodes", []):
@@ -200,12 +265,34 @@ def t5_gate_tile(params, bbox, tid):
                       and cb[2] <= bbox[2] + tol and cb[3] <= bbox[3] + tol):
                 bad.append("%s 连接器 %s bbox_drawing=%s 框外 bbox=%s"
                            % (tag, cid, cb, bbox))
+    # P2-01（第十二轮）：对象框缺失/空值/长度错/非数值/反向框即 fail，与
+    # 连接器“缺框即 fail”口径一致；65 块 2835 个对象实测全有框，收紧不
+    # 影响真实数据（2026-12-08 实测：缺框 0、长度错 0、反向框 0）。
     for o in params.get("objects", []):
+        if not isinstance(o, dict):
+            bad.append("对象记录非对象 %r，fail-closed" % (o,))
+            continue
         b = o.get("bbox_drawing")
-        if b and not (bbox[0] - tol <= b[0] and bbox[1] - tol <= b[1]
-                      and b[2] <= bbox[2] + tol and b[3] <= bbox[3] + tol):
+        oid = o.get("object_id") or "?"
+        if not b:
+            bad.append("对象 %s 缺 bbox_drawing" % oid)
+        elif not isinstance(b, (list, tuple)) or len(b) != 4:
+            bad.append("对象 %s bbox_drawing 长度错误（须为 4）：%r" % (oid, b))
+        elif not all((isinstance(v, int) and not isinstance(v, bool))
+                     or (isinstance(v, float) and math.isfinite(v))
+                     for v in b):
+            # 冷读 Y-1（第十二轮）：非数值元素会在反向比较抛 TypeError，
+            # 中断整个 T5 门禁（主循环无 try/except，不出汇总、不写 JSON），
+            # 须先守卫、记 fail，不许异常外泄。int 只判类型（math.isfinite
+            # 对超大 int 抛 OverflowError，复审 R-1）；float 才判有限。
+            bad.append("对象 %s bbox_drawing 含非数值元素：%r" % (oid, b))
+        elif b[2] < b[0] or b[3] < b[1]:
+            bad.append("对象 %s bbox_drawing=%s 反向框（x2<x1 或 y2<y1）"
+                       % (oid, b))
+        elif not (bbox[0] - tol <= b[0] and bbox[1] - tol <= b[1]
+                  and b[2] <= bbox[2] + tol and b[3] <= bbox[3] + tol):
             bad.append("对象 %s bbox_drawing=%s 框外 bbox=%s"
-                       % (o.get("object_id"), b, bbox))
+                       % (oid, b, bbox))
     return bad, empty_reason, (tile_nodes, n_objects, n_connectors)
 
 
@@ -347,6 +434,148 @@ _bad, _er, _c = t5_gate_tile(_mut("T_r03_c04",
                              _r0304_bbox, "T_r03_c04")
 ok(bool(_bad) and any("S5+S6" in r for r in _bad),
    "T6.6 S5+S6失败但OCR>0 必须 fail", _bad)
+
+# T6.7 P1-01（第十二轮）：重复步骤记录必须 fail，两种顺序都测；条件
+# 步骤重复也 fail；畸形步骤记录给可追溯原因、不许异常中断。
+def _dup_steps(p, step, first_status, second_status):
+    base = [s for s in p["steps"] if s["step"] != step]
+    ev = "正式弧0 候选弧0(过滤前0) anchors=0"
+    p["steps"] = base + [
+        {"step": step, "program_status": first_status, "program_evidence": ev},
+        {"step": step, "program_status": second_status, "program_evidence": ev}]
+    return p
+
+
+_bad, _er, _c = t5_gate_tile(_mut("T_r03_c06",
+                                  lambda p: _dup_steps(p, "S4", "失败", "完成")),
+                             _r0306_bbox, "T_r03_c06")
+ok(bool(_bad) and any("重复" in r for r in _bad),
+   "T6.7a S4失败在前、完成在后（重复）必须 fail", _bad)
+_bad, _er, _c = t5_gate_tile(_mut("T_r03_c06",
+                                  lambda p: _dup_steps(p, "S4", "完成", "失败")),
+                             _r0306_bbox, "T_r03_c06")
+ok(bool(_bad) and any("重复" in r for r in _bad),
+   "T6.7b S4完成在前、失败在后（重复）必须 fail", _bad)
+_bad, _er, _c = t5_gate_tile(_mut("T_r03_c06",
+                                  lambda p: _dup_steps(p, "S4", "完成", "完成")),
+                             _r0306_bbox, "T_r03_c06")
+ok(bool(_bad) and any("重复" in r for r in _bad),
+   "T6.7c S4两条完成（重复）必须 fail", _bad)
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r03_c06",
+    lambda p: _dup_steps(p, "S2b", "完成", "完成")),
+    _r0306_bbox, "T_r03_c06")
+ok(bool(_bad) and any("重复" in r for r in _bad),
+   "T6.7d 条件步骤 S2b 重复必须 fail", _bad)
+for _label, _rec in (
+        ("缺 step 字段", {"program_status": "完成"}),
+        ("空步骤名", {"step": "", "program_status": "完成"}),
+        ("非字符串步骤名", {"step": 123, "program_status": "完成"})):
+    _bad, _er, _c = t5_gate_tile(_mut(
+        "T_r03_c06",
+        lambda p, r=_rec: p["steps"].append(r)),
+        _r0306_bbox, "T_r03_c06")
+    ok(bool(_bad) and any("步骤名" in r for r in _bad),
+       "T6.7e 畸形步骤记录（%s）必须 fail 且给原因" % _label, _bad)
+# T6.8 P1-02（第十二轮）：正式弧 0、节点 0，但候选弧非零 → 必须 fail；
+# segments 非空 → 必须 fail；T_r03_c06 真实样本仍通过见 T6.2b。
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r03_c06",
+    lambda p: _set_step(p, "S4", evidence="正式弧0 候选弧5(过滤前5) anchors=0")),
+    _r0306_bbox, "T_r03_c06")
+ok(bool(_bad) and any("候选弧" in r for r in _bad),
+   "T6.8a S4完成但候选弧5 必须 fail", _bad)
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r00_c02",
+    lambda p: _set_step(p, "S4", evidence="正式弧0 候选弧3(过滤前3) anchors=0")),
+    _r0002_bbox, "T_r00_c02")
+ok(bool(_bad) and any("候选弧" in r for r in _bad),
+   "T6.8b S4失败但候选弧3 必须 fail", _bad)
+_seg = _load_params("T_r03_c04")["candidate_topology"]["segments"][0]
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r03_c06",
+    lambda p: p["candidate_topology"].__setitem__(
+        "segments", [copy.deepcopy(_seg)])),
+    _r0306_bbox, "T_r03_c06")
+ok(bool(_bad) and any("segments" in r for r in _bad),
+   "T6.8c S4完成、双弧为 0 但候选 segments 非空 必须 fail", _bad)
+# T6.9 P2-01（第十二轮）：对象框缺失/空/长度错/反向框 → 必须 fail。
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r03_c04",
+    lambda p: p["objects"][0].pop("bbox_drawing")),
+    _r0304_bbox, "T_r03_c04")
+ok(bool(_bad) and any("缺 bbox_drawing" in r for r in _bad),
+   "T6.9a 对象删 bbox_drawing 必须 fail", _bad)
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r03_c04",
+    lambda p: p["objects"][0].__setitem__("bbox_drawing", [])),
+    _r0304_bbox, "T_r03_c04")
+ok(bool(_bad) and any("缺 bbox_drawing" in r for r in _bad),
+   "T6.9b 对象框空列表 必须 fail", _bad)
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r03_c04",
+    lambda p: p["objects"][0].__setitem__("bbox_drawing", [1.0, 2.0, 3.0])),
+    _r0304_bbox, "T_r03_c04")
+ok(bool(_bad) and any("长度错误" in r for r in _bad),
+   "T6.9c 对象框长度 3 必须 fail", _bad)
+_b0 = _load_params("T_r03_c04")["objects"][0]["bbox_drawing"]
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r03_c04",
+    lambda p: p["objects"][0].__setitem__(
+        "bbox_drawing", [_b0[2], _b0[1], _b0[0], _b0[3]])),
+    _r0304_bbox, "T_r03_c04")
+ok(bool(_bad) and any("反向框" in r for r in _bad),
+   "T6.9d 对象框 x 反向 必须 fail", _bad)
+# T6.9e 冷读 Y-1（第十二轮）：对象框 4 元非数值 → 必须记 fail，不得抛
+# TypeError 中断整个 T5 门禁。
+for _label, _box, _want in (
+        ("字符串元素", ["a", "b", "c", "d"], "非数值"),
+        ("None 元素", [None, None, None, None], "非数值"),
+        ("NaN 元素", [float("nan"), 200.0, 27000.0, 250.0], "非数值"),
+        # 超大 int 本身是合法数值（int 只判类型，不调 math.isfinite），
+        # 但 x1=10**400 > x2 必为反向框；关键是不断言“非数值”，只断言
+        # 门禁返回 fail 而不是抛 OverflowError 中断（复审 R-1）。
+        ("超大 int 元素", [10 ** 400, 200.0, 27000.0, 250.0], "反向框")):
+    _bad, _er, _c = t5_gate_tile(_mut(
+        "T_r03_c04",
+        lambda p, b=_box: p["objects"][0].__setitem__("bbox_drawing", b)),
+        _r0304_bbox, "T_r03_c04")
+    ok(bool(_bad) and any(_want in r for r in _bad),
+       "T6.9e 对象框非数值（%s）必须 fail 且不中断门禁" % _label, _bad)
+# T6.10 P2-02（第十二轮）：证据串畸形尾缀/重复字段/缺字段/负数 →
+# 必须 fail-closed（解析不到），不得把数字前缀当合法零值。
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r00_c02",
+    lambda p: _set_step(p, "S2b", status="失败",
+                        evidence="objects=8 连接器5 符号1 端口候选0 走廊px=0oops")),
+    _r0002_bbox, "T_r00_c02")
+ok(bool(_bad) and any("无法解析" in r for r in _bad),
+   "T6.10a 走廊px=0oops 必须 fail-closed", _bad)
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r00_c02",
+    lambda p: _set_step(p, "S4", evidence="正式弧0x 候选弧0(过滤前0) anchors=0")),
+    _r0002_bbox, "T_r00_c02")
+ok(bool(_bad) and any("无法解析" in r for r in _bad),
+   "T6.10b 正式弧0x 必须 fail-closed", _bad)
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r00_c02",
+    lambda p: _set_step(p, "S4", evidence="正式弧0 正式弧0 候选弧0(过滤前0) anchors=0")),
+    _r0002_bbox, "T_r00_c02")
+ok(bool(_bad) and any("无法解析" in r for r in _bad),
+   "T6.10c 正式弧字段重复 必须 fail-closed", _bad)
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r00_c02",
+    lambda p: _set_step(p, "S4", evidence="anchors=0")),
+    _r0002_bbox, "T_r00_c02")
+ok(bool(_bad) and any("无法解析" in r for r in _bad),
+   "T6.10d S4 证据缺正式弧字段 必须 fail-closed", _bad)
+_bad, _er, _c = t5_gate_tile(_mut(
+    "T_r00_c02",
+    lambda p: _set_step(p, "S2b", status="失败",
+                        evidence="objects=8 连接器5 符号1 端口候选0 走廊px=-5")),
+    _r0002_bbox, "T_r00_c02")
+ok(bool(_bad) and any("无法解析" in r for r in _bad),
+   "T6.10e 走廊px=-5 必须 fail-closed", _bad)
 
 failed = [n for n, p in PASS if not p]
 print("== %d/%d passed ==" % (len(PASS) - len(failed), len(PASS)))
