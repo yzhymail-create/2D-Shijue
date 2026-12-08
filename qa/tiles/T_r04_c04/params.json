@@ -1,0 +1,686 @@
+{
+ "generated_at": "2026-12-07T23:46:19.750243",
+ "round": 6,
+ "stage": "tiling",
+ "tile": "T_r04_c04",
+ "bbox_drawing": [
+  26910.0,
+  -66.0,
+  27310.0,
+  234.0
+ ],
+ "px_per_unit": 8.0,
+ "provenance": {
+  "render": "qa/tiles/T_r04_c04/render_8px.json（render3三通道）",
+  "layout": "/kaggle/working/qa/work_overview/layout.json",
+  "algorithm": "run_tiling 单块全链：S2 layout遮表+S2b对象走廊+S4双拓扑+S5基线OCR+S6编号绑定+S5b旋转OCR+S6b长度打分绑定（同run_steps5/run_stage4）",
+  "truth": "本块无冻结真值，不跑真值指标（不冒充验证）",
+  "gate": "Q5~Q11未确认：正式拓扑仅程序产物，长度只候选绑定（R41/R42）"
+ },
+ "steps": [
+  {
+   "step": "S1",
+   "program_status": "完成",
+   "program_evidence": "复用分块渲染 T_r04_c04 shape=(2400, 3200)",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S2",
+   "program_status": "完成",
+   "program_evidence": "rects=3 risk=0（未确认只许候选门控不变）",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S2b",
+   "program_status": "完成",
+   "program_evidence": "objects=7 连接器1 符号3 端口候选0 走廊px=5901734",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S4",
+   "program_status": "失败",
+   "program_evidence": "正式弧0 候选弧0(过滤前0) anchors=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S5+S6",
+   "program_status": "完成",
+   "program_evidence": "ocr=290 正式nodes=0/segs=0 候选nodes=0/segs=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S5b",
+   "program_status": "完成",
+   "program_evidence": "angles=[-90.0, 90.0] merged=350",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S6b-formal",
+   "program_status": "完成",
+   "program_evidence": "候选绑定=0 冲突段=0 低置信段=0 文字未绑=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S6b-candidate",
+   "program_status": "完成",
+   "program_evidence": "候选绑定=0 冲突段=0 低置信段=0 文字未绑=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  }
+ ],
+ "tables_masked": [
+  [
+   1920,
+   0,
+   1280,
+   352
+  ],
+  [
+   0,
+   352,
+   1408,
+   552
+  ],
+  [
+   0,
+   1040,
+   1408,
+   336
+  ]
+ ],
+ "risk_rects": [],
+ "objects": [
+  {
+   "object_id": "OBJ001",
+   "category": "cavity_table",
+   "category_cn": "孔位小表",
+   "bbox_px": [
+    1920,
+    0,
+    1280,
+    352
+   ],
+   "bbox_drawing": [
+    27150.0,
+    190.0,
+    27310.0,
+    234.0
+   ],
+   "area_px": 450560,
+   "confidence": 0.75,
+   "evidence": "layout分区Z012（孔位小表）",
+   "masked": true,
+   "status": "候选",
+   "zone_id": "Z012",
+   "layout_evidence": {
+    "geom": 0.1047,
+    "text": 0.0006,
+    "grid": 0.0992,
+    "h": 0.0778,
+    "v": 0.0273,
+    "title_rule_hit": false,
+    "ring_form_frac": 1.0
+   }
+  },
+  {
+   "object_id": "OBJ002",
+   "category": "cavity_table",
+   "category_cn": "孔位小表",
+   "bbox_px": [
+    0,
+    352,
+    1408,
+    552
+   ],
+   "bbox_drawing": [
+    26910.0,
+    121.0,
+    27086.0,
+    190.0
+   ],
+   "area_px": 777216,
+   "confidence": 0.93,
+   "evidence": "layout分区Z013（孔位小表）",
+   "masked": true,
+   "status": "候选",
+   "zone_id": "Z013",
+   "layout_evidence": {
+    "geom": 0.1882,
+    "text": 0.0006,
+    "grid": 0.1739,
+    "h": 0.1427,
+    "v": 0.04,
+    "title_rule_hit": false,
+    "ring_form_frac": 1.0
+   }
+  },
+  {
+   "object_id": "OBJ003",
+   "category": "cavity_table",
+   "category_cn": "孔位小表",
+   "bbox_px": [
+    0,
+    1040,
+    1408,
+    336
+   ],
+   "bbox_drawing": [
+    26910.0,
+    62.0,
+    27086.0,
+    104.0
+   ],
+   "area_px": 473088,
+   "confidence": 0.65,
+   "evidence": "layout分区Z014（孔位小表）",
+   "masked": true,
+   "status": "候选",
+   "zone_id": "Z014",
+   "layout_evidence": {
+    "geom": 0.0786,
+    "text": 0.0002,
+    "grid": 0.062,
+    "h": 0.0596,
+    "v": 0.0029,
+    "title_rule_hit": false,
+    "ring_form_frac": 1.0
+   }
+  },
+  {
+   "object_id": "OBJ004",
+   "category": "symbol_cluster",
+   "category_cn": "卡扣符号/符号团",
+   "bbox_px": [
+    173,
+    0,
+    554,
+    55
+   ],
+   "bbox_drawing": [
+    26931.6,
+    227.1,
+    27000.9,
+    234.0
+   ],
+   "area_px": 1638,
+   "confidence": 0.8,
+   "evidence": "面积>=200且非简单弧（符号团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 1,
+   "fill": 0.0538,
+   "skeleton_junction_px": 80,
+   "skeleton_endpoints": 10,
+   "skeleton_px": 1636,
+   "maxdist": 1.4,
+   "longest_arc_px": 105,
+   "top2_arc_px": 177,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ005",
+   "category": "symbol_cluster",
+   "category_cn": "卡扣符号/符号团",
+   "bbox_px": [
+    1223,
+    0,
+    621,
+    5
+   ],
+   "bbox_drawing": [
+    27062.9,
+    233.4,
+    27140.5,
+    234.0
+   ],
+   "area_px": 661,
+   "confidence": 0.8,
+   "evidence": "面积>=200且非简单弧（符号团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 2,
+   "fill": 0.2129,
+   "skeleton_junction_px": 32,
+   "skeleton_endpoints": 10,
+   "skeleton_px": 659,
+   "maxdist": 1.0,
+   "longest_arc_px": 147,
+   "top2_arc_px": 236,
+   "top2_collinear": true
+  },
+  {
+   "object_id": "OBJ006",
+   "category": "symbol_cluster",
+   "category_cn": "卡扣符号/符号团",
+   "bbox_px": [
+    0,
+    158,
+    235,
+    69
+   ],
+   "bbox_drawing": [
+    26910.0,
+    205.6,
+    26939.4,
+    214.2
+   ],
+   "area_px": 969,
+   "confidence": 0.8,
+   "evidence": "面积>=200且非简单弧（符号团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 3,
+   "fill": 0.0598,
+   "skeleton_junction_px": 43,
+   "skeleton_endpoints": 3,
+   "skeleton_px": 967,
+   "maxdist": 1.4,
+   "longest_arc_px": 98,
+   "top2_arc_px": 196,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ007",
+   "category": "connector_outline",
+   "category_cn": "连接器外形",
+   "bbox_px": [
+    0,
+    2191,
+    3200,
+    81
+   ],
+   "bbox_drawing": [
+    26910.0,
+    -50.0,
+    27310.0,
+    -39.9
+   ],
+   "area_px": 6795,
+   "confidence": 0.9,
+   "evidence": "面积>=2000且填充率>0.020（独立墨迹团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 4,
+   "fill": 0.0262,
+   "skeleton_junction_px": 40,
+   "skeleton_endpoints": 4,
+   "skeleton_px": 6795,
+   "maxdist": 1.0,
+   "longest_arc_px": 597,
+   "top2_arc_px": 1194,
+   "top2_collinear": true
+  }
+ ],
+ "object_stats": {
+  "components_total": 4,
+  "removed_small_before": 0,
+  "objects_by_category": {
+   "cavity_table": 3,
+   "symbol_cluster": 3,
+   "connector_outline": 1
+  },
+  "objects_masked": 7,
+  "table_mask_px": 1709022,
+  "table_ink_completed_components": 3,
+  "table_ink_completed_px": 8158,
+  "object_mask_px": 10063,
+  "object_mask_dilated_px": 69244,
+  "path_px_protected_from_dilation": 0,
+  "port_discs_protected": 0,
+  "port_disc_px_unmasked": 0,
+  "anchors_on_table_fg": 0,
+  "nonformboard_mask_px": 0,
+  "formboard_note": "排板区1个",
+  "corridor_mask_px": 1778266,
+  "corridor_px": 5901734,
+  "anchor_stats_on_corridor": {
+   "anchors_total": 0,
+   "n_circle": 0,
+   "term": 0,
+   "ips": 0,
+   "c1_ignored": 0,
+   "holes_examined": 0
+  },
+  "params": {
+   "OBJ_PATH_FILL_MAX": 0.02,
+   "OBJ_CONN_MIN_AREA_PX": 2000,
+   "OBJ_MIN_AREA_PX": 200,
+   "OBJ_ARC_JPX_MAX": 6,
+   "OBJ_ARC_EP_MAX": 3,
+   "OBJ_LINE_MAXDIST_MAX": 2.0,
+   "OBJ_LINE_RESCUE_FILL_MAX": 0.05,
+   "OBJ_LINE_RESCUE_ASPECT_MIN": 6.0,
+   "OBJ_LINE_RESCUE_ARC1_MIN_PX": 350,
+   "OBJ_LINE_RESCUE_SPAN_RATIO": 0.75,
+   "OBJ_LINE_RESCUE_TOP2_RATIO": 0.6,
+   "OBJ_LINE_RESCUE_COLLINEAR_PX": 12,
+   "OBJ_MASK_DILATE_PX": 3,
+   "OBJ_PORT_PROTECT_PAD_PX": 8,
+   "TABLE_INK_COMPLETE_RATIO": 0.5
+  }
+ },
+ "anchors": [],
+ "stage4_ocr": {
+  "angles": [
+   -90.0,
+   90.0
+  ],
+  "segment_dir_hist": {},
+  "merged_total": 350
+ },
+ "formal_topology": {
+  "gate_note": "正式拓扑（无锚点依赖）；Q5/Q6/Q7未确认+风险区未逐项确认，仅作程序产物，未经人工工程确认不得作正式交付（R41/R44）。",
+  "bind_stats": {
+   "degree2_merged": 0,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
+   "labels_bound": 0,
+   "two_name_nodes": 0,
+   "arcs_before_merge": 0,
+   "arcs_after_merge": 0,
+   "connectors": 0,
+   "ports": 0,
+   "function_names_bound": 0,
+   "length_candidate_bound": 0,
+   "length_bind_stage4": {
+    "int_items_outside_tables": 0,
+    "int_excluded_in_connector_bbox": 2,
+    "int_excluded_label_filter": [
+     {
+      "text": "3",
+      "cx": 193.5,
+      "cy": 7.0,
+      "reason": "small_text",
+      "text_height_px": 14.0
+     },
+     {
+      "text": "4",
+      "cx": 192.5,
+      "cy": 37.0,
+      "reason": "small_text",
+      "text_height_px": 25.0
+     },
+     {
+      "text": "40",
+      "cx": 387.0,
+      "cy": 1399.0,
+      "reason": "token_fragment",
+      "evidence": "40G-FM-3T214"
+     },
+     {
+      "text": "22",
+      "cx": 2061.5,
+      "cy": 2235.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "23",
+      "cx": 2653.0,
+      "cy": 2235.5,
+      "reason": "in_masked_object"
+     }
+    ],
+    "texts_chosen": 0,
+    "segs_candidate_bound": 0,
+    "segs_conflict": 0,
+    "segs_lowconf_pending": 0
+   }
+  },
+  "nodes": [],
+  "segments": [],
+  "connectors": [],
+  "ports": [],
+  "on_segment": [],
+  "pending": [],
+  "checks": {
+   "R4_two_ends": {
+    "pass": true,
+    "bad": []
+   },
+   "R5_branch_degree": {
+    "pass": true,
+    "bad": [],
+    "degree2_retained_q5": []
+   },
+   "R6_no_self_loop": {
+    "pass": true,
+    "bad": []
+   },
+   "R7_length_source": {
+    "pass": true,
+    "bad": []
+   },
+   "R8_label_unique": {
+    "pass": true,
+    "duplicates": []
+   },
+   "R19_dangling_ends": {
+    "count": 0,
+    "nodes": []
+   },
+   "R19_duplicate_edges": {
+    "count": 0,
+    "segs": []
+   },
+   "R19_components": {
+    "count": 0,
+    "sizes": []
+   },
+   "R20_unlabeled_junctions": {
+    "count": 0,
+    "nodes": []
+   },
+   "node_degrees": {}
+  },
+  "length_bind_stats": {
+   "int_items_outside_tables": 0,
+   "int_excluded_in_connector_bbox": 2,
+   "int_excluded_label_filter": [
+    {
+     "text": "3",
+     "cx": 193.5,
+     "cy": 7.0,
+     "reason": "small_text",
+     "text_height_px": 14.0
+    },
+    {
+     "text": "4",
+     "cx": 192.5,
+     "cy": 37.0,
+     "reason": "small_text",
+     "text_height_px": 25.0
+    },
+    {
+     "text": "40",
+     "cx": 387.0,
+     "cy": 1399.0,
+     "reason": "token_fragment",
+     "evidence": "40G-FM-3T214"
+    },
+    {
+     "text": "22",
+     "cx": 2061.5,
+     "cy": 2235.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "23",
+     "cx": 2653.0,
+     "cy": 2235.5,
+     "reason": "in_masked_object"
+    }
+   ],
+   "texts_chosen": 0,
+   "texts_rejected": [],
+   "segs_candidate_bound": 0,
+   "segs_conflict": 0,
+   "segs_lowconf_pending": 0
+  },
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r04_c04/compare_overlay_formal.png"
+ },
+ "candidate_topology": {
+  "gate_note": "候选拓扑（未确认语义）：锚点吸附/切段仅作观察，不生成确定边，不覆盖正式拓扑（R41）。",
+  "bind_stats": {
+   "degree2_merged": 0,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
+   "labels_bound": 0,
+   "two_name_nodes": 0,
+   "arcs_before_merge": 0,
+   "arcs_after_merge": 0,
+   "connectors": 0,
+   "ports": 0,
+   "function_names_bound": 0,
+   "length_candidate_bound": 0,
+   "length_bind_stage4": {
+    "int_items_outside_tables": 0,
+    "int_excluded_in_connector_bbox": 2,
+    "int_excluded_label_filter": [
+     {
+      "text": "3",
+      "cx": 193.5,
+      "cy": 7.0,
+      "reason": "small_text",
+      "text_height_px": 14.0
+     },
+     {
+      "text": "4",
+      "cx": 192.5,
+      "cy": 37.0,
+      "reason": "small_text",
+      "text_height_px": 25.0
+     },
+     {
+      "text": "40",
+      "cx": 387.0,
+      "cy": 1399.0,
+      "reason": "token_fragment",
+      "evidence": "40G-FM-3T214"
+     },
+     {
+      "text": "22",
+      "cx": 2061.5,
+      "cy": 2235.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "23",
+      "cx": 2653.0,
+      "cy": 2235.5,
+      "reason": "in_masked_object"
+     }
+    ],
+    "texts_chosen": 0,
+    "segs_candidate_bound": 0,
+    "segs_conflict": 0,
+    "segs_lowconf_pending": 0
+   }
+  },
+  "nodes": [],
+  "segments": [],
+  "connectors": [],
+  "ports": [],
+  "on_segment": [],
+  "pending": [],
+  "checks": {
+   "R4_two_ends": {
+    "pass": true,
+    "bad": []
+   },
+   "R5_branch_degree": {
+    "pass": true,
+    "bad": [],
+    "degree2_retained_q5": []
+   },
+   "R6_no_self_loop": {
+    "pass": true,
+    "bad": []
+   },
+   "R7_length_source": {
+    "pass": true,
+    "bad": []
+   },
+   "R8_label_unique": {
+    "pass": true,
+    "duplicates": []
+   },
+   "R19_dangling_ends": {
+    "count": 0,
+    "nodes": []
+   },
+   "R19_duplicate_edges": {
+    "count": 0,
+    "segs": []
+   },
+   "R19_components": {
+    "count": 0,
+    "sizes": []
+   },
+   "R20_unlabeled_junctions": {
+    "count": 0,
+    "nodes": []
+   },
+   "node_degrees": {}
+  },
+  "length_bind_stats": {
+   "int_items_outside_tables": 0,
+   "int_excluded_in_connector_bbox": 2,
+   "int_excluded_label_filter": [
+    {
+     "text": "3",
+     "cx": 193.5,
+     "cy": 7.0,
+     "reason": "small_text",
+     "text_height_px": 14.0
+    },
+    {
+     "text": "4",
+     "cx": 192.5,
+     "cy": 37.0,
+     "reason": "small_text",
+     "text_height_px": 25.0
+    },
+    {
+     "text": "40",
+     "cx": 387.0,
+     "cy": 1399.0,
+     "reason": "token_fragment",
+     "evidence": "40G-FM-3T214"
+    },
+    {
+     "text": "22",
+     "cx": 2061.5,
+     "cy": 2235.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "23",
+     "cx": 2653.0,
+     "cy": 2235.5,
+     "reason": "in_masked_object"
+    }
+   ],
+   "texts_chosen": 0,
+   "texts_rejected": [],
+   "segs_candidate_bound": 0,
+   "segs_conflict": 0,
+   "segs_lowconf_pending": 0
+  },
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r04_c04/compare_overlay_candidate.png"
+ }
+}
