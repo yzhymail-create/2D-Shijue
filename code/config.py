@@ -612,3 +612,25 @@ STITCH_OVERLAP_TANGENT_MAX_DEG = 60.0  # 弧重叠投影切向一致性（GPT P1
 # 全为 45.0°，2026-12-05），门须 >45°；取 60° 拒近垂直交叉投影、放行
 # 阶梯步进与弯折处方向差。试点值未标定，标定方法同上（真值带统计同物
 # 重叠段切线差分布后定值）
+
+# ---- T5 门禁口径（GPT 第十一轮独立复审 P1-01/P1-02/G-02，2026-12-08）----
+# 状态机只有两个值：完成/失败（step_record，run_stage4.py:48 /
+# run_tiling.py 同款）。T5 不再用“非空即通过”，按步骤白名单校验。
+# 口径参数只在此一处定义；判据实现在 code/test_bbox_regression.py
+# 的 t5_gate_tile()，改口径只改这里，两处须同口径。
+# 合法空块（逐块记原因，不再“只报数不判 fail”）：
+#   S2b 失败仅当走廊 px==0 且该块节点数为 0；
+#   S4 失败仅当正式弧==0 且 formal/candidate 节点均为 0；
+#   S5+S6 失败仅当 OCR==0 且节点数为 0；
+#   S5b 失败仅当合并 OCR==0 且节点数为 0。
+# 另有一类实施时从真实数据发现的空块（2026-12-08）：T_r03_c06 的
+# S4 记为“完成”但正式弧 0、节点 0（仅毛刺弧、无主干），与 39 块
+# S4 失败空块同属无主干空块，单列原因，不判 fail；证据串逐块留痕。
+# 65/65 表述口径：仅指批量运行器完成并产出结果文件，不得表述为
+# 65 块所有识别阶段均成功（v6 边 Precision 0.273、误连接 16 条）。
+T5_BBOX_TOL_MM = 1.0  # 节点/对象/连接器框入框校验容差，单位 mm（与 T4 一致）
+T5_EXPECTED_STEPS = ("S1", "S2", "S2b", "S4", "S5+S6", "S5b",
+                     "S6b-formal", "S6b-candidate")
+T5_MUST_COMPLETE_STEPS = ("S1", "S2", "S6b-formal", "S6b-candidate")
+T5_CONDITIONAL_STEPS = ("S2b", "S4", "S5+S6", "S5b")
+T5_FAILURES_JSON_PREFIX = "T5_failures_"  # T5 失败明细 JSON 文件名前缀，放 qa/tiles/
