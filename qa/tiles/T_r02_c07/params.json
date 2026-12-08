@@ -1,0 +1,2783 @@
+{
+ "generated_at": "2026-12-08T00:26:16.708427",
+ "round": 6,
+ "stage": "tiling",
+ "tile": "T_r02_c07",
+ "bbox_drawing": [
+  27930.0,
+  414.0,
+  28330.0,
+  714.0
+ ],
+ "px_per_unit": 8.0,
+ "provenance": {
+  "render": "qa/tiles/T_r02_c07/render_8px.json（render3三通道）",
+  "layout": "/kaggle/working/qa/work_overview/layout.json",
+  "algorithm": "run_tiling 单块全链：S2 layout遮表+S2b对象走廊+S4双拓扑+S5基线OCR+S6编号绑定+S5b旋转OCR+S6b长度打分绑定（同run_steps5/run_stage4）",
+  "truth": "本块无冻结真值，不跑真值指标（不冒充验证）",
+  "gate": "Q5~Q11未确认：正式拓扑仅程序产物，长度只候选绑定（R41/R42）"
+ },
+ "steps": [
+  {
+   "step": "S1",
+   "program_status": "完成",
+   "program_evidence": "复用分块渲染 T_r02_c07 shape=(2400, 3200)",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S2",
+   "program_status": "完成",
+   "program_evidence": "rects=0 risk=0（未确认只许候选门控不变）",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S2b",
+   "program_status": "完成",
+   "program_evidence": "objects=22 连接器5 符号4 端口候选2 走廊px=7547356",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S4",
+   "program_status": "完成",
+   "program_evidence": "正式弧2 候选弧2(过滤前2) anchors=2",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S5+S6",
+   "program_status": "完成",
+   "program_evidence": "ocr=87 正式nodes=4/segs=2 候选nodes=4/segs=2",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S5b",
+   "program_status": "完成",
+   "program_evidence": "angles=[-90.0, -60.0, 90.0] merged=120",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S6b-formal",
+   "program_status": "完成",
+   "program_evidence": "候选绑定=0 冲突段=0 低置信段=0 文字未绑=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S6b-candidate",
+   "program_status": "完成",
+   "program_evidence": "候选绑定=0 冲突段=0 低置信段=0 文字未绑=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  }
+ ],
+ "tables_masked": [],
+ "risk_rects": [],
+ "objects": [
+  {
+   "object_id": "OBJ001",
+   "category": "symbol_cluster",
+   "category_cn": "卡扣符号/符号团",
+   "bbox_px": [
+    0,
+    0,
+    49,
+    106
+   ],
+   "bbox_drawing": [
+    27930.0,
+    700.8,
+    27936.1,
+    714.0
+   ],
+   "area_px": 916,
+   "confidence": 0.8,
+   "evidence": "面积>=200且非简单弧（符号团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 1,
+   "fill": 0.1764,
+   "skeleton_junction_px": 179,
+   "skeleton_endpoints": 10,
+   "skeleton_px": 769,
+   "maxdist": 2.2,
+   "longest_arc_px": 67,
+   "top2_arc_px": 101,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ002",
+   "category": "path_like",
+   "category_cn": "路径类",
+   "bbox_px": [
+    172,
+    0,
+    195,
+    318
+   ],
+   "bbox_drawing": [
+    27951.5,
+    674.2,
+    27975.9,
+    714.0
+   ],
+   "area_px": 460,
+   "confidence": 0.95,
+   "evidence": "填充率<=0.020（细线网）",
+   "masked": false,
+   "status": "候选",
+   "comp_id": 2,
+   "fill": 0.0074,
+   "skeleton_junction_px": 3,
+   "skeleton_endpoints": 1,
+   "skeleton_px": 380,
+   "maxdist": 1.0,
+   "longest_arc_px": 283,
+   "top2_arc_px": 376,
+   "top2_collinear": true
+  },
+  {
+   "object_id": "OBJ003",
+   "category": "path_like",
+   "category_cn": "路径类",
+   "bbox_px": [
+    609,
+    0,
+    35,
+    282
+   ],
+   "bbox_drawing": [
+    28006.1,
+    678.8,
+    28010.5,
+    714.0
+   ],
+   "area_px": 361,
+   "confidence": 0.95,
+   "evidence": "简单弧救援（分支4/端点1/半宽1.0，疑路径桩）",
+   "masked": false,
+   "status": "候选",
+   "comp_id": 3,
+   "fill": 0.0366,
+   "skeleton_junction_px": 4,
+   "skeleton_endpoints": 1,
+   "skeleton_px": 342,
+   "maxdist": 1.0,
+   "longest_arc_px": 245,
+   "top2_arc_px": 337,
+   "top2_collinear": true
+  },
+  {
+   "object_id": "OBJ004",
+   "category": "symbol_cluster",
+   "category_cn": "卡扣符号/符号团",
+   "bbox_px": [
+    1032,
+    32,
+    214,
+    119
+   ],
+   "bbox_drawing": [
+    28059.0,
+    695.1,
+    28085.8,
+    710.0
+   ],
+   "area_px": 1230,
+   "confidence": 0.8,
+   "evidence": "面积>=200且非简单弧（符号团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 4,
+   "fill": 0.0483,
+   "skeleton_junction_px": 61,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 1165,
+   "maxdist": 1.4,
+   "longest_arc_px": 119,
+   "top2_arc_px": 228,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ005",
+   "category": "path_like",
+   "category_cn": "路径类",
+   "bbox_px": [
+    940,
+    45,
+    69,
+    95
+   ],
+   "bbox_drawing": [
+    28047.5,
+    696.5,
+    28056.1,
+    708.4
+   ],
+   "area_px": 306,
+   "confidence": 0.95,
+   "evidence": "简单弧救援（分支2/端点0/半宽1.0，疑路径桩）",
+   "masked": false,
+   "status": "候选",
+   "comp_id": 5,
+   "fill": 0.0467,
+   "skeleton_junction_px": 2,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 275,
+   "maxdist": 1.0,
+   "longest_arc_px": 272,
+   "top2_arc_px": 273,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ006",
+   "category": "symbol_cluster",
+   "category_cn": "卡扣符号/符号团",
+   "bbox_px": [
+    946,
+    48,
+    56,
+    81
+   ],
+   "bbox_drawing": [
+    28048.2,
+    697.9,
+    28055.2,
+    708.0
+   ],
+   "area_px": 424,
+   "confidence": 0.8,
+   "evidence": "面积>=200且非简单弧（符号团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 6,
+   "fill": 0.0935,
+   "skeleton_junction_px": 29,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 363,
+   "maxdist": 1.4,
+   "longest_arc_px": 93,
+   "top2_arc_px": 178,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ007",
+   "category": "symbol_cluster",
+   "category_cn": "卡扣符号/符号团",
+   "bbox_px": [
+    1134,
+    57,
+    32,
+    39
+   ],
+   "bbox_drawing": [
+    28071.8,
+    702.0,
+    28075.8,
+    706.9
+   ],
+   "area_px": 238,
+   "confidence": 0.8,
+   "evidence": "面积>=200且非简单弧（符号团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 7,
+   "fill": 0.1907,
+   "skeleton_junction_px": 16,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 232,
+   "maxdist": 1.0,
+   "longest_arc_px": 98,
+   "top2_arc_px": 163,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ008",
+   "category": "path_like",
+   "category_cn": "路径类",
+   "bbox_px": [
+    1213,
+    92,
+    28,
+    10
+   ],
+   "bbox_drawing": [
+    28081.6,
+    701.2,
+    28085.1,
+    702.5
+   ],
+   "area_px": 72,
+   "confidence": 0.95,
+   "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
+   "masked": false,
+   "status": "候选",
+   "comp_id": 8,
+   "fill": 0.2571,
+   "skeleton_junction_px": 0,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 66,
+   "maxdist": 1.0,
+   "longest_arc_px": 65,
+   "top2_arc_px": 66,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ009",
+   "category": "connector_outline",
+   "category_cn": "连接器外形",
+   "bbox_px": [
+    1059,
+    208,
+    477,
+    69
+   ],
+   "bbox_drawing": [
+    28062.4,
+    679.4,
+    28122.0,
+    688.0
+   ],
+   "area_px": 2091,
+   "confidence": 0.9,
+   "evidence": "面积>=2000且填充率>0.020（独立墨迹团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 9,
+   "fill": 0.0635,
+   "skeleton_junction_px": 112,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 2087,
+   "maxdist": 1.4,
+   "longest_arc_px": 105,
+   "top2_arc_px": 210,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ010",
+   "category": "path_like",
+   "category_cn": "路径类",
+   "bbox_px": [
+    618,
+    255,
+    18,
+    18
+   ],
+   "bbox_drawing": [
+    28007.2,
+    679.9,
+    28009.5,
+    682.1
+   ],
+   "area_px": 59,
+   "confidence": 0.95,
+   "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
+   "masked": false,
+   "status": "候选",
+   "comp_id": 10,
+   "fill": 0.1821,
+   "skeleton_junction_px": 0,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 46,
+   "maxdist": 1.0,
+   "longest_arc_px": 45,
+   "top2_arc_px": 46,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ011",
+   "category": "path_like",
+   "category_cn": "路径类",
+   "bbox_px": [
+    181,
+    291,
+    18,
+    18
+   ],
+   "bbox_drawing": [
+    27952.6,
+    675.4,
+    27954.9,
+    677.6
+   ],
+   "area_px": 54,
+   "confidence": 0.95,
+   "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
+   "masked": false,
+   "status": "候选",
+   "comp_id": 11,
+   "fill": 0.1667,
+   "skeleton_junction_px": 0,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 47,
+   "maxdist": 1.0,
+   "longest_arc_px": 46,
+   "top2_arc_px": 47,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ012",
+   "category": "path_like",
+   "category_cn": "路径类",
+   "bbox_px": [
+    428,
+    292,
+    215,
+    239
+   ],
+   "bbox_drawing": [
+    27983.5,
+    647.6,
+    28010.4,
+    677.5
+   ],
+   "area_px": 904,
+   "confidence": 0.95,
+   "evidence": "填充率<=0.020（细线网）",
+   "masked": false,
+   "status": "候选",
+   "comp_id": 12,
+   "fill": 0.0176,
+   "skeleton_junction_px": 0,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 900,
+   "maxdist": 1.0,
+   "longest_arc_px": 899,
+   "top2_arc_px": 900,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ013",
+   "category": "connector_outline",
+   "category_cn": "连接器外形",
+   "bbox_px": [
+    0,
+    400,
+    201,
+    173
+   ],
+   "bbox_drawing": [
+    27930.0,
+    642.4,
+    27955.1,
+    664.0
+   ],
+   "area_px": 5140,
+   "confidence": 0.9,
+   "evidence": "面积>=2000且填充率>0.020（独立墨迹团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 13,
+   "fill": 0.1478,
+   "skeleton_junction_px": 1135,
+   "skeleton_endpoints": 16,
+   "skeleton_px": 4060,
+   "maxdist": 2.0,
+   "longest_arc_px": 119,
+   "top2_arc_px": 236,
+   "top2_collinear": true
+  },
+  {
+   "object_id": "OBJ014",
+   "category": "connector_internal",
+   "category_cn": "连接器内部件",
+   "bbox_px": [
+    0,
+    443,
+    5,
+    26
+   ],
+   "bbox_drawing": [
+    27930.0,
+    655.4,
+    27930.6,
+    658.6
+   ],
+   "area_px": 55,
+   "confidence": 0.85,
+   "evidence": "bbox完全在连接器外形bbox内（原判small_fragment）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 14,
+   "fill": 0.4231,
+   "skeleton_junction_px": 11,
+   "skeleton_endpoints": 1,
+   "skeleton_px": 50,
+   "maxdist": 1.0,
+   "longest_arc_px": 35,
+   "top2_arc_px": 37,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ015",
+   "category": "connector_internal",
+   "category_cn": "连接器内部件",
+   "bbox_px": [
+    78,
+    471,
+    31,
+    27
+   ],
+   "bbox_drawing": [
+    27939.8,
+    651.8,
+    27943.6,
+    655.1
+   ],
+   "area_px": 235,
+   "confidence": 0.85,
+   "evidence": "bbox完全在连接器外形bbox内（原判symbol_cluster）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 15,
+   "fill": 0.2808,
+   "skeleton_junction_px": 60,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 193,
+   "maxdist": 1.4,
+   "longest_arc_px": 25,
+   "top2_arc_px": 50,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ016",
+   "category": "connector_internal",
+   "category_cn": "连接器内部件",
+   "bbox_px": [
+    26,
+    487,
+    48,
+    31
+   ],
+   "bbox_drawing": [
+    27933.2,
+    649.2,
+    27939.2,
+    653.1
+   ],
+   "area_px": 367,
+   "confidence": 0.85,
+   "evidence": "bbox完全在连接器外形bbox内（原判symbol_cluster）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 16,
+   "fill": 0.2466,
+   "skeleton_junction_px": 71,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 339,
+   "maxdist": 1.0,
+   "longest_arc_px": 20,
+   "top2_arc_px": 39,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ017",
+   "category": "connector_internal",
+   "category_cn": "连接器内部件",
+   "bbox_px": [
+    113,
+    487,
+    48,
+    31
+   ],
+   "bbox_drawing": [
+    27944.1,
+    649.2,
+    27950.1,
+    653.1
+   ],
+   "area_px": 370,
+   "confidence": 0.85,
+   "evidence": "bbox完全在连接器外形bbox内（原判symbol_cluster）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 17,
+   "fill": 0.2487,
+   "skeleton_junction_px": 57,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 346,
+   "maxdist": 1.0,
+   "longest_arc_px": 45,
+   "top2_arc_px": 89,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ018",
+   "category": "connector_outline",
+   "category_cn": "连接器外形",
+   "bbox_px": [
+    386,
+    620,
+    588,
+    171
+   ],
+   "bbox_drawing": [
+    27978.2,
+    615.1,
+    28051.8,
+    636.5
+   ],
+   "area_px": 5178,
+   "confidence": 0.9,
+   "evidence": "面积>=2000且填充率>0.020（独立墨迹团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 18,
+   "fill": 0.0515,
+   "skeleton_junction_px": 256,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 5174,
+   "maxdist": 1.4,
+   "longest_arc_px": 98,
+   "top2_arc_px": 196,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ019",
+   "category": "connector_outline",
+   "category_cn": "连接器外形",
+   "bbox_px": [
+    0,
+    666,
+    299,
+    171
+   ],
+   "bbox_drawing": [
+    27930.0,
+    609.4,
+    27967.4,
+    630.8
+   ],
+   "area_px": 2619,
+   "confidence": 0.9,
+   "evidence": "面积>=2000且填充率>0.020（独立墨迹团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 19,
+   "fill": 0.0512,
+   "skeleton_junction_px": 128,
+   "skeleton_endpoints": 6,
+   "skeleton_px": 2617,
+   "maxdist": 1.4,
+   "longest_arc_px": 105,
+   "top2_arc_px": 210,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ020",
+   "category": "connector_outline",
+   "category_cn": "连接器外形",
+   "bbox_px": [
+    0,
+    1085,
+    434,
+    171
+   ],
+   "bbox_drawing": [
+    27930.0,
+    557.0,
+    27984.2,
+    578.4
+   ],
+   "area_px": 3924,
+   "confidence": 0.9,
+   "evidence": "面积>=2000且填充率>0.020（独立墨迹团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 20,
+   "fill": 0.0529,
+   "skeleton_junction_px": 200,
+   "skeleton_endpoints": 0,
+   "skeleton_px": 3914,
+   "maxdist": 1.4,
+   "longest_arc_px": 113,
+   "top2_arc_px": 226,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ021",
+   "category": "port_candidate",
+   "category_cn": "⊙端口候选",
+   "bbox_px": [
+    612,
+    249,
+    27,
+    27
+   ],
+   "bbox_drawing": [
+    28006.5,
+    679.3,
+    28010.0,
+    682.8
+   ],
+   "area_px": 595,
+   "confidence": 0.7,
+   "evidence": "⊙双圈洞（area=595 circ=0.66 inner_fg=59），锚点A001",
+   "masked": false,
+   "status": "候选",
+   "anchor_id": "A001",
+   "cx": 626.13,
+   "cy": 263.7,
+   "r": 13.76,
+   "position_basis": "暂按测量点⊙（Q6未确认）"
+  },
+  {
+   "object_id": "OBJ022",
+   "category": "port_candidate",
+   "category_cn": "⊙端口候选",
+   "bbox_px": [
+    175,
+    286,
+    27,
+    27
+   ],
+   "bbox_drawing": [
+    27951.9,
+    674.8,
+    27955.4,
+    678.2
+   ],
+   "area_px": 595,
+   "confidence": 0.7,
+   "evidence": "⊙双圈洞（area=595 circ=0.66 inner_fg=54），锚点A002",
+   "masked": false,
+   "status": "候选",
+   "anchor_id": "A002",
+   "cx": 189.22,
+   "cy": 299.78,
+   "r": 13.76,
+   "position_basis": "暂按测量点⊙（Q6未确认）"
+  }
+ ],
+ "object_stats": {
+  "components_total": 20,
+  "removed_small_before": 0,
+  "objects_by_category": {
+   "symbol_cluster": 4,
+   "path_like": 7,
+   "connector_outline": 5,
+   "connector_internal": 4,
+   "port_candidate": 2
+  },
+  "objects_masked": 13,
+  "table_mask_px": 0,
+  "table_ink_completed_components": 0,
+  "table_ink_completed_px": 0,
+  "object_mask_px": 22787,
+  "object_mask_dilated_px": 132644,
+  "path_px_protected_from_dilation": 118,
+  "port_discs_protected": 2,
+  "port_disc_px_unmasked": 0,
+  "anchors_on_table_fg": 2,
+  "nonformboard_mask_px": 0,
+  "formboard_note": "排板区1个",
+  "corridor_mask_px": 132644,
+  "corridor_px": 7547356,
+  "anchor_stats_on_corridor": {
+   "anchors_total": 2,
+   "n_circle": 0,
+   "term": 2,
+   "ips": 0,
+   "c1_ignored": 0,
+   "holes_examined": 5
+  },
+  "params": {
+   "OBJ_PATH_FILL_MAX": 0.02,
+   "OBJ_CONN_MIN_AREA_PX": 2000,
+   "OBJ_MIN_AREA_PX": 200,
+   "OBJ_ARC_JPX_MAX": 6,
+   "OBJ_ARC_EP_MAX": 3,
+   "OBJ_LINE_MAXDIST_MAX": 2.0,
+   "OBJ_LINE_RESCUE_FILL_MAX": 0.05,
+   "OBJ_LINE_RESCUE_ASPECT_MIN": 6.0,
+   "OBJ_LINE_RESCUE_ARC1_MIN_PX": 350,
+   "OBJ_LINE_RESCUE_SPAN_RATIO": 0.75,
+   "OBJ_LINE_RESCUE_TOP2_RATIO": 0.6,
+   "OBJ_LINE_RESCUE_COLLINEAR_PX": 12,
+   "OBJ_MASK_DILATE_PX": 3,
+   "OBJ_PORT_PROTECT_PAD_PX": 8,
+   "TABLE_INK_COMPLETE_RATIO": 0.5
+  }
+ },
+ "anchors": [
+  {
+   "kind": "TERM",
+   "cx": 626.13,
+   "cy": 263.7,
+   "r": 13.76,
+   "area": 595,
+   "circ": 0.66,
+   "inner_fg": 59,
+   "touch": 18,
+   "anchor_id": "A001",
+   "status": "候选",
+   "candidate_no": "A001"
+  },
+  {
+   "kind": "TERM",
+   "cx": 189.22,
+   "cy": 299.78,
+   "r": 13.76,
+   "area": 595,
+   "circ": 0.66,
+   "inner_fg": 54,
+   "touch": 16,
+   "anchor_id": "A002",
+   "status": "候选",
+   "candidate_no": "A002"
+  }
+ ],
+ "stage4_ocr": {
+  "angles": [
+   -90.0,
+   -60.0,
+   90.0
+  ],
+  "segment_dir_hist": {
+   "-59": 2,
+   "90": 2
+  },
+  "merged_total": 120
+ },
+ "formal_topology": {
+  "gate_note": "正式拓扑（无锚点依赖）；Q5/Q6/Q7未确认+风险区未逐项确认，仅作程序产物，未经人工工程确认不得作正式交付（R41/R44）。",
+  "bind_stats": {
+   "degree2_merged": 0,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
+   "labels_bound": 1,
+   "two_name_nodes": 0,
+   "arcs_before_merge": 2,
+   "arcs_after_merge": 2,
+   "connectors": 1,
+   "ports": 1,
+   "function_names_bound": 1,
+   "length_candidate_bound": 0,
+   "length_bind_stage4": {
+    "int_items_outside_tables": 0,
+    "int_excluded_in_connector_bbox": 5,
+    "int_excluded_label_filter": [
+     {
+      "text": "4950",
+      "cx": 1477.0,
+      "cy": 76.0,
+      "reason": "token_fragment",
+      "evidence": "FO004950"
+     },
+     {
+      "text": "55",
+      "cx": 661.5,
+      "cy": 169.0,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "5",
+      "cx": 676.0,
+      "cy": 283.5,
+      "reason": "token_fragment",
+      "evidence": "5G以太网对接-仪表与室内"
+     },
+     {
+      "text": "1",
+      "cx": 406.5,
+      "cy": 671.2,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "2",
+      "cx": 405.0,
+      "cy": 705.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 403.5,
+      "cy": 739.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "4",
+      "cx": 403.5,
+      "cy": 772.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 56.5,
+      "cy": 1204.5,
+      "reason": "in_masked_object"
+     }
+    ],
+    "texts_chosen": 0,
+    "segs_candidate_bound": 0,
+    "segs_conflict": 0,
+    "segs_lowconf_pending": 0
+   }
+  },
+  "nodes": [
+   {
+    "machine_id": "ND001",
+    "key": "('L', 2)",
+    "kind": "J",
+    "drawing_label": "IP04",
+    "labels": [
+     "IP04"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
+    "type": "连接器端口",
+    "status": "待确认",
+    "degree": 1,
+    "px": [
+     197.7,
+     284.3
+    ],
+    "drawing_xy": [
+     27954.7,
+     678.5
+    ],
+    "name": "未识别",
+    "junction_px_merged": 3,
+    "zone_diameter_px": 1.4,
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": null,
+    "anchor_kind": null,
+    "anchor_snapped": false,
+    "anchor_cut": false,
+    "topology_kind": "正式拓扑"
+   },
+   {
+    "machine_id": "ND002",
+    "key": "('E', 0)",
+    "kind": "E",
+    "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
+    "type": "待确认",
+    "status": "待确认",
+    "degree": 1,
+    "px": [
+     366.0,
+     0.0
+    ],
+    "drawing_xy": [
+     27975.8,
+     714.0
+    ],
+    "name": "未识别",
+    "junction_px_merged": 0,
+    "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": null,
+    "anchor_kind": null,
+    "anchor_snapped": false,
+    "anchor_cut": false,
+    "topology_kind": "正式拓扑"
+   },
+   {
+    "machine_id": "ND003",
+    "key": "('L', 1)",
+    "kind": "J",
+    "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
+    "type": "待确认",
+    "status": "待确认",
+    "degree": 1,
+    "px": [
+     627.0,
+     246.8
+    ],
+    "drawing_xy": [
+     28008.4,
+     683.2
+    ],
+    "name": "未识别",
+    "junction_px_merged": 4,
+    "zone_diameter_px": 2.2,
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": null,
+    "anchor_kind": null,
+    "anchor_snapped": false,
+    "anchor_cut": false,
+    "topology_kind": "正式拓扑"
+   },
+   {
+    "machine_id": "ND004",
+    "key": "('E', 1)",
+    "kind": "E",
+    "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
+    "type": "待确认",
+    "status": "待确认",
+    "degree": 1,
+    "px": [
+     627.0,
+     0.0
+    ],
+    "drawing_xy": [
+     28008.4,
+     714.0
+    ],
+    "name": "未识别",
+    "junction_px_merged": 0,
+    "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": null,
+    "anchor_kind": null,
+    "anchor_snapped": false,
+    "anchor_cut": false,
+    "topology_kind": "正式拓扑"
+   }
+  ],
+  "segments": [
+   {
+    "seg_id": "SEG001",
+    "end_nodes": [
+     "ND001",
+     "ND002"
+    ],
+    "end_keys": [
+     "('L', 2)",
+     "('E', 0)"
+    ],
+    "n_end_nodes": 2,
+    "length": null,
+    "length_candidate_value": null,
+    "length_label_text": null,
+    "length_source": "未识别",
+    "length_status": "未识别",
+    "length_ocr_status": "未认出",
+    "length_candidates": [],
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
+    "length_ocr": null,
+    "pixel_chain_len": 284,
+    "path_px": [
+     [
+      366,
+      0
+     ],
+     [
+      363,
+      5
+     ],
+     [
+      360,
+      10
+     ],
+     [
+      357,
+      15
+     ],
+     [
+      354,
+      20
+     ],
+     [
+      351,
+      25
+     ],
+     [
+      348,
+      30
+     ],
+     [
+      345,
+      35
+     ],
+     [
+      342,
+      40
+     ],
+     [
+      339,
+      45
+     ],
+     [
+      336,
+      50
+     ],
+     [
+      333,
+      55
+     ],
+     [
+      330,
+      60
+     ],
+     [
+      327,
+      65
+     ],
+     [
+      324,
+      70
+     ],
+     [
+      322,
+      75
+     ],
+     [
+      319,
+      80
+     ],
+     [
+      316,
+      85
+     ],
+     [
+      313,
+      90
+     ],
+     [
+      310,
+      95
+     ],
+     [
+      307,
+      100
+     ],
+     [
+      304,
+      105
+     ],
+     [
+      301,
+      110
+     ],
+     [
+      298,
+      115
+     ],
+     [
+      295,
+      120
+     ],
+     [
+      292,
+      125
+     ],
+     [
+      289,
+      130
+     ],
+     [
+      286,
+      135
+     ],
+     [
+      283,
+      140
+     ],
+     [
+      280,
+      145
+     ],
+     [
+      277,
+      150
+     ],
+     [
+      274,
+      155
+     ],
+     [
+      271,
+      160
+     ],
+     [
+      269,
+      165
+     ],
+     [
+      266,
+      170
+     ],
+     [
+      263,
+      175
+     ],
+     [
+      260,
+      180
+     ],
+     [
+      257,
+      185
+     ],
+     [
+      254,
+      190
+     ],
+     [
+      251,
+      195
+     ],
+     [
+      248,
+      200
+     ],
+     [
+      245,
+      205
+     ],
+     [
+      242,
+      210
+     ],
+     [
+      239,
+      215
+     ],
+     [
+      236,
+      220
+     ],
+     [
+      233,
+      225
+     ],
+     [
+      230,
+      230
+     ],
+     [
+      227,
+      235
+     ],
+     [
+      224,
+      240
+     ],
+     [
+      221,
+      245
+     ],
+     [
+      218,
+      250
+     ],
+     [
+      216,
+      255
+     ],
+     [
+      213,
+      260
+     ],
+     [
+      210,
+      265
+     ],
+     [
+      207,
+      270
+     ],
+     [
+      204,
+      275
+     ],
+     [
+      201,
+      280
+     ],
+     [
+      199,
+      283
+     ]
+    ],
+    "status": "待确认",
+    "topology_kind": "正式拓扑",
+    "end_refs": [
+     {
+      "node_id": "ND001",
+      "port_id": "PORT001"
+     },
+     {
+      "node_id": "ND002",
+      "port_id": null
+     }
+    ]
+   },
+   {
+    "seg_id": "SEG002",
+    "end_nodes": [
+     "ND003",
+     "ND004"
+    ],
+    "end_keys": [
+     "('L', 1)",
+     "('E', 1)"
+    ],
+    "n_end_nodes": 2,
+    "length": null,
+    "length_candidate_value": null,
+    "length_label_text": null,
+    "length_source": "未识别",
+    "length_status": "未识别",
+    "length_ocr_status": "未认出",
+    "length_candidates": [],
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
+    "length_ocr": null,
+    "pixel_chain_len": 246,
+    "path_px": [
+     [
+      627,
+      0
+     ],
+     [
+      627,
+      5
+     ],
+     [
+      627,
+      10
+     ],
+     [
+      627,
+      15
+     ],
+     [
+      627,
+      20
+     ],
+     [
+      627,
+      25
+     ],
+     [
+      627,
+      30
+     ],
+     [
+      627,
+      35
+     ],
+     [
+      627,
+      40
+     ],
+     [
+      627,
+      45
+     ],
+     [
+      627,
+      50
+     ],
+     [
+      627,
+      55
+     ],
+     [
+      627,
+      60
+     ],
+     [
+      627,
+      65
+     ],
+     [
+      627,
+      70
+     ],
+     [
+      627,
+      75
+     ],
+     [
+      627,
+      80
+     ],
+     [
+      627,
+      85
+     ],
+     [
+      627,
+      90
+     ],
+     [
+      627,
+      95
+     ],
+     [
+      627,
+      100
+     ],
+     [
+      627,
+      105
+     ],
+     [
+      627,
+      110
+     ],
+     [
+      627,
+      115
+     ],
+     [
+      627,
+      120
+     ],
+     [
+      627,
+      125
+     ],
+     [
+      627,
+      130
+     ],
+     [
+      627,
+      135
+     ],
+     [
+      627,
+      140
+     ],
+     [
+      627,
+      145
+     ],
+     [
+      627,
+      150
+     ],
+     [
+      627,
+      155
+     ],
+     [
+      627,
+      160
+     ],
+     [
+      627,
+      165
+     ],
+     [
+      627,
+      170
+     ],
+     [
+      627,
+      175
+     ],
+     [
+      627,
+      180
+     ],
+     [
+      627,
+      185
+     ],
+     [
+      627,
+      190
+     ],
+     [
+      627,
+      195
+     ],
+     [
+      627,
+      200
+     ],
+     [
+      627,
+      205
+     ],
+     [
+      627,
+      210
+     ],
+     [
+      627,
+      215
+     ],
+     [
+      627,
+      220
+     ],
+     [
+      627,
+      225
+     ],
+     [
+      627,
+      230
+     ],
+     [
+      627,
+      235
+     ],
+     [
+      627,
+      240
+     ],
+     [
+      627,
+      245
+     ]
+    ],
+    "status": "待确认",
+    "topology_kind": "正式拓扑",
+    "end_refs": [
+     {
+      "node_id": "ND003",
+      "port_id": null
+     },
+     {
+      "node_id": "ND004",
+      "port_id": null
+     }
+    ]
+   }
+  ],
+  "connectors": [
+   {
+    "connector_id": "CON001",
+    "drawing_label": "IP04",
+    "function_name": "鼓风机不带限压",
+    "function_name_status": "候选绑定（待人工确认）",
+    "function_name_dist_px": 133.2,
+    "bbox_px": [
+     197.0,
+     283.6,
+     198.4,
+     285.0
+    ],
+    "bbox_drawing": [
+     27954.6,
+     678.4,
+     27954.8,
+     678.5
+    ],
+    "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
+    "port_ids": [
+     "PORT001"
+    ],
+    "status": "待确认",
+    "node_id": "ND001"
+   }
+  ],
+  "ports": [
+   {
+    "port_id": "PORT001",
+    "connector_id": "CON001",
+    "px": [
+     197.7,
+     284.3
+    ],
+    "drawing_xy": [
+     27954.7,
+     678.5
+    ],
+    "position_basis": "逻辑节点位置（骨架端头团中心，无小圈待确认，Q6没圆未定版）",
+    "direction_deg": 121.0,
+    "port_count_basis": "图上未见小圈接入点，Q6没圆情况未定版，不猜",
+    "edge_ids": [
+     "SEG001"
+    ],
+    "status": "待确认",
+    "confirm_record": null,
+    "node_id": "ND001"
+   }
+  ],
+  "on_segment": [
+   {
+    "label": "IPS112",
+    "category": "IPS",
+    "arc_index_at_cut": null,
+    "dist_px": null,
+    "cx": 166.0,
+    "cy": 1026.5,
+    "status": "待确认",
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
+   }
+  ],
+  "pending": [
+   {
+    "kind": "label_no_node",
+    "text": "IP04",
+    "nearest_px": 364.6
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "5G以太网对接-仪表与室内",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 635.6,
+    "cx": 785.25,
+    "cy": 282.0
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "棕色",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1270.4,
+    "cx": 1413.0,
+    "cy": 108.0
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "总成号：F0005361",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 646.8,
+    "cx": 786.25,
+    "cy": 368.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "护套型号：E6Z060-C00-B白色",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 682.2,
+    "cx": 828.0,
+    "cy": 329.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "总成号：F0004950",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1253.7,
+    "cx": 1392.0,
+    "cy": 75.0
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "护套型号：",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1182.8,
+    "cx": 1314.5,
+    "cy": 39.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "DAB大线-仅表手至内",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1274.7,
+    "cx": 1402.5,
+    "cy": 9.75
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "手至内",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1374.0,
+    "cx": 1504.0,
+    "cy": 13.0
+   }
+  ],
+  "checks": {
+   "R4_two_ends": {
+    "pass": true,
+    "bad": []
+   },
+   "R5_branch_degree": {
+    "pass": true,
+    "bad": [],
+    "degree2_retained_q5": []
+   },
+   "R6_no_self_loop": {
+    "pass": true,
+    "bad": []
+   },
+   "R7_length_source": {
+    "pass": true,
+    "bad": []
+   },
+   "R8_label_unique": {
+    "pass": true,
+    "duplicates": []
+   },
+   "R19_dangling_ends": {
+    "count": 3,
+    "nodes": [
+     "ND002",
+     "ND003",
+     "ND004"
+    ]
+   },
+   "R19_duplicate_edges": {
+    "count": 0,
+    "segs": []
+   },
+   "R19_components": {
+    "count": 2,
+    "sizes": [
+     2,
+     2
+    ]
+   },
+   "R20_unlabeled_junctions": {
+    "count": 1,
+    "nodes": [
+     "ND003"
+    ]
+   },
+   "node_degrees": {
+    "ND001": 1,
+    "ND002": 1,
+    "ND003": 1,
+    "ND004": 1
+   }
+  },
+  "length_bind_stats": {
+   "int_items_outside_tables": 0,
+   "int_excluded_in_connector_bbox": 5,
+   "int_excluded_label_filter": [
+    {
+     "text": "4950",
+     "cx": 1477.0,
+     "cy": 76.0,
+     "reason": "token_fragment",
+     "evidence": "FO004950"
+    },
+    {
+     "text": "55",
+     "cx": 661.5,
+     "cy": 169.0,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "5",
+     "cx": 676.0,
+     "cy": 283.5,
+     "reason": "token_fragment",
+     "evidence": "5G以太网对接-仪表与室内"
+    },
+    {
+     "text": "1",
+     "cx": 406.5,
+     "cy": 671.2,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "2",
+     "cx": 405.0,
+     "cy": 705.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 403.5,
+     "cy": 739.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "4",
+     "cx": 403.5,
+     "cy": 772.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 56.5,
+     "cy": 1204.5,
+     "reason": "in_masked_object"
+    }
+   ],
+   "texts_chosen": 0,
+   "texts_rejected": [],
+   "segs_candidate_bound": 0,
+   "segs_conflict": 0,
+   "segs_lowconf_pending": 0
+  },
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r02_c07/compare_overlay_formal.png"
+ },
+ "candidate_topology": {
+  "gate_note": "候选拓扑（未确认语义）：锚点吸附/切段仅作观察，不生成确定边，不覆盖正式拓扑（R41）。",
+  "bind_stats": {
+   "degree2_merged": 0,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
+   "labels_bound": 1,
+   "two_name_nodes": 0,
+   "arcs_before_merge": 2,
+   "arcs_after_merge": 2,
+   "connectors": 1,
+   "ports": 1,
+   "function_names_bound": 1,
+   "length_candidate_bound": 0,
+   "length_bind_stage4": {
+    "int_items_outside_tables": 0,
+    "int_excluded_in_connector_bbox": 5,
+    "int_excluded_label_filter": [
+     {
+      "text": "4950",
+      "cx": 1477.0,
+      "cy": 76.0,
+      "reason": "token_fragment",
+      "evidence": "FO004950"
+     },
+     {
+      "text": "55",
+      "cx": 661.5,
+      "cy": 169.0,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "5",
+      "cx": 676.0,
+      "cy": 283.5,
+      "reason": "token_fragment",
+      "evidence": "5G以太网对接-仪表与室内"
+     },
+     {
+      "text": "1",
+      "cx": 406.5,
+      "cy": 671.2,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "2",
+      "cx": 405.0,
+      "cy": 705.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 403.5,
+      "cy": 739.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "4",
+      "cx": 403.5,
+      "cy": 772.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 56.5,
+      "cy": 1204.5,
+      "reason": "in_masked_object"
+     }
+    ],
+    "texts_chosen": 0,
+    "segs_candidate_bound": 0,
+    "segs_conflict": 0,
+    "segs_lowconf_pending": 0
+   }
+  },
+  "nodes": [
+   {
+    "machine_id": "ND001",
+    "key": "('L', 2)",
+    "kind": "J",
+    "drawing_label": "IP04",
+    "labels": [
+     "IP04"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
+    "type": "连接器端口",
+    "status": "待确认",
+    "degree": 1,
+    "px": [
+     189.2,
+     299.8
+    ],
+    "drawing_xy": [
+     27953.7,
+     676.5
+    ],
+    "name": "未识别",
+    "junction_px_merged": 3,
+    "zone_diameter_px": 1.4,
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A002",
+    "anchor_kind": "TERM",
+    "anchor_snapped": true,
+    "anchor_cut": false,
+    "topology_kind": "候选拓扑（未确认语义）"
+   },
+   {
+    "machine_id": "ND002",
+    "key": "('E', 0)",
+    "kind": "E",
+    "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
+    "type": "待确认",
+    "status": "待确认",
+    "degree": 1,
+    "px": [
+     366.0,
+     0.0
+    ],
+    "drawing_xy": [
+     27975.8,
+     714.0
+    ],
+    "name": "未识别",
+    "junction_px_merged": 0,
+    "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": null,
+    "anchor_kind": null,
+    "anchor_snapped": false,
+    "anchor_cut": false,
+    "topology_kind": "候选拓扑（未确认语义）"
+   },
+   {
+    "machine_id": "ND003",
+    "key": "('L', 1)",
+    "kind": "J",
+    "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
+    "type": "待确认",
+    "status": "待确认",
+    "degree": 1,
+    "px": [
+     626.1,
+     263.7
+    ],
+    "drawing_xy": [
+     28008.3,
+     681.0
+    ],
+    "name": "未识别",
+    "junction_px_merged": 4,
+    "zone_diameter_px": 2.2,
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A001",
+    "anchor_kind": "TERM",
+    "anchor_snapped": true,
+    "anchor_cut": false,
+    "topology_kind": "候选拓扑（未确认语义）"
+   },
+   {
+    "machine_id": "ND004",
+    "key": "('E', 1)",
+    "kind": "E",
+    "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
+    "type": "待确认",
+    "status": "待确认",
+    "degree": 1,
+    "px": [
+     627.0,
+     0.0
+    ],
+    "drawing_xy": [
+     28008.4,
+     714.0
+    ],
+    "name": "未识别",
+    "junction_px_merged": 0,
+    "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": null,
+    "anchor_kind": null,
+    "anchor_snapped": false,
+    "anchor_cut": false,
+    "topology_kind": "候选拓扑（未确认语义）"
+   }
+  ],
+  "segments": [
+   {
+    "seg_id": "SEG001",
+    "end_nodes": [
+     "ND001",
+     "ND002"
+    ],
+    "end_keys": [
+     "('L', 2)",
+     "('E', 0)"
+    ],
+    "n_end_nodes": 2,
+    "length": null,
+    "length_candidate_value": null,
+    "length_label_text": null,
+    "length_source": "未识别",
+    "length_status": "未识别",
+    "length_ocr_status": "未认出",
+    "length_candidates": [],
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
+    "length_ocr": null,
+    "pixel_chain_len": 284,
+    "path_px": [
+     [
+      366,
+      0
+     ],
+     [
+      363,
+      5
+     ],
+     [
+      360,
+      10
+     ],
+     [
+      357,
+      15
+     ],
+     [
+      354,
+      20
+     ],
+     [
+      351,
+      25
+     ],
+     [
+      348,
+      30
+     ],
+     [
+      345,
+      35
+     ],
+     [
+      342,
+      40
+     ],
+     [
+      339,
+      45
+     ],
+     [
+      336,
+      50
+     ],
+     [
+      333,
+      55
+     ],
+     [
+      330,
+      60
+     ],
+     [
+      327,
+      65
+     ],
+     [
+      324,
+      70
+     ],
+     [
+      322,
+      75
+     ],
+     [
+      319,
+      80
+     ],
+     [
+      316,
+      85
+     ],
+     [
+      313,
+      90
+     ],
+     [
+      310,
+      95
+     ],
+     [
+      307,
+      100
+     ],
+     [
+      304,
+      105
+     ],
+     [
+      301,
+      110
+     ],
+     [
+      298,
+      115
+     ],
+     [
+      295,
+      120
+     ],
+     [
+      292,
+      125
+     ],
+     [
+      289,
+      130
+     ],
+     [
+      286,
+      135
+     ],
+     [
+      283,
+      140
+     ],
+     [
+      280,
+      145
+     ],
+     [
+      277,
+      150
+     ],
+     [
+      274,
+      155
+     ],
+     [
+      271,
+      160
+     ],
+     [
+      269,
+      165
+     ],
+     [
+      266,
+      170
+     ],
+     [
+      263,
+      175
+     ],
+     [
+      260,
+      180
+     ],
+     [
+      257,
+      185
+     ],
+     [
+      254,
+      190
+     ],
+     [
+      251,
+      195
+     ],
+     [
+      248,
+      200
+     ],
+     [
+      245,
+      205
+     ],
+     [
+      242,
+      210
+     ],
+     [
+      239,
+      215
+     ],
+     [
+      236,
+      220
+     ],
+     [
+      233,
+      225
+     ],
+     [
+      230,
+      230
+     ],
+     [
+      227,
+      235
+     ],
+     [
+      224,
+      240
+     ],
+     [
+      221,
+      245
+     ],
+     [
+      218,
+      250
+     ],
+     [
+      216,
+      255
+     ],
+     [
+      213,
+      260
+     ],
+     [
+      210,
+      265
+     ],
+     [
+      207,
+      270
+     ],
+     [
+      204,
+      275
+     ],
+     [
+      201,
+      280
+     ],
+     [
+      199,
+      283
+     ]
+    ],
+    "status": "待确认",
+    "topology_kind": "候选拓扑（未确认语义）",
+    "end_refs": [
+     {
+      "node_id": "ND001",
+      "port_id": "PORT001"
+     },
+     {
+      "node_id": "ND002",
+      "port_id": null
+     }
+    ]
+   },
+   {
+    "seg_id": "SEG002",
+    "end_nodes": [
+     "ND003",
+     "ND004"
+    ],
+    "end_keys": [
+     "('L', 1)",
+     "('E', 1)"
+    ],
+    "n_end_nodes": 2,
+    "length": null,
+    "length_candidate_value": null,
+    "length_label_text": null,
+    "length_source": "未识别",
+    "length_status": "未识别",
+    "length_ocr_status": "未认出",
+    "length_candidates": [],
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
+    "length_ocr": null,
+    "pixel_chain_len": 246,
+    "path_px": [
+     [
+      627,
+      0
+     ],
+     [
+      627,
+      5
+     ],
+     [
+      627,
+      10
+     ],
+     [
+      627,
+      15
+     ],
+     [
+      627,
+      20
+     ],
+     [
+      627,
+      25
+     ],
+     [
+      627,
+      30
+     ],
+     [
+      627,
+      35
+     ],
+     [
+      627,
+      40
+     ],
+     [
+      627,
+      45
+     ],
+     [
+      627,
+      50
+     ],
+     [
+      627,
+      55
+     ],
+     [
+      627,
+      60
+     ],
+     [
+      627,
+      65
+     ],
+     [
+      627,
+      70
+     ],
+     [
+      627,
+      75
+     ],
+     [
+      627,
+      80
+     ],
+     [
+      627,
+      85
+     ],
+     [
+      627,
+      90
+     ],
+     [
+      627,
+      95
+     ],
+     [
+      627,
+      100
+     ],
+     [
+      627,
+      105
+     ],
+     [
+      627,
+      110
+     ],
+     [
+      627,
+      115
+     ],
+     [
+      627,
+      120
+     ],
+     [
+      627,
+      125
+     ],
+     [
+      627,
+      130
+     ],
+     [
+      627,
+      135
+     ],
+     [
+      627,
+      140
+     ],
+     [
+      627,
+      145
+     ],
+     [
+      627,
+      150
+     ],
+     [
+      627,
+      155
+     ],
+     [
+      627,
+      160
+     ],
+     [
+      627,
+      165
+     ],
+     [
+      627,
+      170
+     ],
+     [
+      627,
+      175
+     ],
+     [
+      627,
+      180
+     ],
+     [
+      627,
+      185
+     ],
+     [
+      627,
+      190
+     ],
+     [
+      627,
+      195
+     ],
+     [
+      627,
+      200
+     ],
+     [
+      627,
+      205
+     ],
+     [
+      627,
+      210
+     ],
+     [
+      627,
+      215
+     ],
+     [
+      627,
+      220
+     ],
+     [
+      627,
+      225
+     ],
+     [
+      627,
+      230
+     ],
+     [
+      627,
+      235
+     ],
+     [
+      627,
+      240
+     ],
+     [
+      627,
+      245
+     ]
+    ],
+    "status": "待确认",
+    "topology_kind": "候选拓扑（未确认语义）",
+    "end_refs": [
+     {
+      "node_id": "ND003",
+      "port_id": null
+     },
+     {
+      "node_id": "ND004",
+      "port_id": null
+     }
+    ]
+   }
+  ],
+  "connectors": [
+   {
+    "connector_id": "CON001",
+    "drawing_label": "IP04",
+    "function_name": "鼓风机不带限压",
+    "function_name_status": "候选绑定（待人工确认）",
+    "function_name_dist_px": 133.2,
+    "bbox_px": [
+     188.5,
+     299.1,
+     189.9,
+     300.5
+    ],
+    "bbox_drawing": [
+     27953.6,
+     676.4,
+     27953.7,
+     676.6
+    ],
+    "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
+    "port_ids": [
+     "PORT001"
+    ],
+    "status": "待确认",
+    "node_id": "ND001"
+   }
+  ],
+  "ports": [
+   {
+    "port_id": "PORT001",
+    "connector_id": "CON001",
+    "px": [
+     189.2,
+     299.8
+    ],
+    "drawing_xy": [
+     27953.7,
+     676.5
+    ],
+    "position_basis": "小圈⊙圆心（候选锚点A002，Q6有圆已定2026-12-05）",
+    "direction_deg": 121.0,
+    "port_count_basis": "按图上实际小圈数现场判断，名称不推断（Q7）",
+    "edge_ids": [
+     "SEG001"
+    ],
+    "status": "待确认",
+    "confirm_record": null,
+    "node_id": "ND001"
+   }
+  ],
+  "on_segment": [
+   {
+    "label": "IPS112",
+    "category": "IPS",
+    "arc_index_at_cut": 0,
+    "dist_px": 747.3,
+    "cx": 166.0,
+    "cy": 1026.5,
+    "status": "待确认",
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
+   }
+  ],
+  "pending": [
+   {
+    "kind": "label_no_node",
+    "text": "IP04",
+    "nearest_px": 347.0
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "5G以太网对接-仪表与室内",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 635.6,
+    "cx": 785.25,
+    "cy": 282.0
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "棕色",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1270.4,
+    "cx": 1413.0,
+    "cy": 108.0
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "总成号：F0005361",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 646.8,
+    "cx": 786.25,
+    "cy": 368.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "护套型号：E6Z060-C00-B白色",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 682.2,
+    "cx": 828.0,
+    "cy": 329.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "总成号：F0004950",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1253.7,
+    "cx": 1392.0,
+    "cy": 75.0
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "护套型号：",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1182.8,
+    "cx": 1314.5,
+    "cy": 39.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "DAB大线-仅表手至内",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1274.7,
+    "cx": 1402.5,
+    "cy": 9.75
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "手至内",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 1374.0,
+    "cx": 1504.0,
+    "cy": 13.0
+   }
+  ],
+  "checks": {
+   "R4_two_ends": {
+    "pass": true,
+    "bad": []
+   },
+   "R5_branch_degree": {
+    "pass": true,
+    "bad": [],
+    "degree2_retained_q5": []
+   },
+   "R6_no_self_loop": {
+    "pass": true,
+    "bad": []
+   },
+   "R7_length_source": {
+    "pass": true,
+    "bad": []
+   },
+   "R8_label_unique": {
+    "pass": true,
+    "duplicates": []
+   },
+   "R19_dangling_ends": {
+    "count": 3,
+    "nodes": [
+     "ND002",
+     "ND003",
+     "ND004"
+    ]
+   },
+   "R19_duplicate_edges": {
+    "count": 0,
+    "segs": []
+   },
+   "R19_components": {
+    "count": 2,
+    "sizes": [
+     2,
+     2
+    ]
+   },
+   "R20_unlabeled_junctions": {
+    "count": 1,
+    "nodes": [
+     "ND003"
+    ]
+   },
+   "node_degrees": {
+    "ND001": 1,
+    "ND002": 1,
+    "ND003": 1,
+    "ND004": 1
+   }
+  },
+  "length_bind_stats": {
+   "int_items_outside_tables": 0,
+   "int_excluded_in_connector_bbox": 5,
+   "int_excluded_label_filter": [
+    {
+     "text": "4950",
+     "cx": 1477.0,
+     "cy": 76.0,
+     "reason": "token_fragment",
+     "evidence": "FO004950"
+    },
+    {
+     "text": "55",
+     "cx": 661.5,
+     "cy": 169.0,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "5",
+     "cx": 676.0,
+     "cy": 283.5,
+     "reason": "token_fragment",
+     "evidence": "5G以太网对接-仪表与室内"
+    },
+    {
+     "text": "1",
+     "cx": 406.5,
+     "cy": 671.2,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "2",
+     "cx": 405.0,
+     "cy": 705.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 403.5,
+     "cy": 739.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "4",
+     "cx": 403.5,
+     "cy": 772.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 56.5,
+     "cy": 1204.5,
+     "reason": "in_masked_object"
+    }
+   ],
+   "texts_chosen": 0,
+   "texts_rejected": [],
+   "segs_candidate_bound": 0,
+   "segs_conflict": 0,
+   "segs_lowconf_pending": 0
+  },
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r02_c07/compare_overlay_candidate.png"
+ }
+}

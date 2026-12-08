@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T11:08:02.139230",
+ "generated_at": "2026-12-07T23:25:05.801339",
  "round": 6,
  "stage": "tiling",
  "tile": "T_r03_c02",
@@ -12,7 +12,7 @@
  "px_per_unit": 8.0,
  "provenance": {
   "render": "qa/tiles/T_r03_c02/render_8px.json（render3三通道）",
-  "layout": "/home/hatch/workspace/harness_2d_reverse/qa/work_overview/layout.json",
+  "layout": "/kaggle/working/qa/work_overview/layout.json",
   "algorithm": "run_tiling 单块全链：S2 layout遮表+S2b对象走廊+S4双拓扑+S5基线OCR+S6编号绑定+S5b旋转OCR+S6b长度打分绑定（同run_steps5/run_stage4）",
   "truth": "本块无冻结真值，不跑真值指标（不冒充验证）",
   "gate": "Q5~Q11未确认：正式拓扑仅程序产物，长度只候选绑定（R41/R42）"
@@ -37,7 +37,7 @@
   {
    "step": "S2b",
    "program_status": "完成",
-   "program_evidence": "objects=84 连接器4 符号24 端口候选9 走廊px=6166518",
+   "program_evidence": "objects=75 连接器4 符号21 端口候选8 走廊px=6167156",
    "human_status": "未确认",
    "human_record": null,
    "project_status": "未冻结门槛，不判达标"
@@ -45,7 +45,7 @@
   {
    "step": "S4",
    "program_status": "完成",
-   "program_evidence": "正式弧29 候选弧23(过滤前29) anchors=14",
+   "program_evidence": "正式弧29 候选弧23(过滤前29) anchors=13",
    "human_status": "未确认",
    "human_record": null,
    "project_status": "未冻结门槛，不判达标"
@@ -69,7 +69,7 @@
   {
    "step": "S6b-formal",
    "program_status": "完成",
-   "program_evidence": "候选绑定=10 冲突段=2 低置信段=0 文字未绑=5",
+   "program_evidence": "候选绑定=10 冲突段=2 低置信段=0 文字未绑=3",
    "human_status": "未确认",
    "human_record": null,
    "project_status": "未冻结门槛，不判达标"
@@ -77,7 +77,7 @@
   {
    "step": "S6b-candidate",
    "program_status": "完成",
-   "program_evidence": "候选绑定=11 冲突段=1 低置信段=0 文字未绑=8",
+   "program_evidence": "候选绑定=11 冲突段=1 低置信段=0 文字未绑=5",
    "human_status": "未确认",
    "human_record": null,
    "project_status": "未冻结门槛，不判达标"
@@ -151,7 +151,10 @@
    "skeleton_junction_px": 368,
    "skeleton_endpoints": 10,
    "skeleton_px": 7366,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 105,
+   "top2_arc_px": 196,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ003",
@@ -179,7 +182,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 2,
    "skeleton_px": 54,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 52,
+   "top2_arc_px": 52,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ004",
@@ -207,7 +213,10 @@
    "skeleton_junction_px": 27,
    "skeleton_endpoints": 1,
    "skeleton_px": 1410,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 336,
+   "top2_arc_px": 616,
+   "top2_collinear": true
   },
   {
    "object_id": "OBJ005",
@@ -235,7 +244,10 @@
    "skeleton_junction_px": 47,
    "skeleton_endpoints": 2,
    "skeleton_px": 281,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 33,
+   "top2_arc_px": 63,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ006",
@@ -263,7 +275,10 @@
    "skeleton_junction_px": 144,
    "skeleton_endpoints": 38,
    "skeleton_px": 835,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 20,
+   "top2_arc_px": 39,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ007",
@@ -291,7 +306,10 @@
    "skeleton_junction_px": 5,
    "skeleton_endpoints": 4,
    "skeleton_px": 226,
-   "maxdist": 6.0
+   "maxdist": 6.0,
+   "longest_arc_px": 181,
+   "top2_arc_px": 212,
+   "top2_collinear": true
   },
   {
    "object_id": "OBJ008",
@@ -319,7 +337,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 1284,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 1283,
+   "top2_arc_px": 1284,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ009",
@@ -347,12 +368,15 @@
    "skeleton_junction_px": 40,
    "skeleton_endpoints": 0,
    "skeleton_px": 1900,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 602,
+   "top2_arc_px": 1148,
+   "top2_collinear": true
   },
   {
    "object_id": "OBJ010",
-   "category": "path_like",
-   "category_cn": "路径类",
+   "category": "symbol_cluster",
+   "category_cn": "卡扣符号/符号团",
    "bbox_px": [
     2799,
     121,
@@ -366,21 +390,24 @@
     458.9
    ],
    "area_px": 130,
-   "confidence": 0.95,
-   "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
-   "masked": false,
+   "confidence": 0.8,
+   "evidence": "闭合圆环（j=0/e=0/bbox>40，视图内圆或标记圆，非路径）",
+   "masked": true,
    "status": "候选",
    "comp_id": 9,
    "fill": 0.1346,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 126,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 125,
+   "top2_arc_px": 126,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ011",
-   "category": "path_like",
-   "category_cn": "路径类",
+   "category": "symbol_cluster",
+   "category_cn": "卡扣符号/符号团",
    "bbox_px": [
     1541,
     128,
@@ -394,16 +421,19 @@
     458.0
    ],
    "area_px": 760,
-   "confidence": 0.95,
-   "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
-   "masked": false,
+   "confidence": 0.8,
+   "evidence": "闭合圆环（j=0/e=0/bbox>40，视图内圆或标记圆，非路径）",
+   "masked": true,
    "status": "候选",
    "comp_id": 10,
    "fill": 0.0249,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 756,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 755,
+   "top2_arc_px": 756,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ012",
@@ -431,7 +461,10 @@
    "skeleton_junction_px": 318,
    "skeleton_endpoints": 2,
    "skeleton_px": 1405,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 99,
+   "top2_arc_px": 177,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ013",
@@ -459,7 +492,10 @@
    "skeleton_junction_px": 56,
    "skeleton_endpoints": 0,
    "skeleton_px": 765,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 89,
+   "top2_arc_px": 176,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ014",
@@ -487,7 +523,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 47,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 46,
+   "top2_arc_px": 47,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ015",
@@ -515,7 +554,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 47,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 46,
+   "top2_arc_px": 47,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ016",
@@ -543,7 +585,10 @@
    "skeleton_junction_px": 56,
    "skeleton_endpoints": 0,
    "skeleton_px": 765,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 89,
+   "top2_arc_px": 176,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ017",
@@ -571,7 +616,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ018",
@@ -599,7 +647,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 2,
    "skeleton_px": 115,
-   "maxdist": 2.0
+   "maxdist": 2.0,
+   "longest_arc_px": 113,
+   "top2_arc_px": 113,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ019",
@@ -627,7 +678,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ020",
@@ -655,7 +709,10 @@
    "skeleton_junction_px": 242,
    "skeleton_endpoints": 1,
    "skeleton_px": 1892,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 174,
+   "top2_arc_px": 340,
+   "top2_collinear": true
   },
   {
    "object_id": "OBJ021",
@@ -683,7 +740,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ022",
@@ -711,7 +771,10 @@
    "skeleton_junction_px": 143,
    "skeleton_endpoints": 4,
    "skeleton_px": 864,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 54,
+   "top2_arc_px": 89,
+   "top2_collinear": true
   },
   {
    "object_id": "OBJ023",
@@ -739,7 +802,10 @@
    "skeleton_junction_px": 38,
    "skeleton_endpoints": 0,
    "skeleton_px": 82,
-   "maxdist": 2.0
+   "maxdist": 2.0,
+   "longest_arc_px": 34,
+   "top2_arc_px": 36,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ024",
@@ -767,7 +833,10 @@
    "skeleton_junction_px": 4,
    "skeleton_endpoints": 1,
    "skeleton_px": 41,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 36,
+   "top2_arc_px": 36,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ025",
@@ -795,7 +864,10 @@
    "skeleton_junction_px": 18,
    "skeleton_endpoints": 0,
    "skeleton_px": 78,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 10,
+   "top2_arc_px": 20,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ026",
@@ -823,7 +895,10 @@
    "skeleton_junction_px": 18,
    "skeleton_endpoints": 0,
    "skeleton_px": 78,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 10,
+   "top2_arc_px": 20,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ027",
@@ -843,7 +918,7 @@
    ],
    "area_px": 127,
    "confidence": 0.85,
-   "evidence": "bbox完全在连接器外形bbox内（原判path_like）",
+   "evidence": "bbox完全在连接器外形bbox内（原判symbol_cluster）",
    "masked": true,
    "status": "候选",
    "comp_id": 26,
@@ -851,7 +926,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 120,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 119,
+   "top2_arc_px": 120,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ028",
@@ -879,7 +957,10 @@
    "skeleton_junction_px": 29,
    "skeleton_endpoints": 0,
    "skeleton_px": 130,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 17,
+   "top2_arc_px": 34,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ029",
@@ -907,7 +988,10 @@
    "skeleton_junction_px": 18,
    "skeleton_endpoints": 0,
    "skeleton_px": 124,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 17,
+   "top2_arc_px": 34,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ030",
@@ -935,7 +1019,10 @@
    "skeleton_junction_px": 26,
    "skeleton_endpoints": 0,
    "skeleton_px": 136,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 17,
+   "top2_arc_px": 34,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ031",
@@ -963,7 +1050,10 @@
    "skeleton_junction_px": 18,
    "skeleton_endpoints": 0,
    "skeleton_px": 124,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 17,
+   "top2_arc_px": 34,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ032",
@@ -991,7 +1081,10 @@
    "skeleton_junction_px": 18,
    "skeleton_endpoints": 0,
    "skeleton_px": 124,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 17,
+   "top2_arc_px": 34,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ033",
@@ -1019,7 +1112,10 @@
    "skeleton_junction_px": 100,
    "skeleton_endpoints": 0,
    "skeleton_px": 218,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 16,
+   "top2_arc_px": 32,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ034",
@@ -1047,7 +1143,10 @@
    "skeleton_junction_px": 30,
    "skeleton_endpoints": 0,
    "skeleton_px": 132,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 17,
+   "top2_arc_px": 33,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ035",
@@ -1075,7 +1174,10 @@
    "skeleton_junction_px": 38,
    "skeleton_endpoints": 0,
    "skeleton_px": 143,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 17,
+   "top2_arc_px": 33,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ036",
@@ -1103,7 +1205,10 @@
    "skeleton_junction_px": 30,
    "skeleton_endpoints": 0,
    "skeleton_px": 132,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 17,
+   "top2_arc_px": 33,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ037",
@@ -1131,7 +1236,10 @@
    "skeleton_junction_px": 30,
    "skeleton_endpoints": 0,
    "skeleton_px": 132,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 17,
+   "top2_arc_px": 33,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ038",
@@ -1159,7 +1267,10 @@
    "skeleton_junction_px": 4,
    "skeleton_endpoints": 1,
    "skeleton_px": 41,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 36,
+   "top2_arc_px": 36,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ039",
@@ -1187,7 +1298,10 @@
    "skeleton_junction_px": 67,
    "skeleton_endpoints": 0,
    "skeleton_px": 90,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 4,
+   "top2_arc_px": 8,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ040",
@@ -1215,7 +1329,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 47,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 46,
+   "top2_arc_px": 47,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ041",
@@ -1243,7 +1360,10 @@
    "skeleton_junction_px": 216,
    "skeleton_endpoints": 10,
    "skeleton_px": 1662,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 90,
+   "top2_arc_px": 169,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ042",
@@ -1271,7 +1391,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 66,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 65,
+   "top2_arc_px": 66,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ043",
@@ -1299,7 +1422,10 @@
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 66,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 65,
+   "top2_arc_px": 66,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ044",
@@ -1327,7 +1453,10 @@
    "skeleton_junction_px": 160,
    "skeleton_endpoints": 0,
    "skeleton_px": 3694,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 185,
+   "top2_arc_px": 370,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ045",
@@ -1355,234 +1484,13 @@
    "skeleton_junction_px": 512,
    "skeleton_endpoints": 10,
    "skeleton_px": 11285,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 147,
+   "top2_arc_px": 294,
+   "top2_collinear": false
   },
   {
    "object_id": "OBJ046",
-   "category": "symbol_cluster",
-   "category_cn": "卡扣符号/符号团",
-   "bbox_px": [
-    1064,
-    1741,
-    161,
-    57
-   ],
-   "bbox_drawing": [
-    26363.0,
-    249.2,
-    26383.1,
-    256.4
-   ],
-   "area_px": 522,
-   "confidence": 0.8,
-   "evidence": "面积>=200且非简单弧（符号团）",
-   "masked": true,
-   "status": "候选",
-   "comp_id": 45,
-   "fill": 0.0569,
-   "skeleton_junction_px": 96,
-   "skeleton_endpoints": 14,
-   "skeleton_px": 437,
-   "maxdist": 1.0
-  },
-  {
-   "object_id": "OBJ047",
-   "category": "path_like",
-   "category_cn": "路径类",
-   "bbox_px": [
-    323,
-    1760,
-    84,
-    40
-   ],
-   "bbox_drawing": [
-    26270.4,
-    249.0,
-    26280.9,
-    254.0
-   ],
-   "area_px": 178,
-   "confidence": 0.95,
-   "evidence": "简单弧救援（分支0/端点2/半宽1.0，疑路径桩）",
-   "masked": false,
-   "status": "候选",
-   "comp_id": 46,
-   "fill": 0.053,
-   "skeleton_junction_px": 0,
-   "skeleton_endpoints": 2,
-   "skeleton_px": 110,
-   "maxdist": 1.0
-  },
-  {
-   "object_id": "OBJ048",
-   "category": "symbol_cluster",
-   "category_cn": "卡扣符号/符号团",
-   "bbox_px": [
-    327,
-    1760,
-    76,
-    36
-   ],
-   "bbox_drawing": [
-    26270.9,
-    249.5,
-    26280.4,
-    254.0
-   ],
-   "area_px": 405,
-   "confidence": 0.8,
-   "evidence": "面积>=200且非简单弧（符号团）",
-   "masked": true,
-   "status": "候选",
-   "comp_id": 47,
-   "fill": 0.148,
-   "skeleton_junction_px": 49,
-   "skeleton_endpoints": 2,
-   "skeleton_px": 280,
-   "maxdist": 1.4
-  },
-  {
-   "object_id": "OBJ049",
-   "category": "small_fragment",
-   "category_cn": "小碎片",
-   "bbox_px": [
-    404,
-    1760,
-    51,
-    34
-   ],
-   "bbox_drawing": [
-    26280.5,
-    249.8,
-    26286.9,
-    254.0
-   ],
-   "area_px": 198,
-   "confidence": 0.5,
-   "evidence": "面积<200（留走廊，骨架小域过滤）",
-   "masked": false,
-   "status": "候选",
-   "comp_id": 48,
-   "fill": 0.1142,
-   "skeleton_junction_px": 32,
-   "skeleton_endpoints": 10,
-   "skeleton_px": 188,
-   "maxdist": 1.0
-  },
-  {
-   "object_id": "OBJ050",
-   "category": "path_like",
-   "category_cn": "路径类",
-   "bbox_px": [
-    782,
-    1760,
-    84,
-    38
-   ],
-   "bbox_drawing": [
-    26327.8,
-    249.2,
-    26338.2,
-    254.0
-   ],
-   "area_px": 148,
-   "confidence": 0.95,
-   "evidence": "简单弧救援（分支0/端点2/半宽1.0，疑路径桩）",
-   "masked": false,
-   "status": "候选",
-   "comp_id": 49,
-   "fill": 0.0464,
-   "skeleton_junction_px": 0,
-   "skeleton_endpoints": 2,
-   "skeleton_px": 107,
-   "maxdist": 1.0
-  },
-  {
-   "object_id": "OBJ051",
-   "category": "symbol_cluster",
-   "category_cn": "卡扣符号/符号团",
-   "bbox_px": [
-    786,
-    1760,
-    76,
-    34
-   ],
-   "bbox_drawing": [
-    26328.2,
-    249.8,
-    26337.8,
-    254.0
-   ],
-   "area_px": 375,
-   "confidence": 0.8,
-   "evidence": "面积>=200且非简单弧（符号团）",
-   "masked": true,
-   "status": "候选",
-   "comp_id": 50,
-   "fill": 0.1451,
-   "skeleton_junction_px": 42,
-   "skeleton_endpoints": 2,
-   "skeleton_px": 265,
-   "maxdist": 1.4
-  },
-  {
-   "object_id": "OBJ052",
-   "category": "symbol_cluster",
-   "category_cn": "卡扣符号/符号团",
-   "bbox_px": [
-    862,
-    1760,
-    80,
-    35
-   ],
-   "bbox_drawing": [
-    26337.8,
-    249.6,
-    26347.8,
-    254.0
-   ],
-   "area_px": 342,
-   "confidence": 0.8,
-   "evidence": "面积>=200且非简单弧（符号团）",
-   "masked": true,
-   "status": "候选",
-   "comp_id": 51,
-   "fill": 0.1221,
-   "skeleton_junction_px": 88,
-   "skeleton_endpoints": 12,
-   "skeleton_px": 310,
-   "maxdist": 1.0
-  },
-  {
-   "object_id": "OBJ053",
-   "category": "symbol_cluster",
-   "category_cn": "卡扣符号/符号团",
-   "bbox_px": [
-    1068,
-    1760,
-    76,
-    34
-   ],
-   "bbox_drawing": [
-    26363.5,
-    249.8,
-    26373.0,
-    254.0
-   ],
-   "area_px": 378,
-   "confidence": 0.8,
-   "evidence": "面积>=200且非简单弧（符号团）",
-   "masked": true,
-   "status": "候选",
-   "comp_id": 52,
-   "fill": 0.1463,
-   "skeleton_junction_px": 29,
-   "skeleton_endpoints": 4,
-   "skeleton_px": 268,
-   "maxdist": 1.4
-  },
-  {
-   "object_id": "OBJ054",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -1602,15 +1510,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 53,
+   "comp_id": 45,
    "fill": 0.2607,
    "skeleton_junction_px": 150,
    "skeleton_endpoints": 39,
    "skeleton_px": 830,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 15,
+   "top2_arc_px": 30,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ055",
+   "object_id": "OBJ047",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -1630,15 +1541,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 54,
+   "comp_id": 46,
    "fill": 0.272,
    "skeleton_junction_px": 144,
    "skeleton_endpoints": 38,
    "skeleton_px": 833,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 20,
+   "top2_arc_px": 38,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ056",
+   "object_id": "OBJ048",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -1658,15 +1572,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 55,
+   "comp_id": 47,
    "fill": 0.2723,
    "skeleton_junction_px": 144,
    "skeleton_endpoints": 38,
    "skeleton_px": 832,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 19,
+   "top2_arc_px": 38,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ057",
+   "object_id": "OBJ049",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1686,15 +1603,18 @@
    "evidence": "填充率<=0.020（细线网）",
    "masked": false,
    "status": "候选",
-   "comp_id": 56,
+   "comp_id": 48,
    "fill": 0.0066,
    "skeleton_junction_px": 1084,
    "skeleton_endpoints": 40,
    "skeleton_px": 10478,
-   "maxdist": 2.0
+   "maxdist": 2.0,
+   "longest_arc_px": 600,
+   "top2_arc_px": 1024,
+   "top2_collinear": true
   },
   {
-   "object_id": "OBJ058",
+   "object_id": "OBJ050",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1714,15 +1634,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 57,
+   "comp_id": 49,
    "fill": 0.0955,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ059",
+   "object_id": "OBJ051",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1742,15 +1665,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 58,
+   "comp_id": 50,
    "fill": 0.0971,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ060",
+   "object_id": "OBJ052",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1770,15 +1696,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 59,
+   "comp_id": 51,
    "fill": 0.096,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ061",
+   "object_id": "OBJ053",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1798,15 +1727,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 60,
+   "comp_id": 52,
    "fill": 0.0954,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ062",
+   "object_id": "OBJ054",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1826,15 +1758,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 61,
+   "comp_id": 53,
    "fill": 0.0927,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ063",
+   "object_id": "OBJ055",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1854,15 +1789,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 62,
+   "comp_id": 54,
    "fill": 0.0936,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ064",
+   "object_id": "OBJ056",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1882,15 +1820,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 63,
+   "comp_id": 55,
    "fill": 0.0946,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ065",
+   "object_id": "OBJ057",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1910,15 +1851,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 64,
+   "comp_id": 56,
    "fill": 0.0946,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ066",
+   "object_id": "OBJ058",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1938,15 +1882,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 65,
+   "comp_id": 57,
    "fill": 0.0992,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ067",
+   "object_id": "OBJ059",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -1966,15 +1913,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 66,
+   "comp_id": 58,
    "fill": 0.0971,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 91,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 90,
+   "top2_arc_px": 91,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ068",
+   "object_id": "OBJ060",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -1994,15 +1944,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 67,
+   "comp_id": 59,
    "fill": 0.0712,
    "skeleton_junction_px": 79,
    "skeleton_endpoints": 2,
    "skeleton_px": 675,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 204,
+   "top2_arc_px": 237,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ069",
+   "object_id": "OBJ061",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -2022,15 +1975,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 68,
+   "comp_id": 60,
    "fill": 0.1434,
    "skeleton_junction_px": 96,
    "skeleton_endpoints": 0,
    "skeleton_px": 573,
-   "maxdist": 2.0
+   "maxdist": 2.0,
+   "longest_arc_px": 24,
+   "top2_arc_px": 48,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ070",
+   "object_id": "OBJ062",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -2050,15 +2006,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 69,
+   "comp_id": 61,
    "fill": 0.0452,
    "skeleton_junction_px": 154,
    "skeleton_endpoints": 41,
    "skeleton_px": 952,
-   "maxdist": 4.39
+   "maxdist": 4.39,
+   "longest_arc_px": 86,
+   "top2_arc_px": 108,
+   "top2_collinear": true
   },
   {
-   "object_id": "OBJ071",
+   "object_id": "OBJ063",
    "category": "path_like",
    "category_cn": "路径类",
    "bbox_px": [
@@ -2078,15 +2037,18 @@
    "evidence": "简单弧救援（分支0/端点0/半宽1.0，疑路径桩）",
    "masked": false,
    "status": "候选",
-   "comp_id": 70,
+   "comp_id": 62,
    "fill": 0.1698,
    "skeleton_junction_px": 0,
    "skeleton_endpoints": 0,
    "skeleton_px": 46,
-   "maxdist": 1.0
+   "maxdist": 1.0,
+   "longest_arc_px": 45,
+   "top2_arc_px": 46,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ072",
+   "object_id": "OBJ064",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -2106,15 +2068,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 71,
+   "comp_id": 63,
    "fill": 0.1895,
    "skeleton_junction_px": 86,
    "skeleton_endpoints": 7,
    "skeleton_px": 892,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 85,
+   "top2_arc_px": 168,
+   "top2_collinear": true
   },
   {
-   "object_id": "OBJ073",
+   "object_id": "OBJ065",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -2134,15 +2099,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 72,
+   "comp_id": 64,
    "fill": 0.2643,
    "skeleton_junction_px": 59,
    "skeleton_endpoints": 6,
    "skeleton_px": 232,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 20,
+   "top2_arc_px": 40,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ074",
+   "object_id": "OBJ066",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -2162,15 +2130,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 73,
+   "comp_id": 65,
    "fill": 0.2653,
    "skeleton_junction_px": 58,
    "skeleton_endpoints": 4,
    "skeleton_px": 232,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 21,
+   "top2_arc_px": 41,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ075",
+   "object_id": "OBJ067",
    "category": "symbol_cluster",
    "category_cn": "卡扣符号/符号团",
    "bbox_px": [
@@ -2190,42 +2161,18 @@
    "evidence": "面积>=200且非简单弧（符号团）",
    "masked": true,
    "status": "候选",
-   "comp_id": 74,
+   "comp_id": 66,
    "fill": 0.2685,
    "skeleton_junction_px": 68,
    "skeleton_endpoints": 3,
    "skeleton_px": 179,
-   "maxdist": 1.4
+   "maxdist": 1.4,
+   "longest_arc_px": 16,
+   "top2_arc_px": 30,
+   "top2_collinear": false
   },
   {
-   "object_id": "OBJ076",
-   "category": "port_candidate",
-   "category_cn": "⊙端口候选",
-   "bbox_px": [
-    1704,
-    133,
-    29,
-    29
-   ],
-   "bbox_drawing": [
-    26443.1,
-    453.7,
-    26446.7,
-    457.3
-   ],
-   "area_px": 666,
-   "confidence": 0.7,
-   "evidence": "⊙双圈洞（area=666 circ=0.61 inner_fg=52），锚点A001",
-   "masked": false,
-   "status": "候选",
-   "anchor_id": "A001",
-   "cx": 1719.37,
-   "cy": 147.77,
-   "r": 14.56,
-   "position_basis": "暂按测量点⊙（Q6未确认）"
-  },
-  {
-   "object_id": "OBJ077",
+   "object_id": "OBJ068",
    "category": "port_candidate",
    "category_cn": "⊙端口候选",
    "bbox_px": [
@@ -2242,17 +2189,17 @@
    ],
    "area_px": 596,
    "confidence": 0.7,
-   "evidence": "⊙双圈洞（area=596 circ=0.66 inner_fg=54），锚点A003",
+   "evidence": "⊙双圈洞（area=596 circ=0.66 inner_fg=54），锚点A002",
    "masked": false,
    "status": "候选",
-   "anchor_id": "A003",
+   "anchor_id": "A002",
    "cx": 1882.57,
    "cy": 182.91,
    "r": 13.77,
    "position_basis": "暂按测量点⊙（Q6未确认）"
   },
   {
-   "object_id": "OBJ078",
+   "object_id": "OBJ069",
    "category": "port_candidate",
    "category_cn": "⊙端口候选",
    "bbox_px": [
@@ -2269,17 +2216,17 @@
    ],
    "area_px": 593,
    "confidence": 0.7,
-   "evidence": "⊙双圈洞（area=593 circ=0.68 inner_fg=55），锚点A004",
+   "evidence": "⊙双圈洞（area=593 circ=0.68 inner_fg=55），锚点A003",
    "masked": false,
    "status": "候选",
-   "anchor_id": "A004",
+   "anchor_id": "A003",
    "cx": 2572.49,
    "cy": 182.95,
    "r": 13.74,
    "position_basis": "暂按测量点⊙（Q6未确认）"
   },
   {
-   "object_id": "OBJ079",
+   "object_id": "OBJ070",
    "category": "port_candidate",
    "category_cn": "⊙端口候选",
    "bbox_px": [
@@ -2296,17 +2243,17 @@
    ],
    "area_px": 598,
    "confidence": 0.7,
-   "evidence": "⊙双圈洞（area=598 circ=0.67 inner_fg=57），锚点A005",
+   "evidence": "⊙双圈洞（area=598 circ=0.67 inner_fg=57），锚点A004",
    "masked": false,
    "status": "候选",
-   "anchor_id": "A005",
+   "anchor_id": "A004",
    "cx": 2256.02,
    "cy": 460.56,
    "r": 13.8,
    "position_basis": "暂按测量点⊙（Q6未确认）"
   },
   {
-   "object_id": "OBJ080",
+   "object_id": "OBJ071",
    "category": "port_candidate",
    "category_cn": "⊙端口候选",
    "bbox_px": [
@@ -2323,17 +2270,17 @@
    ],
    "area_px": 639,
    "confidence": 0.7,
-   "evidence": "⊙双圈洞（area=639 circ=0.74 inner_fg=36），锚点A006",
+   "evidence": "⊙双圈洞（area=639 circ=0.74 inner_fg=36），锚点A005",
    "masked": false,
    "status": "候选",
-   "anchor_id": "A006",
+   "anchor_id": "A005",
    "cx": 424.08,
    "cy": 1905.47,
    "r": 14.26,
    "position_basis": "暂按测量点⊙（Q6未确认）"
   },
   {
-   "object_id": "OBJ081",
+   "object_id": "OBJ072",
    "category": "port_candidate",
    "category_cn": "⊙端口候选",
    "bbox_px": [
@@ -2350,17 +2297,17 @@
    ],
    "area_px": 638,
    "confidence": 0.7,
-   "evidence": "⊙双圈洞（area=638 circ=0.74 inner_fg=35），锚点A007",
+   "evidence": "⊙双圈洞（area=638 circ=0.74 inner_fg=35），锚点A006",
    "masked": false,
    "status": "候选",
-   "anchor_id": "A007",
+   "anchor_id": "A006",
    "cx": 363.02,
    "cy": 1905.58,
    "r": 14.25,
    "position_basis": "暂按测量点⊙（Q6未确认）"
   },
   {
-   "object_id": "OBJ082",
+   "object_id": "OBJ073",
    "category": "port_candidate",
    "category_cn": "⊙端口候选",
    "bbox_px": [
@@ -2377,17 +2324,17 @@
    ],
    "area_px": 592,
    "confidence": 0.7,
-   "evidence": "⊙双圈洞（area=592 circ=0.66 inner_fg=55），锚点A012",
+   "evidence": "⊙双圈洞（area=592 circ=0.66 inner_fg=55），锚点A011",
    "masked": false,
    "status": "候选",
-   "anchor_id": "A012",
+   "anchor_id": "A011",
    "cx": 99.47,
    "cy": 2258.09,
    "r": 13.73,
    "position_basis": "暂按测量点⊙（Q6未确认）"
   },
   {
-   "object_id": "OBJ083",
+   "object_id": "OBJ074",
    "category": "port_candidate",
    "category_cn": "⊙端口候选",
    "bbox_px": [
@@ -2404,17 +2351,17 @@
    ],
    "area_px": 637,
    "confidence": 0.7,
-   "evidence": "⊙双圈洞（area=637 circ=0.73 inner_fg=42），锚点A013",
+   "evidence": "⊙双圈洞（area=637 circ=0.73 inner_fg=42），锚点A012",
    "masked": false,
    "status": "候选",
-   "anchor_id": "A013",
+   "anchor_id": "A012",
    "cx": 1571.01,
    "cy": 2273.96,
    "r": 14.24,
    "position_basis": "暂按测量点⊙（Q6未确认）"
   },
   {
-   "object_id": "OBJ084",
+   "object_id": "OBJ075",
    "category": "port_candidate",
    "category_cn": "⊙端口候选",
    "bbox_px": [
@@ -2431,10 +2378,10 @@
    ],
    "area_px": 645,
    "confidence": 0.7,
-   "evidence": "⊙双圈洞（area=645 circ=0.74 inner_fg=36），锚点A014",
+   "evidence": "⊙双圈洞（area=645 circ=0.74 inner_fg=36），锚点A013",
    "masked": false,
    "status": "候选",
-   "anchor_id": "A014",
+   "anchor_id": "A013",
    "cx": 1571.04,
    "cy": 2335.16,
    "r": 14.33,
@@ -2442,36 +2389,38 @@
   }
  ],
  "object_stats": {
-  "components_total": 74,
-  "removed_small_before": 12,
+  "components_total": 66,
+  "removed_small_before": 0,
   "objects_by_category": {
    "cavity_table": 1,
    "connector_outline": 4,
-   "path_like": 28,
-   "symbol_cluster": 24,
+   "path_like": 24,
+   "symbol_cluster": 21,
    "connector_internal": 15,
-   "small_fragment": 3,
-   "port_candidate": 9
+   "small_fragment": 2,
+   "port_candidate": 8
   },
-  "objects_masked": 44,
-  "table_mask_px": 1245184,
-  "object_mask_px": 45828,
-  "object_mask_dilated_px": 268811,
-  "path_px_protected_from_dilation": 379,
-  "port_discs_protected": 9,
-  "port_disc_px_unmasked": 1107,
+  "objects_masked": 41,
+  "table_mask_px": 1247730,
+  "table_ink_completed_components": 9,
+  "table_ink_completed_px": 2546,
+  "object_mask_px": 44696,
+  "object_mask_dilated_px": 265114,
+  "path_px_protected_from_dilation": 0,
+  "port_discs_protected": 8,
+  "port_disc_px_unmasked": 0,
   "anchors_on_table_fg": 16,
   "nonformboard_mask_px": 0,
   "formboard_note": "排板区1个",
-  "corridor_mask_px": 1513482,
-  "corridor_px": 6166518,
+  "corridor_mask_px": 1512844,
+  "corridor_px": 6167156,
   "anchor_stats_on_corridor": {
-   "anchors_total": 14,
+   "anchors_total": 13,
    "n_circle": 5,
-   "term": 9,
+   "term": 8,
    "ips": 0,
    "c1_ignored": 13,
-   "holes_examined": 73
+   "holes_examined": 71
   },
   "params": {
    "OBJ_PATH_FILL_MAX": 0.02,
@@ -2480,24 +2429,18 @@
    "OBJ_ARC_JPX_MAX": 6,
    "OBJ_ARC_EP_MAX": 3,
    "OBJ_LINE_MAXDIST_MAX": 2.0,
+   "OBJ_LINE_RESCUE_FILL_MAX": 0.05,
+   "OBJ_LINE_RESCUE_ASPECT_MIN": 6.0,
+   "OBJ_LINE_RESCUE_ARC1_MIN_PX": 350,
+   "OBJ_LINE_RESCUE_SPAN_RATIO": 0.75,
+   "OBJ_LINE_RESCUE_TOP2_RATIO": 0.6,
+   "OBJ_LINE_RESCUE_COLLINEAR_PX": 12,
    "OBJ_MASK_DILATE_PX": 3,
-   "OBJ_PORT_PROTECT_PAD_PX": 8
+   "OBJ_PORT_PROTECT_PAD_PX": 8,
+   "TABLE_INK_COMPLETE_RATIO": 0.5
   }
  },
  "anchors": [
-  {
-   "kind": "TERM",
-   "cx": 1719.37,
-   "cy": 147.77,
-   "r": 14.56,
-   "area": 666,
-   "circ": 0.61,
-   "inner_fg": 52,
-   "touch": 6,
-   "anchor_id": "A001",
-   "status": "候选",
-   "candidate_no": "A001"
-  },
   {
    "kind": "N",
    "cx": 2255.95,
@@ -2507,9 +2450,9 @@
    "circ": 0.94,
    "inner_fg": 0,
    "touch": 4,
-   "anchor_id": "A002",
+   "anchor_id": "A001",
    "status": "候选",
-   "candidate_no": "A002"
+   "candidate_no": "A001"
   },
   {
    "kind": "TERM",
@@ -2520,9 +2463,9 @@
    "circ": 0.66,
    "inner_fg": 54,
    "touch": 18,
-   "anchor_id": "A003",
+   "anchor_id": "A002",
    "status": "候选",
-   "candidate_no": "A003"
+   "candidate_no": "A002"
   },
   {
    "kind": "TERM",
@@ -2533,9 +2476,9 @@
    "circ": 0.68,
    "inner_fg": 55,
    "touch": 17,
-   "anchor_id": "A004",
+   "anchor_id": "A003",
    "status": "候选",
-   "candidate_no": "A004"
+   "candidate_no": "A003"
   },
   {
    "kind": "TERM",
@@ -2546,9 +2489,9 @@
    "circ": 0.67,
    "inner_fg": 57,
    "touch": 21,
-   "anchor_id": "A005",
+   "anchor_id": "A004",
    "status": "候选",
-   "candidate_no": "A005"
+   "candidate_no": "A004"
   },
   {
    "kind": "TERM",
@@ -2559,9 +2502,9 @@
    "circ": 0.74,
    "inner_fg": 36,
    "touch": 5,
-   "anchor_id": "A006",
+   "anchor_id": "A005",
    "status": "候选",
-   "candidate_no": "A006"
+   "candidate_no": "A005"
   },
   {
    "kind": "TERM",
@@ -2572,9 +2515,9 @@
    "circ": 0.74,
    "inner_fg": 35,
    "touch": 5,
-   "anchor_id": "A007",
+   "anchor_id": "A006",
    "status": "候选",
-   "candidate_no": "A007"
+   "candidate_no": "A006"
   },
   {
    "kind": "N",
@@ -2585,9 +2528,9 @@
    "circ": 0.93,
    "inner_fg": 0,
    "touch": 3,
-   "anchor_id": "A008",
+   "anchor_id": "A007",
    "status": "候选",
-   "candidate_no": "A008"
+   "candidate_no": "A007"
   },
   {
    "kind": "N",
@@ -2598,9 +2541,9 @@
    "circ": 0.95,
    "inner_fg": 0,
    "touch": 3,
-   "anchor_id": "A009",
+   "anchor_id": "A008",
    "status": "候选",
-   "candidate_no": "A009"
+   "candidate_no": "A008"
   },
   {
    "kind": "N",
@@ -2611,9 +2554,9 @@
    "circ": 0.93,
    "inner_fg": 0,
    "touch": 3,
-   "anchor_id": "A010",
+   "anchor_id": "A009",
    "status": "候选",
-   "candidate_no": "A010"
+   "candidate_no": "A009"
   },
   {
    "kind": "N",
@@ -2624,9 +2567,9 @@
    "circ": 0.95,
    "inner_fg": 0,
    "touch": 3,
-   "anchor_id": "A011",
+   "anchor_id": "A010",
    "status": "候选",
-   "candidate_no": "A011"
+   "candidate_no": "A010"
   },
   {
    "kind": "TERM",
@@ -2637,9 +2580,9 @@
    "circ": 0.66,
    "inner_fg": 55,
    "touch": 16,
-   "anchor_id": "A012",
+   "anchor_id": "A011",
    "status": "候选",
-   "candidate_no": "A012"
+   "candidate_no": "A011"
   },
   {
    "kind": "TERM",
@@ -2650,9 +2593,9 @@
    "circ": 0.73,
    "inner_fg": 42,
    "touch": 5,
-   "anchor_id": "A013",
+   "anchor_id": "A012",
    "status": "候选",
-   "candidate_no": "A013"
+   "candidate_no": "A012"
   },
   {
    "kind": "TERM",
@@ -2663,9 +2606,9 @@
    "circ": 0.74,
    "inner_fg": 36,
    "touch": 5,
-   "anchor_id": "A014",
+   "anchor_id": "A013",
    "status": "候选",
-   "candidate_no": "A014"
+   "candidate_no": "A013"
   }
  ],
  "stage4_ocr": {
@@ -2689,16 +2632,218 @@
   "gate_note": "正式拓扑（无锚点依赖）；Q5/Q6/Q7未确认+风险区未逐项确认，仅作程序产物，未经人工工程确认不得作正式交付（R41/R44）。",
   "bind_stats": {
    "degree2_merged": 7,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
    "labels_bound": 9,
+   "two_name_nodes": 0,
    "arcs_before_merge": 29,
    "arcs_after_merge": 22,
    "connectors": 4,
    "ports": 4,
+   "function_names_bound": 3,
    "length_candidate_bound": 10,
    "length_bind_stage4": {
-    "int_items_outside_tables": 24,
+    "int_items_outside_tables": 20,
     "int_excluded_in_connector_bbox": 28,
-    "texts_chosen": 19,
+    "int_excluded_label_filter": [
+     {
+      "text": "3",
+      "cx": 874.5,
+      "cy": 10.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "4",
+      "cx": 874.5,
+      "cy": 39.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3456",
+      "cx": 874.2,
+      "cy": 61.4,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "5",
+      "cx": 875.5,
+      "cy": 73.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "6",
+      "cx": 877.0,
+      "cy": 108.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "7",
+      "cx": 874.5,
+      "cy": 141.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "8",
+      "cx": 2924.0,
+      "cy": 170.0,
+      "reason": "small_text",
+      "text_height_px": 14.0
+     },
+     {
+      "text": "8",
+      "cx": 874.5,
+      "cy": 175.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "9",
+      "cx": 877.0,
+      "cy": 208.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "9",
+      "cx": 2720.5,
+      "cy": 221.0,
+      "reason": "small_text",
+      "text_height_px": 11.0
+     },
+     {
+      "text": "1",
+      "cx": 1519.5,
+      "cy": 719.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "1",
+      "cx": 2418.5,
+      "cy": 736.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "9",
+      "cx": 3121.5,
+      "cy": 737.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "2",
+      "cx": 1519.5,
+      "cy": 754.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "2",
+      "cx": 2417.5,
+      "cy": 771.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "10",
+      "cx": 3124.0,
+      "cy": 771.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "9101",
+      "cx": 3120.6,
+      "cy": 773.8,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 2417.5,
+      "cy": 803.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "11",
+      "cx": 3123.5,
+      "cy": 804.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "4",
+      "cx": 2417.5,
+      "cy": 838.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "12",
+      "cx": 3122.5,
+      "cy": 839.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "5",
+      "cx": 2418.0,
+      "cy": 871.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "13",
+      "cx": 3123.5,
+      "cy": 872.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 2504.0,
+      "cy": 905.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "6",
+      "cx": 2419.0,
+      "cy": 906.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "14",
+      "cx": 3125.0,
+      "cy": 907.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "7",
+      "cx": 2417.5,
+      "cy": 940.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "15",
+      "cx": 3123.0,
+      "cy": 940.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "8",
+      "cx": 2417.5,
+      "cy": 973.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "16",
+      "cx": 3124.0,
+      "cy": 974.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "6",
+      "cx": 893.5,
+      "cy": 1933.0,
+      "reason": "small_text",
+      "text_height_px": 26.5
+     },
+     {
+      "text": "49",
+      "cx": 2388.0,
+      "cy": 2391.5,
+      "reason": "dedupe_label_evidence",
+      "evidence": "C49"
+     }
+    ],
+    "texts_chosen": 17,
     "segs_candidate_bound": 10,
     "segs_conflict": 2,
     "segs_lowconf_pending": 0
@@ -2710,6 +2855,9 @@
     "key": "('E', 10)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -2718,12 +2866,14 @@
      1959.0
     ],
     "drawing_xy": [
-     26400.0,
-     605.1
+     26230.0,
+     229.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2735,6 +2885,11 @@
     "key": "('L', 16)",
     "kind": "J",
     "drawing_label": "IP14",
+    "labels": [
+     "IP14"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "连接器端口",
     "status": "待确认",
     "degree": 1,
@@ -2743,12 +2898,14 @@
      2240.8
     ],
     "drawing_xy": [
-     26412.5,
-     569.9
+     26242.5,
+     193.9
     ],
     "name": "未识别",
     "junction_px_merged": 4,
     "zone_diameter_px": 2.2,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2760,6 +2917,11 @@
     "key": "('L', 10)",
     "kind": "J",
     "drawing_label": "N19",
+    "labels": [
+     "N19"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "自动通过",
     "degree": 3,
@@ -2768,12 +2930,14 @@
      1965.2
     ],
     "drawing_xy": [
-     26412.6,
-     604.4
+     26242.6,
+     228.4
     ],
     "name": "未识别",
     "junction_px_merged": 11,
     "zone_diameter_px": 40.7,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2785,6 +2949,9 @@
     "key": "('E', 36)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -2793,12 +2960,14 @@
      2399.0
     ],
     "drawing_xy": [
-     26590.2,
-     550.1
+     26420.2,
+     174.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2810,6 +2979,11 @@
     "key": "('L', 11)",
     "kind": "J",
     "drawing_label": "N44",
+    "labels": [
+     "N44"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "自动通过",
     "degree": 3,
@@ -2818,12 +2992,14 @@
      1964.8
     ],
     "drawing_xy": [
-     26590.2,
-     604.4
+     26420.2,
+     228.4
     ],
     "name": "未识别",
     "junction_px_merged": 12,
     "zone_diameter_px": 40.7,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2835,6 +3011,9 @@
     "key": "('E', 6)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -2843,12 +3022,14 @@
      1950.0
     ],
     "drawing_xy": [
-     26628.9,
-     606.2
+     26458.9,
+     230.2
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2860,6 +3041,11 @@
     "key": "('L', 0)",
     "kind": "J",
     "drawing_label": "IP85",
+    "labels": [
+     "IP85"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "连接器端口",
     "status": "待确认",
     "degree": 1,
@@ -2868,12 +3054,14 @@
      182.7
     ],
     "drawing_xy": [
-     26637.5,
-     827.2
+     26467.5,
+     451.2
     ],
     "name": "未识别",
     "junction_px_merged": 3,
     "zone_diameter_px": 1.4,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2885,6 +3073,9 @@
     "key": "('L', 6)",
     "kind": "J",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 5,
@@ -2893,12 +3084,14 @@
      1977.6
     ],
     "drawing_xy": [
-     26641.6,
-     602.8
+     26471.6,
+     226.8
     ],
     "name": "未识别",
     "junction_px_merged": 140,
     "zone_diameter_px": 70.4,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2910,6 +3103,9 @@
     "key": "('E', 13)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -2918,12 +3114,14 @@
      1961.0
     ],
     "drawing_xy": [
-     26649.1,
-     604.9
+     26479.1,
+     228.9
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2935,6 +3133,9 @@
     "key": "('L', 9)",
     "kind": "J",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 3,
@@ -2943,12 +3144,14 @@
      1959.9
     ],
     "drawing_xy": [
-     26654.3,
-     605.0
+     26484.3,
+     229.0
     ],
     "name": "未识别",
     "junction_px_merged": 14,
     "zone_diameter_px": 8.6,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2960,6 +3163,11 @@
     "key": "('L', 3)",
     "kind": "J",
     "drawing_label": "IP17",
+    "labels": [
+     "IP17"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "连接器端口",
     "status": "待确认",
     "degree": 1,
@@ -2968,12 +3176,14 @@
      443.8
     ],
     "drawing_xy": [
-     26682.0,
-     794.5
+     26512.0,
+     418.5
     ],
     "name": "未识别",
     "junction_px_merged": 4,
     "zone_diameter_px": 2.2,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -2985,6 +3195,11 @@
     "key": "('L', 2)",
     "kind": "J",
     "drawing_label": "N9",
+    "labels": [
+     "N9"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "自动通过",
     "degree": 4,
@@ -2993,12 +3208,14 @@
      183.0
     ],
     "drawing_xy": [
-     26682.0,
-     827.1
+     26512.0,
+     451.1
     ],
     "name": "未识别",
     "junction_px_merged": 16,
     "zone_diameter_px": 50.9,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3010,6 +3227,9 @@
     "key": "('E', 0)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -3018,12 +3238,14 @@
      0.0
     ],
     "drawing_xy": [
-     26682.0,
-     850.0
+     26512.0,
+     474.0
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3035,6 +3257,9 @@
     "key": "('E', 37)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -3043,12 +3268,14 @@
      2399.0
     ],
     "drawing_xy": [
-     26692.4,
-     550.1
+     26522.4,
+     174.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3060,6 +3287,9 @@
     "key": "('L', 14)",
     "kind": "J",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 3,
@@ -3068,12 +3298,14 @@
      2078.1
     ],
     "drawing_xy": [
-     26693.0,
-     590.2
+     26523.0,
+     214.2
     ],
     "name": "未识别",
     "junction_px_merged": 8,
     "zone_diameter_px": 11.7,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3085,6 +3317,11 @@
     "key": "('L', 12)",
     "kind": "J",
     "drawing_label": "N43",
+    "labels": [
+     "N43"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "自动通过",
     "degree": 3,
@@ -3093,12 +3330,14 @@
      1966.7
     ],
     "drawing_xy": [
-     26693.0,
-     604.2
+     26523.0,
+     228.2
     ],
     "name": "未识别",
     "junction_px_merged": 9,
     "zone_diameter_px": 39.8,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3110,6 +3349,9 @@
     "key": "('E', 27)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -3118,12 +3360,14 @@
      2148.0
     ],
     "drawing_xy": [
-     26693.5,
-     581.5
+     26523.5,
+     205.5
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3135,6 +3379,11 @@
     "key": "('L', 1)",
     "kind": "J",
     "drawing_label": "IP07",
+    "labels": [
+     "IP07"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "连接器端口",
     "status": "待确认",
     "degree": 1,
@@ -3143,12 +3392,14 @@
      183.0
     ],
     "drawing_xy": [
-     26719.5,
-     827.1
+     26549.5,
+     451.1
     ],
     "name": "未识别",
     "junction_px_merged": 4,
     "zone_diameter_px": 2.2,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3160,6 +3411,9 @@
     "key": "('E', 38)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -3168,12 +3422,14 @@
      2399.0
     ],
     "drawing_xy": [
-     26768.9,
-     550.1
+     26598.9,
+     174.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3185,6 +3441,11 @@
     "key": "('L', 13)",
     "kind": "J",
     "drawing_label": "N60",
+    "labels": [
+     "N60"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "自动通过",
     "degree": 3,
@@ -3193,12 +3454,14 @@
      1964.8
     ],
     "drawing_xy": [
-     26771.9,
-     604.4
+     26601.9,
+     228.4
     ],
     "name": "未识别",
     "junction_px_merged": 12,
     "zone_diameter_px": 40.7,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3210,6 +3473,9 @@
     "key": "('L', 19)",
     "kind": "J",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 3,
@@ -3218,12 +3484,14 @@
      2362.0
     ],
     "drawing_xy": [
-     26772.0,
-     554.8
+     26602.0,
+     178.8
     ],
     "name": "未识别",
     "junction_px_merged": 5,
     "zone_diameter_px": 2.8,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3235,6 +3503,9 @@
     "key": "('E', 40)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -3243,12 +3514,14 @@
      2399.0
     ],
     "drawing_xy": [
-     26775.0,
-     550.1
+     26605.0,
+     174.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3260,6 +3533,9 @@
     "key": "('E', 12)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -3268,12 +3544,14 @@
      1959.0
     ],
     "drawing_xy": [
-     26799.9,
-     605.1
+     26629.9,
+     229.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -3321,7 +3599,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998445808887482,
+      "confidence": 0.9998447597026825,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG001",
@@ -3347,12 +3625,15 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 156.5,
      "angle_diff_deg": null,
-     "confidence": 0.9998445808887482,
+     "confidence": 0.9998447597026825,
      "score": 0.3904
     },
     "pixel_chain_len": 165,
@@ -3546,7 +3827,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998379051685333,
+      "confidence": 0.9998380839824677,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG002",
@@ -3588,7 +3869,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998352229595184,
+      "confidence": 0.9998355209827423,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG002",
@@ -3616,7 +3897,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "90",
@@ -3950,7 +4234,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998445808887482,
+      "confidence": 0.9998447597026825,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG003",
@@ -3996,7 +4280,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998352229595184,
+      "confidence": 0.9998355209827423,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG003",
@@ -4024,7 +4308,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "90",
@@ -4314,7 +4601,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998352229595184,
+      "confidence": 0.9998355209827423,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG004",
@@ -4342,12 +4629,15 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "90",
      "dist_px": 47.5,
      "angle_diff_deg": null,
-     "confidence": 0.9998352229595184,
+     "confidence": 0.9998355209827423,
      "score": 0.746
     },
     "pixel_chain_len": 241,
@@ -4601,7 +4891,7 @@
       ],
       "raw_text": "140",
       "normalized": "140",
-      "confidence": 0.999889075756073,
+      "confidence": 0.9998891949653625,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG005",
@@ -4627,12 +4917,15 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 108.2,
      "angle_diff_deg": 1.5,
-     "confidence": 0.999889075756073,
+     "confidence": 0.9998891949653625,
      "score": 0.7108
     },
     "pixel_chain_len": 91,
@@ -4796,7 +5089,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 108.5,
@@ -4914,7 +5210,10 @@
     "length_status": "未识别",
     "length_ocr_status": "未认出",
     "length_candidates": [],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": null,
     "pixel_chain_len": 81,
     "path_px": [
@@ -5069,7 +5368,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 117.4,
@@ -5250,7 +5552,7 @@
       ],
       "raw_text": "250",
       "normalized": "250",
-      "confidence": 0.9999457200368246,
+      "confidence": 0.9999457597732544,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG009",
@@ -5282,7 +5584,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "85",
@@ -5572,7 +5877,7 @@
       ],
       "raw_text": "30",
       "normalized": "30",
-      "confidence": 0.9997540712356567,
+      "confidence": 0.9997543692588806,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG010",
@@ -5614,7 +5919,7 @@
       ],
       "raw_text": "250",
       "normalized": "250",
-      "confidence": 0.9999457200368246,
+      "confidence": 0.9999457597732544,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG010",
@@ -5646,7 +5951,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "30",
@@ -6192,7 +6500,7 @@
       ],
       "raw_text": "80",
       "normalized": "80",
-      "confidence": 0.9997665286064148,
+      "confidence": 0.9997666478157043,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG011",
@@ -6214,12 +6522,15 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "80",
      "dist_px": 49.0,
      "angle_diff_deg": null,
-     "confidence": 0.9997665286064148,
+     "confidence": 0.9997666478157043,
      "score": 0.6012
     },
     "pixel_chain_len": 206,
@@ -6475,7 +6786,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 154.2,
@@ -6610,7 +6924,7 @@
       ],
       "raw_text": "30",
       "normalized": "30",
-      "confidence": 0.9997661113739014,
+      "confidence": 0.9997663497924805,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG013",
@@ -6656,7 +6970,7 @@
       ],
       "raw_text": "170",
       "normalized": "170",
-      "confidence": 0.9998578031857809,
+      "confidence": 0.9998579621315002,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG013",
@@ -6682,7 +6996,10 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "30",
@@ -6960,7 +7277,7 @@
       ],
       "raw_text": "250",
       "normalized": "250",
-      "confidence": 0.9999457200368246,
+      "confidence": 0.9999457597732544,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG014",
@@ -6992,12 +7309,15 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 50.0,
      "angle_diff_deg": 7.9,
-     "confidence": 0.9999457200368246,
+     "confidence": 0.9999457597732544,
      "score": 0.6363
     },
     "pixel_chain_len": 97,
@@ -7139,7 +7459,7 @@
       ],
       "raw_text": "80",
       "normalized": "80",
-      "confidence": 0.9996833205223083,
+      "confidence": 0.9996834397315979,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG015",
@@ -7167,12 +7487,15 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "80",
      "dist_px": 48.6,
      "angle_diff_deg": null,
-     "confidence": 0.9996833205223083,
+     "confidence": 0.9996834397315979,
      "score": 0.6506
     },
     "pixel_chain_len": 383,
@@ -7542,7 +7865,7 @@
       ],
       "raw_text": "250",
       "normalized": "250",
-      "confidence": 0.9999457200368246,
+      "confidence": 0.9999457597732544,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG016",
@@ -7574,12 +7897,15 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 43.6,
      "angle_diff_deg": 7.9,
-     "confidence": 0.9999457200368246,
+     "confidence": 0.9999457597732544,
      "score": 0.6255
     },
     "pixel_chain_len": 67,
@@ -7697,7 +8023,7 @@
       ],
       "raw_text": "80",
       "normalized": "80",
-      "confidence": 0.9996833205223083,
+      "confidence": 0.9996834397315979,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG017",
@@ -7725,12 +8051,15 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 117.1,
      "angle_diff_deg": null,
-     "confidence": 0.9996833205223083,
+     "confidence": 0.9996834397315979,
      "score": 0.5003
     },
     "pixel_chain_len": 60,
@@ -7840,7 +8169,7 @@
       ],
       "raw_text": "80",
       "normalized": "80",
-      "confidence": 0.9996833205223083,
+      "confidence": 0.9996834397315979,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG018",
@@ -7868,12 +8197,15 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 108.9,
      "angle_diff_deg": null,
-     "confidence": 0.9996833205223083,
+     "confidence": 0.9996834397315979,
      "score": 0.5538
     },
     "pixel_chain_len": 58,
@@ -7983,7 +8315,7 @@
       ],
       "raw_text": "170",
       "normalized": "170",
-      "confidence": 0.9998583992322286,
+      "confidence": 0.9998585979143778,
       "ocr_status": "认出",
       "source_rot_deg": -90.0,
       "candidate_seg_id": "SEG019",
@@ -8025,7 +8357,7 @@
       ],
       "raw_text": "30",
       "normalized": "30",
-      "confidence": 0.9997661113739014,
+      "confidence": 0.9997663497924805,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG019",
@@ -8071,7 +8403,7 @@
       ],
       "raw_text": "170",
       "normalized": "170",
-      "confidence": 0.9998559753100077,
+      "confidence": 0.999856173992157,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG019",
@@ -8113,7 +8445,7 @@
       ],
       "raw_text": "55",
       "normalized": "55",
-      "confidence": 0.9997250437736511,
+      "confidence": 0.9997252821922302,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG019",
@@ -8128,48 +8460,6 @@
        "proj_t": 0.057,
        "proj_score": 0.114,
        "signed_perp_px": -50.0,
-       "side_score": 1.0
-      },
-      "competing_seg_ids": [],
-      "competing_scores": [],
-      "chosen_for_this_seg": true
-     },
-     {
-      "text_box": [
-       [
-        907.0,
-        1917.0
-       ],
-       [
-        912.0,
-        1943.0
-       ],
-       [
-        880.0,
-        1949.0
-       ],
-       [
-        875.0,
-        1923.0
-       ]
-      ],
-      "raw_text": "6",
-      "normalized": "6",
-      "confidence": 0.6069174408912659,
-      "ocr_status": "认出",
-      "source_rot_deg": 90.0,
-      "candidate_seg_id": "SEG019",
-      "dist_px": 26.0,
-      "direction_score_deg": null,
-      "score": 0.7267,
-      "score_breakdown": {
-       "dist_score": 0.837,
-       "angle_diff_deg": null,
-       "angle_score": 0.5,
-       "angle_reliable": false,
-       "proj_t": 0.334,
-       "proj_score": 0.668,
-       "signed_perp_px": 26.0,
        "side_score": 1.0
       },
       "competing_seg_ids": [],
@@ -8197,7 +8487,7 @@
       ],
       "raw_text": "170",
       "normalized": "170",
-      "confidence": 0.9998578031857809,
+      "confidence": 0.9998579621315002,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG019",
@@ -8223,14 +8513,16 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "170",
       "30",
       "170",
       "55",
-      "6",
       "170"
      ]
     },
@@ -9301,7 +9593,7 @@
       ],
       "raw_text": "140",
       "normalized": "140",
-      "confidence": 0.999889075756073,
+      "confidence": 0.9998891949653625,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG020",
@@ -9327,12 +9619,15 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "140",
      "dist_px": 50.0,
      "angle_diff_deg": 0.0,
-     "confidence": 0.999889075756073,
+     "confidence": 0.9998891949653625,
      "score": 0.8842
     },
     "pixel_chain_len": 362,
@@ -9708,7 +10003,10 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "95",
      "dist_px": 50.6,
@@ -10075,7 +10373,7 @@
       ],
       "raw_text": "250",
       "normalized": "250",
-      "confidence": 0.9999457200368246,
+      "confidence": 0.9999457597732544,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG022",
@@ -10127,7 +10425,7 @@
       ],
       "raw_text": "160",
       "normalized": "160",
-      "confidence": 0.9996561805407206,
+      "confidence": 0.9996562600135803,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG022",
@@ -10169,7 +10467,7 @@
       ],
       "raw_text": "160",
       "normalized": "160",
-      "confidence": 0.9961581428845724,
+      "confidence": 0.9961584607760111,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG022",
@@ -10189,57 +10487,17 @@
       "competing_seg_ids": [],
       "competing_scores": [],
       "chosen_for_this_seg": true
-     },
-     {
-      "text_box": [
-       [
-        2371.0,
-        2399.0
-       ],
-       [
-        2371.0,
-        2384.0
-       ],
-       [
-        2405.0,
-        2384.0
-       ],
-       [
-        2405.0,
-        2399.0
-       ]
-      ],
-      "raw_text": "49",
-      "normalized": "49",
-      "confidence": 0.9873356819152832,
-      "ocr_status": "认出",
-      "source_rot_deg": -90.0,
-      "candidate_seg_id": "SEG022",
-      "dist_px": 49.0,
-      "direction_score_deg": 89.8,
-      "score": 0.4564,
-      "score_breakdown": {
-       "dist_score": 0.694,
-       "angle_diff_deg": 89.8,
-       "angle_score": 0.0,
-       "angle_reliable": true,
-       "proj_t": 0.159,
-       "proj_score": 0.318,
-       "signed_perp_px": 49.0,
-       "side_score": 1.0
-      },
-      "competing_seg_ids": [],
-      "competing_scores": [],
-      "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "250",
       "160",
-      "160",
-      "49"
+      "160"
      ]
     },
     "pixel_chain_len": 283,
@@ -10495,7 +10753,9 @@
    {
     "connector_id": "CON001",
     "drawing_label": "IP14",
-    "function_name": "未识别",
+    "function_name": "后排USB充电模earUSBchargingmodule",
+    "function_name_status": "候选绑定（待人工确认）",
+    "function_name_dist_px": 186.9,
     "bbox_px": [
      98.9,
      2239.7,
@@ -10503,10 +10763,10 @@
      2241.8
     ],
     "bbox_drawing": [
-     26412.4,
-     569.8,
-     26412.6,
-     570.0
+     26242.4,
+     193.8,
+     26242.6,
+     194.0
     ],
     "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
     "port_ids": [
@@ -10519,6 +10779,8 @@
     "connector_id": "CON002",
     "drawing_label": "IP85",
     "function_name": "未识别",
+    "function_name_status": "未识别",
+    "function_name_dist_px": null,
     "bbox_px": [
      1899.6,
      182.0,
@@ -10526,10 +10788,10 @@
      183.4
     ],
     "bbox_drawing": [
-     26637.5,
-     827.1,
-     26637.6,
-     827.2
+     26467.5,
+     451.1,
+     26467.6,
+     451.2
     ],
     "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
     "port_ids": [
@@ -10541,7 +10803,9 @@
    {
     "connector_id": "CON003",
     "drawing_label": "IP17",
-    "function_name": "未识别",
+    "function_name": "方向盘加热",
+    "function_name_status": "候选绑定（待人工确认）",
+    "function_name_dist_px": 89.0,
     "bbox_px": [
      2254.9,
      442.6,
@@ -10549,10 +10813,10 @@
      444.9
     ],
     "bbox_drawing": [
-     26681.9,
-     794.4,
-     26682.1,
-     794.7
+     26511.9,
+     418.4,
+     26512.1,
+     418.7
     ],
     "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
     "port_ids": [
@@ -10564,7 +10828,9 @@
    {
     "connector_id": "CON004",
     "drawing_label": "IP07",
-    "function_name": "未识别",
+    "function_name": "时钟弹簧",
+    "function_name_status": "候选绑定（待人工确认）",
+    "function_name_dist_px": 243.9,
     "bbox_px": [
      2554.7,
      181.9,
@@ -10572,10 +10838,10 @@
      184.1
     ],
     "bbox_drawing": [
-     26719.3,
-     827.0,
-     26719.6,
-     827.3
+     26549.3,
+     451.0,
+     26549.6,
+     451.3
     ],
     "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
     "port_ids": [
@@ -10594,11 +10860,12 @@
      2240.8
     ],
     "drawing_xy": [
-     26412.5,
-     569.9
+     26242.5,
+     193.9
     ],
-    "position_basis": "逻辑节点位置（骨架端头团中心，Q6未确认）",
+    "position_basis": "逻辑节点位置（骨架端头团中心，无小圈待确认，Q6没圆未定版）",
     "direction_deg": -90.0,
+    "port_count_basis": "图上未见小圈接入点，Q6没圆情况未定版，不猜",
     "edge_ids": [
      "SEG013"
     ],
@@ -10614,11 +10881,12 @@
      182.7
     ],
     "drawing_xy": [
-     26637.5,
-     827.2
+     26467.5,
+     451.2
     ],
-    "position_basis": "逻辑节点位置（骨架端头团中心，Q6未确认）",
+    "position_basis": "逻辑节点位置（骨架端头团中心，无小圈待确认，Q6没圆未定版）",
     "direction_deg": 0.0,
+    "port_count_basis": "图上未见小圈接入点，Q6没圆情况未定版，不猜",
     "edge_ids": [
      "SEG002"
     ],
@@ -10634,11 +10902,12 @@
      443.8
     ],
     "drawing_xy": [
-     26682.0,
-     794.5
+     26512.0,
+     418.5
     ],
-    "position_basis": "逻辑节点位置（骨架端头团中心，Q6未确认）",
+    "position_basis": "逻辑节点位置（骨架端头团中心，无小圈待确认，Q6没圆未定版）",
     "direction_deg": -90.0,
+    "port_count_basis": "图上未见小圈接入点，Q6没圆情况未定版，不猜",
     "edge_ids": [
      "SEG004"
     ],
@@ -10654,11 +10923,12 @@
      183.0
     ],
     "drawing_xy": [
-     26719.5,
-     827.1
+     26549.5,
+     451.1
     ],
-    "position_basis": "逻辑节点位置（骨架端头团中心，Q6未确认）",
+    "position_basis": "逻辑节点位置（骨架端头团中心，无小圈待确认，Q6没圆未定版）",
     "direction_deg": 180.0,
+    "port_count_basis": "图上未见小圈接入点，Q6没圆情况未定版，不猜",
     "edge_ids": [
      "SEG003"
     ],
@@ -10671,82 +10941,90 @@
    {
     "label": "C48",
     "category": "C",
-    "arc_index": 21,
-    "dist_px": 42.0,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 2296.0,
     "cy": 2146.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
    },
    {
     "label": "C32",
     "category": "C",
-    "arc_index": 18,
-    "dist_px": 33.5,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 471.5,
     "cy": 1925.5,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
    },
    {
     "label": "C58",
     "category": "C",
-    "arc_index": 5,
-    "dist_px": 17.5,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 1975.0,
     "cy": 1933.5,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
    },
    {
     "label": "C59",
     "category": "C",
-    "arc_index": 20,
-    "dist_px": 56.0,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 1578.0,
     "cy": 2235.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
    },
    {
     "label": "C60",
     "category": "C",
-    "arc_index": 18,
-    "dist_px": 28.0,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 1208.5,
     "cy": 1931.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
    },
    {
     "label": "C1",
     "category": "C",
-    "arc_index": 2,
-    "dist_px": 55.5,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 2413.5,
     "cy": 238.5,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段；C1可能为覆盖代码（Q1），与卡扣编号混淆待确认"
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
    },
    {
     "label": "C1",
     "category": "C",
-    "arc_index": 10,
-    "dist_px": 56.0,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 3168.5,
     "cy": 2015.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段；C1可能为覆盖代码（Q1），与卡扣编号混淆待确认"
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
    },
    {
     "label": "C49",
     "category": "C",
-    "arc_index": 21,
-    "dist_px": 46.5,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 2385.5,
     "cy": 2392.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "note": "正式拓扑不切段（R41），只记段上位置，转工程确认人工"
    }
   ],
   "pending": [
@@ -10761,14 +11039,37 @@
     "nearest_px": 703.5
    },
    {
+    "kind": "function_name_unbound",
+    "text": "尺寸点",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 326.8,
+    "cx": 1598.5,
+    "cy": 143.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "扎带固定插件",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 329.7,
+    "cx": 1602.5,
+    "cy": 226.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "怀挡开关",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 299.6,
+    "cx": 1664.5,
+    "cy": 306.0
+   },
+   {
     "kind": "length_conflict",
     "seg_id": "SEG019",
     "values": [
      "170",
      "30",
      "170",
-     "55",
-     "6"
+     "55"
     ]
    },
    {
@@ -10777,8 +11078,7 @@
     "values": [
      "250",
      "160",
-     "160",
-     "49"
+     "160"
     ]
    }
   ],
@@ -10789,7 +11089,8 @@
    },
    "R5_branch_degree": {
     "pass": true,
-    "bad": []
+    "bad": [],
+    "degree2_retained_q5": []
    },
    "R6_no_self_loop": {
     "pass": true,
@@ -10867,22 +11168,208 @@
    }
   },
   "length_bind_stats": {
-   "int_items_outside_tables": 24,
+   "int_items_outside_tables": 20,
    "int_excluded_in_connector_bbox": 28,
-   "texts_chosen": 19,
-   "texts_rejected": [
+   "int_excluded_label_filter": [
+    {
+     "text": "3",
+     "cx": 874.5,
+     "cy": 10.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "4",
+     "cx": 874.5,
+     "cy": 39.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3456",
+     "cx": 874.2,
+     "cy": 61.4,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "5",
+     "cx": 875.5,
+     "cy": 73.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "6",
+     "cx": 877.0,
+     "cy": 108.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "7",
+     "cx": 874.5,
+     "cy": 141.5,
+     "reason": "in_masked_object"
+    },
     {
      "text": "8",
-     "reason": "no_candidate_seg",
      "cx": 2924.0,
-     "cy": 170.0
+     "cy": 170.0,
+     "reason": "small_text",
+     "text_height_px": 14.0
+    },
+    {
+     "text": "8",
+     "cx": 874.5,
+     "cy": 175.5,
+     "reason": "in_masked_object"
     },
     {
      "text": "9",
-     "reason": "no_candidate_seg",
-     "cx": 2720.5,
-     "cy": 221.0
+     "cx": 877.0,
+     "cy": 208.5,
+     "reason": "in_masked_object"
     },
+    {
+     "text": "9",
+     "cx": 2720.5,
+     "cy": 221.0,
+     "reason": "small_text",
+     "text_height_px": 11.0
+    },
+    {
+     "text": "1",
+     "cx": 1519.5,
+     "cy": 719.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "1",
+     "cx": 2418.5,
+     "cy": 736.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "9",
+     "cx": 3121.5,
+     "cy": 737.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "2",
+     "cx": 1519.5,
+     "cy": 754.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "2",
+     "cx": 2417.5,
+     "cy": 771.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "10",
+     "cx": 3124.0,
+     "cy": 771.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "9101",
+     "cx": 3120.6,
+     "cy": 773.8,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 2417.5,
+     "cy": 803.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "11",
+     "cx": 3123.5,
+     "cy": 804.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "4",
+     "cx": 2417.5,
+     "cy": 838.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "12",
+     "cx": 3122.5,
+     "cy": 839.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "5",
+     "cx": 2418.0,
+     "cy": 871.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "13",
+     "cx": 3123.5,
+     "cy": 872.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 2504.0,
+     "cy": 905.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "6",
+     "cx": 2419.0,
+     "cy": 906.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "14",
+     "cx": 3125.0,
+     "cy": 907.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "7",
+     "cx": 2417.5,
+     "cy": 940.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "15",
+     "cx": 3123.0,
+     "cy": 940.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "8",
+     "cx": 2417.5,
+     "cy": 973.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "16",
+     "cx": 3124.0,
+     "cy": 974.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "6",
+     "cx": 893.5,
+     "cy": 1933.0,
+     "reason": "small_text",
+     "text_height_px": 26.5
+    },
+    {
+     "text": "49",
+     "cx": 2388.0,
+     "cy": 2391.5,
+     "reason": "dedupe_label_evidence",
+     "evidence": "C49"
+    }
+   ],
+   "texts_chosen": 17,
+   "texts_rejected": [
     {
      "text": "16",
      "reason": "no_candidate_seg",
@@ -10906,22 +11393,224 @@
    "segs_conflict": 2,
    "segs_lowconf_pending": 0
   },
-  "compare_overlay": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c02/compare_overlay_formal.png"
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r03_c02/compare_overlay_formal.png"
  },
  "candidate_topology": {
   "gate_note": "候选拓扑（未确认语义）：锚点吸附/切段仅作观察，不生成确定边，不覆盖正式拓扑（R41）。",
   "bind_stats": {
    "degree2_merged": 5,
-   "labels_bound": 9,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
+   "labels_bound": 10,
+   "two_name_nodes": 0,
    "arcs_before_merge": 23,
    "arcs_after_merge": 18,
    "connectors": 4,
    "ports": 4,
+   "function_names_bound": 3,
    "length_candidate_bound": 11,
    "length_bind_stage4": {
-    "int_items_outside_tables": 24,
+    "int_items_outside_tables": 20,
     "int_excluded_in_connector_bbox": 28,
-    "texts_chosen": 16,
+    "int_excluded_label_filter": [
+     {
+      "text": "3",
+      "cx": 874.5,
+      "cy": 10.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "4",
+      "cx": 874.5,
+      "cy": 39.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3456",
+      "cx": 874.2,
+      "cy": 61.4,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "5",
+      "cx": 875.5,
+      "cy": 73.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "6",
+      "cx": 877.0,
+      "cy": 108.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "7",
+      "cx": 874.5,
+      "cy": 141.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "8",
+      "cx": 2924.0,
+      "cy": 170.0,
+      "reason": "small_text",
+      "text_height_px": 14.0
+     },
+     {
+      "text": "8",
+      "cx": 874.5,
+      "cy": 175.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "9",
+      "cx": 877.0,
+      "cy": 208.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "9",
+      "cx": 2720.5,
+      "cy": 221.0,
+      "reason": "small_text",
+      "text_height_px": 11.0
+     },
+     {
+      "text": "1",
+      "cx": 1519.5,
+      "cy": 719.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "1",
+      "cx": 2418.5,
+      "cy": 736.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "9",
+      "cx": 3121.5,
+      "cy": 737.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "2",
+      "cx": 1519.5,
+      "cy": 754.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "2",
+      "cx": 2417.5,
+      "cy": 771.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "10",
+      "cx": 3124.0,
+      "cy": 771.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "9101",
+      "cx": 3120.6,
+      "cy": 773.8,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 2417.5,
+      "cy": 803.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "11",
+      "cx": 3123.5,
+      "cy": 804.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "4",
+      "cx": 2417.5,
+      "cy": 838.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "12",
+      "cx": 3122.5,
+      "cy": 839.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "5",
+      "cx": 2418.0,
+      "cy": 871.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "13",
+      "cx": 3123.5,
+      "cy": 872.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 2504.0,
+      "cy": 905.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "6",
+      "cx": 2419.0,
+      "cy": 906.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "14",
+      "cx": 3125.0,
+      "cy": 907.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "7",
+      "cx": 2417.5,
+      "cy": 940.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "15",
+      "cx": 3123.0,
+      "cy": 940.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "8",
+      "cx": 2417.5,
+      "cy": 973.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "16",
+      "cx": 3124.0,
+      "cy": 974.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "6",
+      "cx": 893.5,
+      "cy": 1933.0,
+      "reason": "small_text",
+      "text_height_px": 26.5
+     },
+     {
+      "text": "49",
+      "cx": 2388.0,
+      "cy": 2391.5,
+      "reason": "dedupe_label_evidence",
+      "evidence": "C49"
+     }
+    ],
+    "texts_chosen": 15,
     "segs_candidate_bound": 11,
     "segs_conflict": 1,
     "segs_lowconf_pending": 0
@@ -10933,6 +11622,9 @@
     "key": "('E', 10)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -10941,12 +11633,14 @@
      1959.0
     ],
     "drawing_xy": [
-     26400.0,
-     605.1
+     26230.0,
+     229.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -10958,6 +11652,11 @@
     "key": "('L', 10)",
     "kind": "J",
     "drawing_label": "N19",
+    "labels": [
+     "N19"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "待确认",
     "degree": 3,
@@ -10966,13 +11665,15 @@
      1958.7
     ],
     "drawing_xy": [
-     26412.4,
-     605.2
+     26242.4,
+     229.2
     ],
     "name": "未识别",
     "junction_px_merged": 11,
     "zone_diameter_px": 40.7,
-    "anchor_id": "A010",
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A009",
     "anchor_kind": "N",
     "anchor_snapped": true,
     "anchor_cut": false,
@@ -10983,6 +11684,11 @@
     "key": "('L', 16)",
     "kind": "J",
     "drawing_label": "IP14",
+    "labels": [
+     "IP14"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "连接器端口",
     "status": "待确认",
     "degree": 1,
@@ -10991,13 +11697,15 @@
      2258.1
     ],
     "drawing_xy": [
-     26412.4,
-     567.7
+     26242.4,
+     191.7
     ],
     "name": "未识别",
     "junction_px_merged": 4,
     "zone_diameter_px": 2.2,
-    "anchor_id": "A012",
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A011",
     "anchor_kind": "TERM",
     "anchor_snapped": true,
     "anchor_cut": false,
@@ -11008,6 +11716,11 @@
     "key": "('L', 11)",
     "kind": "J",
     "drawing_label": "N44",
+    "labels": [
+     "N44"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "待确认",
     "degree": 3,
@@ -11016,13 +11729,15 @@
      1958.7
     ],
     "drawing_xy": [
-     26590.2,
-     605.2
+     26420.2,
+     229.2
     ],
     "name": "未识别",
     "junction_px_merged": 12,
     "zone_diameter_px": 40.7,
-    "anchor_id": "A009",
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A008",
     "anchor_kind": "N",
     "anchor_snapped": true,
     "anchor_cut": false,
@@ -11033,6 +11748,9 @@
     "key": "('E', 36)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -11041,12 +11759,14 @@
      2399.0
     ],
     "drawing_xy": [
-     26590.2,
-     550.1
+     26420.2,
+     174.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -11058,6 +11778,11 @@
     "key": "('L', 0)",
     "kind": "J",
     "drawing_label": "IP85",
+    "labels": [
+     "IP85"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "连接器端口",
     "status": "待确认",
     "degree": 1,
@@ -11066,13 +11791,15 @@
      182.9
     ],
     "drawing_xy": [
-     26635.3,
-     827.1
+     26465.3,
+     451.1
     ],
     "name": "未识别",
     "junction_px_merged": 3,
     "zone_diameter_px": 1.4,
-    "anchor_id": "A003",
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A002",
     "anchor_kind": "TERM",
     "anchor_snapped": true,
     "anchor_cut": false,
@@ -11083,6 +11810,9 @@
     "key": "('L', 6)",
     "kind": "J",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 3,
@@ -11091,12 +11821,14 @@
      1977.6
     ],
     "drawing_xy": [
-     26641.6,
-     602.8
+     26471.6,
+     226.8
     ],
     "name": "未识别",
     "junction_px_merged": 140,
     "zone_diameter_px": 70.4,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -11108,6 +11840,9 @@
     "key": "('L', 9)",
     "kind": "J",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 3,
@@ -11116,12 +11851,14 @@
      1959.9
     ],
     "drawing_xy": [
-     26654.3,
-     605.0
+     26484.3,
+     229.0
     ],
     "name": "未识别",
     "junction_px_merged": 14,
     "zone_diameter_px": 8.6,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -11133,6 +11870,11 @@
     "key": "('L', 2)",
     "kind": "J",
     "drawing_label": "N9",
+    "labels": [
+     "N9"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "待确认",
     "degree": 4,
@@ -11141,13 +11883,15 @@
      182.8
     ],
     "drawing_xy": [
-     26682.0,
-     827.1
+     26512.0,
+     451.1
     ],
     "name": "未识别",
     "junction_px_merged": 16,
     "zone_diameter_px": 50.9,
-    "anchor_id": "A002",
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A001",
     "anchor_kind": "N",
     "anchor_snapped": true,
     "anchor_cut": false,
@@ -11158,6 +11902,9 @@
     "key": "('E', 0)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -11166,12 +11913,14 @@
      0.0
     ],
     "drawing_xy": [
-     26682.0,
-     850.0
+     26512.0,
+     474.0
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -11183,6 +11932,11 @@
     "key": "('L', 3)",
     "kind": "J",
     "drawing_label": "IP17",
+    "labels": [
+     "IP17"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "连接器端口",
     "status": "待确认",
     "degree": 1,
@@ -11191,13 +11945,15 @@
      460.6
     ],
     "drawing_xy": [
-     26682.0,
-     792.4
+     26512.0,
+     416.4
     ],
     "name": "未识别",
     "junction_px_merged": 4,
     "zone_diameter_px": 2.2,
-    "anchor_id": "A005",
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A004",
     "anchor_kind": "TERM",
     "anchor_snapped": true,
     "anchor_cut": false,
@@ -11208,6 +11964,11 @@
     "key": "('L', 12)",
     "kind": "J",
     "drawing_label": "N43",
+    "labels": [
+     "N43"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "待确认",
     "degree": 3,
@@ -11216,13 +11977,15 @@
      1958.7
     ],
     "drawing_xy": [
-     26692.3,
-     605.2
+     26522.3,
+     229.2
     ],
     "name": "未识别",
     "junction_px_merged": 9,
     "zone_diameter_px": 39.8,
-    "anchor_id": "A011",
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A010",
     "anchor_kind": "N",
     "anchor_snapped": true,
     "anchor_cut": false,
@@ -11232,8 +11995,13 @@
     "machine_id": "ND013",
     "key": "('L', 14)",
     "kind": "J",
-    "drawing_label": "未识别",
-    "type": "待确认",
+    "drawing_label": "C48",
+    "labels": [
+     "C48"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
+    "type": "分段点",
     "status": "待确认",
     "degree": 1,
     "px": [
@@ -11241,12 +12009,14 @@
      2078.1
     ],
     "drawing_xy": [
-     26693.0,
-     590.2
+     26523.0,
+     214.2
     ],
     "name": "未识别",
     "junction_px_merged": 8,
     "zone_diameter_px": 11.7,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -11258,6 +12028,11 @@
     "key": "('L', 1)",
     "kind": "J",
     "drawing_label": "IP07",
+    "labels": [
+     "IP07"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "连接器端口",
     "status": "待确认",
     "degree": 1,
@@ -11266,13 +12041,15 @@
      182.9
     ],
     "drawing_xy": [
-     26721.6,
-     827.1
+     26551.6,
+     451.1
     ],
     "name": "未识别",
     "junction_px_merged": 4,
     "zone_diameter_px": 2.2,
-    "anchor_id": "A004",
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A003",
     "anchor_kind": "TERM",
     "anchor_snapped": true,
     "anchor_cut": false,
@@ -11283,6 +12060,9 @@
     "key": "('E', 38)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -11291,12 +12071,14 @@
      2399.0
     ],
     "drawing_xy": [
-     26768.9,
-     550.1
+     26598.9,
+     174.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -11308,6 +12090,11 @@
     "key": "('L', 13)",
     "kind": "J",
     "drawing_label": "N60",
+    "labels": [
+     "N60"
+    ],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "分支点",
     "status": "待确认",
     "degree": 3,
@@ -11316,13 +12103,15 @@
      1958.7
     ],
     "drawing_xy": [
-     26771.9,
-     605.2
+     26601.9,
+     229.2
     ],
     "name": "未识别",
     "junction_px_merged": 12,
     "zone_diameter_px": 40.7,
-    "anchor_id": "A008",
+    "entity_center_px": null,
+    "on_line_px": null,
+    "anchor_id": "A007",
     "anchor_kind": "N",
     "anchor_snapped": true,
     "anchor_cut": false,
@@ -11333,6 +12122,9 @@
     "key": "('L', 19)",
     "kind": "J",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 3,
@@ -11341,12 +12133,14 @@
      2362.0
     ],
     "drawing_xy": [
-     26772.0,
-     554.8
+     26602.0,
+     178.8
     ],
     "name": "未识别",
     "junction_px_merged": 5,
     "zone_diameter_px": 2.8,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -11358,6 +12152,9 @@
     "key": "('E', 40)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -11366,12 +12163,14 @@
      2399.0
     ],
     "drawing_xy": [
-     26775.0,
-     550.1
+     26605.0,
+     174.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -11383,6 +12182,9 @@
     "key": "('E', 12)",
     "kind": "E",
     "drawing_label": "未识别",
+    "labels": [],
+    "alias_labels": [],
+    "also_segment_point": false,
     "type": "待确认",
     "status": "待确认",
     "degree": 1,
@@ -11391,12 +12193,14 @@
      1959.0
     ],
     "drawing_xy": [
-     26799.9,
-     605.1
+     26629.9,
+     229.1
     ],
     "name": "未识别",
     "junction_px_merged": 0,
     "zone_diameter_px": 0.0,
+    "entity_center_px": null,
+    "on_line_px": null,
     "anchor_id": null,
     "anchor_kind": null,
     "anchor_snapped": false,
@@ -11444,7 +12248,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998445808887482,
+      "confidence": 0.9998447597026825,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG001",
@@ -11470,12 +12274,15 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 156.5,
      "angle_diff_deg": null,
-     "confidence": 0.9998445808887482,
+     "confidence": 0.9998447597026825,
      "score": 0.3904
     },
     "pixel_chain_len": 165,
@@ -11669,7 +12476,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998379051685333,
+      "confidence": 0.9998380839824677,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG002",
@@ -11711,7 +12518,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998352229595184,
+      "confidence": 0.9998355209827423,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG002",
@@ -11739,7 +12546,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "90",
@@ -12073,7 +12883,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998445808887482,
+      "confidence": 0.9998447597026825,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG003",
@@ -12119,7 +12929,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998352229595184,
+      "confidence": 0.9998355209827423,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG003",
@@ -12147,7 +12957,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "90",
@@ -12437,7 +13250,7 @@
       ],
       "raw_text": "90",
       "normalized": "90",
-      "confidence": 0.9998352229595184,
+      "confidence": 0.9998355209827423,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG004",
@@ -12465,12 +13278,15 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "90",
      "dist_px": 47.5,
      "angle_diff_deg": null,
-     "confidence": 0.9998352229595184,
+     "confidence": 0.9998355209827423,
      "score": 0.746
     },
     "pixel_chain_len": 241,
@@ -12752,7 +13568,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 108.5,
@@ -12870,7 +13689,10 @@
     "length_status": "未识别",
     "length_ocr_status": "未认出",
     "length_candidates": [],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": null,
     "pixel_chain_len": 81,
     "path_px": [
@@ -13023,7 +13845,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 117.4,
@@ -13202,7 +14027,7 @@
       ],
       "raw_text": "250",
       "normalized": "250",
-      "confidence": 0.9999457200368246,
+      "confidence": 0.9999457597732544,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG008",
@@ -13230,7 +14055,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "85",
@@ -13520,7 +14348,7 @@
       ],
       "raw_text": "30",
       "normalized": "30",
-      "confidence": 0.9997540712356567,
+      "confidence": 0.9997543692588806,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG009",
@@ -13562,7 +14390,7 @@
       ],
       "raw_text": "250",
       "normalized": "250",
-      "confidence": 0.9999457200368246,
+      "confidence": 0.9999457597732544,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG009",
@@ -13590,7 +14418,10 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "30",
@@ -14136,7 +14967,7 @@
       ],
       "raw_text": "80",
       "normalized": "80",
-      "confidence": 0.9997665286064148,
+      "confidence": 0.9997666478157043,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG010",
@@ -14158,12 +14989,15 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "80",
      "dist_px": 49.0,
      "angle_diff_deg": null,
-     "confidence": 0.9997665286064148,
+     "confidence": 0.9997666478157043,
      "score": 0.6012
     },
     "pixel_chain_len": 206,
@@ -14389,7 +15223,7 @@
       ],
       "raw_text": "30",
       "normalized": "30",
-      "confidence": 0.9997661113739014,
+      "confidence": 0.9997663497924805,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG011",
@@ -14435,7 +15269,7 @@
       ],
       "raw_text": "170",
       "normalized": "170",
-      "confidence": 0.9998578031857809,
+      "confidence": 0.9998579621315002,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG011",
@@ -14461,7 +15295,10 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "30",
@@ -14739,7 +15576,7 @@
       ],
       "raw_text": "250",
       "normalized": "250",
-      "confidence": 0.9999457200368246,
+      "confidence": 0.9999457597732544,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG012",
@@ -14767,12 +15604,15 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "250",
      "dist_px": 50.0,
      "angle_diff_deg": 7.9,
-     "confidence": 0.9999457200368246,
+     "confidence": 0.9999457597732544,
      "score": 0.6363
     },
     "pixel_chain_len": 97,
@@ -14914,7 +15754,7 @@
       ],
       "raw_text": "80",
       "normalized": "80",
-      "confidence": 0.9996833205223083,
+      "confidence": 0.9996834397315979,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG013",
@@ -14942,12 +15782,15 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "80",
      "dist_px": 48.6,
      "angle_diff_deg": null,
-     "confidence": 0.9996833205223083,
+     "confidence": 0.9996834397315979,
      "score": 0.6506
     },
     "pixel_chain_len": 383,
@@ -15317,7 +16160,7 @@
       ],
       "raw_text": "80",
       "normalized": "80",
-      "confidence": 0.9996833205223083,
+      "confidence": 0.9996834397315979,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG014",
@@ -15345,12 +16188,15 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 117.1,
      "angle_diff_deg": null,
-     "confidence": 0.9996833205223083,
+     "confidence": 0.9996834397315979,
      "score": 0.5003
     },
     "pixel_chain_len": 60,
@@ -15460,7 +16306,7 @@
       ],
       "raw_text": "80",
       "normalized": "80",
-      "confidence": 0.9996833205223083,
+      "confidence": 0.9996834397315979,
       "ocr_status": "认出",
       "source_rot_deg": 60.0,
       "candidate_seg_id": "SEG015",
@@ -15488,12 +16334,15 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": null,
      "dist_px": 108.9,
      "angle_diff_deg": null,
-     "confidence": 0.9996833205223083,
+     "confidence": 0.9996834397315979,
      "score": 0.5538
     },
     "pixel_chain_len": 58,
@@ -15603,7 +16452,7 @@
       ],
       "raw_text": "170",
       "normalized": "170",
-      "confidence": 0.9998583992322286,
+      "confidence": 0.9998585979143778,
       "ocr_status": "认出",
       "source_rot_deg": -90.0,
       "candidate_seg_id": "SEG016",
@@ -15645,7 +16494,7 @@
       ],
       "raw_text": "30",
       "normalized": "30",
-      "confidence": 0.9997661113739014,
+      "confidence": 0.9997663497924805,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG016",
@@ -15691,7 +16540,7 @@
       ],
       "raw_text": "170",
       "normalized": "170",
-      "confidence": 0.9998559753100077,
+      "confidence": 0.999856173992157,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG016",
@@ -15733,7 +16582,7 @@
       ],
       "raw_text": "55",
       "normalized": "55",
-      "confidence": 0.9997250437736511,
+      "confidence": 0.9997252821922302,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG016",
@@ -15748,48 +16597,6 @@
        "proj_t": 0.057,
        "proj_score": 0.114,
        "signed_perp_px": -50.0,
-       "side_score": 1.0
-      },
-      "competing_seg_ids": [],
-      "competing_scores": [],
-      "chosen_for_this_seg": true
-     },
-     {
-      "text_box": [
-       [
-        907.0,
-        1917.0
-       ],
-       [
-        912.0,
-        1943.0
-       ],
-       [
-        880.0,
-        1949.0
-       ],
-       [
-        875.0,
-        1923.0
-       ]
-      ],
-      "raw_text": "6",
-      "normalized": "6",
-      "confidence": 0.6069174408912659,
-      "ocr_status": "认出",
-      "source_rot_deg": 90.0,
-      "candidate_seg_id": "SEG016",
-      "dist_px": 26.0,
-      "direction_score_deg": null,
-      "score": 0.7267,
-      "score_breakdown": {
-       "dist_score": 0.837,
-       "angle_diff_deg": null,
-       "angle_score": 0.5,
-       "angle_reliable": false,
-       "proj_t": 0.334,
-       "proj_score": 0.668,
-       "signed_perp_px": 26.0,
        "side_score": 1.0
       },
       "competing_seg_ids": [],
@@ -15817,7 +16624,7 @@
       ],
       "raw_text": "170",
       "normalized": "170",
-      "confidence": 0.9998578031857809,
+      "confidence": 0.9998579621315002,
       "ocr_status": "认出",
       "source_rot_deg": 90.0,
       "candidate_seg_id": "SEG016",
@@ -15843,14 +16650,16 @@
       "chosen_for_this_seg": false
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "conflict": [
       "170",
       "30",
       "170",
       "55",
-      "6",
       "170"
      ]
     },
@@ -16921,7 +17730,7 @@
       ],
       "raw_text": "140",
       "normalized": "140",
-      "confidence": 0.999889075756073,
+      "confidence": 0.9998891949653625,
       "ocr_status": "认出",
       "source_rot_deg": 0.0,
       "candidate_seg_id": "SEG017",
@@ -16943,12 +17752,15 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "140",
      "dist_px": 50.0,
      "angle_diff_deg": 0.0,
-     "confidence": 0.999889075756073,
+     "confidence": 0.9998891949653625,
      "score": 0.8842
     },
     "pixel_chain_len": 362,
@@ -17324,7 +18136,10 @@
       "chosen_for_this_seg": true
      }
     ],
-    "length_unit": "未确认",
+    "length_unit": "mm",
+    "length_caliber": "两点间段长",
+    "length_end_allowance_confirmed": true,
+    "length_includes_end_allowance": false,
     "length_ocr": {
      "text": "95",
      "dist_px": 50.6,
@@ -17657,7 +18472,9 @@
    {
     "connector_id": "CON001",
     "drawing_label": "IP14",
-    "function_name": "未识别",
+    "function_name": "后排USB充电模earUSBchargingmodule",
+    "function_name_status": "候选绑定（待人工确认）",
+    "function_name_dist_px": 186.9,
     "bbox_px": [
      98.4,
      2257.0,
@@ -17665,10 +18482,10 @@
      2259.2
     ],
     "bbox_drawing": [
-     26412.3,
-     567.6,
-     26412.6,
-     567.9
+     26242.3,
+     191.6,
+     26242.6,
+     191.9
     ],
     "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
     "port_ids": [
@@ -17681,6 +18498,8 @@
     "connector_id": "CON002",
     "drawing_label": "IP85",
     "function_name": "未识别",
+    "function_name_status": "未识别",
+    "function_name_dist_px": null,
     "bbox_px": [
      1881.9,
      182.2,
@@ -17688,10 +18507,10 @@
      183.6
     ],
     "bbox_drawing": [
-     26635.2,
-     827.0,
-     26635.4,
-     827.2
+     26465.2,
+     451.1,
+     26465.4,
+     451.2
     ],
     "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
     "port_ids": [
@@ -17703,7 +18522,9 @@
    {
     "connector_id": "CON003",
     "drawing_label": "IP17",
-    "function_name": "未识别",
+    "function_name": "方向盘加热",
+    "function_name_status": "候选绑定（待人工确认）",
+    "function_name_dist_px": 89.0,
     "bbox_px": [
      2254.9,
      459.5,
@@ -17711,10 +18532,10 @@
      461.7
     ],
     "bbox_drawing": [
-     26681.9,
-     792.3,
-     26682.1,
-     792.6
+     26511.9,
+     416.3,
+     26512.1,
+     416.6
     ],
     "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
     "port_ids": [
@@ -17726,7 +18547,9 @@
    {
     "connector_id": "CON004",
     "drawing_label": "IP07",
-    "function_name": "未识别",
+    "function_name": "时钟弹簧",
+    "function_name_status": "候选绑定（待人工确认）",
+    "function_name_dist_px": 243.9,
     "bbox_px": [
      2571.4,
      181.8,
@@ -17734,10 +18557,10 @@
      184.0
     ],
     "bbox_drawing": [
-     26721.4,
-     827.0,
-     26721.7,
-     827.3
+     26551.4,
+     451.0,
+     26551.7,
+     451.3
     ],
     "bbox_basis": "节点团直径（diameter_px），外形轮廓未单独检出",
     "port_ids": [
@@ -17756,11 +18579,12 @@
      2258.1
     ],
     "drawing_xy": [
-     26412.4,
-     567.7
+     26242.4,
+     191.7
     ],
-    "position_basis": "暂按测量点⊙（候选锚点A012，Q6未确认）",
+    "position_basis": "小圈⊙圆心（候选锚点A011，Q6有圆已定2026-12-05）",
     "direction_deg": -90.0,
+    "port_count_basis": "按图上实际小圈数现场判断，名称不推断（Q7）",
     "edge_ids": [
      "SEG011"
     ],
@@ -17776,11 +18600,12 @@
      182.9
     ],
     "drawing_xy": [
-     26635.3,
-     827.1
+     26465.3,
+     451.1
     ],
-    "position_basis": "暂按测量点⊙（候选锚点A003，Q6未确认）",
+    "position_basis": "小圈⊙圆心（候选锚点A002，Q6有圆已定2026-12-05）",
     "direction_deg": 0.0,
+    "port_count_basis": "按图上实际小圈数现场判断，名称不推断（Q7）",
     "edge_ids": [
      "SEG002"
     ],
@@ -17796,11 +18621,12 @@
      460.6
     ],
     "drawing_xy": [
-     26682.0,
-     792.4
+     26512.0,
+     416.4
     ],
-    "position_basis": "暂按测量点⊙（候选锚点A005，Q6未确认）",
+    "position_basis": "小圈⊙圆心（候选锚点A004，Q6有圆已定2026-12-05）",
     "direction_deg": -90.0,
+    "port_count_basis": "按图上实际小圈数现场判断，名称不推断（Q7）",
     "edge_ids": [
      "SEG004"
     ],
@@ -17816,11 +18642,12 @@
      182.9
     ],
     "drawing_xy": [
-     26721.6,
-     827.1
+     26551.6,
+     451.1
     ],
-    "position_basis": "暂按测量点⊙（候选锚点A004，Q6未确认）",
+    "position_basis": "小圈⊙圆心（候选锚点A003，Q6有圆已定2026-12-05）",
     "direction_deg": 180.0,
+    "port_count_basis": "按图上实际小圈数现场判断，名称不推断（Q7）",
     "edge_ids": [
      "SEG003"
     ],
@@ -17833,82 +18660,96 @@
    {
     "label": "C48",
     "category": "C",
-    "arc_index": 11,
+    "arc_index_at_cut": 11,
     "dist_px": 83.9,
     "cx": 2296.0,
     "cy": 2146.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "node_key": "('L', 14)",
+    "note": "太近弧端不切，标签回绑弧端节点（连接处卡扣/IPS，Q9）"
    },
    {
     "label": "C32",
     "category": "C",
-    "arc_index": 15,
+    "arc_index_at_cut": 15,
     "dist_px": 33.5,
     "cx": 471.5,
     "cy": 1925.5,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
    },
    {
     "label": "C58",
     "category": "C",
-    "arc_index": 4,
+    "arc_index_at_cut": 4,
     "dist_px": 17.5,
     "cx": 1975.0,
     "cy": 1933.5,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "node_key": null,
+    "note": "两弧相近待确认，不强选（R24）"
    },
    {
     "label": "C59",
     "category": "C",
-    "arc_index": 17,
+    "arc_index_at_cut": 17,
     "dist_px": 56.0,
     "cx": 1578.0,
     "cy": 2235.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
    },
    {
     "label": "C60",
     "category": "C",
-    "arc_index": 15,
+    "arc_index_at_cut": 15,
     "dist_px": 28.0,
     "cx": 1208.5,
     "cy": 1931.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
    },
    {
     "label": "C1",
     "category": "C",
-    "arc_index": 2,
-    "dist_px": 55.5,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 2413.5,
     "cy": 238.5,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段；C1可能为覆盖代码（Q1），与卡扣编号混淆待确认"
+    "cut": false,
+    "note": "C/C1为包覆物代码（Q1，两种已定2026-12-05），不作卡扣切段"
    },
    {
     "label": "C1",
     "category": "C",
-    "arc_index": 9,
-    "dist_px": 56.0,
+    "arc_index_at_cut": null,
+    "dist_px": null,
     "cx": 3168.5,
     "cy": 2015.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段；C1可能为覆盖代码（Q1），与卡扣编号混淆待确认"
+    "cut": false,
+    "note": "同编号重复出现，不重复切段，待确认（审查🟢-6）"
    },
    {
     "label": "C49",
     "category": "C",
-    "arc_index": 11,
+    "arc_index_at_cut": 11,
     "dist_px": 321.4,
     "cx": 2385.5,
     "cy": 2392.0,
     "status": "待确认",
-    "note": "语义未确认（Q8/Q9），只记录位置不切段"
+    "cut": false,
+    "node_key": null,
+    "note": "距弧超容差或太近弧端，未切段（Q8/Q9切段判据），只记段上位置"
    }
   ],
   "pending": [
@@ -17923,14 +18764,37 @@
     "nearest_px": 690.6
    },
    {
+    "kind": "function_name_unbound",
+    "text": "尺寸点",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 326.8,
+    "cx": 1598.5,
+    "cy": 143.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "扎带固定插件",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 329.7,
+    "cx": 1602.5,
+    "cy": 226.5
+   },
+   {
+    "kind": "function_name_unbound",
+    "text": "怀挡开关",
+    "reason": "无 IP 标签在绑定半径内",
+    "nearest_px": 299.6,
+    "cx": 1664.5,
+    "cy": 306.0
+   },
+   {
     "kind": "length_conflict",
     "seg_id": "SEG016",
     "values": [
      "170",
      "30",
      "170",
-     "55",
-     "6"
+     "55"
     ]
    }
   ],
@@ -17941,7 +18805,8 @@
    },
    "R5_branch_degree": {
     "pass": true,
-    "bad": []
+    "bad": [],
+    "degree2_retained_q5": []
    },
    "R6_no_self_loop": {
     "pass": true,
@@ -17956,12 +18821,11 @@
     "duplicates": []
    },
    "R19_dangling_ends": {
-    "count": 7,
+    "count": 6,
     "nodes": [
      "ND001",
      "ND005",
      "ND010",
-     "ND013",
      "ND015",
      "ND018",
      "ND019"
@@ -17981,11 +18845,10 @@
     ]
    },
    "R20_unlabeled_junctions": {
-    "count": 4,
+    "count": 3,
     "nodes": [
      "ND007",
      "ND008",
-     "ND013",
      "ND017"
     ]
    },
@@ -18012,22 +18875,208 @@
    }
   },
   "length_bind_stats": {
-   "int_items_outside_tables": 24,
+   "int_items_outside_tables": 20,
    "int_excluded_in_connector_bbox": 28,
-   "texts_chosen": 16,
-   "texts_rejected": [
+   "int_excluded_label_filter": [
+    {
+     "text": "3",
+     "cx": 874.5,
+     "cy": 10.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "4",
+     "cx": 874.5,
+     "cy": 39.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3456",
+     "cx": 874.2,
+     "cy": 61.4,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "5",
+     "cx": 875.5,
+     "cy": 73.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "6",
+     "cx": 877.0,
+     "cy": 108.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "7",
+     "cx": 874.5,
+     "cy": 141.5,
+     "reason": "in_masked_object"
+    },
     {
      "text": "8",
-     "reason": "no_candidate_seg",
      "cx": 2924.0,
-     "cy": 170.0
+     "cy": 170.0,
+     "reason": "small_text",
+     "text_height_px": 14.0
+    },
+    {
+     "text": "8",
+     "cx": 874.5,
+     "cy": 175.5,
+     "reason": "in_masked_object"
     },
     {
      "text": "9",
-     "reason": "no_candidate_seg",
-     "cx": 2720.5,
-     "cy": 221.0
+     "cx": 877.0,
+     "cy": 208.5,
+     "reason": "in_masked_object"
     },
+    {
+     "text": "9",
+     "cx": 2720.5,
+     "cy": 221.0,
+     "reason": "small_text",
+     "text_height_px": 11.0
+    },
+    {
+     "text": "1",
+     "cx": 1519.5,
+     "cy": 719.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "1",
+     "cx": 2418.5,
+     "cy": 736.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "9",
+     "cx": 3121.5,
+     "cy": 737.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "2",
+     "cx": 1519.5,
+     "cy": 754.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "2",
+     "cx": 2417.5,
+     "cy": 771.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "10",
+     "cx": 3124.0,
+     "cy": 771.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "9101",
+     "cx": 3120.6,
+     "cy": 773.8,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 2417.5,
+     "cy": 803.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "11",
+     "cx": 3123.5,
+     "cy": 804.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "4",
+     "cx": 2417.5,
+     "cy": 838.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "12",
+     "cx": 3122.5,
+     "cy": 839.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "5",
+     "cx": 2418.0,
+     "cy": 871.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "13",
+     "cx": 3123.5,
+     "cy": 872.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 2504.0,
+     "cy": 905.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "6",
+     "cx": 2419.0,
+     "cy": 906.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "14",
+     "cx": 3125.0,
+     "cy": 907.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "7",
+     "cx": 2417.5,
+     "cy": 940.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "15",
+     "cx": 3123.0,
+     "cy": 940.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "8",
+     "cx": 2417.5,
+     "cy": 973.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "16",
+     "cx": 3124.0,
+     "cy": 974.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "6",
+     "cx": 893.5,
+     "cy": 1933.0,
+     "reason": "small_text",
+     "text_height_px": 26.5
+    },
+    {
+     "text": "49",
+     "cx": 2388.0,
+     "cy": 2391.5,
+     "reason": "dedupe_label_evidence",
+     "evidence": "C49"
+    }
+   ],
+   "texts_chosen": 15,
+   "texts_rejected": [
     {
      "text": "16",
      "reason": "no_candidate_seg",
@@ -18057,18 +19106,12 @@
      "reason": "no_candidate_seg",
      "cx": 2388.6288198200727,
      "cy": 2343.9451842414474
-    },
-    {
-     "text": "49",
-     "reason": "no_candidate_seg",
-     "cx": 2388.0,
-     "cy": 2391.5
     }
    ],
    "segs_candidate_bound": 11,
    "segs_conflict": 1,
    "segs_lowconf_pending": 0
   },
-  "compare_overlay": "/home/hatch/workspace/harness_2d_reverse/qa/tiles/T_r03_c02/compare_overlay_candidate.png"
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r03_c02/compare_overlay_candidate.png"
  }
 }

@@ -1,0 +1,1159 @@
+{
+ "generated_at": "2026-12-07T23:22:27.994822",
+ "round": 6,
+ "stage": "tiling",
+ "tile": "T_r03_c00",
+ "bbox_drawing": [
+  25550.0,
+  174.0,
+  25950.0,
+  474.0
+ ],
+ "px_per_unit": 8.0,
+ "provenance": {
+  "render": "qa/tiles/T_r03_c00/render_8px.json（render3三通道）",
+  "layout": "/kaggle/working/qa/work_overview/layout.json",
+  "algorithm": "run_tiling 单块全链：S2 layout遮表+S2b对象走廊+S4双拓扑+S5基线OCR+S6编号绑定+S5b旋转OCR+S6b长度打分绑定（同run_steps5/run_stage4）",
+  "truth": "本块无冻结真值，不跑真值指标（不冒充验证）",
+  "gate": "Q5~Q11未确认：正式拓扑仅程序产物，长度只候选绑定（R41/R42）"
+ },
+ "steps": [
+  {
+   "step": "S1",
+   "program_status": "完成",
+   "program_evidence": "复用分块渲染 T_r03_c00 shape=(2400, 3200)",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S2",
+   "program_status": "完成",
+   "program_evidence": "rects=1 risk=0（未确认只许候选门控不变）",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S2b",
+   "program_status": "完成",
+   "program_evidence": "objects=3 连接器2 符号0 端口候选0 走廊px=6964256",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S4",
+   "program_status": "失败",
+   "program_evidence": "正式弧0 候选弧0(过滤前0) anchors=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S5+S6",
+   "program_status": "完成",
+   "program_evidence": "ocr=172 正式nodes=0/segs=0 候选nodes=0/segs=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S5b",
+   "program_status": "完成",
+   "program_evidence": "angles=[-90.0, 90.0] merged=181",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S6b-formal",
+   "program_status": "完成",
+   "program_evidence": "候选绑定=0 冲突段=0 低置信段=0 文字未绑=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  },
+  {
+   "step": "S6b-candidate",
+   "program_status": "完成",
+   "program_evidence": "候选绑定=0 冲突段=0 低置信段=0 文字未绑=0",
+   "human_status": "未确认",
+   "human_record": null,
+   "project_status": "未冻结门槛，不判达标"
+  }
+ ],
+ "tables_masked": [
+  [
+   2560,
+   736,
+   640,
+   1024
+  ]
+ ],
+ "risk_rects": [],
+ "objects": [
+  {
+   "object_id": "OBJ001",
+   "category": "cavity_table",
+   "category_cn": "孔位小表",
+   "bbox_px": [
+    2560,
+    736,
+    640,
+    1024
+   ],
+   "bbox_drawing": [
+    25870.0,
+    254.0,
+    25950.0,
+    382.0
+   ],
+   "area_px": 655360,
+   "confidence": 0.82,
+   "evidence": "layout分区Z011（孔位小表）",
+   "masked": true,
+   "status": "候选",
+   "zone_id": "Z011",
+   "layout_evidence": {
+    "geom": 0.157,
+    "text": 0.0012,
+    "grid": 0.1279,
+    "h": 0.1001,
+    "v": 0.0357,
+    "title_rule_hit": false,
+    "ring_form_frac": 1.0
+   }
+  },
+  {
+   "object_id": "OBJ002",
+   "category": "connector_outline",
+   "category_cn": "连接器外形",
+   "bbox_px": [
+    72,
+    0,
+    81,
+    2400
+   ],
+   "bbox_drawing": [
+    25559.0,
+    174.0,
+    25569.1,
+    474.0
+   ],
+   "area_px": 5116,
+   "confidence": 0.9,
+   "evidence": "面积>=2000且填充率>0.020（独立墨迹团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 1,
+   "fill": 0.0263,
+   "skeleton_junction_px": 32,
+   "skeleton_endpoints": 4,
+   "skeleton_px": 5116,
+   "maxdist": 1.0,
+   "longest_arc_px": 597,
+   "top2_arc_px": 1194,
+   "top2_collinear": false
+  },
+  {
+   "object_id": "OBJ003",
+   "category": "connector_outline",
+   "category_cn": "连接器外形",
+   "bbox_px": [
+    2999,
+    156,
+    201,
+    307
+   ],
+   "bbox_drawing": [
+    25924.9,
+    416.1,
+    25950.0,
+    454.5
+   ],
+   "area_px": 2901,
+   "confidence": 0.9,
+   "evidence": "面积>=2000且填充率>0.020（独立墨迹团）",
+   "masked": true,
+   "status": "候选",
+   "comp_id": 2,
+   "fill": 0.047,
+   "skeleton_junction_px": 128,
+   "skeleton_endpoints": 10,
+   "skeleton_px": 2899,
+   "maxdist": 1.4,
+   "longest_arc_px": 146,
+   "top2_arc_px": 292,
+   "top2_collinear": false
+  }
+ ],
+ "object_stats": {
+  "components_total": 2,
+  "removed_small_before": 0,
+  "objects_by_category": {
+   "cavity_table": 1,
+   "connector_outline": 2
+  },
+  "objects_masked": 3,
+  "table_mask_px": 660717,
+  "table_ink_completed_components": 1,
+  "table_ink_completed_px": 5357,
+  "object_mask_px": 8017,
+  "object_mask_dilated_px": 55027,
+  "path_px_protected_from_dilation": 0,
+  "port_discs_protected": 0,
+  "port_disc_px_unmasked": 0,
+  "anchors_on_table_fg": 0,
+  "nonformboard_mask_px": 0,
+  "formboard_note": "排板区1个",
+  "corridor_mask_px": 715744,
+  "corridor_px": 6964256,
+  "anchor_stats_on_corridor": {
+   "anchors_total": 0,
+   "n_circle": 0,
+   "term": 0,
+   "ips": 0,
+   "c1_ignored": 0,
+   "holes_examined": 0
+  },
+  "params": {
+   "OBJ_PATH_FILL_MAX": 0.02,
+   "OBJ_CONN_MIN_AREA_PX": 2000,
+   "OBJ_MIN_AREA_PX": 200,
+   "OBJ_ARC_JPX_MAX": 6,
+   "OBJ_ARC_EP_MAX": 3,
+   "OBJ_LINE_MAXDIST_MAX": 2.0,
+   "OBJ_LINE_RESCUE_FILL_MAX": 0.05,
+   "OBJ_LINE_RESCUE_ASPECT_MIN": 6.0,
+   "OBJ_LINE_RESCUE_ARC1_MIN_PX": 350,
+   "OBJ_LINE_RESCUE_SPAN_RATIO": 0.75,
+   "OBJ_LINE_RESCUE_TOP2_RATIO": 0.6,
+   "OBJ_LINE_RESCUE_COLLINEAR_PX": 12,
+   "OBJ_MASK_DILATE_PX": 3,
+   "OBJ_PORT_PROTECT_PAD_PX": 8,
+   "TABLE_INK_COMPLETE_RATIO": 0.5
+  }
+ },
+ "anchors": [],
+ "stage4_ocr": {
+  "angles": [
+   -90.0,
+   90.0
+  ],
+  "segment_dir_hist": {},
+  "merged_total": 181
+ },
+ "formal_topology": {
+  "gate_note": "正式拓扑（无锚点依赖）；Q5/Q6/Q7未确认+风险区未逐项确认，仅作程序产物，未经人工工程确认不得作正式交付（R41/R44）。",
+  "bind_stats": {
+   "degree2_merged": 0,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
+   "labels_bound": 0,
+   "two_name_nodes": 0,
+   "arcs_before_merge": 0,
+   "arcs_after_merge": 0,
+   "connectors": 0,
+   "ports": 0,
+   "function_names_bound": 0,
+   "length_candidate_bound": 0,
+   "length_bind_stage4": {
+    "int_items_outside_tables": 0,
+    "int_excluded_in_connector_bbox": 10,
+    "int_excluded_label_filter": [
+     {
+      "text": "1",
+      "cx": 3019.2,
+      "cy": 209.2,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "2",
+      "cx": 3017.0,
+      "cy": 242.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 3017.0,
+      "cy": 277.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "4",
+      "cx": 3018.5,
+      "cy": 311.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 3132.0,
+      "cy": 341.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "5",
+      "cx": 3017.5,
+      "cy": 343.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "8",
+      "cx": 3137.0,
+      "cy": 377.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "6",
+      "cx": 3019.0,
+      "cy": 378.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "7",
+      "cx": 3016.5,
+      "cy": 413.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "8",
+      "cx": 3017.5,
+      "cy": 447.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "1",
+      "cx": 2433.5,
+      "cy": 855.0,
+      "reason": "small_text",
+      "text_height_px": 17.0
+     },
+     {
+      "text": "1",
+      "cx": 2435.0,
+      "cy": 888.5,
+      "reason": "small_text",
+      "text_height_px": 22.0
+     },
+     {
+      "text": "2",
+      "cx": 2431.0,
+      "cy": 923.5,
+      "reason": "small_text",
+      "text_height_px": 20.0
+     },
+     {
+      "text": "2",
+      "cx": 2430.5,
+      "cy": 956.5,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "2",
+      "cx": 2430.5,
+      "cy": 991.0,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "3",
+      "cx": 2429.5,
+      "cy": 1024.0,
+      "reason": "small_text",
+      "text_height_px": 23.0
+     },
+     {
+      "text": "4",
+      "cx": 2430.5,
+      "cy": 1058.0,
+      "reason": "small_text",
+      "text_height_px": 21.0
+     },
+     {
+      "text": "5",
+      "cx": 2430.5,
+      "cy": 1093.0,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "5",
+      "cx": 2430.0,
+      "cy": 1126.5,
+      "reason": "small_text",
+      "text_height_px": 20.0
+     },
+     {
+      "text": "6",
+      "cx": 2431.5,
+      "cy": 1160.0,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "7",
+      "cx": 2431.0,
+      "cy": 1194.5,
+      "reason": "small_text",
+      "text_height_px": 20.0
+     },
+     {
+      "text": "8",
+      "cx": 2430.0,
+      "cy": 1228.5,
+      "reason": "small_text",
+      "text_height_px": 20.0
+     },
+     {
+      "text": "9",
+      "cx": 2429.5,
+      "cy": 1263.0,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "10",
+      "cx": 2431.0,
+      "cy": 1297.0,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "11",
+      "cx": 2430.0,
+      "cy": 1330.0,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "12",
+      "cx": 2431.0,
+      "cy": 1364.5,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "13",
+      "cx": 2431.0,
+      "cy": 1397.5,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "14",
+      "cx": 2432.5,
+      "cy": 1431.5,
+      "reason": "small_text",
+      "text_height_px": 25.0
+     }
+    ],
+    "texts_chosen": 0,
+    "segs_candidate_bound": 0,
+    "segs_conflict": 0,
+    "segs_lowconf_pending": 0
+   }
+  },
+  "nodes": [],
+  "segments": [],
+  "connectors": [],
+  "ports": [],
+  "on_segment": [],
+  "pending": [],
+  "checks": {
+   "R4_two_ends": {
+    "pass": true,
+    "bad": []
+   },
+   "R5_branch_degree": {
+    "pass": true,
+    "bad": [],
+    "degree2_retained_q5": []
+   },
+   "R6_no_self_loop": {
+    "pass": true,
+    "bad": []
+   },
+   "R7_length_source": {
+    "pass": true,
+    "bad": []
+   },
+   "R8_label_unique": {
+    "pass": true,
+    "duplicates": []
+   },
+   "R19_dangling_ends": {
+    "count": 0,
+    "nodes": []
+   },
+   "R19_duplicate_edges": {
+    "count": 0,
+    "segs": []
+   },
+   "R19_components": {
+    "count": 0,
+    "sizes": []
+   },
+   "R20_unlabeled_junctions": {
+    "count": 0,
+    "nodes": []
+   },
+   "node_degrees": {}
+  },
+  "length_bind_stats": {
+   "int_items_outside_tables": 0,
+   "int_excluded_in_connector_bbox": 10,
+   "int_excluded_label_filter": [
+    {
+     "text": "1",
+     "cx": 3019.2,
+     "cy": 209.2,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "2",
+     "cx": 3017.0,
+     "cy": 242.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 3017.0,
+     "cy": 277.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "4",
+     "cx": 3018.5,
+     "cy": 311.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 3132.0,
+     "cy": 341.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "5",
+     "cx": 3017.5,
+     "cy": 343.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "8",
+     "cx": 3137.0,
+     "cy": 377.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "6",
+     "cx": 3019.0,
+     "cy": 378.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "7",
+     "cx": 3016.5,
+     "cy": 413.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "8",
+     "cx": 3017.5,
+     "cy": 447.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "1",
+     "cx": 2433.5,
+     "cy": 855.0,
+     "reason": "small_text",
+     "text_height_px": 17.0
+    },
+    {
+     "text": "1",
+     "cx": 2435.0,
+     "cy": 888.5,
+     "reason": "small_text",
+     "text_height_px": 22.0
+    },
+    {
+     "text": "2",
+     "cx": 2431.0,
+     "cy": 923.5,
+     "reason": "small_text",
+     "text_height_px": 20.0
+    },
+    {
+     "text": "2",
+     "cx": 2430.5,
+     "cy": 956.5,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "2",
+     "cx": 2430.5,
+     "cy": 991.0,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "3",
+     "cx": 2429.5,
+     "cy": 1024.0,
+     "reason": "small_text",
+     "text_height_px": 23.0
+    },
+    {
+     "text": "4",
+     "cx": 2430.5,
+     "cy": 1058.0,
+     "reason": "small_text",
+     "text_height_px": 21.0
+    },
+    {
+     "text": "5",
+     "cx": 2430.5,
+     "cy": 1093.0,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "5",
+     "cx": 2430.0,
+     "cy": 1126.5,
+     "reason": "small_text",
+     "text_height_px": 20.0
+    },
+    {
+     "text": "6",
+     "cx": 2431.5,
+     "cy": 1160.0,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "7",
+     "cx": 2431.0,
+     "cy": 1194.5,
+     "reason": "small_text",
+     "text_height_px": 20.0
+    },
+    {
+     "text": "8",
+     "cx": 2430.0,
+     "cy": 1228.5,
+     "reason": "small_text",
+     "text_height_px": 20.0
+    },
+    {
+     "text": "9",
+     "cx": 2429.5,
+     "cy": 1263.0,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "10",
+     "cx": 2431.0,
+     "cy": 1297.0,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "11",
+     "cx": 2430.0,
+     "cy": 1330.0,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "12",
+     "cx": 2431.0,
+     "cy": 1364.5,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "13",
+     "cx": 2431.0,
+     "cy": 1397.5,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "14",
+     "cx": 2432.5,
+     "cy": 1431.5,
+     "reason": "small_text",
+     "text_height_px": 25.0
+    }
+   ],
+   "texts_chosen": 0,
+   "texts_rejected": [],
+   "segs_candidate_bound": 0,
+   "segs_conflict": 0,
+   "segs_lowconf_pending": 0
+  },
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r03_c00/compare_overlay_formal.png"
+ },
+ "candidate_topology": {
+  "gate_note": "候选拓扑（未确认语义）：锚点吸附/切段仅作观察，不生成确定边，不覆盖正式拓扑（R41）。",
+  "bind_stats": {
+   "degree2_merged": 0,
+   "segment_point_cuts": [],
+   "anchor_bound_cuts": 0,
+   "labels_bound": 0,
+   "two_name_nodes": 0,
+   "arcs_before_merge": 0,
+   "arcs_after_merge": 0,
+   "connectors": 0,
+   "ports": 0,
+   "function_names_bound": 0,
+   "length_candidate_bound": 0,
+   "length_bind_stage4": {
+    "int_items_outside_tables": 0,
+    "int_excluded_in_connector_bbox": 10,
+    "int_excluded_label_filter": [
+     {
+      "text": "1",
+      "cx": 3019.2,
+      "cy": 209.2,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "2",
+      "cx": 3017.0,
+      "cy": 242.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 3017.0,
+      "cy": 277.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "4",
+      "cx": 3018.5,
+      "cy": 311.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "3",
+      "cx": 3132.0,
+      "cy": 341.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "5",
+      "cx": 3017.5,
+      "cy": 343.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "8",
+      "cx": 3137.0,
+      "cy": 377.5,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "6",
+      "cx": 3019.0,
+      "cy": 378.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "7",
+      "cx": 3016.5,
+      "cy": 413.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "8",
+      "cx": 3017.5,
+      "cy": 447.0,
+      "reason": "in_masked_object"
+     },
+     {
+      "text": "1",
+      "cx": 2433.5,
+      "cy": 855.0,
+      "reason": "small_text",
+      "text_height_px": 17.0
+     },
+     {
+      "text": "1",
+      "cx": 2435.0,
+      "cy": 888.5,
+      "reason": "small_text",
+      "text_height_px": 22.0
+     },
+     {
+      "text": "2",
+      "cx": 2431.0,
+      "cy": 923.5,
+      "reason": "small_text",
+      "text_height_px": 20.0
+     },
+     {
+      "text": "2",
+      "cx": 2430.5,
+      "cy": 956.5,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "2",
+      "cx": 2430.5,
+      "cy": 991.0,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "3",
+      "cx": 2429.5,
+      "cy": 1024.0,
+      "reason": "small_text",
+      "text_height_px": 23.0
+     },
+     {
+      "text": "4",
+      "cx": 2430.5,
+      "cy": 1058.0,
+      "reason": "small_text",
+      "text_height_px": 21.0
+     },
+     {
+      "text": "5",
+      "cx": 2430.5,
+      "cy": 1093.0,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "5",
+      "cx": 2430.0,
+      "cy": 1126.5,
+      "reason": "small_text",
+      "text_height_px": 20.0
+     },
+     {
+      "text": "6",
+      "cx": 2431.5,
+      "cy": 1160.0,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "7",
+      "cx": 2431.0,
+      "cy": 1194.5,
+      "reason": "small_text",
+      "text_height_px": 20.0
+     },
+     {
+      "text": "8",
+      "cx": 2430.0,
+      "cy": 1228.5,
+      "reason": "small_text",
+      "text_height_px": 20.0
+     },
+     {
+      "text": "9",
+      "cx": 2429.5,
+      "cy": 1263.0,
+      "reason": "small_text",
+      "text_height_px": 19.0
+     },
+     {
+      "text": "10",
+      "cx": 2431.0,
+      "cy": 1297.0,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "11",
+      "cx": 2430.0,
+      "cy": 1330.0,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "12",
+      "cx": 2431.0,
+      "cy": 1364.5,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "13",
+      "cx": 2431.0,
+      "cy": 1397.5,
+      "reason": "small_text",
+      "text_height_px": 26.0
+     },
+     {
+      "text": "14",
+      "cx": 2432.5,
+      "cy": 1431.5,
+      "reason": "small_text",
+      "text_height_px": 25.0
+     }
+    ],
+    "texts_chosen": 0,
+    "segs_candidate_bound": 0,
+    "segs_conflict": 0,
+    "segs_lowconf_pending": 0
+   }
+  },
+  "nodes": [],
+  "segments": [],
+  "connectors": [],
+  "ports": [],
+  "on_segment": [],
+  "pending": [],
+  "checks": {
+   "R4_two_ends": {
+    "pass": true,
+    "bad": []
+   },
+   "R5_branch_degree": {
+    "pass": true,
+    "bad": [],
+    "degree2_retained_q5": []
+   },
+   "R6_no_self_loop": {
+    "pass": true,
+    "bad": []
+   },
+   "R7_length_source": {
+    "pass": true,
+    "bad": []
+   },
+   "R8_label_unique": {
+    "pass": true,
+    "duplicates": []
+   },
+   "R19_dangling_ends": {
+    "count": 0,
+    "nodes": []
+   },
+   "R19_duplicate_edges": {
+    "count": 0,
+    "segs": []
+   },
+   "R19_components": {
+    "count": 0,
+    "sizes": []
+   },
+   "R20_unlabeled_junctions": {
+    "count": 0,
+    "nodes": []
+   },
+   "node_degrees": {}
+  },
+  "length_bind_stats": {
+   "int_items_outside_tables": 0,
+   "int_excluded_in_connector_bbox": 10,
+   "int_excluded_label_filter": [
+    {
+     "text": "1",
+     "cx": 3019.2,
+     "cy": 209.2,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "2",
+     "cx": 3017.0,
+     "cy": 242.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 3017.0,
+     "cy": 277.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "4",
+     "cx": 3018.5,
+     "cy": 311.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "3",
+     "cx": 3132.0,
+     "cy": 341.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "5",
+     "cx": 3017.5,
+     "cy": 343.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "8",
+     "cx": 3137.0,
+     "cy": 377.5,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "6",
+     "cx": 3019.0,
+     "cy": 378.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "7",
+     "cx": 3016.5,
+     "cy": 413.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "8",
+     "cx": 3017.5,
+     "cy": 447.0,
+     "reason": "in_masked_object"
+    },
+    {
+     "text": "1",
+     "cx": 2433.5,
+     "cy": 855.0,
+     "reason": "small_text",
+     "text_height_px": 17.0
+    },
+    {
+     "text": "1",
+     "cx": 2435.0,
+     "cy": 888.5,
+     "reason": "small_text",
+     "text_height_px": 22.0
+    },
+    {
+     "text": "2",
+     "cx": 2431.0,
+     "cy": 923.5,
+     "reason": "small_text",
+     "text_height_px": 20.0
+    },
+    {
+     "text": "2",
+     "cx": 2430.5,
+     "cy": 956.5,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "2",
+     "cx": 2430.5,
+     "cy": 991.0,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "3",
+     "cx": 2429.5,
+     "cy": 1024.0,
+     "reason": "small_text",
+     "text_height_px": 23.0
+    },
+    {
+     "text": "4",
+     "cx": 2430.5,
+     "cy": 1058.0,
+     "reason": "small_text",
+     "text_height_px": 21.0
+    },
+    {
+     "text": "5",
+     "cx": 2430.5,
+     "cy": 1093.0,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "5",
+     "cx": 2430.0,
+     "cy": 1126.5,
+     "reason": "small_text",
+     "text_height_px": 20.0
+    },
+    {
+     "text": "6",
+     "cx": 2431.5,
+     "cy": 1160.0,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "7",
+     "cx": 2431.0,
+     "cy": 1194.5,
+     "reason": "small_text",
+     "text_height_px": 20.0
+    },
+    {
+     "text": "8",
+     "cx": 2430.0,
+     "cy": 1228.5,
+     "reason": "small_text",
+     "text_height_px": 20.0
+    },
+    {
+     "text": "9",
+     "cx": 2429.5,
+     "cy": 1263.0,
+     "reason": "small_text",
+     "text_height_px": 19.0
+    },
+    {
+     "text": "10",
+     "cx": 2431.0,
+     "cy": 1297.0,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "11",
+     "cx": 2430.0,
+     "cy": 1330.0,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "12",
+     "cx": 2431.0,
+     "cy": 1364.5,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "13",
+     "cx": 2431.0,
+     "cy": 1397.5,
+     "reason": "small_text",
+     "text_height_px": 26.0
+    },
+    {
+     "text": "14",
+     "cx": 2432.5,
+     "cy": 1431.5,
+     "reason": "small_text",
+     "text_height_px": 25.0
+    }
+   ],
+   "texts_chosen": 0,
+   "texts_rejected": [],
+   "segs_candidate_bound": 0,
+   "segs_conflict": 0,
+   "segs_lowconf_pending": 0
+  },
+  "compare_overlay": "/kaggle/working/qa/tiles/T_r03_c00/compare_overlay_candidate.png"
+ }
+}
