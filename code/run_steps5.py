@@ -510,6 +510,18 @@ def _metrics_lines(tag, mo, ms, n_nodes, n_segs):
     return L
 
 
+def format_anchor_error_counts(ate):
+    """候选拓扑错误吸附/切段计数行（冷读 C-🟢2，2026-12-10）：
+    not_assessed 时计数为 None，"%d" % None 会抛 TypeError；None
+    时印“未评估”。现行两条调用路径上到不了 None（run_steps5 传
+    内存 fstats 恒 assessed），此处为防御性守卫。"""
+    snap = ate["wrong_snap_count"]
+    cut = ate["wrong_cut_count"]
+    snap_txt = ("%d" % snap) if snap is not None else "未评估"
+    cut_txt = ("%d" % cut) if cut is not None else "未评估"
+    return "错误吸附%s处、错误切段%s处" % (snap_txt, cut_txt)
+
+
 def append_report(tile, T, ts, payload):
     """追加第六轮阶段3（对象先行走廊追踪）章节：tileA进试点报告，val进验证报告。"""
     am = payload["anchor_metrics_one_to_one"]
@@ -573,8 +585,8 @@ def append_report(tile, T, ts, payload):
     L.append("- 并列冲突（待确认不配）：%d处；漏检真值锚点：%s" % (
         len(am["conflicts_pending"]), "、".join(am["missed_truth"]) or "无"))
     ate = ct["metrics_spec_caliber"]["anchor_topology_errors"]
-    L.append("- 候选拓扑错误吸附%d处、错误切段%d处（独立清单见参数表JSON）" % (
-        ate["wrong_snap_count"], ate["wrong_cut_count"]))
+    L.append("- 候选拓扑%s（独立清单见参数表JSON）"
+              % format_anchor_error_counts(ate))
     L.append("- 锚点叠加图：%s（蓝=N圆 红=⊙ 绿=IPS 黄十字=真值关键节点）" % Path(payload["anchor_overlay"]).name)
     L.append("")
     L += _metrics_lines("正式拓扑", ft["metrics_old_caliber"], ft["metrics_spec_caliber"],

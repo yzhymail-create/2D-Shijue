@@ -533,6 +533,15 @@ SEM_CUT_END_MARGIN_PX = 5             # 切段点距弧端像素数下限（太�
 # 改真值须新版本并记录原因（R29）。验收只跑一次（本轮）。
 ACCEPTANCE_TILE_ID = "T_r03_c04"      # Q3 已定：独立验收区块号（唯一定义）
 ACCEPTANCE_TRUTH_FROZEN = True        # 验收区真值已冻结（2026-12-07）
+# 验收数据完整性口径（GPT 第十三轮任务 C，2026-12-10）：
+# anchor_topology_errors 三态，定义见 code/eval5.anchor_topology_errors
+# docstring——正式拓扑 not_applicable（结构上无吸附/切段，计数 0）；
+# 候选拓扑有 filter_stats 才 assessed（复算清单），缺失/不完整则
+# not_assessed（清单与计数全 None，绝不输出空清单冒充 0 错误）。
+# filter_stats 持久化位置：qa/tiles/<块>/params.json 的
+# candidate_topology.anchor_filter_stats（run_tiling S4 写，
+# run_steps5/run_stage4 同款字段名）；旧 params.json 缺字段时读作
+# None，走 not_assessed，不崩。
 # Q4：中文功能名称要提取；技术要求文字不提取（图
 # qa/confirm_q34_20261206/Q4_chinese_names_20261206_095129.png）。
 SEM_Q4_FUNCTION_NAME_EXTRACT = True   # Q4 已定：中文功能名纳入识别范围
@@ -644,3 +653,16 @@ T5_EXPECTED_STEPS = ("S1", "S2", "S2b", "S4", "S5+S6", "S5b",
 T5_MUST_COMPLETE_STEPS = ("S1", "S2", "S6b-formal", "S6b-candidate")
 T5_CONDITIONAL_STEPS = ("S2b", "S4", "S5+S6", "S5b")
 T5_FAILURES_JSON_PREFIX = "T5_failures_"  # T5 失败明细 JSON 文件名前缀，放 qa/tiles/
+
+# ---- 冲突证据卡（GPT 第十三轮复审任务 B，2026-12-10；只供
+# code/make_conflict_evidence_cards.py 读，不参与生产算法与阈值）----
+# 每组一张证据卡：两侧相邻块局部裁剪（边界两侧上下文）+ 叠加示意图
+# + 逐 CE 结构化 JSON。上下文取 60 图纸单位（8px/单位下 = 480px），
+# 高于 GPT 要求的边界两侧各 40–80px 下限；裁剪图按面板宽度等比显示
+#（实测倍率见各 JSON 的 window_note，随窗口大小而变）。
+CONFLICT_EVIDENCE_CONTEXT_UNITS = 60.0  # 焦点外扩上下文（图纸单位/每侧）
+CONFLICT_EVIDENCE_CARD_WIDTH_PX = 2400   # 证据卡画布宽（px）
+CONFLICT_EVIDENCE_SOURCE_JSON = "qa/stitch_pilot/stitch_result_65tiles.json"
+CONFLICT_EVIDENCE_OUT_DIRNAME = "qa/stitch_pilot/conflict_evidence_cards_20261210"
+CONFLICT_EVIDENCE_TRUTH_OPTIONS = ("未标注", "合法连接", "同一多分支节点",
+                                    "重复观测", "错误连接", "无法判断")

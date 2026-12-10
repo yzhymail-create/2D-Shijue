@@ -390,6 +390,10 @@ def recognize_tile(man, tid, layout):
                                      len(bstats["texts_rejected"]))))
 
     # 参数表（与 params7 同模型；无真值块不带真值指标，注明）
+    # GPT 第十三轮任务 C：候选拓扑的 anchor_filter_stats（trace4 S4
+    # 产出，run_steps5/run_stage4 同款字段名）随 params.json 持久化，
+    # 验收时 run_acceptance 由此取回传给 eval5；旧 params.json 缺此
+    # 字段时 .get() 得 None，eval5 判 not_assessed（见 eval5 docstring）。
     def blk(tag, gate_note):
         r = results[tag]
         e = r["entities"]
@@ -431,6 +435,9 @@ def recognize_tile(man, tid, layout):
                                   "候选拓扑（未确认语义）：锚点吸附/切段仅作观察，"
                                   "不生成确定边，不覆盖正式拓扑（R41）。"),
     }
+    # GPT 第十三轮任务 C：fstats 只与候选拓扑对应（正式拓扑无吸附/
+    # 切段），只写进 candidate_topology，不进 formal_topology。
+    payload["candidate_topology"]["anchor_filter_stats"] = fstats
     params_path = work / "params.json"
     params_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                            encoding="utf-8")

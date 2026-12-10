@@ -81,6 +81,22 @@ def _passes_other_truth_node(chain_xy, truth_nodes, own_labels):
     return None
 
 
+def _filter_stats_entries_well_formed(filter_stats):
+    """条目形状校验（冷读 C-🟡1，2026-12-10）：params.json 是落盘
+    文件，可被手改/旧版本/外部工具写坏；assessed 分支直接取
+    s["node_key"]/s["kind"]/s["anchor_id"]，畸形条目会崩。任一条目
+    不合形状即返回 False，由调用方按缺失同口径判 not_assessed。"""
+    for s in filter_stats.get("anchors_snapped", []):
+        if (not isinstance(s, dict)
+                or "anchor_id" not in s or "kind" not in s
+                or "node_key" not in s):
+            return False
+    for s in filter_stats.get("term_on_arc_splits", []):
+        if not isinstance(s, dict) or "anchor_id" not in s:
+            return False
+    return True
+
+
 def anchor_topology_errors(entities, filter_stats, truth, px_per_unit):
     """候选拓扑错误吸附/错误切段独立清单（规范2.4）。
 
@@ -88,7 +104,42 @@ def anchor_topology_errors(entities, filter_stats, truth, px_per_unit):
     （N锚点↔branch真值、TERM锚点↔terminal真值）。
     错误切段：切弧新建的机器节点未与terminal真值位置匹配。
     正式拓扑无吸附/切段，返回空清单。
+
+    三态口径（GPT 第十三轮任务 C，2026-12-10：缺失数据绝不能
+    输出空清单冒充 0 错误）：
+    - 正式拓扑（topology_kind 以“正式”开头）：结构上无锚点吸附/
+      切段，assessed=True、status="not_applicable"，清单空、计数 0
+      ——这是结构事实，不是“查过无错”；filter_stats 忽略。
+    - 候选拓扑 + filter_stats 缺失/不完整（None、非 dict、缺
+      anchors_snapped 或 term_on_arc_splits 任一键、值非 list、
+      任一条目形状不完整——非 dict 或缺必需键，C-🟡1）：
+      assessed=False、status="not_assessed"，wrong_snaps/wrong_cuts/
+      wrong_snap_count/wrong_cut_count 全为 None。
+    - 候选拓扑 + filter_stats 完整：assessed=True、status="assessed"，
+      按原口径复算清单与计数。
+    topology_kind 缺失时按候选处理（fail closed：无 kind 默认须有
+    数据才评估）。
     """
+    kind = entities.get("topology_kind") or ""
+    if not isinstance(kind, str):
+        return {"assessed": False, "status": "not_assessed",
+                "note": "topology_kind 非字符串：未评估，不代表 0 错误",
+                "wrong_snaps": None, "wrong_cuts": None,
+                "wrong_snap_count": None, "wrong_cut_count": None}
+    if kind.startswith("正式"):
+        return {"assessed": True, "status": "not_applicable",
+                "note": "正式拓扑结构上无锚点吸附/切段（不是查过无错）",
+                "wrong_snaps": [], "wrong_cuts": [],
+                "wrong_snap_count": 0, "wrong_cut_count": 0}
+    if (not isinstance(filter_stats, dict)
+            or not isinstance(filter_stats.get("anchors_snapped"), list)
+            or not isinstance(filter_stats.get("term_on_arc_splits"), list)
+            or not _filter_stats_entries_well_formed(filter_stats)):
+        return {"assessed": False, "status": "not_assessed",
+                "note": "filter_stats 缺失/不完整/条目形状不完整：未评估，"
+                        "不代表 0 错误",
+                "wrong_snaps": None, "wrong_cuts": None,
+                "wrong_snap_count": None, "wrong_cut_count": None}
     pos_pairs, _, _, _, _, _ = match_nodes_spec(entities, truth)
     inv = {v: k for k, v in pos_pairs.items()}
     truth_cls = {}
@@ -99,7 +150,7 @@ def anchor_topology_errors(entities, filter_stats, truth, px_per_unit):
             truth_cls[n["label"]] = "TERM"
     by_key = {n["key"]: n for n in entities["nodes"]}
     wrong_snap, wrong_cut = [], []
-    for s in (filter_stats or {}).get("anchors_snapped", []):
+    for s in filter_stats["anchors_snapped"]:
         node = by_key.get(s["node_key"])
         lab = inv.get(node["machine_id"]) if node else None
         if lab is None or truth_cls.get(lab) != s["kind"]:
@@ -107,7 +158,7 @@ def anchor_topology_errors(entities, filter_stats, truth, px_per_unit):
                                "node_key": s["node_key"],
                                "machine_id": node["machine_id"] if node else None,
                                "matched_truth": lab})
-    for s in (filter_stats or {}).get("term_on_arc_splits", []):
+    for s in filter_stats["term_on_arc_splits"]:
         node = next((n for n in entities["nodes"]
                      if n.get("anchor_id") == s["anchor_id"] and n.get("anchor_cut")), None)
         lab = inv.get(node["machine_id"]) if node else None
@@ -115,14 +166,22 @@ def anchor_topology_errors(entities, filter_stats, truth, px_per_unit):
             wrong_cut.append({"anchor_id": s["anchor_id"],
                               "machine_id": node["machine_id"] if node else None,
                               "matched_truth": lab})
-    return {"wrong_snaps": wrong_snap, "wrong_cuts": wrong_cut,
+    return {"assessed": True, "status": "assessed",
+            "wrong_snaps": wrong_snap, "wrong_cuts": wrong_cut,
             "wrong_snap_count": len(wrong_snap), "wrong_cut_count": len(wrong_cut)}
 
 
 def evaluate_spec(entities, truth_path, px_per_unit, bbox=None, filter_stats=None):
     if bbox is None:
         raise ValueError("evaluate_spec: bbox 必传（ACC-1）")
-    """按指标规范v2算五项+双门槛量（+候选拓扑锚点错误清单）。"""
+    """按指标规范v2算五项+双门槛量（+候选拓扑锚点错误清单）。
+
+    filter_stats：trace4.filter_by_anchors 产出的 anchor_filter_stats
+    （须含 anchors_snapped / term_on_arc_splits 两 list）。候选拓扑缺
+    它时 anchor_topology_errors 为 not_assessed（清单与计数全 None），
+    不输出空清单冒充 0 错误；正式拓扑为 not_applicable（结构上无吸附/
+    切段，计数 0）。见 anchor_topology_errors docstring。
+    """
     truth = load_truth(truth_path)
     mnodes = entities["nodes"]
     by_mid = {m["machine_id"]: m for m in mnodes}

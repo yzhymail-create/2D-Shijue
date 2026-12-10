@@ -1,0 +1,49 @@
+GPT 第十三轮处置复修（冷读 4 黄 + 3 绿）测试原始输出
+日期：2026-12-10；命令：PYTHONPATH=/home/hatch/workspace/.pylibs ~/workspace/.py312/python/bin/python3.12 code/<test>.py（逐个直接跑脚本，非 pytest，每套只留尾部 3 行，完整逐项见各套单独重跑）
+合计：562/562（基线 548 + 新增 14：filter_stats T12–T14 共 10 项、junction 用例 7 共 4 项），0 FAIL
+
+===== test_bbox_regression =====
+PASS T6.10d S4 证据缺正式弧字段 必须 fail-closed
+PASS T6.10e 走廊px=-5 必须 fail-closed
+== 44/44 passed ==
+exit=0
+===== test_semantics_q5q11 =====
+PASS T11 最近弧明确切段
+PASS T11 眼距弧超上限不切(反例)
+== 82/82 passed ==
+exit=0
+===== test_q3q4_caliber =====
+PASS T4.2 非功能中文不绑（尺寸测量点/出线方向归 OTHER 排除）
+
+39 PASS / 0 FAIL
+exit=0
+===== test_stitch_continuation =====
+PASS T28 对照无歧义 duplicate 正常消费（歧义门不误伤）
+
+142/142 PASS
+exit=0
+===== test_stitch_zones =====
+PASS T6 排除区入未接通清单且无经区接续
+
+35/35 PASS
+exit=0
+===== test_stitch_preflight =====
+PASS P2-11 纯映射信任显式降级单独状态 det=纯映射信任路径（显式降级，无远程校验）
+PASS P2-11 shallow clone 见证对象缺失拒绝 det=映射登记见证 commit 7e3d67bda49427ae32c678653459fe5395a29df8 但本机对象库缺失，未显式批准降级，拒绝
+test_stitch_preflight: 117/117 PASS
+exit=0
+===== test_stitch_eligibility =====
+PASS P1-09 映射条目带远程 SHA got= ffffffffffffffffffffffffffffffffffffffff want= ffffffffffffffffffffffffffffffffffffffff
+PASS P1-09 映射条目树指纹畸形拒绝 got= (None, True) want= (None, True)
+test_stitch_eligibility: 47/47 PASS
+exit=0
+===== test_acceptance_filter_stats =====
+PASS T14.3 正式 0/0 口径不变
+
+30 PASS / 0 FAIL
+exit=0
+===== test_junction_hypothesis =====
+PASS 7c 真分支+分裂 CE：JH001 度数 3（非 4）、legal_multi_branch、reason 写明分裂 CE 已排除
+
+26/26 PASS
+exit=0

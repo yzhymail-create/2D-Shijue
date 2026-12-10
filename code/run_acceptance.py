@@ -18,11 +18,14 @@ eval 输入口径（v5 教训）：eval5.evaluate_spec 要的是 bind2 实体表
 ocr_classified，直接传 topology 会 KeyError。ocr_classified 在
 run_tiling S5b 里由 ocr_merged.json 经 bind1.classify 纯函数生成，
 此处从已存的 ocr_merged.json 用同一函数、同一阈值原样重建，与内存
-里那份逐项一致（不重跑识别、不改结果）。另：params.json 不存
-trace4 filter_stats（run_steps5 的 anchor_filter_stats），故候选
-拓扑的 anchor_topology_errors wrong_snap/wrong_cut 清单为空——这是
-驱动口径缺口，不是“候选无错吸附”的结论，见报告；锚点主指标走
-anchors 模块（用已存 anchors 列表），不受影响。
+里那份逐项一致（不重跑识别、不改结果）。另：filter_stats（trace4
+anchor_filter_stats）自 GPT 第十三轮任务 C 起由 run_tiling 写进
+params.json 的 candidate_topology.anchor_filter_stats，验收时取回
+传给候选拓扑的 evaluate_spec；旧 params.json 缺此字段时 .get() 得
+None，eval5 判 anchor_topology_errors 为 not_assessed（清单与计数
+全 None），不再输出空清单冒充 0 错误。正式拓扑结构上无吸附/切段，
+判 not_applicable（计数 0）。锚点主指标走 anchors 模块（用已存
+anchors 列表），不受影响。
 """
 import json
 import sys
@@ -73,6 +76,9 @@ def main():
                   topology_kind="正式拓扑")
     candidate = dict(params["candidate_topology"], ocr_classified=classified,
                      topology_kind="候选拓扑（未确认语义）")
+    # GPT 第十三轮任务 C：旧 params.json 无 anchor_filter_stats 字段
+    # 时 .get() 得 None → 候选 anchor_topology_errors 判 not_assessed。
+    cand_filter_stats = params["candidate_topology"].get("anchor_filter_stats")
     metrics = {
         "tile": tid,
         "truth": str(truth_path),
@@ -80,7 +86,8 @@ def main():
         "run_at": datetime.now().isoformat(),
         "code_head_note": "当前工作树代码跑验收；参数未改（config 除 ACCEPTANCE_TRUTH_FROZEN 外不动）",
         "formal": eval5.evaluate_spec(formal, truth_path, ppu, bbox=bbox),
-        "candidate": eval5.evaluate_spec(candidate, truth_path, ppu, bbox=bbox),
+        "candidate": eval5.evaluate_spec(candidate, truth_path, ppu, bbox=bbox,
+                                         filter_stats=cand_filter_stats),
         "anchors": anchors.anchor_metrics_one_to_one(
             params["anchors"], truth_path, bbox, ppu),
     }
@@ -101,6 +108,12 @@ def main():
                   m["ocr_label_total"]))
     print("anchors coverage", metrics["anchors"]["detection_coverage"],
           "usable", metrics["anchors"]["topology_usable_rate"])
+    for tag in ("formal", "candidate"):
+        ate = metrics[tag]["anchor_topology_errors"]
+        print("%s anchor_topology_errors status=%s assessed=%s "
+              "wrong_snap_count=%s wrong_cut_count=%s" % (
+                  tag, ate["status"], ate["assessed"],
+                  ate["wrong_snap_count"], ate["wrong_cut_count"]))
     return 0
 
 
