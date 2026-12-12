@@ -55,6 +55,7 @@
      "CE003",
      "CE005"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE003",
@@ -80,6 +81,7 @@
      "CE003",
      "CE005"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -104,6 +106,7 @@
      "CE004",
      "CE006"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE004",
@@ -129,6 +132,7 @@
      "CE004",
      "CE006"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -153,6 +157,7 @@
      "CE009",
      "CE008"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE009",
@@ -178,6 +183,7 @@
      "CE009",
      "CE008"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -202,6 +208,7 @@
      "CE010",
      "CE007"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE010",
@@ -227,6 +234,7 @@
      "CE010",
      "CE007"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -251,6 +259,7 @@
      "CE041",
      "CE043"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE041",
@@ -276,6 +285,7 @@
      "CE041",
      "CE043"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -300,6 +310,7 @@
      "CE055",
      "CE058"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -328,6 +339,7 @@
      "CE055",
      "CE058"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -352,6 +364,7 @@
      "CE061",
      "CE062"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -380,6 +393,7 @@
      "CE061",
      "CE062"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -404,6 +418,7 @@
      "CE064",
      "CE065"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "无法判断",
     "manual_truth_winner_ce": null,
@@ -429,6 +444,7 @@
      "CE064",
      "CE065"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -454,6 +470,7 @@
      "CE083",
      "CE084"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE085",
@@ -481,6 +498,7 @@
      "CE083",
      "CE084"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -506,6 +524,7 @@
      "CE095",
      "CE097"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -537,6 +556,7 @@
      "CE095",
      "CE097"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -562,6 +582,7 @@
      "CE099",
      "CE103"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -593,6 +614,7 @@
      "CE099",
      "CE103"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -618,6 +640,7 @@
      "CE100",
      "CE104"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -648,6 +671,7 @@
      "CE100",
      "CE104"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -673,6 +697,7 @@
      "CE102",
      "CE104"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -703,6 +728,7 @@
      "CE102",
      "CE104"
     ],
+    "ce_id_problems": [],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -727,6 +753,7 @@
      "CE004",
      "CE007"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE004",
@@ -752,6 +779,7 @@
      "CE004",
      "CE007"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -776,6 +804,7 @@
      "CE003",
      "CE008"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE003",
@@ -801,6 +830,7 @@
      "CE003",
      "CE008"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -825,6 +855,7 @@
      "CE010",
      "CE006"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE010",
@@ -850,6 +881,7 @@
      "CE010",
      "CE006"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -874,6 +906,7 @@
      "CE009",
      "CE005"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE009",
@@ -899,6 +932,7 @@
      "CE009",
      "CE005"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -923,6 +957,7 @@
      "CE047",
      "CE043"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
     "manual_truth_winner_ce": "CE047",
@@ -948,6 +983,7 @@
      "CE047",
      "CE043"
     ],
+    "ce_id_problems": [],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -972,6 +1008,7 @@
      "CE096",
      "CE098"
     ],
+    "ce_id_problems": [],
     "tile_count": 3,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -1000,6 +1037,7 @@
      "CE096",
      "CE098"
     ],
+    "ce_id_problems": [],
     "tile_count": 3,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -1024,6 +1062,7 @@
      "CE093",
      "CE099"
     ],
+    "ce_id_problems": [],
     "tile_count": 3,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -1052,6 +1091,7 @@
      "CE093",
      "CE099"
     ],
+    "ce_id_problems": [],
     "tile_count": 3,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -1076,6 +1116,7 @@
      "CE100",
      "CE102"
     ],
+    "ce_id_problems": [],
     "tile_count": 3,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -1104,6 +1145,7 @@
      "CE100",
      "CE102"
     ],
+    "ce_id_problems": [],
     "tile_count": 3,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -1128,6 +1170,7 @@
      "CE097",
      "CE103"
     ],
+    "ce_id_problems": [],
     "tile_count": 3,
     "manual_truth_verdict": "重复观测",
     "manual_truth_winner_ce": null,
@@ -1156,6 +1199,7 @@
      "CE097",
      "CE103"
     ],
+    "ce_id_problems": [],
     "tile_count": 3,
     "manual_truth_verdict": "未标注",
     "manual_truth_winner_ce": null,
@@ -1164,6 +1208,466 @@
     "card_version": "v2-20261212",
     "remote_b64_present": false
    }
+  }
+ },
+ "directory_inventory": {
+  "v1": {
+   "files": {
+    "CG001": {
+     "json": [
+      "CG001_evidence.json"
+     ],
+     "png": [
+      "CG001_evidence.png"
+     ],
+     "b64": [
+      "CG001_evidence.png.b64.txt"
+     ]
+    },
+    "CG002": {
+     "json": [
+      "CG002_evidence.json"
+     ],
+     "png": [
+      "CG002_evidence.png"
+     ],
+     "b64": [
+      "CG002_evidence.png.b64.txt"
+     ]
+    },
+    "CG003": {
+     "json": [
+      "CG003_evidence.json"
+     ],
+     "png": [
+      "CG003_evidence.png"
+     ],
+     "b64": [
+      "CG003_evidence.png.b64.txt"
+     ]
+    },
+    "CG004": {
+     "json": [
+      "CG004_evidence.json"
+     ],
+     "png": [
+      "CG004_evidence.png"
+     ],
+     "b64": [
+      "CG004_evidence.png.b64.txt"
+     ]
+    },
+    "CG005": {
+     "json": [
+      "CG005_evidence.json"
+     ],
+     "png": [
+      "CG005_evidence.png"
+     ],
+     "b64": [
+      "CG005_evidence.png.b64.txt"
+     ]
+    },
+    "CG006": {
+     "json": [
+      "CG006_evidence.json"
+     ],
+     "png": [
+      "CG006_evidence.png"
+     ],
+     "b64": [
+      "CG006_evidence.png.b64.txt"
+     ]
+    },
+    "CG007": {
+     "json": [
+      "CG007_evidence.json"
+     ],
+     "png": [
+      "CG007_evidence.png"
+     ],
+     "b64": [
+      "CG007_evidence.png.b64.txt"
+     ]
+    },
+    "CG008": {
+     "json": [
+      "CG008_evidence.json"
+     ],
+     "png": [
+      "CG008_evidence.png"
+     ],
+     "b64": [
+      "CG008_evidence.png.b64.txt"
+     ]
+    },
+    "CG009": {
+     "json": [
+      "CG009_evidence.json"
+     ],
+     "png": [
+      "CG009_evidence.png"
+     ],
+     "b64": [
+      "CG009_evidence.png.b64.txt"
+     ]
+    },
+    "CG010": {
+     "json": [
+      "CG010_evidence.json"
+     ],
+     "png": [
+      "CG010_evidence.png"
+     ],
+     "b64": [
+      "CG010_evidence.png.b64.txt"
+     ]
+    },
+    "CG011": {
+     "json": [
+      "CG011_evidence.json"
+     ],
+     "png": [
+      "CG011_evidence.png"
+     ],
+     "b64": [
+      "CG011_evidence.png.b64.txt"
+     ]
+    },
+    "CG012": {
+     "json": [
+      "CG012_evidence.json"
+     ],
+     "png": [
+      "CG012_evidence.png"
+     ],
+     "b64": [
+      "CG012_evidence.png.b64.txt"
+     ]
+    },
+    "CG013": {
+     "json": [
+      "CG013_evidence.json"
+     ],
+     "png": [
+      "CG013_evidence.png"
+     ],
+     "b64": [
+      "CG013_evidence.png.b64.txt"
+     ]
+    },
+    "CG014": {
+     "json": [
+      "CG014_evidence.json"
+     ],
+     "png": [
+      "CG014_evidence.png"
+     ],
+     "b64": [
+      "CG014_evidence.png.b64.txt"
+     ]
+    },
+    "CG015": {
+     "json": [
+      "CG015_evidence.json"
+     ],
+     "png": [
+      "CG015_evidence.png"
+     ],
+     "b64": [
+      "CG015_evidence.png.b64.txt"
+     ]
+    },
+    "CG016": {
+     "json": [
+      "CG016_evidence.json"
+     ],
+     "png": [
+      "CG016_evidence.png"
+     ],
+     "b64": [
+      "CG016_evidence.png.b64.txt"
+     ]
+    },
+    "CG017": {
+     "json": [
+      "CG017_evidence.json"
+     ],
+     "png": [
+      "CG017_evidence.png"
+     ],
+     "b64": [
+      "CG017_evidence.png.b64.txt"
+     ]
+    },
+    "CG018": {
+     "json": [
+      "CG018_evidence.json"
+     ],
+     "png": [
+      "CG018_evidence.png"
+     ],
+     "b64": [
+      "CG018_evidence.png.b64.txt"
+     ]
+    },
+    "CG019": {
+     "json": [
+      "CG019_evidence.json"
+     ],
+     "png": [
+      "CG019_evidence.png"
+     ],
+     "b64": [
+      "CG019_evidence.png.b64.txt"
+     ]
+    },
+    "CG020": {
+     "json": [
+      "CG020_evidence.json"
+     ],
+     "png": [
+      "CG020_evidence.png"
+     ],
+     "b64": [
+      "CG020_evidence.png.b64.txt"
+     ]
+    },
+    "CG021": {
+     "json": [
+      "CG021_evidence.json"
+     ],
+     "png": [
+      "CG021_evidence.png"
+     ],
+     "b64": [
+      "CG021_evidence.png.b64.txt"
+     ]
+    },
+    "CG022": {
+     "json": [
+      "CG022_evidence.json"
+     ],
+     "png": [
+      "CG022_evidence.png"
+     ],
+     "b64": [
+      "CG022_evidence.png.b64.txt"
+     ]
+    }
+   },
+   "orphan_json": [],
+   "orphan_png": [],
+   "orphan_b64": [],
+   "abnormal_names": [],
+   "non_file_entries": []
+  },
+  "v2": {
+   "files": {
+    "CG001": {
+     "json": [
+      "CG001_evidence.json"
+     ],
+     "png": [
+      "CG001_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG002": {
+     "json": [
+      "CG002_evidence.json"
+     ],
+     "png": [
+      "CG002_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG003": {
+     "json": [
+      "CG003_evidence.json"
+     ],
+     "png": [
+      "CG003_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG004": {
+     "json": [
+      "CG004_evidence.json"
+     ],
+     "png": [
+      "CG004_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG005": {
+     "json": [
+      "CG005_evidence.json"
+     ],
+     "png": [
+      "CG005_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG006": {
+     "json": [
+      "CG006_evidence.json"
+     ],
+     "png": [
+      "CG006_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG007": {
+     "json": [
+      "CG007_evidence.json"
+     ],
+     "png": [
+      "CG007_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG008": {
+     "json": [
+      "CG008_evidence.json"
+     ],
+     "png": [
+      "CG008_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG009": {
+     "json": [
+      "CG009_evidence.json"
+     ],
+     "png": [
+      "CG009_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG010": {
+     "json": [
+      "CG010_evidence.json"
+     ],
+     "png": [
+      "CG010_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG011": {
+     "json": [
+      "CG011_evidence.json"
+     ],
+     "png": [
+      "CG011_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG012": {
+     "json": [
+      "CG012_evidence.json"
+     ],
+     "png": [
+      "CG012_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG013": {
+     "json": [
+      "CG013_evidence.json"
+     ],
+     "png": [
+      "CG013_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG014": {
+     "json": [
+      "CG014_evidence.json"
+     ],
+     "png": [
+      "CG014_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG015": {
+     "json": [
+      "CG015_evidence.json"
+     ],
+     "png": [
+      "CG015_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG016": {
+     "json": [
+      "CG016_evidence.json"
+     ],
+     "png": [
+      "CG016_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG017": {
+     "json": [
+      "CG017_evidence.json"
+     ],
+     "png": [
+      "CG017_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG018": {
+     "json": [
+      "CG018_evidence.json"
+     ],
+     "png": [
+      "CG018_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG019": {
+     "json": [
+      "CG019_evidence.json"
+     ],
+     "png": [
+      "CG019_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG020": {
+     "json": [
+      "CG020_evidence.json"
+     ],
+     "png": [
+      "CG020_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG021": {
+     "json": [
+      "CG021_evidence.json"
+     ],
+     "png": [
+      "CG021_evidence.png"
+     ],
+     "b64": []
+    },
+    "CG022": {
+     "json": [
+      "CG022_evidence.json"
+     ],
+     "png": [
+      "CG022_evidence.png"
+     ],
+     "b64": []
+    }
+   },
+   "orphan_json": [],
+   "orphan_png": [],
+   "orphan_b64": [],
+   "abnormal_names": [],
+   "non_file_entries": []
   }
  },
  "visual_materials": {

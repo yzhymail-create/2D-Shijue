@@ -510,6 +510,415 @@ try:
 finally:
     shutil.rmtree(tmp14, ignore_errors=True)
 
+# --- 15. GPT 第十八轮 F18-01：CE ID / winner_ce 不可哈希值 ---
+def _gate15(mut_v1=None, mut_v2=None):
+    v1, v2 = valid_v1(), valid_v2()
+    if mut_v1:
+        mut_v1(v1)
+    if mut_v2:
+        mut_v2(v2)
+    return mem.check_truth_gates(v1, v2)
+
+
+for _label, _mut, _need in (
+        ("15a CE ID 为 list", lambda v: v["CG001"].__setitem__(
+            "ce_ids", [["CE001"], "CE002"]), "continuation_id"),
+        ("15b CE ID 为 dict", lambda v: v["CG001"].__setitem__(
+            "ce_ids", [{"a": 1}, "CE002"]), "continuation_id"),
+        ("15c CE ID 为 int", lambda v: v["CG001"].__setitem__(
+            "ce_ids", [5, "CE002"]), "continuation_id"),
+        ("15d CE ID 为 null", lambda v: v["CG001"].__setitem__(
+            "ce_ids", [None, "CE002"]), "continuation_id"),
+        ("15e CE ID 为空字符串", lambda v: v["CG001"].__setitem__(
+            "ce_ids", ["", "CE002"]), "continuation_id"),
+        ("15f winner_ce 为 list", lambda v: v["CG001"].__setitem__(
+            "manual_truth_winner_ce", ["CE001"]), "winner_ce"),
+        ("15g winner_ce 为 dict", lambda v: v["CG001"].__setitem__(
+            "manual_truth_winner_ce", {"x": 1}), "winner_ce"),
+        ("15h winner_ce 为 int", lambda v: v["CG001"].__setitem__(
+            "manual_truth_winner_ce", 5), "winner_ce")):
+    try:
+        _p = _gate15(_mut)
+        check("%s：记问题、不崩溃" % _label,
+              any("CG001" in x and _need in x for x in _p))
+    except Exception as e:
+        check("%s：记问题、不崩溃" % _label, False)
+        print("  EXCEPTION: %r" % e)
+_e = _bad_card_entry(
+    {"continuation_edges": [{"continuation_id": ["CE001"]},
+                            {"continuation_id": "CE002"}],
+     "manual_truth": {"verdict": "合法连接", "winner_ce": "CE002",
+                      "duplicate_ces": [],
+                      "per_ce": {"CE001": "胜者", "CE002": "胜者"}}})
+check("15i _card_entry：CE ID 为 list 时 ce_ids 只留规范化字符串、"
+      "ce_id_problems 点名 CE 序号 0",
+      _e.get("ce_ids") == ["CE002"]
+      and any("CE 序号 0" in x and "continuation_id" in x
+              for x in _e.get("ce_id_problems", []))
+      and _e.get("json_parse_error") is False)
+_e = _bad_card_entry(
+    {"continuation_edges": [{"continuation_id": 7}],
+     "manual_truth": {"verdict": "未标注"}})
+check("15j _card_entry：CE ID 为 int 时 ce_id_problems 记问题、不崩溃",
+      any("CE 序号 0" in x and "int" in x
+          for x in _e.get("ce_id_problems", [])))
+
+tmp15 = Path(tempfile.mkdtemp(prefix="mem_main15_"))
+try:
+    v1d, v2d = _copy_cards(mem.V1_DIR, mem.V2_DIR, tmp15)
+    inv = tmp15 / "remote_inventory.json"
+    inv.write_text(json.dumps(
+        {"baseline_remote_main": "test",
+         "source": "test", "verified_at": "2026-12-12",
+         "method": "test", "remote_b64_present": []},
+        ensure_ascii=False), encoding="utf-8")
+    code15 = (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, %r)\n"
+        "import make_evidence_manifest as mem\n"
+        "mem.V1_DIR = Path(%r)\n"
+        "mem.V2_DIR = Path(%r)\n"
+        "sys.argv = ['make_evidence_manifest.py', '--remote-inventory', %r]\n"
+        "mem.main()\n"
+        % (str(_CODE_DIR), str(v1d), str(v2d), str(inv)))
+    driver15 = tmp15 / "driver_main15.py"
+    driver15.write_text(code15, encoding="utf-8")
+
+    def _run15():
+        return subprocess.run([sys.executable, str(driver15)],
+                              capture_output=True, text=True, timeout=180)
+
+    def _manifest15():
+        return json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+    # 15k：v1 CG001 的 CE ID 写成 list——退出码非零、problems 点名组号
+    # 与字段、manifest 仍写出、stderr 无 Traceback
+    bad = json.loads((v1d / "CG001_evidence.json").read_text(encoding="utf-8"))
+    bad["continuation_edges"][0]["continuation_id"] = ["CE001"]
+    (v1d / "CG001_evidence.json").write_text(
+        json.dumps(bad, ensure_ascii=False, indent=1), encoding="utf-8")
+    r = _run15()
+    m = _manifest15()
+    check("15k main() v1 CE ID 为 list：退出码非零、problems 点名 CG001 与 "
+          "continuation_id、manifest 仍写出、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG001" in x and "continuation_id" in x
+                  for x in m["problems"]))
+finally:
+    shutil.rmtree(tmp15, ignore_errors=True)
+
+# --- 16. GPT 第十八轮 F18-02：孤立 PNG / base64 / JSON 进目录清点 ---
+tmp16 = Path(tempfile.mkdtemp(prefix="mem_main16_"))
+try:
+    v1d, v2d = _copy_cards(mem.V1_DIR, mem.V2_DIR, tmp16)
+    inv = tmp16 / "remote_inventory.json"
+    inv.write_text(json.dumps(
+        {"baseline_remote_main": "test",
+         "source": "test", "verified_at": "2026-12-12",
+         "method": "test", "remote_b64_present": []},
+        ensure_ascii=False), encoding="utf-8")
+    code16 = (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, %r)\n"
+        "import make_evidence_manifest as mem\n"
+        "mem.V1_DIR = Path(%r)\n"
+        "mem.V2_DIR = Path(%r)\n"
+        "sys.argv = ['make_evidence_manifest.py', '--remote-inventory', %r]\n"
+        "mem.main()\n"
+        % (str(_CODE_DIR), str(v1d), str(v2d), str(inv)))
+    driver16 = tmp16 / "driver_main16.py"
+    driver16.write_text(code16, encoding="utf-8")
+
+    def _run16():
+        return subprocess.run([sys.executable, str(driver16)],
+                              capture_output=True, text=True, timeout=180)
+
+    def _manifest16():
+        return json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+
+    def _dirinv16(m, ver="v2"):
+        return m.get("directory_inventory", {}).get(ver, {})
+    # 16e 先行：正常数据三类孤儿与异常命名均为 0
+    r = _run16()
+    m = _manifest16()
+    check("16e main() 正常数据：v1/v2 孤立 JSON/PNG/base64 与异常命名均为 0",
+          r.returncode == 0
+          and _dirinv16(m, "v1")["orphan_json"] == []
+          and _dirinv16(m, "v1")["orphan_png"] == []
+          and _dirinv16(m, "v1")["orphan_b64"] == []
+          and _dirinv16(m, "v1")["abnormal_names"] == []
+          and _dirinv16(m, "v2")["orphan_json"] == []
+          and _dirinv16(m, "v2")["orphan_png"] == []
+          and _dirinv16(m, "v2")["orphan_b64"] == []
+          and _dirinv16(m, "v2")["abnormal_names"] == [])
+    # 16a：v2 目录只有 PNG 的 CG023
+    shutil.copy(v2d / "CG001_evidence.png", v2d / "CG023_evidence.png")
+    r = _run16()
+    m = _manifest16()
+    check("16a main() PNG-only（CG023）：退出码非零、problems 点名 CG023 孤立 PNG、"
+          "manifest 记 orphan_png、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG023" in x and "孤立 PNG" in x for x in m["problems"])
+          and _dirinv16(m)["orphan_png"] == ["CG023"])
+    (v2d / "CG023_evidence.png").unlink()
+    # 16b：v2 目录只有 base64 的 CG024
+    (v2d / "CG024_evidence.png.b64.txt").write_text(
+        "aGVsbG8=", encoding="utf-8")
+    r = _run16()
+    m = _manifest16()
+    check("16b main() base64-only（CG024）：退出码非零、problems 点名 CG024 孤立 "
+          "base64、manifest 记 orphan_b64、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG024" in x and "孤立 base64" in x for x in m["problems"])
+          and _dirinv16(m)["orphan_b64"] == ["CG024"])
+    (v2d / "CG024_evidence.png.b64.txt").unlink()
+    # 16c：v2 目录只有 JSON 的 CG025（合法未标注卡）
+    extra = {"continuation_edges": [],
+             "tiles": [],
+             "manual_truth": {"verdict": "未标注", "winner_ce": None,
+                              "duplicate_ces": [], "per_ce": {}},
+             "card_version": "v2"}
+    (v2d / "CG025_evidence.json").write_text(
+        json.dumps(extra, ensure_ascii=False, indent=1), encoding="utf-8")
+    r = _run16()
+    m = _manifest16()
+    check("16c main() JSON-only（CG025）：退出码非零、problems 点名 CG025 孤立 "
+          "JSON、manifest 记 orphan_json、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG025" in x and "孤立 JSON" in x for x in m["problems"])
+          and _dirinv16(m)["orphan_json"] == ["CG025"])
+    (v2d / "CG025_evidence.json").unlink()
+    # 16d：异常命名文件（.bak 后缀 + 无关文件名）
+    (v2d / "CG001_evidence.json.bak").write_text("x", encoding="utf-8")
+    (v2d / "weird_name.txt").write_text("x", encoding="utf-8")
+    r = _run16()
+    m = _manifest16()
+    check("16d main() 异常命名文件：退出码非零、problems 点名两个文件名、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG001_evidence.json.bak" in x for x in m["problems"])
+          and any("weird_name.txt" in x for x in m["problems"])
+          and "CG001_evidence.json.bak" in _dirinv16(m)["abnormal_names"]
+          and "weird_name.txt" in _dirinv16(m)["abnormal_names"])
+    # 17b 与 16 共用同一驱动：v2 多一张合法未标注卡时控制台须报实际发现数
+    (v2d / "CG001_evidence.json.bak").unlink()
+    (v2d / "weird_name.txt").unlink()
+    (v2d / "CG023_evidence.json").write_text(
+        json.dumps(extra, ensure_ascii=False, indent=1), encoding="utf-8")
+    r = _run16()
+    check("17b main() v2 多一张卡：控制台报“发现 23 个条目；含 1 个额外项”",
+          "发现 23 个条目；含 1 个额外项" in r.stdout)
+    (v2d / "CG023_evidence.json").unlink()
+    # 17a：正常数据控制台区分冻结基准与实际发现数
+    r = _run16()
+    check("17a main() 正常数据：控制台报“冻结基准 22 组；目录实际发现 22 个条目，"
+          "与基准一致”",
+          "冻结基准 22 组；目录实际发现 22 个条目，与基准一致" in r.stdout)
+finally:
+    shutil.rmtree(tmp16, ignore_errors=True)
+
+# --- 18. 冷读复审 Y-1/Y-2/Y-3：重复 CE ID、子目录、发现数口径 ---
+# 18a：_card_entry 同卡 CE ID 重复记问题、不追加
+_e = _bad_card_entry(
+    {"continuation_edges": [{"continuation_id": "CE001"},
+                            {"continuation_id": "CE001"},
+                            {"continuation_id": "CE002"}],
+     "manual_truth": {"verdict": "合法连接", "winner_ce": "CE001",
+                      "duplicate_ces": [],
+                      "per_ce": {"CE001": "胜者", "CE002": "非胜者"}}})
+check("18a _card_entry：同卡 CE ID 重复记问题、ce_ids 只留一份",
+      _e.get("ce_ids") == ["CE001", "CE002"]
+      and any("CE 序号 1" in x and "重复" in x
+              for x in _e.get("ce_id_problems", []))
+      and _e.get("json_parse_error") is False)
+# 18b：门级手造条目 CE ID 重复同样记问题
+_p = _gate15(lambda v: v["CG001"].__setitem__(
+    "ce_ids", ["CE001", "CE001", "CE002"]))
+check("18b 门级：ce_ids 含重复项记问题、不崩溃",
+      any("CG001" in x and "重复" in x for x in _p))
+tmp18 = Path(tempfile.mkdtemp(prefix="mem_main18_"))
+try:
+    v1d, v2d = _copy_cards(mem.V1_DIR, mem.V2_DIR, tmp18)
+    inv = tmp18 / "remote_inventory.json"
+    inv.write_text(json.dumps(
+        {"baseline_remote_main": "test",
+         "source": "test", "verified_at": "2026-12-12",
+         "method": "test", "remote_b64_present": []},
+        ensure_ascii=False), encoding="utf-8")
+    code18 = (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, %r)\n"
+        "import make_evidence_manifest as mem\n"
+        "mem.V1_DIR = Path(%r)\n"
+        "mem.V2_DIR = Path(%r)\n"
+        "sys.argv = ['make_evidence_manifest.py', '--remote-inventory', %r]\n"
+        "mem.main()\n"
+        % (str(_CODE_DIR), str(v1d), str(v2d), str(inv)))
+    driver18 = tmp18 / "driver_main18.py"
+    driver18.write_text(code18, encoding="utf-8")
+
+    def _run18():
+        return subprocess.run([sys.executable, str(driver18)],
+                              capture_output=True, text=True, timeout=180)
+
+    def _manifest18():
+        return json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+
+    def _dirinv18(m, ver="v2"):
+        return m.get("directory_inventory", {}).get(ver, {})
+    # 18c：v2 目录放一个同名子目录 CG099_evidence.json/，内含一张 PNG
+    sub = v2d / "CG099_evidence.json"
+    sub.mkdir()
+    (sub / "CG099_evidence.png").write_text("x", encoding="utf-8")
+    r = _run18()
+    m = _manifest18()
+    check("18c main() 子目录条目：退出码非零、problems 点名子目录名、manifest "
+          "记 non_file_entries、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG099_evidence.json" in x and "非文件条目" in x
+                  for x in m["problems"])
+          and "CG099_evidence.json" in _dirinv18(m)["non_file_entries"])
+    shutil.rmtree(sub)
+    # 18d：删 v1 CG010 JSON，v1 行分数与备注口径一致（21/22 + 缺 1 个）
+    (v1d / "CG010_evidence.json").unlink()
+    r = _run18()
+    _v1line = [ln for ln in r.stdout.splitlines()
+               if ln.startswith("清点：v1 JSON")]
+    check("18d main() 缺一张卡：v1 行报“JSON 21/22”且备注“缺 1 个”",
+          len(_v1line) == 1 and "JSON 21/22" in _v1line[0]
+          and "缺 1 个" in _v1line[0]
+          and "与基准一致" not in _v1line[0])
+    # 18e：正常数据 non_file_entries 为空（回归对照）
+    (v1d / "CG010_evidence.json").write_text(
+        (mem.V1_DIR / "CG010_evidence.json").read_text(encoding="utf-8"),
+        encoding="utf-8")
+    r = _run18()
+    m = _manifest18()
+    check("18e main() 正常数据：v1/v2 non_file_entries 均为 0、退出码 0",
+          r.returncode == 0
+          and _dirinv18(m, "v1")["non_file_entries"] == []
+          and _dirinv18(m)["non_file_entries"] == [])
+finally:
+    shutil.rmtree(tmp18, ignore_errors=True)
+
+# --- 19. 双查复审 Y-1b/Y-3b + Gimi 中-1/低-1/低-2：v2 侧 CE ID、幽灵条目、缺多组合 ---
+def _gate19(mut_v1=None, mut_v2=None):
+    v1, v2 = valid_v1(), valid_v2()
+    if mut_v1:
+        mut_v1(v1)
+    if mut_v2:
+        mut_v2(v2)
+    return mem.check_truth_gates(v1, v2)
+
+
+# 19a：v2 ce_ids 含重复项记问题、不崩溃
+_p = _gate19(None, lambda v: v["CG005"].__setitem__(
+    "ce_ids", ["CE001", "CE001"]))
+check("19a 门级 v2：ce_ids 含重复项记问题、不崩溃",
+      any("CG005" in x and "v2" in x and "重复" in x for x in _p))
+# 19b：v2 CE ID 为 list 记问题、不崩溃
+_p = _gate19(None, lambda v: v["CG005"].__setitem__(
+    "ce_ids", [["CE001"]]))
+check("19b 门级 v2：CE ID 为 list 记问题、不崩溃",
+      any("CG005" in x and "v2" in x and "continuation_id" in x
+          for x in _p))
+# 19f：Gimi 低-1——ce_id_problems 为字符串时不得逐字符展开
+_p = _gate19(lambda v: v["CG001"].__setitem__(
+    "ce_id_problems", "oops"))
+check("19f 门级 v1：ce_id_problems 为字符串记一条类型问题、不逐字符展开",
+      any("CG001" in x and "ce_id_problems" in x and "应为列表" in x
+          for x in _p)
+      and not any("CG001 v1 o" in x for x in _p))
+_p = _gate19(None, lambda v: v["CG005"].__setitem__(
+    "ce_id_problems", "oops"))
+check("19g 门级 v2：ce_id_problems 为字符串记一条类型问题、不逐字符展开",
+      any("CG005" in x and "v2" in x and "ce_id_problems" in x
+          and "应为列表" in x for x in _p)
+      and not any("CG005 v2 o" in x for x in _p))
+tmp19 = Path(tempfile.mkdtemp(prefix="mem_main19_"))
+try:
+    v1d, v2d = _copy_cards(mem.V1_DIR, mem.V2_DIR, tmp19)
+    inv = tmp19 / "remote_inventory.json"
+    inv.write_text(json.dumps(
+        {"baseline_remote_main": "test",
+         "source": "test", "verified_at": "2026-12-12",
+         "method": "test", "remote_b64_present": []},
+        ensure_ascii=False), encoding="utf-8")
+    code19 = (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, %r)\n"
+        "import make_evidence_manifest as mem\n"
+        "mem.V1_DIR = Path(%r)\n"
+        "mem.V2_DIR = Path(%r)\n"
+        "sys.argv = ['make_evidence_manifest.py', '--remote-inventory', %r]\n"
+        "mem.main()\n"
+        % (str(_CODE_DIR), str(v1d), str(v2d), str(inv)))
+    driver19 = tmp19 / "driver_main19.py"
+    driver19.write_text(code19, encoding="utf-8")
+
+    def _run19():
+        return subprocess.run([sys.executable, str(driver19)],
+                              capture_output=True, text=True, timeout=180)
+
+    def _manifest19():
+        return json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+
+    def _v2line19(r):
+        return [ln for ln in r.stdout.splitlines()
+                if ln.startswith("清点：v2 JSON")]
+    # 19c：v2 CG005 第二条 CE 的 id 改成与第一条相同——退出码非零、
+    # problems 点名 CG005 与重复、manifest 仍写出、无 Traceback
+    bad = json.loads((v2d / "CG005_evidence.json").read_text(encoding="utf-8"))
+    bad["continuation_edges"][1]["continuation_id"] = \
+        bad["continuation_edges"][0]["continuation_id"]
+    (v2d / "CG005_evidence.json").write_text(
+        json.dumps(bad, ensure_ascii=False, indent=1), encoding="utf-8")
+    r = _run19()
+    m = _manifest19()
+    check("19c main() v2 重复 CE ID：退出码非零、problems 点名 CG005 与重复、"
+          "manifest 仍写出、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG005" in x and "重复" in x for x in m["problems"]))
+    (v2d / "CG005_evidence.json").write_text(
+        (mem.V2_DIR / "CG005_evidence.json").read_text(encoding="utf-8"),
+        encoding="utf-8")
+    # 19d：v2 目录放同名子目录 CG099_evidence.json/——不造幽灵条目，
+    # summary groups 仍为 22、子目录记非文件条目
+    sub = v2d / "CG099_evidence.json"
+    sub.mkdir()
+    (sub / "CG099_evidence.png").write_text("x", encoding="utf-8")
+    r = _run19()
+    m = _manifest19()
+    check("19d main() 同名子目录：groups 仍为 22、无幽灵 CG099、子目录记"
+          "非文件条目、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and m["summary"]["groups"] == 22
+          and "CG099" not in m["groups"]
+          and any("CG099_evidence.json" in x and "非文件条目" in x
+                  for x in m["problems"]))
+    shutil.rmtree(sub)
+    # 19e：删 v2 CG010 JSON + 加 CG023 JSON——v2 行同时报缺 1 个与含 1 个
+    # 额外项，且不写“与基准一致”
+    (v2d / "CG010_evidence.json").unlink()
+    extra = {"continuation_edges": [],
+             "tiles": [],
+             "manual_truth": {"verdict": "未标注", "winner_ce": None,
+                              "duplicate_ces": [], "per_ce": {}},
+             "card_version": "v2"}
+    (v2d / "CG023_evidence.json").write_text(
+        json.dumps(extra, ensure_ascii=False, indent=1), encoding="utf-8")
+    r = _run19()
+    _vl = _v2line19(r)
+    check("19e main() 缺一多一组合：v2 行同时报“缺 1 个”与“含 1 个额外项”，"
+          "不写“与基准一致”",
+          len(_vl) == 1 and "缺 1 个" in _vl[0]
+          and "含 1 个额外项" in _vl[0]
+          and "与基准一致" not in _vl[0])
+finally:
+    shutil.rmtree(tmp19, ignore_errors=True)
+
 fails = [n for n, ok in PASS if not ok]
 print("\n%d/%d PASS" % (len(PASS) - len(fails), len(PASS)))
 for n in fails:

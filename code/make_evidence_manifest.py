@@ -24,6 +24,7 @@ manifest 的 remote_inventory_file 字段也写明本次输入，复核可复现
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -49,6 +50,32 @@ EXPECTED_V2_VERDICT = "未标注"
 # 真值门以此清单为准，不只看传入字典里有什么；目录混入旧卡/重复卡/
 # 其他批次卡时，额外条目必须报问题、不得静默漏出 manifest。
 EXPECTED_GROUP_IDS = {"CG%03d" % i for i in range(1, 23)}
+
+# 证据文件命名（GPT 第十八轮 F18-02，2026-12-12）：三类文件分别清点。
+_EVIDENCE_RE = re.compile(r"^(CG\d+)_evidence\.(json|png\.b64\.txt|png)$")
+# 目录里非证据卡的已知辅助文件（冻结清单）：白名单外的任何文件都报问题。
+# v1 目录：README、Gimi 人工真值标注、gimi_prompt_cards、png_sha256；v2 目录：
+# README、manifest.json、remote_inventory_*.json。真实数据回归须 0 问题，
+# 新出现的未知文件不得静默放过。
+KNOWN_NON_EVIDENCE_FILES = frozenset({
+    "README.md", "manifest.json",
+    "Gimi人工真值标注_20261212.md", "gimi_prompt_cards.txt", "png_sha256.txt",
+})
+
+
+def _is_known_non_evidence(name):
+    if name in KNOWN_NON_EVIDENCE_FILES:
+        return True
+    return name.startswith("remote_inventory_") and name.endswith(".json")
+
+
+def _bad_value_desc(v):
+    """异常字段值描述：None 记 null，空字符串记空字符串，其余记类型名。"""
+    if v is None:
+        return "null"
+    if isinstance(v, str) and v == "":
+        return "空字符串"
+    return type(v).__name__
 
 
 def sha256(path):
@@ -95,6 +122,7 @@ def _card_entry(cards_dir, gid):
             entry["json_parse_error"] = True
             entry["ce_count"] = None
             entry["ce_ids"] = []
+            entry["ce_id_problems"] = []
             entry["tile_count"] = None
             entry["manual_truth_verdict"] = None
             entry["manual_truth_winner_ce"] = None
@@ -103,9 +131,33 @@ def _card_entry(cards_dir, gid):
             entry["card_version"] = "v1"
             return entry
         try:
-            entry["ce_count"] = len(data.get("continuation_edges", []))
-            entry["ce_ids"] = [c["continuation_id"]
-                               for c in data.get("continuation_edges", [])]
+            edges = data.get("continuation_edges", [])
+            entry["ce_count"] = len(edges)
+            # F18-01：逐项验证 continuation_id 为非空字符串。list/dict
+            # 之类的不可哈希值此前直接进了 ce_ids，后续 set(ce_ids) 抛
+            # TypeError 使真值门崩溃；int/null 则静默通过。异常项记组内
+            # CE 序号及字段问题，只把规范化后的字符串传入后续集合运算。
+            ce_ids = []
+            ce_id_problems = []
+            seen_ce_ids = set()
+            for idx, c in enumerate(edges):
+                cid = c["continuation_id"]
+                if isinstance(cid, str) and cid:
+                    if cid in seen_ce_ids:
+                        # 冷读 Y-1：同卡 CE ID 重复此前静默放过——set()
+                        # 比较把重复折叠掉了。重复项记问题、不再追加。
+                        ce_id_problems.append(
+                            "CE 序号 %d continuation_id %s 与前面 CE 重复"
+                            % (idx, cid))
+                    else:
+                        seen_ce_ids.add(cid)
+                        ce_ids.append(cid)
+                else:
+                    ce_id_problems.append(
+                        "CE 序号 %d continuation_id 应为非空字符串，实为 %s"
+                        % (idx, _bad_value_desc(cid)))
+            entry["ce_ids"] = ce_ids
+            entry["ce_id_problems"] = ce_id_problems
             entry["tile_count"] = len(data.get("tiles", []))
             mt = data.get("manual_truth", {}) or {}
             entry["manual_truth_verdict"] = mt.get("verdict")
@@ -118,6 +170,7 @@ def _card_entry(cards_dir, gid):
             entry["json_parse_error"] = True
             entry["ce_count"] = None
             entry["ce_ids"] = []
+            entry["ce_id_problems"] = []
             entry["tile_count"] = None
             entry["manual_truth_verdict"] = None
             entry["manual_truth_winner_ce"] = None
@@ -136,10 +189,111 @@ def inventory_cards(cards_dir):
     # F17-01）：否则混入的旧卡/重复卡/其他批次卡在清点层就被静默忽略，
     # 真值门再严也看不到它。额外条目由 check_truth_gates 报问题。
     for js in sorted(cards_dir.glob("*_evidence.json")):
+        # Gimi 低-1：glob 不滤 is_file() 时，同名子目录（如
+        # CG099_evidence.json/）会造出 json_present=False 的幽灵条目
+        # 进 manifest["groups"]，使 summary["groups"] 变 23。
+        if not js.is_file():
+            continue
         gid = js.name[:-len("_evidence.json")]
         if gid not in out:
             out[gid] = _card_entry(cards_dir, gid)
     return out
+
+
+def scan_directory_files(cards_dir, label):
+    """按 JSON、PNG、base64 三类分别清点目录（GPT 第十八轮 F18-02）。
+
+    inventory_cards 只扫描 *_evidence.json，孤立 PNG / base64 在清点层
+    就不可见。返回 (inventory, problems)：inventory 按组建文件集合并
+    分别列出孤立 JSON、孤立 PNG、孤立 base64、异常命名文件。
+
+    孤立定义：JSON 无配对 PNG；PNG 无配对 JSON；base64 无配对 JSON。
+    base64 缺失本身不是问题（v2 的 base64 只在远程，不落本地）。
+    冻结清单外的组号另行注明。白名单外的任何文件都报异常命名问题。
+    """
+    inventory = {"files": {}, "orphan_json": [], "orphan_png": [],
+                 "orphan_b64": [], "abnormal_names": [],
+                 "non_file_entries": []}
+    problems = []
+    if not cards_dir.is_dir():
+        problems.append("%s 目录缺失：%s" % (label, cards_dir))
+        return inventory, problems
+    seen_lower = {}
+    for p in sorted(cards_dir.iterdir()):
+        if not p.is_file():
+            # 冷读 Y-2：子目录此前被静默跳过——目录里放 CG099_evidence.png
+            # 也报不出问题。非文件条目记问题并单列进清点。
+            inventory["non_file_entries"].append(p.name)
+            problems.append("%s 非文件条目 %s（目录/链接等，未清点，需人工确认）"
+                            % (label, p.name))
+            continue
+        m = _EVIDENCE_RE.match(p.name)
+        if m:
+            gid, suffix = m.group(1), m.group(2)
+            kind = {"json": "json", "png": "png",
+                    "png.b64.txt": "b64"}[suffix]
+            inventory["files"].setdefault(
+                gid, {"json": [], "png": [], "b64": []})[kind].append(p.name)
+        elif _is_known_non_evidence(p.name):
+            continue
+        else:
+            inventory["abnormal_names"].append(p.name)
+            if p.name.lower() in seen_lower:
+                problems.append(
+                    "%s 异常命名文件 %s（与 %s 疑似重复命名）"
+                    % (label, p.name, seen_lower[p.name.lower()]))
+            else:
+                problems.append("%s 异常命名文件 %s（不在证据文件命名规范内）"
+                                % (label, p.name))
+        seen_lower.setdefault(p.name.lower(), p.name)
+    for gid in sorted(inventory["files"]):
+        kinds = inventory["files"][gid]
+        outside = "（不在冻结的 22 组 ID 清单内）" \
+            if gid not in EXPECTED_GROUP_IDS else ""
+        for kind, orphan_key, desc in (
+                ("json", "orphan_json", "孤立 JSON，无配对 PNG"),
+                ("png", "orphan_png", "孤立 PNG，无配对 JSON"),
+                ("b64", "orphan_b64", "孤立 base64，无配对 JSON")):
+            if kinds[kind] and not kinds["json" if kind != "json" else "png"]:
+                inventory[orphan_key].append(gid)
+                problems.append("%s %s %s（%s）%s"
+                                % (label, gid, desc,
+                                   "、".join(kinds[kind]), outside))
+        for kind in ("json", "png", "b64"):
+            if len(kinds[kind]) > 1:
+                problems.append("%s %s 重复 %s 文件：%s"
+                                % (label, gid, kind, "、".join(kinds[kind])))
+    return inventory, problems
+
+
+def _check_ce_ids(raw_ce_ids, gid, label, problems):
+    """CE ID 逐项验证（GPT 第十八轮 F18-01 + 冷读 Y-1/Y-1b + Gimi 中-1）。
+
+    v1/v2 两循环同调：逐项验 continuation_id 为非空字符串、查重复，
+    只返回规范化后的字符串。list/dict 等不可哈希值此前进了 ce_ids，
+    后续 set(ce_ids) 抛 TypeError 使真值门崩溃；重复 ID 此前被 set()
+    比较折叠、静默放过。
+    """
+    ce_ids = []
+    if not isinstance(raw_ce_ids, list):
+        problems.append("%s %s ce_ids 应为列表，实为 %s"
+                        % (gid, label, type(raw_ce_ids).__name__))
+        return ce_ids
+    seen = set()
+    for idx, cid in enumerate(raw_ce_ids):
+        if isinstance(cid, str) and cid:
+            if cid in seen:
+                problems.append(
+                    "%s %s CE 序号 %d continuation_id %s 与前面 CE 重复"
+                    % (gid, label, idx, cid))
+            else:
+                seen.add(cid)
+                ce_ids.append(cid)
+        else:
+            problems.append(
+                "%s %s CE 序号 %d continuation_id 应为非空字符串，实为 %s"
+                % (gid, label, idx, _bad_value_desc(cid)))
+    return ce_ids
 
 
 def check_truth_gates(v1, v2):
@@ -191,9 +345,22 @@ def check_truth_gates(v1, v2):
         if verdict == "未标注":
             problems.append("%s v1 仍为未标注（本轮已标注组不得残留未标注）" % gid)
             continue
-        ce_ids = g.get("ce_ids") or []
+        ce_ids = _check_ce_ids(g.get("ce_ids"), gid, "v1", problems)
+        # Gimi 低-1：ce_id_problems 为字符串时逐字符展开成垃圾问题。
+        # 只接受列表，其他类型记一条问题。
+        _probs = g.get("ce_id_problems") or []
+        if isinstance(_probs, list):
+            for p in _probs:
+                problems.append("%s v1 %s" % (gid, p))
+        else:
+            problems.append("%s v1 ce_id_problems 应为列表，实为 %s"
+                            % (gid, type(_probs).__name__))
         per_ce = g.get("manual_truth_per_ce")
         winner = g.get("manual_truth_winner_ce")
+        winner_ok = winner is None or isinstance(winner, str)
+        if not winner_ok:
+            problems.append("%s v1 winner_ce 应为字符串或 null，实为 %s"
+                            % (gid, _bad_value_desc(winner)))
         dups = g.get("manual_truth_duplicate_ces")
         if not isinstance(per_ce, dict):
             problems.append("%s v1 per_ce 应为对象" % gid)
@@ -217,9 +384,14 @@ def check_truth_gates(v1, v2):
         if set(per_ce) != set(ce_ids):
             problems.append("%s v1 per_ce 键集合与 CE 清单不一致" % gid)
         if verdict == "合法连接":
-            if winner is None or per_ce.get(winner) != "胜者":
+            if not winner_ok:
+                # 类型问题已记，跳过依赖 winner 的字典查询（per_ce.get
+                # 不可哈希 winner 会崩）；其余不变式继续查。
+                pass
+            elif winner is None or per_ce.get(winner) != "胜者":
                 problems.append("%s v1 合法连接组 winner 不是唯一胜者" % gid)
-            if any(v != "非胜者" for k, v in per_ce.items() if k != winner):
+            if winner_ok and any(v != "非胜者" for k, v in per_ce.items()
+                                 if k != winner):
                 problems.append("%s v1 合法连接组非 winner 的 per_ce 不全是非胜者"
                                 % gid)
             if dups:
@@ -250,6 +422,18 @@ def check_truth_gates(v1, v2):
         if g2.get("json_parse_error"):
             problems.append("%s v2 JSON 无法解析" % gid)
             continue
+        # Gimi 中-1 / 冷读 Y-1b：v2 循环此前完全不读 ce_id_problems、
+        # 不校验 ce_ids——v2 卡出现不可哈希/重复 continuation_id 时
+        # _card_entry 虽记了问题，门仍返回 []、main() 以退出码 0 静默
+        # 放行。与 v1 同调：先验 CE ID 再往下查。
+        _check_ce_ids(g2.get("ce_ids"), gid, "v2", problems)
+        _probs2 = g2.get("ce_id_problems") or []
+        if isinstance(_probs2, list):
+            for p in _probs2:
+                problems.append("%s v2 %s" % (gid, p))
+        else:
+            problems.append("%s v2 ce_id_problems 应为列表，实为 %s"
+                            % (gid, type(_probs2).__name__))
         verdict = g2.get("manual_truth_verdict")
         if not isinstance(verdict, str):
             problems.append("%s v2 verdict 应为字符串，实为 %s"
@@ -294,6 +478,29 @@ def _verdict_counts(data):
     return counts
 
 
+def _discovery_note(data):
+    """F18-03：控制台区分“冻结基准 22 组”与“目录实际发现数量”，
+    分母取冻结清单长度，不固定写死。
+
+    冷读 Y-3/Y-3b：发现数按实际存在 JSON 文件的条目计数（json_present），
+    并按 ID 集合比对写明缺谁、多谁——净数会掩盖“缺一多一”组合。
+    Gimi 低-2：文案写明计数口径是 JSON 文件。"""
+    frozen = len(EXPECTED_GROUP_IDS)
+    present = sorted(gid for gid, e in data.items()
+                     if isinstance(e, dict) and e.get("json_present"))
+    missing = sorted(EXPECTED_GROUP_IDS - set(present))
+    extra = sorted(set(present) - EXPECTED_GROUP_IDS)
+    base = "（冻结基准 %d 组；目录实际发现 %d 个条目" % (frozen, len(present))
+    if not missing and not extra:
+        return base + "，与基准一致；按 JSON 文件计）"
+    parts = []
+    if missing:
+        parts.append("缺 %d 个，缺：%s" % (len(missing), "、".join(missing)))
+    if extra:
+        parts.append("含 %d 个额外项，多：%s" % (len(extra), "、".join(extra)))
+    return base + "；" + "；".join(parts) + "；按 JSON 文件计）"
+
+
 def inventory_visual():
     out = {}
     for d in VISUAL_DIRS:
@@ -317,6 +524,12 @@ def main():
     v1 = inventory_cards(V1_DIR)
     v2 = inventory_cards(V2_DIR)
     problems = []
+    # F18-02：JSON、PNG、base64 三类分别清点目录；孤立文件与异常命名
+    # 在此报问题、进 manifest，退出码随 problems 非空而非零。
+    dir_v1, dir_problems_v1 = scan_directory_files(V1_DIR, "v1")
+    dir_v2, dir_problems_v2 = scan_directory_files(V2_DIR, "v2")
+    problems.extend(dir_problems_v1)
+    problems.extend(dir_problems_v2)
     # 校验循环走 v1/v2 并集、双向 .get（Gimi 中-2）：只走 v1 时，仅 v2 有的
     # 卡的 PNG 不会被检查，groups 里也没有它，summary 与 v2 计数自相矛盾。
     for gid in sorted(set(v1) | set(v2)):
@@ -413,6 +626,7 @@ def main():
             "manual_truth_annotated_v2": _verdict_counts(v2),
         },
         "groups": groups,
+        "directory_inventory": {"v1": dir_v1, "v2": dir_v2},
         "visual_materials": inventory_visual(),
         "visual_materials_remote": remote.get("visual_materials_remote"),
         "regeneration": {
@@ -429,14 +643,19 @@ def main():
     out_path = V2_DIR / "manifest.json"
     out_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1),
                         encoding="utf-8")
-    print("清点：v1 JSON %d/22，PNG %d/22，可解码 %d/22，远程 base64 %d/22"
-          % (manifest["summary"]["v1_json"], manifest["summary"]["v1_png"],
-             manifest["summary"]["v1_png_decodable"],
-             manifest["summary"]["v1_remote_b64"]))
-    print("清点：v2 JSON %d/22，PNG %d/22，可解码 %d/22，CE 共 %d 条"
-          % (manifest["summary"]["v2_json"], manifest["summary"]["v2_png"],
-             manifest["summary"]["v2_png_decodable"],
-             manifest["summary"]["v2_ce_total"]))
+    frozen = len(EXPECTED_GROUP_IDS)
+    print("清点：v1 JSON %d/%d，PNG %d/%d，可解码 %d/%d，远程 base64 %d/%d%s"
+          % (manifest["summary"]["v1_json"], frozen,
+             manifest["summary"]["v1_png"], frozen,
+             manifest["summary"]["v1_png_decodable"], frozen,
+             manifest["summary"]["v1_remote_b64"], frozen,
+             _discovery_note(v1)))
+    print("清点：v2 JSON %d/%d，PNG %d/%d，可解码 %d/%d，CE 共 %d 条%s"
+          % (manifest["summary"]["v2_json"], frozen,
+             manifest["summary"]["v2_png"], frozen,
+             manifest["summary"]["v2_png_decodable"], frozen,
+             manifest["summary"]["v2_ce_total"],
+             _discovery_note(v2)))
     print("清点：远程缺 base64：%s"
           % "、".join(manifest["summary"]["v1_remote_b64_missing"]))
     print("清点：问题 %d 项" % len(problems))
