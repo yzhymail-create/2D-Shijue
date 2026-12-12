@@ -410,7 +410,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "合法连接",
   "options": [
    "未标注",
    "合法连接",
@@ -419,10 +419,18 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "高",
+  "note": "CE041 唯一胜者：GA493 与 GA474 在 BX 处自然对齐平滑相接，dist=0.025，overlap_relation=covered_by cover_b=1.000；CE043 dist=1.475、relation=none。注：flash-lite 回答较简，未展开 CE043 对侧弧细节，胜者判定依据完整。",
+  "winner_ce": "CE041",
+  "duplicate_ces": [],
+  "review_model": "gemini-flash-lite-latest",
+  "review_round": "第一轮（hydrogen 503 后 fallback 一次）",
+  "per_ce": {
+   "CE041": "胜者",
+   "CE043": "非胜者"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

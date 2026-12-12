@@ -1,0 +1,239 @@
+# -*- coding: utf-8 -*-
+"""把 Gimi 22 组人工真值标注写回 v1 证据卡 JSON 的 manual_truth 字段。
+
+依据：qa/stitch_pilot/conflict_evidence_cards_20261210/Gimi人工真值标注_20261212.md
+（含 §6 CG010/CG021 hydrogen 复核结论，2026-12-12）。
+最终裁定：合法连接 11 组、重复观测 10 组、多分支节点 0 组、无法判断 1 组（CG008）。
+
+写回规则：
+- 只改每个 JSON 的 manual_truth 字段，其余字段逐字节不动（dump 用 indent=1、
+  ensure_ascii=False，与生成器一致；写前校验原 verdict 必须是“未标注”，
+  幂等：已写回且内容一致时跳过，不一致时报错退出）。
+- 合法连接组：winner_ce 为唯一胜者 CE；重复观测组：winner_ce=null，
+  duplicate_ces 列组内互为重复观测的 CE（不二选一，留待重叠区弧段合并/
+  去重规则定唯一代表边）；无法判断组：winner_ce=null，note 写明缺的证据。
+- per_ce：逐 CE 裁决（胜者 / 非胜者 / 无法判断），与标注报告逐组表一致；
+  唯二例外按组结论归一化并各组 note 写明：CG008 两格（报告表裁决栏写“非胜者”、
+  括号注“判不了”，以 §4 判不了清单为准归一化为“无法判断”）、CG011 CE095（见下）。
+- duplicate_ces 口径：列组内互为重复观测的 CE（观测同一物理对象/接续）；
+  per_ce 记该 CE 作为接续候选的裁决——能明确排除的记“非胜者”（CG011 的 CE095：
+  同侧重叠观测、未从焦点向右侧延续；CG012/CG013 的 CE104：同侧底边重影折返连接），
+  其余互为重复观测、无法二选一的记“无法判断”。CE095 留在 duplicate_ces 里（同一框的
+  重复观测）与记“非胜者”（不能当向右接续的候选）不冲突；CE104 连同一接续的观测都不是，
+  故 duplicate_ces 与 per_ce 胜者候选两边都不进。
+- CG021：confidence=中，note 必须写明复核模型为 flash-lite（hydrogen 429
+  额度用完，约 2026-12-13 16:00 CST 恢复后待 hydrogen 最终确认）。
+- CG010：按 §6 hydrogen 复核改判重复观测，原 flash-lite“同一多分支节点 +
+  CE095 胜者”作废，CE093/CE095/CE097 全部非胜者。
+
+运行：~/workspace/.py312/python/bin/python3.12 code/writeback_manual_truth_20261212.py
+（只改 v1 目录 22 个 JSON；v2 卡（20261212 目录）不改。）
+"""
+import json
+import sys
+from pathlib import Path
+
+_CODE_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _CODE_DIR.parent
+V1_DIR = _PROJECT_ROOT / "qa/stitch_pilot/conflict_evidence_cards_20261210"
+
+ANNOTATOR = "Gimi（Gemini）"
+ANNOTATED_AT = "2026-12-12"
+
+# gid -> (verdict, winner_ce, duplicate_ces, confidence, review_model, review_round, per_ce, note)
+WRITEBACK = {
+    "CG001": ("合法连接", "CE003", [], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE003": "胜者", "CE005": "非胜者"},
+              "CE003 唯一胜者：GA096 与 GA097 在重叠区完全共线重合为同一条物理外框线，"
+              "covered_by cover_a=1.000，dist=0.0、切线差 0.0；CE005 错连右侧另一条独立内框线 GA101，"
+              "dist=1.625、relation=none。"),
+    "CG002": ("合法连接", "CE004", [], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE004": "胜者", "CE006": "非胜者"},
+              "CE004 唯一胜者：外框竖线沿 x=26074.5 穿过块边界 y=234 上下连续，GA096 与 GA097 "
+              "在重叠区完全重合为同一矩形框，covered_by cover_a=1.000，dist=0.0；"
+              "CE006 错连左侧平行内框线 GA101，dist=1.125、relation=none。"),
+    "CG003": ("合法连接", "CE009", [], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE009": "胜者", "CE008": "非胜者"},
+              "CE009 唯一胜者：GA100 与 GA101 在重叠区完全重合，沿 x≈26025.625 的竖直内框线"
+              "跨块边界 y=234 延续，covered_by cover_a=1.000，dist=0.025；CE008 错连左侧平行"
+              "外框线 GA097，dist=1.6、relation=none。"),
+    "CG004": ("合法连接", "CE010", [], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE010": "胜者", "CE007": "非胜者"},
+              "CE010 唯一胜者：GA100 沿内侧框线到块边界截断，GA101 下半段与之完全重合后穿过"
+              "附着点向上闭合内框，covered_by cover_a=1.000，dist=0.025；CE007 错连右侧约 1.1 "
+              "单位处的平行外围框线 GA097，dist=1.1、relation=none。"),
+    "CG005": ("合法连接", "CE041", [], "高", "gemini-flash-lite-latest", "第一轮（hydrogen 503 后 fallback 一次）",
+              {"CE041": "胜者", "CE043": "非胜者"},
+              "CE041 唯一胜者：GA493 与 GA474 在 BX 处自然对齐平滑相接，dist=0.025，"
+              "overlap_relation=covered_by cover_b=1.000；CE043 dist=1.475、relation=none。"
+              "注：flash-lite 回答较简，未展开 CE043 对侧弧细节，胜者判定依据完整。"),
+    "CG006": ("重复观测", None, ["CE055", "CE058"], "高", "gemini-4-hydrogen", "第二轮（v2 卡）",
+              {"CE055": "无法判断", "CE058": "无法判断"},
+              "CE055 与 CE058 是同一物理接续的不同观测，不二选一：③焦点放大图三条弧完全共线"
+              "重合于同一条斜线，几何指标完全一致（dist=0.035、切线差 18.5°/18.4°），共享 BX "
+              "与虚拟投影点；GA558 与 GA570 分别来自 T_r02_c03 和 T_r03_c03 重叠区内同一条物理导线。"
+              "缺：重叠区弧段合并/去重规则，或 c03 侧对侧真实 BX 证据。"),
+    "CG007": ("重复观测", None, ["CE061", "CE062"], "中", "gemini-4-hydrogen", "延后补试（第一轮双模型 503，约 12 分钟后补试一次成功）",
+              {"CE061": "无法判断", "CE062": "无法判断"},
+              "CE061 与 CE062 是同一物理接续的不同观测，不二选一：bx_a、虚拟投影点、距离、切线差、"
+              "cover_a=1.000 完全一致；GA618 与 GA619 是相邻横向重叠块对同一条从 N15 向右上延伸的"
+              "物理导线的不同观测。缺：GA618 与 GA619 在重叠区未能合并为同一条全局弧的原因及下游"
+              "拼接证据（GA618 在 y≈497 处中断原因、y>534 处 GA619 的完整末端走向）。"),
+    "CG008": ("无法判断", None, [], "低", "gemini-flash-lite-latest", "第一轮（hydrogen 503 后 fallback 一次）；第二轮 v2 卡复核双模型 503 未完成",
+              {"CE064": "无法判断", "CE065": "无法判断"},
+              "判不了：CE064 与 CE065 争夺同一 BX 点 T_r03_c03-BX-007，几何指标高度相似（距离均为 "
+              "0.035，均为 covered_by，覆盖率 1.000/0.441 vs 1.000/0.248），均无对侧实体 BX、仅有"
+              "虚拟投影点。缺：①对侧更大范围放大裁剪；②更明确的局部走向依据（两条分支在焦点之外的"
+              "走向、哪条与 GA621 同线）。注：报告逐组表 CE064/CE065 裁决栏写“非胜者”、括号注"
+              "“判不了，两候选边竞争”，此处按 §4 判不了清单与整组结论归一化为“无法判断”。"),
+    "CG009": ("合法连接", "CE085", [], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE085": "胜者", "CE083": "非胜者", "CE084": "非胜者"},
+              "CE085 唯一胜者：GA901 与 GA902 在重叠区完全重合，同一条物理线跨块延续，covered_by "
+              "cover_a=1.000，dist=0.0、切线差 0.0，supporting_sources=3；CE083、CE084 均错连左侧"
+              "相邻独立线条（dist=1.75/1.858、relation=none）。注：焦点处标签堆叠，胜者判定主要"
+              "依据矢量示意图②与重叠关系字段。"),
+    "CG010": ("重复观测", None, ["CE093", "CE095", "CE097"], "高", "gemini-4-hydrogen", "§6 复核（v2 卡）",
+              {"CE093": "非胜者", "CE095": "非胜者", "CE097": "非胜者"},
+              "推翻 flash-lite 第二轮“同一多分支节点 + CE095 胜者”（作废，不得采用）：hydrogen §6 "
+              "复核确认焦点 [27989.8, 677.5] 度数 2，只有一条连续水平黑线直穿焦点；竖直方向 0 条真实"
+              "黑线——竖直穿过焦点的是蓝色块边界框线与橙色重叠区边界线，不是物理线。GA990 与 GA992 "
+              "是同一条线在上下重叠块的重复观测；GA991 是整个矩形框的完整观测，GA993 是同一矩形框"
+              "的上半部分观测。CE093/CE095/CE097 全部非胜者。与 CG020/CG022/CG011 的“度数 2、"
+              "重复观测”完全一致，§5 不一致 1 彻底关闭。缺：重叠区弧段合并/去重规则定唯一代表边。"),
+    "CG011": ("重复观测", None, ["CE095", "CE099", "CE103"], "中", "gemini-4-hydrogen", "第一轮",
+              {"CE095": "非胜者", "CE099": "无法判断", "CE103": "无法判断"},
+              "GA992、GA990、GA991、GA993 实质是 4 个相邻重叠块对同一个矩形线框的不同局部/完整观测，"
+              "不二选一；CE099 与 CE103 距离、切线差完全相同，仅凭图纸无法二选一。CE095 记“非胜者”："
+              "GA992 与 GA990 均从焦点出发共同向左、再共同向下，均未从焦点向右侧延续，不能当向右接续"
+              "的候选；但 CE095 仍是同一框的重复观测，故仍列在 duplicate_ces 里。缺：去掉标签遮挡的"
+              "高对比度焦点放大原图；更关键的是重复观测去重/主弧保留规则。"),
+    "CG012": ("重复观测", None, ["CE096", "CE100"], "中", "gemini-4-hydrogen", "第一轮",
+              {"CE096": "无法判断", "CE100": "无法判断", "CE104": "非胜者"},
+              "焦点 [27983.5, 654.2] 处物理上仅为一条竖直导线向下贯通；CE096 与 CE100 是同一物理接续"
+              "在不同重叠块中的不同观测，不二选一；CE104 为同侧图块底边重影折返连接，可明确排除。"
+              "缺：CE096 与 CE100 二选一的去重规则（两者对应同一物理延拓，几何指标无区分度）。"),
+    "CG013": ("重复观测", None, ["CE098", "CE102"], "中", "gemini-4-hydrogen", "第一轮",
+              {"CE098": "无法判断", "CE102": "无法判断", "CE104": "非胜者"},
+              "焦点位于矩形框左侧一条竖直连续直线的中段，无其他分支；CE098 与 CE102 是同一物理接续"
+              "在不同重叠块上的重复观测，不二选一；CE104 连接的是焦点上方同侧完全重叠的两条弧，可"
+              "明确排除。缺：CE098 与 CE102 二选一的去重规则。"),
+    "CG014": ("合法连接", "CE004", [], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE004": "胜者", "CE007": "非胜者"},
+              "CE004 唯一胜者：附着点处只有一条物理线沿垂直方向上下贯通；CE007 错连左侧平行线 GA100，"
+              "不在此交汇点上。"),
+    "CG015": ("合法连接", "CE003", [], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE003": "胜者", "CE008": "非胜者"},
+              "CE003 唯一胜者：附着点处只有一条连续纵向线条直穿块边界 y=234；CE008 错连右侧平行竖线"
+              "GA100，未交汇于该点。"),
+    "CG016": ("合法连接", "CE010", [], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE010": "胜者", "CE006": "非胜者"},
+              "CE010 唯一胜者：附着点处实际只有 1 条连续竖直直线经过；CE006 错连右侧另一条独立平行线"
+              "上的 GA096 端点，与 GA100/GA101 不交汇。"),
+    "CG017": ("合法连接", "CE009", [], "高", "gemini-4-hydrogen", "第二轮（v2 卡；第一轮 flash-lite 判无法判断）",
+              {"CE009": "胜者", "CE005": "非胜者"},
+              "CE009 唯一胜者：③焦点放大图清晰分辨左右两条平行竖直导线，GA101 沿 x=26025.625 竖直"
+              "穿过 VP:CE009 并与 GA100 完全重合，covered_by cover_a=1.000，切线差 0.0；CE005 企图从"
+              "左侧竖线横向跨越到右侧竖线，属跨线错接，dist=1.625、relation=none。"),
+    "CG018": ("合法连接", "CE047", [], "中", "gemini-4-hydrogen", "第一轮",
+              {"CE047": "胜者", "CE043": "非胜者"},
+              "CE047 唯一胜者：与 GA516 完全共线且 100% 重叠；CE043 与 GA516 无重叠、有明显横向错位"
+              "与切线夹角。置信度中：CE047 与 CE043 的 missing_fields 均含 bx_b 缺失与 supporting 为空，"
+              "且焦点标签堆叠致局部细节看不清；补无标签遮挡的焦点区域放大原图与矢量图可升为高。"),
+    "CG019": ("重复观测", None, ["CE096", "CE098"], "高", "gemini-4-hydrogen", "第二轮（v2 卡；第一轮 flash-lite 判无法判断）",
+              {"CE096": "无法判断", "CE098": "无法判断"},
+              "CE096 与 CE098 是同一物理接续的不同观测，不二选一：T_r01_c06 与 T_r01_c07 在横向重叠区内"
+              "于同一坐标 [27983.5, 654.2]、同一切向分别生成 BX，并与 GA990 的同一内部点形成完全共线"
+              "重合的接续候选。缺：对侧（T_r02_c06 侧）真实 bx_b 支撑；重叠区弧段合并/去重规则。"),
+    "CG020": ("重复观测", None, ["CE093", "CE099"], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE093": "无法判断", "CE099": "无法判断"},
+              "CE093 与 CE099 是同一物理接续的不同观测，不二选一：焦点处仅为 1 条连续水平黑线直穿图块"
+              "边界 x=27990、无分叉；T_r01_c06 与 T_r02_c06 在同一图纸坐标放置了两个 BX，并将同一条物理"
+              "黑线的不同截断长度版本接续到 T_r02_c07 的 GA991 上。缺：重叠分块间的去重/优先级裁决规则"
+              "或跨块主观测认定证据。"),
+    "CG021": ("重复观测", None, ["CE100", "CE102"], "中", "gemini-flash-lite-latest", "§6 复核（v2 卡）",
+              {"CE100": "无法判断", "CE102": "无法判断"},
+              "推翻 flash-lite 两轮的“看不清、无法判断”：③焦点放大图线条走向清晰——两条绿色全局弧"
+              "（GA992/GA993）垂直向下汇入底部红色 GA991，切线均为 [-0.0, -1.0]，水平方向无分支，"
+              "焦点处为纯粹纵向汇流，无分叉；GA992 与 GA993 是同一条物理线在两个横向重叠块中的重复观测，"
+              "不二选一（dist=0.0、切线差 0.0、均为 through_arc、cover_b 0.990/0.996、均 bx_b 缺失、"
+              "supporting=0）。⚠️ 复核模型为 flash-lite（hydrogen 调用返回 429，免费档每日 20 次额度已"
+              "用完，约 2026-12-13 16:00 CST 恢复后待 hydrogen 最终确认）；flash-lite 在本标注中有判错"
+              "前科（CG010 度数 4），故置信度只记中。若 hydrogen 仍看不清，则退回无法判断、按 §4 补证据"
+              "（更高分辨率原始拓扑数据或更大范围原图裁剪）。与 CG019/CG011–CG013 的“度数 2、重复观测”"
+              "完全一致，§5 不一致 2 有条件关闭。"),
+    "CG022": ("重复观测", None, ["CE097", "CE103"], "高", "gemini-4-hydrogen", "第一轮",
+              {"CE097": "无法判断", "CE103": "无法判断"},
+              "CE097 与 CE103 是上下重叠图块对同一条物理导线在 [27989.8, 677.5] 处转折进入 T_r01_c07 "
+              "的不同观测，不二选一：焦点处是单一 90° 直角转折，仅见 1 条线向下延伸、1 条线向右水平延伸"
+              "后折向下，无第三条线交汇。缺：图块合并/去重裁决规则（非图面裁剪证据不足）。"),
+}
+
+
+def main():
+    gids = sorted(WRITEBACK)
+    assert len(gids) == 22, "应为 22 组，实得 %d" % len(gids)
+    changed, skipped = [], []
+    for gid in gids:
+        verdict, winner, dups, conf, model, rnd, per_ce, note = WRITEBACK[gid]
+        path = V1_DIR / ("%s_evidence.json" % gid)
+        assert path.is_file(), "缺文件 %s" % path
+        data = json.loads(path.read_text(encoding="utf-8"))
+        ce_ids = [c["continuation_id"] for c in data["continuation_edges"]]
+        assert set(per_ce) == set(ce_ids), \
+            "%s per_ce 与 CE 清单不一致：%s vs %s" % (gid, sorted(per_ce), ce_ids)
+        if winner is not None:
+            assert winner in ce_ids, "%s winner %s 不在 CE 清单" % (gid, winner)
+        for d in dups:
+            assert d in ce_ids, "%s duplicate %s 不在 CE 清单" % (gid, d)
+        assert set(per_ce.values()) <= {"胜者", "非胜者", "无法判断"}, \
+            "%s per_ce 值域非法：%s" % (gid, sorted(set(per_ce.values())))
+        # Y-3（冷读）：结构不变式——合法连接组胜者唯一、其余全非胜者、无重复；
+        # 重复观测组无胜者、duplicate_ces 非空。防不住逐字转录错，但防口径错。
+        if verdict == "合法连接":
+            assert winner is not None and per_ce[winner] == "胜者", \
+                "%s 合法连接组 winner 的 per_ce 不是胜者" % gid
+            assert all(v == "非胜者" for k, v in per_ce.items() if k != winner), \
+                "%s 合法连接组非 winner 的 per_ce 不全是非胜者" % gid
+            assert dups == [], "%s 合法连接组 duplicate_ces 应为空" % gid
+        if verdict == "重复观测":
+            assert winner is None and dups, \
+                "%s 重复观测组 winner 应为 null 且 duplicate_ces 非空" % gid
+        if verdict == "无法判断":
+            assert winner is None and not dups, \
+                "%s 无法判断组 winner 应为 null 且 duplicate_ces 为空" % gid
+        assert verdict in data["manual_truth"]["options"], \
+            "%s verdict %s 不在选项内" % (gid, verdict)
+        new_truth = {
+            "verdict": verdict,
+            "options": list(data["manual_truth"]["options"]),
+            "annotator": ANNOTATOR,
+            "annotated_at": ANNOTATED_AT,
+            "confidence": conf,
+            "note": note,
+            "winner_ce": winner,
+            "duplicate_ces": list(dups),
+            "review_model": model,
+            "review_round": rnd,
+            "per_ce": dict(per_ce),
+        }
+        old = data["manual_truth"]
+        if old == new_truth:
+            skipped.append(gid)
+            continue
+        if old.get("verdict") not in (None, "未标注"):
+            raise SystemExit("%s 已有非默认值真值，拒绝覆盖：%s" % (gid, old))
+        data["manual_truth"] = new_truth
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=1),
+                        encoding="utf-8")
+        changed.append(gid)
+    print("写回：%d 组（%s）" % (len(changed), "、".join(changed) if changed else "无"))
+    print("跳过（已一致）：%d 组（%s）" % (len(skipped), "、".join(skipped) if skipped else "无"))
+    by_verdict = {}
+    for gid in gids:
+        by_verdict.setdefault(WRITEBACK[gid][0], []).append(gid)
+    for v, gs in by_verdict.items():
+        print("  %s：%d 组（%s）" % (v, len(gs), "、".join(gs)))
+
+
+if __name__ == "__main__":
+    main()

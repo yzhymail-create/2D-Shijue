@@ -468,7 +468,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "合法连接",
   "options": [
    "未标注",
    "合法连接",
@@ -477,10 +477,18 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "高",
+  "note": "CE003 唯一胜者：GA096 与 GA097 在重叠区完全共线重合为同一条物理外框线，covered_by cover_a=1.000，dist=0.0、切线差 0.0；CE005 错连右侧另一条独立内框线 GA101，dist=1.625、relation=none。",
+  "winner_ce": "CE003",
+  "duplicate_ces": [],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第一轮",
+  "per_ce": {
+   "CE003": "胜者",
+   "CE005": "非胜者"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

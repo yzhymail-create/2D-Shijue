@@ -598,7 +598,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "无法判断",
   "options": [
    "未标注",
    "合法连接",
@@ -607,10 +607,18 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "低",
+  "note": "判不了：CE064 与 CE065 争夺同一 BX 点 T_r03_c03-BX-007，几何指标高度相似（距离均为 0.035，均为 covered_by，覆盖率 1.000/0.441 vs 1.000/0.248），均无对侧实体 BX、仅有虚拟投影点。缺：①对侧更大范围放大裁剪；②更明确的局部走向依据（两条分支在焦点之外的走向、哪条与 GA621 同线）。注：报告逐组表 CE064/CE065 裁决栏写“非胜者”、括号注“判不了，两候选边竞争”，此处按 §4 判不了清单与整组结论归一化为“无法判断”。",
+  "winner_ce": null,
+  "duplicate_ces": [],
+  "review_model": "gemini-flash-lite-latest",
+  "review_round": "第一轮（hydrogen 503 后 fallback 一次）；第二轮 v2 卡复核双模型 503 未完成",
+  "per_ce": {
+   "CE064": "无法判断",
+   "CE065": "无法判断"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

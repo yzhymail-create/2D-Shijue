@@ -629,7 +629,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -638,10 +638,21 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "高",
+  "note": "CE097 与 CE103 是上下重叠图块对同一条物理导线在 [27989.8, 677.5] 处转折进入 T_r01_c07 的不同观测，不二选一：焦点处是单一 90° 直角转折，仅见 1 条线向下延伸、1 条线向右水平延伸后折向下，无第三条线交汇。缺：图块合并/去重裁决规则（非图面裁剪证据不足）。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE097",
+   "CE103"
+  ],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第一轮",
+  "per_ce": {
+   "CE097": "无法判断",
+   "CE103": "无法判断"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

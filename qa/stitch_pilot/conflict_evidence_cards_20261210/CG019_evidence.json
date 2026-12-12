@@ -629,7 +629,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -638,10 +638,21 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "高",
+  "note": "CE096 与 CE098 是同一物理接续的不同观测，不二选一：T_r01_c06 与 T_r01_c07 在横向重叠区内于同一坐标 [27983.5, 654.2]、同一切向分别生成 BX，并与 GA990 的同一内部点形成完全共线重合的接续候选。缺：对侧（T_r02_c06 侧）真实 bx_b 支撑；重叠区弧段合并/去重规则。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE096",
+   "CE098"
+  ],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第二轮（v2 卡；第一轮 flash-lite 判无法判断）",
+  "per_ce": {
+   "CE096": "无法判断",
+   "CE098": "无法判断"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

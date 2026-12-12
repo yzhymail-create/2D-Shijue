@@ -943,7 +943,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -952,10 +952,23 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "高",
+  "note": "推翻 flash-lite 第二轮“同一多分支节点 + CE095 胜者”（作废，不得采用）：hydrogen §6 复核确认焦点 [27989.8, 677.5] 度数 2，只有一条连续水平黑线直穿焦点；竖直方向 0 条真实黑线——竖直穿过焦点的是蓝色块边界框线与橙色重叠区边界线，不是物理线。GA990 与 GA992 是同一条线在上下重叠块的重复观测；GA991 是整个矩形框的完整观测，GA993 是同一矩形框的上半部分观测。CE093/CE095/CE097 全部非胜者。与 CG020/CG022/CG011 的“度数 2、重复观测”完全一致，§5 不一致 1 彻底关闭。缺：重叠区弧段合并/去重规则定唯一代表边。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE093",
+   "CE095",
+   "CE097"
+  ],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "§6 复核（v2 卡）",
+  "per_ce": {
+   "CE093": "非胜者",
+   "CE095": "非胜者",
+   "CE097": "非胜者"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

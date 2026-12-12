@@ -503,7 +503,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "合法连接",
   "options": [
    "未标注",
    "合法连接",
@@ -512,10 +512,18 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "高",
+  "note": "CE004 唯一胜者：附着点处只有一条物理线沿垂直方向上下贯通；CE007 错连左侧平行线 GA100，不在此交汇点上。",
+  "winner_ce": "CE004",
+  "duplicate_ces": [],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第一轮",
+  "per_ce": {
+   "CE004": "胜者",
+   "CE007": "非胜者"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

@@ -598,7 +598,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -607,10 +607,21 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "中",
+  "note": "CE061 与 CE062 是同一物理接续的不同观测，不二选一：bx_a、虚拟投影点、距离、切线差、cover_a=1.000 完全一致；GA618 与 GA619 是相邻横向重叠块对同一条从 N15 向右上延伸的物理导线的不同观测。缺：GA618 与 GA619 在重叠区未能合并为同一条全局弧的原因及下游拼接证据（GA618 在 y≈497 处中断原因、y>534 处 GA619 的完整末端走向）。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE061",
+   "CE062"
+  ],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "延后补试（第一轮双模型 503，约 12 分钟后补试一次成功）",
+  "per_ce": {
+   "CE061": "无法判断",
+   "CE062": "无法判断"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

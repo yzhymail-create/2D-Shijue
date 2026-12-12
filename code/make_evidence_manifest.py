@@ -110,10 +110,8 @@ def main():
             problems.append("%s PNG 不可解码" % gid)
         if v1[gid]["ce_count"] != v2[gid]["ce_count"]:
             problems.append("%s v1/v2 CE 数不一致" % gid)
-        if v1[gid]["manual_truth_verdict"] != "未标注":
-            problems.append("%s v1 真值不是未标注" % gid)
-        if v2[gid]["manual_truth_verdict"] != "未标注":
-            problems.append("%s v2 真值不是未标注" % gid)
+        # 真值已标注不是问题（2026-12-12 写回后 v1 22 组均已标注；只记录 verdict，
+        # 不再当问题报；旧口径“不是未标注即问题”随写回作废，见台账 §三十八）。
     remote_b64 = set(remote.get("remote_b64_present", []))
     for gid in v1:
         v1[gid]["remote_b64_present"] = (
@@ -148,6 +146,17 @@ def main():
             "manual_truth_all_unannotated": all(
                 g.get("manual_truth_verdict") == "未标注"
                 for g in list(v1.values()) + list(v2.values())),
+            # 写回后（2026-12-12）v1 22 组均已标注：按 verdict 计数，供复核。
+            "manual_truth_annotated_v1": {
+                v: sum(1 for g in v1.values()
+                       if g.get("manual_truth_verdict") == v)
+                for v in sorted({g.get("manual_truth_verdict")
+                                 for g in v1.values()})},
+            "manual_truth_annotated_v2": {
+                v: sum(1 for g in v2.values()
+                       if g.get("manual_truth_verdict") == v)
+                for v in sorted({g.get("manual_truth_verdict")
+                                 for g in v2.values()})},
         },
         "groups": {gid: {"v1": v1[gid], "v2": v2[gid]}
                    for gid in sorted(v1)},

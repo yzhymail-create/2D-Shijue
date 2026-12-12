@@ -943,7 +943,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -952,10 +952,22 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "中",
+  "note": "焦点位于矩形框左侧一条竖直连续直线的中段，无其他分支；CE098 与 CE102 是同一物理接续在不同重叠块上的重复观测，不二选一；CE104 连接的是焦点上方同侧完全重叠的两条弧，可明确排除。缺：CE098 与 CE102 二选一的去重规则。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE098",
+   "CE102"
+  ],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第一轮",
+  "per_ce": {
+   "CE098": "无法判断",
+   "CE102": "无法判断",
+   "CE104": "非胜者"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

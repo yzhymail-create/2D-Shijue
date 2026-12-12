@@ -645,7 +645,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -654,10 +654,21 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "中",
+  "note": "推翻 flash-lite 两轮的“看不清、无法判断”：③焦点放大图线条走向清晰——两条绿色全局弧（GA992/GA993）垂直向下汇入底部红色 GA991，切线均为 [-0.0, -1.0]，水平方向无分支，焦点处为纯粹纵向汇流，无分叉；GA992 与 GA993 是同一条物理线在两个横向重叠块中的重复观测，不二选一（dist=0.0、切线差 0.0、均为 through_arc、cover_b 0.990/0.996、均 bx_b 缺失、supporting=0）。⚠️ 复核模型为 flash-lite（hydrogen 调用返回 429，免费档每日 20 次额度已用完，约 2026-12-13 16:00 CST 恢复后待 hydrogen 最终确认）；flash-lite 在本标注中有判错前科（CG010 度数 4），故置信度只记中。若 hydrogen 仍看不清，则退回无法判断、按 §4 补证据（更高分辨率原始拓扑数据或更大范围原图裁剪）。与 CG019/CG011–CG013 的“度数 2、重复观测”完全一致，§5 不一致 2 有条件关闭。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE100",
+   "CE102"
+  ],
+  "review_model": "gemini-flash-lite-latest",
+  "review_round": "§6 复核（v2 卡）",
+  "per_ce": {
+   "CE100": "无法判断",
+   "CE102": "无法判断"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

@@ -645,7 +645,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -654,10 +654,21 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "高",
+  "note": "CE093 与 CE099 是同一物理接续的不同观测，不二选一：焦点处仅为 1 条连续水平黑线直穿图块边界 x=27990、无分叉；T_r01_c06 与 T_r02_c06 在同一图纸坐标放置了两个 BX，并将同一条物理黑线的不同截断长度版本接续到 T_r02_c07 的 GA991 上。缺：重叠分块间的去重/优先级裁决规则或跨块主观测认定证据。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE093",
+   "CE099"
+  ],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第一轮",
+  "per_ce": {
+   "CE093": "无法判断",
+   "CE099": "无法判断"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

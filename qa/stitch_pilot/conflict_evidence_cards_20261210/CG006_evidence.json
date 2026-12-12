@@ -582,7 +582,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -591,10 +591,21 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "高",
+  "note": "CE055 与 CE058 是同一物理接续的不同观测，不二选一：③焦点放大图三条弧完全共线重合于同一条斜线，几何指标完全一致（dist=0.035、切线差 18.5°/18.4°），共享 BX 与虚拟投影点；GA558 与 GA570 分别来自 T_r02_c03 和 T_r03_c03 重叠区内同一条物理导线。缺：重叠区弧段合并/去重规则，或 c03 侧对侧真实 BX 证据。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE055",
+   "CE058"
+  ],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第二轮（v2 卡）",
+  "per_ce": {
+   "CE055": "无法判断",
+   "CE058": "无法判断"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

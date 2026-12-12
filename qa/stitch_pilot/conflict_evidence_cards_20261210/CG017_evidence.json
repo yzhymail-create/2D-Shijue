@@ -503,7 +503,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "合法连接",
   "options": [
    "未标注",
    "合法连接",
@@ -512,10 +512,18 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "高",
+  "note": "CE009 唯一胜者：③焦点放大图清晰分辨左右两条平行竖直导线，GA101 沿 x=26025.625 竖直穿过 VP:CE009 并与 GA100 完全重合，covered_by cover_a=1.000，切线差 0.0；CE005 企图从左侧竖线横向跨越到右侧竖线，属跨线错接，dist=1.625、relation=none。",
+  "winner_ce": "CE009",
+  "duplicate_ces": [],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第二轮（v2 卡；第一轮 flash-lite 判无法判断）",
+  "per_ce": {
+   "CE009": "胜者",
+   "CE005": "非胜者"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

@@ -1,0 +1,30 @@
+{
+ "baseline_remote_main": "2ee699c06",
+ "method": "对 qa/stitch_pilot/conflict_evidence_cards_20261210/ 整目录逐文件核对（40 个文件）；对 qa/work_acceptance_r03c04/visual_check_20261208/ 与 qa/stitch_pilot/whole_image_check_20261208/ 逐目录查询，均存在",
+ "remote_b64_present": [
+  "CG001_evidence.png.b64.txt",
+  "CG002_evidence.png.b64.txt",
+  "CG003_evidence.png.b64.txt",
+  "CG004_evidence.png.b64.txt",
+  "CG005_evidence.png.b64.txt",
+  "CG006_evidence.png.b64.txt",
+  "CG007_evidence.png.b64.txt",
+  "CG008_evidence.png.b64.txt",
+  "CG009_evidence.png.b64.txt",
+  "CG010_evidence.png.b64.txt",
+  "CG011_evidence.png.b64.txt",
+  "CG012_evidence.png.b64.txt",
+  "CG013_evidence.png.b64.txt",
+  "CG014_evidence.png.b64.txt",
+  "CG015_evidence.png.b64.txt",
+  "CG016_evidence.png.b64.txt",
+  "CG017_evidence.png.b64.txt"
+ ],
+ "remote_json_present_count": 22,
+ "source": "GitHub contents API（只读），远程 main 2ee699c06",
+ "verified_at": "2026-12-12",
+ "visual_materials_remote": {
+  "qa/stitch_pilot/whole_image_check_20261208": "present（远程有此目录，8 个文件）",
+  "qa/work_acceptance_r03c04/visual_check_20261208": "present（远程有此目录，5 个文件）"
+ }
+}

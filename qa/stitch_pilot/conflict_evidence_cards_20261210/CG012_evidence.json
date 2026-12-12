@@ -943,7 +943,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -952,10 +952,22 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "中",
+  "note": "焦点 [27983.5, 654.2] 处物理上仅为一条竖直导线向下贯通；CE096 与 CE100 是同一物理接续在不同重叠块中的不同观测，不二选一；CE104 为同侧图块底边重影折返连接，可明确排除。缺：CE096 与 CE100 二选一的去重规则（两者对应同一物理延拓，几何指标无区分度）。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE096",
+   "CE100"
+  ],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第一轮",
+  "per_ce": {
+   "CE096": "无法判断",
+   "CE100": "无法判断",
+   "CE104": "非胜者"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

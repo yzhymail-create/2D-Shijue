@@ -943,7 +943,7 @@
   }
  ],
  "manual_truth": {
-  "verdict": "未标注",
+  "verdict": "重复观测",
   "options": [
    "未标注",
    "合法连接",
@@ -952,10 +952,23 @@
    "错误连接",
    "无法判断"
   ],
-  "annotator": null,
-  "annotated_at": null,
-  "confidence": null,
-  "note": ""
+  "annotator": "Gimi（Gemini）",
+  "annotated_at": "2026-12-12",
+  "confidence": "中",
+  "note": "GA992、GA990、GA991、GA993 实质是 4 个相邻重叠块对同一个矩形线框的不同局部/完整观测，不二选一；CE099 与 CE103 距离、切线差完全相同，仅凭图纸无法二选一。CE095 记“非胜者”：GA992 与 GA990 均从焦点出发共同向左、再共同向下，均未从焦点向右侧延续，不能当向右接续的候选；但 CE095 仍是同一框的重复观测，故仍列在 duplicate_ces 里。缺：去掉标签遮挡的高对比度焦点放大原图；更关键的是重复观测去重/主弧保留规则。",
+  "winner_ce": null,
+  "duplicate_ces": [
+   "CE095",
+   "CE099",
+   "CE103"
+  ],
+  "review_model": "gemini-4-hydrogen",
+  "review_round": "第一轮",
+  "per_ce": {
+   "CE095": "非胜者",
+   "CE099": "无法判断",
+   "CE103": "无法判断"
+  }
  },
  "notes": [
   "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",

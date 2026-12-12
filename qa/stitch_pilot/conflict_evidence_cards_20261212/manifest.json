@@ -1,11 +1,11 @@
 {
  "generated_by": "code/make_evidence_manifest.py",
  "generated_at": "2026-12-12",
- "baseline_remote_main": "bdad3721",
+ "baseline_remote_main": "2ee699c06",
  "remote_inventory": {
-  "source": "GitHub contents API（只读 get_file_contents），远程 main bdad3721",
+  "source": "GitHub contents API（只读），远程 main 2ee699c06",
   "verified_at": "2026-12-12",
-  "method": "对 qa/stitch_pilot/conflict_evidence_cards_20261210/ 整目录逐文件核对（40 个文件）；对 qa/work_acceptance_r03c04/visual_check_20261208/ 与 qa/stitch_pilot/whole_image_check_20261208/ 逐目录查询，均返回不存在"
+  "method": "对 qa/stitch_pilot/conflict_evidence_cards_20261210/ 整目录逐文件核对（40 个文件）；对 qa/work_acceptance_r03c04/visual_check_20261208/ 与 qa/stitch_pilot/whole_image_check_20261208/ 逐目录查询，均存在"
  },
  "cards_v1_dir": "qa/stitch_pilot/conflict_evidence_cards_20261210",
  "cards_v2_dir": "qa/stitch_pilot/conflict_evidence_cards_20261212",
@@ -26,7 +26,15 @@
   "v2_png": 22,
   "v2_png_decodable": 22,
   "v2_ce_total": 49,
-  "manual_truth_all_unannotated": true
+  "manual_truth_all_unannotated": false,
+  "manual_truth_annotated_v1": {
+   "合法连接": 11,
+   "无法判断": 1,
+   "重复观测": 10
+  },
+  "manual_truth_annotated_v2": {
+   "未标注": 22
+  }
  },
  "groups": {
   "CG001": {
@@ -44,7 +52,7 @@
      "CE005"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -81,7 +89,7 @@
      "CE006"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -118,7 +126,7 @@
      "CE008"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -155,7 +163,7 @@
      "CE007"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -192,7 +200,7 @@
      "CE043"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -229,7 +237,7 @@
      "CE058"
     ],
     "tile_count": 4,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -266,7 +274,7 @@
      "CE062"
     ],
     "tile_count": 4,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -303,7 +311,7 @@
      "CE065"
     ],
     "tile_count": 4,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "无法判断",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -341,7 +349,7 @@
      "CE084"
     ],
     "tile_count": 4,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -380,7 +388,7 @@
      "CE097"
     ],
     "tile_count": 4,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -419,7 +427,7 @@
      "CE103"
     ],
     "tile_count": 4,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -458,7 +466,7 @@
      "CE104"
     ],
     "tile_count": 4,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -497,7 +505,7 @@
      "CE104"
     ],
     "tile_count": 4,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -535,7 +543,7 @@
      "CE007"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -572,7 +580,7 @@
      "CE008"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -609,7 +617,7 @@
      "CE006"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -646,7 +654,7 @@
      "CE005"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -683,7 +691,7 @@
      "CE043"
     ],
     "tile_count": 2,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "合法连接",
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -720,7 +728,7 @@
      "CE098"
     ],
     "tile_count": 3,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -757,7 +765,7 @@
      "CE099"
     ],
     "tile_count": 3,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -794,7 +802,7 @@
      "CE102"
     ],
     "tile_count": 3,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -831,7 +839,7 @@
      "CE103"
     ],
     "tile_count": 3,
-    "manual_truth_verdict": "未标注",
+    "manual_truth_verdict": "重复观测",
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -997,8 +1005,8 @@
   }
  },
  "visual_materials_remote": {
-  "qa/stitch_pilot/whole_image_check_20261208": "absent（远程无此目录）",
-  "qa/work_acceptance_r03c04/visual_check_20261208": "absent（远程无此目录）"
+  "qa/stitch_pilot/whole_image_check_20261208": "present（远程有此目录，8 个文件）",
+  "qa/work_acceptance_r03c04/visual_check_20261208": "present（远程有此目录，5 个文件）"
  },
  "regeneration": {
   "cards": "PYTHONPATH=.pylibs <py312>/python3.12 code/make_conflict_evidence_cards.py（v2，写新目录；重跑逐字节一致，2026-12-12 实测）",
