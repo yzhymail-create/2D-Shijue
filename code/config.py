@@ -663,6 +663,13 @@ T5_FAILURES_JSON_PREFIX = "T5_failures_"  # T5 失败明细 JSON 文件名前缀
 CONFLICT_EVIDENCE_CONTEXT_UNITS = 60.0  # 焦点外扩上下文（图纸单位/每侧）
 CONFLICT_EVIDENCE_CARD_WIDTH_PX = 2400   # 证据卡画布宽（px）
 CONFLICT_EVIDENCE_SOURCE_JSON = "qa/stitch_pilot/stitch_result_65tiles.json"
-CONFLICT_EVIDENCE_OUT_DIRNAME = "qa/stitch_pilot/conflict_evidence_cards_20261210"
+# v2（2026-12-12，GPT 第十四轮补充核验 §2）：证据字段口径规范化 +
+# 新增③焦点放大图。v1 目录 conflict_evidence_cards_20261210 为原始
+# 证据，不覆盖、不删除；v2 只写新目录。
+CONFLICT_EVIDENCE_OUT_DIRNAME = "qa/stitch_pilot/conflict_evidence_cards_20261212"
+CONFLICT_EVIDENCE_OUT_DIRNAME_V1 = "qa/stitch_pilot/conflict_evidence_cards_20261210"
+CONFLICT_EVIDENCE_FOCUS_MARGIN_UNITS = 10.0  # 焦点放大图：焦点包围盒外扩/侧
+CONFLICT_EVIDENCE_FOCUS_MIN_SPAN_UNITS = 20.0  # 焦点窗口最小边长（图纸单位）
+CONFLICT_EVIDENCE_FOCUS_MAX_HEIGHT_PX = 1400  # 焦点放大图高度封顶（px）
 CONFLICT_EVIDENCE_TRUTH_OPTIONS = ("未标注", "合法连接", "同一多分支节点",
                                     "重复观测", "错误连接", "无法判断")

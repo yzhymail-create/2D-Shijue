@@ -1,20 +1,29 @@
 # -*- coding: utf-8 -*-
-"""GPT 第十三轮复审任务 B：冲突证据可视化（CG001–CG022，每组一张证据卡）。
+"""GPT 第十三轮复审任务 B：冲突证据可视化（CG001–CG022，每组一张证据卡），
+v2（2026-12-12，GPT 第十四轮补充核验 §2）：证据字段口径规范化
+（missing_fields 只含必需缺失，与 ranking 同源；说明性缺失另列
+informational_missing_fields）+ 新增③焦点放大图。
 
 只读 stitch_result_65tiles.json + 各块 work JSON + 各块渲染图（qa/tiles），
 不改生产代码、不改阈值、不跑 Kaggle、不推仓。产物：
-  qa/stitch_pilot/conflict_evidence_cards_20261210/<CGxxx>_evidence.png
-  qa/stitch_pilot/conflict_evidence_cards_20261210/<CGxxx>_evidence.json
-  qa/stitch_pilot/conflict_evidence_cards_20261210/README.md
+  qa/stitch_pilot/conflict_evidence_cards_20261212/<CGxxx>_evidence.png
+  qa/stitch_pilot/conflict_evidence_cards_20261212/<CGxxx>_evidence.json
+  qa/stitch_pilot/conflict_evidence_cards_20261212/README.md
+  qa/stitch_pilot/conflict_evidence_cards_20261212/manifest.json（另由
+  code/make_evidence_manifest.py 生成）
+v1 产物在 qa/stitch_pilot/conflict_evidence_cards_20261210/，原始证据不覆盖。
 参数只在 code/config.py（CONFLICT_EVIDENCE_*）。
 
 每张卡自上而下：标题/裁决行 → 各相关块局部裁剪并排（窗口=焦点外扩
 CONTEXT_UNITS，叠加弧折线/BX/虚拟投影点/CE 箭头/ID 标注）→ 全窗口
-示意图（块框、重叠区、全部候选弧、附着点、图例）→ 逐 CE 证据表。
+示意图（块框、重叠区、全部候选弧、附着点、图例）→ 焦点放大图（③，
+与示意图同一画法、更紧的窗口）→ 逐 CE 证据表（④）。
 人工真值字段默认“未标注”，由人工在 JSON 里填。
 
 运行：PYTHONPATH=.pylibs <py312>/python3.12 code/make_conflict_evidence_cards.py
 （系统 python3.12 stdlib 缺 json，别用它；见任务要求）
+样例：... make_conflict_evidence_cards.py CG006 CG010（只生成指定组，先做
+样例修复、看图验收后再全量生成；全量生成不覆盖 v1 原始证据）。
 """
 import hashlib
 import json
@@ -101,23 +110,94 @@ def short_obs(full_id):
     return ":".join(parts[-2:]) if len(parts) >= 2 else full_id
 
 
-def merged_missing_fields(ce, audit_entry, ranking_missing, rel_by_ce, cid):
-    """PNG 逐 CE 表与 JSON 共用的合并缺失项（冷读 B-🟡1，2026-12-10）：
-    排名缺失 + 本卡补算 3 项（bx_b 缺失 / supporting 为空 / 无重叠
-    关系）+ 切线缺失。两处同源，PNG 表不得只取排名缺失。"""
+TANGENT_FIELDS = ("bx_tangent_diff_deg", "arc_tangent_diff_deg")
+
+
+def normalize_evidence_fields(ce, audit_entry, ranking_missing, rel_by_ce, cid):
+    """逐 CE 证据字段的唯一规范化来源（GPT 第十四轮补充核验 §2，2026-12-12）。
+
+    根因：旧 `merged_missing_fields` 把两类不同性质的缺失塞进同一个
+    `missing_fields`，而 `evidence_completeness` 照抄 ranking（ranking
+    只算切线缺失）——于是 45 条 through_arc CE 全出现
+    `complete` + `missing_fields` 非空、ranking 缺失却为空的矛盾
+    （CG006 CE055/CE058 只是被抽查到的两例，全量 22 组 49 条 CE
+    中 45 条 through_arc 全部如此；4 条 coincident_bx 本来就无缺失）。
+
+    分类口径（与补充核验建议一致）：
+    - required（必需缺失）：决定完整度的缺失，目前只有两项切线差
+      缺失。卡片不得新增必需项——必需缺失必须与 ranking 同源，
+      否则生成时直接报错，不静默写出不一致的 JSON。
+    - informational（说明性缺失）：不降低完整度，仅作说明——
+      through_arc 的 bx_b 缺失（该 kind 对侧本来就没有独立 BX，
+      只有虚拟投影点）、supporting 为空（无重复观测）、无曲线
+      重叠关系。
+    - 非 through_arc 的 CE 若 bx_b 缺失，是真缺失（该 kind 对侧
+      BX 应存在），计入 required；当前数据 4 条 coincident_bx
+      的 bx_b 均存在，此分支只作防御。
+    - completeness 只由必需缺失决定（与
+      `stitch_pilot._evidence_fields` 同规则）：必需缺失为空 complete、
+      两项切线都缺 missing、其余 partial。绝不出现 complete +
+      必需缺失非空的矛盾（这正是 CG006 问题的根因）。
+    """
     e, a = ce or {}, audit_entry or {}
-    missing = list(ranking_missing or [])
+    ranking_missing = list(ranking_missing or [])
+    for k in ranking_missing:
+        if k not in TANGENT_FIELDS:
+            raise ValueError(
+                "%s: ranking 缺失字段 %r 不在切线字段内，卡片无法分类"
+                % (cid, k))
+    tangent_missing = [k for k in TANGENT_FIELDS if e.get(k) is None]
+    required = sorted({("%s缺失" % k) for k in ranking_missing}
+                      | {("%s缺失" % k) for k in tangent_missing})
+    informational = []
     if e.get("bx_b") is None and a.get("bx_b") is None:
-        missing.append("bx_b缺失（through_arc：对侧无重合BX，只有虚拟投影点）")
+        kind = e.get("kind") or a.get("kind")
+        if kind == "through_arc":
+            informational.append(
+                "bx_b缺失（through_arc：对侧无重合BX，只有虚拟投影点）")
+        else:
+            required = sorted(set(required) | {"bx_b缺失（对侧 BX 应存在）"})
     if not e.get("supporting") and not (a.get("supporting_sources")):
-        missing.append("supporting为空（无其他BX对同物理接续的重复观测）")
+        informational.append("supporting为空（无其他BX对同物理接续的重复观测）")
     if cid not in (rel_by_ce or {}):
-        missing.append("arc_overlap_relations中无本CE的曲线重叠关系")
-    if e.get("bx_tangent_diff_deg") is None:
-        missing.append("bx_tangent_diff_deg缺失")
-    if e.get("arc_tangent_diff_deg") is None:
-        missing.append("arc_tangent_diff_deg缺失")
-    return sorted(set(missing))
+        informational.append("arc_overlap_relations中无本CE的曲线重叠关系")
+    if len(tangent_missing) == 0:
+        tangent_completeness = "complete"
+    elif len(tangent_missing) == 2:
+        tangent_completeness = "missing"
+    else:
+        tangent_completeness = "partial"
+    # 完整度只由必需缺失决定（与 stitch_pilot._evidence_fields 同规则，
+    # 当前数据必需缺失只有切线两项，故与 ranking 的 complete/partial/
+    # missing 逐字一致）：必需缺失为空 complete；两项切线都缺 missing；
+    # 其余（缺一项切线、或防御分支的非切线必需缺失）partial。绝不出现
+    # complete + 必需缺失非空的矛盾（这正是 CG006 问题的根因）。
+    if not required:
+        completeness = "complete"
+    elif tangent_completeness == "missing":
+        completeness = "missing"
+    else:
+        completeness = "partial"
+    return {"required": required,
+            "informational": sorted(set(informational)),
+            "completeness": completeness}
+
+
+def assert_evidence_consistency(cid, normalized, ranking_entry):
+    """详情与 ranking 的证据字段一致性断言（生成时 fail-closed）：
+    必需缺失与 ranking 的 missing_fields 逐字对应、完整度一致。
+    任一不符即抛错，不写出不一致的 JSON。"""
+    r = ranking_entry or {}
+    want_missing = sorted({("%s缺失" % k) for k in (r.get("missing_fields") or [])})
+    if sorted(normalized["required"]) != want_missing:
+        raise ValueError(
+            "%s: 必需缺失与 ranking 不一致：详情 %s vs ranking %s"
+            % (cid, normalized["required"], want_missing))
+    if normalized["completeness"] != r.get("evidence_completeness"):
+        raise ValueError(
+            "%s: 完整度与 ranking 不一致：详情 %s vs ranking %s"
+            % (cid, normalized["completeness"],
+               r.get("evidence_completeness")))
 
 
 class _LabelPlacer:
@@ -129,7 +209,7 @@ class _LabelPlacer:
     不重叠（留 6px 间隙）且夹在画布内的位置；标签与锚点之间画引线
     （_label 里画），保证焦点处每个标签都可读。"""
 
-    _RADII = (36, 62, 90, 120, 155, 195, 240, 290)
+    _RADII = (36, 62, 90, 120, 155, 195, 240, 290, 350, 420, 500)
     _ANGLES = tuple(math.pi * k / 4 for k in range(8))
 
     def __init__(self, panel_w, panel_h):
@@ -298,9 +378,15 @@ class CardBuilder:
                              outline=col, width=2)
 
     def _draw_markers(self, draw, xform, group, fnt_small, label=True,
-                      panel_w=2400, panel_h=1600):
-        """BX 菱形、虚拟投影点、附着点、CE 箭头。返回标注清单供图例核对。"""
-        placer = _LabelPlacer(panel_w, panel_h)
+                      panel_w=2400, panel_h=1600, placer=None):
+        """BX 菱形、虚拟投影点、附着点、CE 箭头。返回标注清单供图例核对。
+        placer 由调用方传入时共用（示意图里 GA 标签与 BX/CE/VP 标签
+        必须进同一个防堆叠器，否则两拨标签互相遮挡——v2 样例复核发现）；
+        不传时自建（裁剪图只用这一拨标签）。自建的才在此 flush，
+        共用的由调用方统一 flush。"""
+        own_placer = placer is None
+        if own_placer:
+            placer = _LabelPlacer(panel_w, panel_h)
         marks = []
         for bx_id in group.get("bx_ids", []):
             b = self.bx.get(bx_id)
@@ -366,7 +452,8 @@ class CardBuilder:
                         mx, my = (a_xy[0] + b_xy[0]) / 2, (a_xy[1] + b_xy[1]) / 2
                         self._label(draw, (mx, my), cid, fnt_small,
                                     color=col, placer=placer)
-        placer.flush(draw)
+        if own_placer:
+            placer.flush(draw)
         return marks
 
     @staticmethod
@@ -476,8 +563,10 @@ class CardBuilder:
                 a, b = xf((r[0], r[3])), xf((r[2], r[1]))
                 draw.rectangle([a, b], fill="#FFF7CC", outline="#FF7F0E", width=2)
         self._draw_arcs(draw, xf, gas, width=5)
-        # GA 标注：弧在窗口内的中点处（与 BX/CE 标签共用轮换 placer 防堆叠）
-        ga_placer = _LabelPlacer(panel_w, panel_h)
+        # GA 标注与 BX/CE/VP 标注共用同一个 placer（v2 样例复核：两拨
+        # 标签各用一个 placer 时，GA570/GA577 会压在 BX/CE 标签上）。
+        # flush 只在最后统一做一次（先全部引线、再全部框+文字）。
+        placer = _LabelPlacer(panel_w, panel_h)
         for i, gid in enumerate(gas):
             pts = self.ga.get(gid)
             if not pts:
@@ -489,10 +578,10 @@ class CardBuilder:
                 xy = xf(mid)
                 self._label(draw, xy, gid, f_mid,
                             color=GA_COLORS[i % len(GA_COLORS)],
-                            placer=ga_placer)
-        ga_placer.flush(draw)
+                            placer=placer)
         self._draw_markers(draw, xf, group, f_small,
-                           panel_w=panel_w, panel_h=panel_h)
+                           panel_w=panel_w, panel_h=panel_h, placer=placer)
+        placer.flush(draw)
         # 图例
         legend = ["图例： 彩色折线=全局弧（见标注）  ◆橙=BX  ✕紫=虚拟投影点",
                   "○绿=附着点  彩色箭头=CE方向（颜色与CE一一对应）  蓝框=块框  黄区=块重叠区"]
@@ -503,6 +592,39 @@ class CardBuilder:
             draw.text((16, y), line, fill="black", font=f_small)
             y += 30
         return img
+
+    def focus_window(self, group):
+        """焦点窗口（GPT 第十四轮 §2.2/§2.1，2026-12-12）：全部焦点
+        点包围盒外扩 FOCUS_MARGIN；边长不足 MIN_SPAN 时补到该值，
+        避免单点焦点窗口过窄、标签无处可放。"""
+        pts = self.focus_points(group)
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        m = config.CONFLICT_EVIDENCE_FOCUS_MARGIN_UNITS
+        x1, x2 = min(xs) - m, max(xs) + m
+        y1, y2 = min(ys) - m, max(ys) + m
+        span = config.CONFLICT_EVIDENCE_FOCUS_MIN_SPAN_UNITS
+        if x2 - x1 < span:
+            cx = (x1 + x2) / 2
+            x1, x2 = cx - span / 2, cx + span / 2
+        if y2 - y1 < span:
+            cy = (y1 + y2) / 2
+            y1, y2 = cy - span / 2, cy + span / 2
+        return (x1, y1, x2, y2)
+
+    def focus_panel(self, group, win, panel_w_max):
+        """焦点放大图：与示意图同一画法，只换更紧的窗口；高度封顶
+        FOCUS_MAX_HEIGHT_PX（过高时按比例缩小，实测放大倍率写进
+        标题行，不谎报 2x）。返回（图，相对示意图的放大倍率）。"""
+        fwin = self.focus_window(group)
+        x1, y1, x2, y2 = fwin
+        schem_scale = panel_w_max / (win[2] - win[0])
+        scale = min(panel_w_max / (x2 - x1),
+                    config.CONFLICT_EVIDENCE_FOCUS_MAX_HEIGHT_PX / (y2 - y1))
+        panel_w = max(1, int(round((x2 - x1) * scale)))
+        img = self.schematic_panel(fwin, self.involved_gas(group),
+                                   group, panel_w)
+        return img, round(scale / schem_scale, 2)
 
     def _window_note(self):
         """窗口说明（B-🟢1，2026-12-10）：旧文案“裁剪图再按 2x 放大
@@ -532,8 +654,9 @@ class CardBuilder:
             e = self.ce.get(cid, {})
             a = audit.get(cid, {})
             r = ranking.get(cid, {})
-            missing = merged_missing_fields(
+            missing = normalize_evidence_fields(
                 e, a, r.get("missing_fields"), self.rel_by_ce, cid)
+            assert_evidence_consistency(cid, missing, r)
             # 重复观测关系：共享局部弧观测 / 共享 BX / 共享附着点
             dup = []
             for other_id, oe in self.ce.items():
@@ -594,8 +717,9 @@ class CardBuilder:
                         "overlap_ambiguous": rel.get("overlap_ambiguous"),
                     } for rel in rels],
                 },
-                "evidence_completeness": r.get("evidence_completeness"),
-                "missing_fields": sorted(set(missing)),
+                "evidence_completeness": missing["completeness"],
+                "missing_fields": missing["required"],
+                "informational_missing_fields": missing["informational"],
                 "supporting_sources": a.get("supporting_sources") or e.get("supporting") or [],
                 "duplicate_observation_relations": dup,
                 "fail_reasons": e.get("fail_reasons"),
@@ -623,6 +747,7 @@ class CardBuilder:
                                "overlap_bands_with_involved_tiles": bands})
         return {
             "conflict_group_id": gid,
+            "card_version": "v2-20261212",
             "source": {
                 "stitch_result": config.CONFLICT_EVIDENCE_SOURCE_JSON,
                 "stitch_result_sha256": sha256(_PROJECT_ROOT / config.CONFLICT_EVIDENCE_SOURCE_JSON),
@@ -661,6 +786,9 @@ class CardBuilder:
             },
             "notes": [
                 "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",
+                "missing_fields 只含必需缺失（与 evidence_ranking 同源，"
+                "生成时已断言一致）；说明性缺失见 informational_missing_fields，"
+                "不降低 evidence_completeness（v2 口径，2026-12-12）。",
                 "CE 两端重合（dist≈0）时，图中箭头沿 BX 切线方向画一段短箭表示 CE 方向，"
                 "不代表真实几何位移。",
                 "重叠区（黄区/橙框）取各块 work JSON boundary_continuation.overlap_bands。",
@@ -718,6 +846,9 @@ class CardBuilder:
         crops_h = grid_rows * (cap_h + crop_h) + (grid_rows - 1) * 20
         # --- schematic ---
         schem = self.schematic_panel(win, gas, group, W - 2 * M)
+        # --- focus zoom (GPT 第十四轮 §2.2/§2.1：焦点标签堆叠、示意图留白）---
+        focus_img, focus_zoom = self.focus_panel(group, win, W - 2 * M)
+        focus_x = M + (W - 2 * M - focus_img.width) // 2
         # --- evidence table ---
         table_lines = ["逐 CE 证据（状态以 stitch_result 为准，本卡不选胜者）"]
         ranking = {r["continuation_id"]: r
@@ -734,19 +865,24 @@ class CardBuilder:
                 rel.get("cover_frac_on_b") if rel.get("cover_frac_on_b") is not None else -1)
                 for rel in rels) or "无重叠关系"
             sup = (e.get("supporting") or [])
-            # 缺失列与 JSON 同源：merged_missing_fields（B-🟡1），
-            # 不得只取 ranking 的 missing_fields。
-            missing_txt = "；".join(merged_missing_fields(
+            # 缺失列与 JSON 同源：normalize_evidence_fields（v2 口径，
+            # 2026-12-12）：缺失列只写必需缺失，说明性缺失另列“说明”，
+            # 完整度只由必需缺失决定；三者与 JSON 同一函数产出，
+            # 生成时已断言与 ranking 一致。
+            norm = normalize_evidence_fields(
                 e, audit.get(cid, {}), r.get("missing_fields"),
-                self.rel_by_ce, cid)) or "无"
+                self.rel_by_ce, cid)
+            assert_evidence_consistency(cid, norm, r)
+            missing_txt = "；".join(norm["required"]) or "无"
+            info_txt = "；".join(norm["informational"]) or "无"
             table_lines.append(
                 "%s | %s | dist %.3f | BX切线 %s° | 弧切线 %s° | overlap A %s px / B %s px | %s | "
-                "status %s | 完整度 %s | 缺失 %s | supporting %d 条" % (
+                "status %s | 完整度 %s | 缺失 %s | 说明 %s | supporting %d 条" % (
                     cid, e.get("kind"), e.get("dist_units") if e.get("dist_units") is not None else -1,
                     e.get("bx_tangent_diff_deg"), e.get("arc_tangent_diff_deg"),
                     ov.get("overlap_length_px_on_a"), ov.get("overlap_length_px_on_b"),
-                    rel_txt, e.get("status"), r.get("evidence_completeness"),
-                    missing_txt,
+                    rel_txt, e.get("status"), norm["completeness"],
+                    missing_txt, info_txt,
                     len(sup)))
         table_lines.append("人工真值：未标注（选项：合法连接 / 同一多分支节点 / 重复观测 / 错误连接 / 无法判断）——填 JSON 的 manual_truth.verdict。")
         table_wrapped = []
@@ -755,7 +891,8 @@ class CardBuilder:
                                       W - 2 * M))
         table_h = 30 + len(table_wrapped) * 34
         # --- compose ---
-        total_h = header_h + 20 + 50 + crops_h + 20 + 50 + schem.height + 20 + table_h + 40
+        total_h = (header_h + 20 + 50 + crops_h + 20 + 50 + schem.height
+                   + 20 + 50 + focus_img.height + 20 + table_h + 40)
         card = Image.new("RGB", (W, total_h), "white")
         d = ImageDraw.Draw(card)
         y = 20
@@ -793,6 +930,12 @@ class CardBuilder:
         y += 50
         card.paste(schem, (M, y))
         y += schem.height + 20
+        d.text((M, y), "③ 焦点放大图（焦点包围盒外扩 %.0f 单位，相对示意图放大 %.2fx；与②同一画法）" % (
+            config.CONFLICT_EVIDENCE_FOCUS_MARGIN_UNITS, focus_zoom),
+            fill="black", font=f_head)
+        y += 50
+        card.paste(focus_img, (focus_x, y))
+        y += focus_img.height + 20
         d.line([(M, y), (W - M, y)], fill="black", width=2)
         y += 16
         for i, line in enumerate(table_wrapped):
@@ -858,22 +1001,29 @@ README_TEMPLATE = """# 冲突证据卡（GPT 第十三轮复审任务 B）
   = 2x 文案失实，已于 2026-12-10 删除该常量并改写文案）。
 - ① 局部裁剪：每个相关块一张，窗口∩块框；蓝框=块框，橙色虚线=与相关块的重叠区
   （取 work JSON `boundary_continuation.overlap_bands`），比例尺 10 图纸单位。
-- ② 示意图：同一窗口的矢量式叠加——全部候选全局弧折线（彩色，端点画圈）、
-  BX（橙色菱形 ◆ + 短 ID）、虚拟投影点（紫色 ✕ + `VP:<CE>`）、附着点（绿色圆圈）、
-  CE 方向箭头（颜色与 CE 一一对应；两端重合 dist≈0 时沿 BX 切线画一段短箭，
-  只表示方向，不代表位移）、块框、重叠区（淡黄）、20 单位坐标网格。
+- ③ 焦点放大图：焦点包围盒外扩 `CONFLICT_EVIDENCE_FOCUS_MARGIN_UNITS`
+  = __FOCUS_MARGIN__ 图纸单位（边长不足 `FOCUS_MIN_SPAN_UNITS` =
+  __FOCUS_MIN_SPAN__ 单位时补到该值），
+  与②同一画法、高度封顶 `FOCUS_MAX_HEIGHT_PX` = __FOCUS_MAX_HEIGHT__px；实测放大倍率
+  写进标题行（随窗口大小而变，非固定 2x）。专治焦点标签堆叠与示意图留白。
+- ④ 逐 CE 证据表：逐条 CE 的 dist/切线差/重叠指标/缺失项/说明项/supporting
+  条数（字段口径见 JSON 字段节）。
 - 坐标系：图纸坐标，x 向右、y 向上；块渲染图按 `px=(x-x1)*8, py=(y2-y)*8` 换算
   （每块 bbox 取自 stitch_result 的 tiles 表，不读全局默认值）。
 
 ## JSON 字段（与图同名，`<CGxxx>_evidence.json`）
 
+- `card_version`：`v2-20261212`（v1 是 2026-12-10 版，见
+  `conflict_evidence_cards_20261210/`，原始证据不覆盖）。
 - `window_drawing` / `focus_points_drawing`：窗口与焦点坐标；`tiles`：相关块 bbox、
   渲染图路径、与相关块的重叠带；`bx_list`：BX 全 ID、坐标、切线、所在块。
 - `continuation_edges[]`（逐条 CE）：`dist_units`、`bx_tangent_diff_deg`、
   `arc_tangent_diff_deg`、两端到 BX 距离、`curve_overlap`（两侧重叠长度/区间/
   歧义标志 + 匹配的 `arc_overlap_relations`：relation、cover_frac、并集长度、
-  方向对应）、`evidence_completeness`、`missing_fields`（排名缺失 + 本卡补算：
-  bx_b 缺失 / supporting 为空 / 无重叠关系 / 切线缺失）、`supporting_sources`、
+  方向对应）、`evidence_completeness`、`missing_fields`（只含必需缺失，
+  与 `evidence_ranking` 同源，生成时已断言一致）、
+  `informational_missing_fields`（说明性缺失：through_arc 的 bx_b 缺失、
+  supporting 为空、无重叠关系；不降低完整度）、`supporting_sources`、
   `duplicate_observation_relations`（与其他 CE 共享局部弧观测或 BX 的关系）。
 - `manual_truth`：人工真值，默认 `verdict="未标注"`，选项：合法连接 / 同一多分支节点 /
   重复观测 / 错误连接 / 无法判断；标注时填 `annotator` / `annotated_at` / `confidence` / `note`。
@@ -884,8 +1034,11 @@ README_TEMPLATE = """# 冲突证据卡（GPT 第十三轮复审任务 B）
 
 脚本跑完自动核对：22 组每组 PNG+JSON 齐全、PNG 可打开、JSON 可解析、
 `manual_truth.verdict` 初始均为“未标注”、JSON 的 CE 清单与 stitch_result 的
-`continuation_ids` 一致。抽查方法：打开 PNG 看字是否溢出、线是否落在正确位置、
-ID 是否与 JSON / stitch_result 的 audit 一致。
+`continuation_ids` 一致、逐 CE 必需缺失与 ranking 一致（生成时已断言）。
+注意：这里的“齐全”只证明生成运行时的产物，不证明当前 Git 提交包含全部
+PNG——入仓清点见同目录 `manifest.json`（JSON 数、PNG 数、可解码数、CE 数、
+tile 数、人工真值状态、远程 base64 入仓状态、SHA256）。抽查方法：打开 PNG
+看字是否溢出、线是否落在正确位置、ID 是否与 JSON / stitch_result 的 audit 一致。
 """
 
 
@@ -897,6 +1050,11 @@ def main():
     groups = sorted(stitch["continuation_conflict_groups"],
                     key=lambda g: g["conflict_group_id"])
     assert len(groups) == 22, "冲突组不是 22 组：%d" % len(groups)
+    # 样例模式：只生成命令行指定的组（先做样例修复、看图验收后再全量生成）
+    only = [a for a in sys.argv[1:] if a.startswith("CG")]
+    if only:
+        groups = [g for g in groups if g["conflict_group_id"] in only]
+        assert groups, "指定的组不存在：%s" % only
     problems = []
     for group in groups:
         gid = group["conflict_group_id"]
@@ -917,7 +1075,16 @@ def main():
         except Exception as exc:  # noqa: BLE001 - 汇总后统一报错
             problems.append((gid, repr(exc)))
             print("%s FAILED: %r" % (gid, exc))
-    (out_dir / "README.md").write_text(README_TEMPLATE, encoding="utf-8")
+    # README 里的焦点参数必须读 config 值，不得硬编码（冷读 Y-1，
+    # 2026-12-12：模板曾写死 30 单位/1000px，与 config 的 20/1400 不符）
+    readme = (README_TEMPLATE
+              .replace("__FOCUS_MARGIN__",
+                       "%.0f" % config.CONFLICT_EVIDENCE_FOCUS_MARGIN_UNITS)
+              .replace("__FOCUS_MIN_SPAN__",
+                       "%.0f" % config.CONFLICT_EVIDENCE_FOCUS_MIN_SPAN_UNITS)
+              .replace("__FOCUS_MAX_HEIGHT__",
+                       "%d" % config.CONFLICT_EVIDENCE_FOCUS_MAX_HEIGHT_PX))
+    (out_dir / "README.md").write_text(readme, encoding="utf-8")
     # ---- 自查 ----
     for group in groups:
         gid = group["conflict_group_id"]
@@ -940,10 +1107,21 @@ def main():
         for c in data["continuation_edges"]:
             for key in ("dist_units", "bx_tangent_diff_deg",
                         "arc_tangent_diff_deg", "curve_overlap",
-                        "missing_fields", "supporting_sources"):
+                        "missing_fields", "informational_missing_fields",
+                        "supporting_sources"):
                 if key not in c:
                     problems.append((gid, "%s 缺字段 %s" % (c["continuation_id"], key)))
-    print("自查：22 组，问题 %d 项" % len(problems))
+            # v2 口径自查：必需缺失与 ranking 一致、完整度只由必需缺失决定
+            rk = {r["continuation_id"]: r for r in data["evidence_ranking"]}
+            r = rk.get(c["continuation_id"], {})
+            if sorted(c["missing_fields"]) != sorted(
+                    {("%s缺失" % k) for k in (r.get("missing_fields") or [])}):
+                problems.append((gid, "%s 必需缺失与 ranking 不一致" % c["continuation_id"]))
+            if c["evidence_completeness"] != r.get("evidence_completeness"):
+                problems.append((gid, "%s 完整度与 ranking 不一致" % c["continuation_id"]))
+            if c["missing_fields"] and c["evidence_completeness"] == "complete":
+                problems.append((gid, "%s 必需缺失非空却标 complete" % c["continuation_id"]))
+    print("自查：%d 组，问题 %d 项" % (len(groups), len(problems)))
     for gid, msg in problems:
         print("  PROBLEM %s: %s" % (gid, msg))
     if problems:

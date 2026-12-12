@@ -6,6 +6,13 @@
 （BX 坐标/切线/重叠带）+ 各块渲染图 `qa/tiles/<tile>/<tile>_full_8px.png`。
 本卡只呈现证据，不自动选胜者；状态以 stitch_result 为准。
 
+> 更正（2026-12-12，GPT 第十四轮补充核验 §1）：本 README 与 v1 生成脚本
+> 自查所称“22 组每组 PNG+JSON 齐全”只证明生成运行时的产物，不证明
+> 当前 Git 提交包含全部 PNG。实测远程入仓：JSON 22/22，PNG base64
+> 17/22（CG001–CG017；CG018–CG022 缺图，本地 PNG 齐全、可解码，
+> SHA256 见 v2 目录 `manifest.json`，PNG 可由生成脚本复现）。
+> v2（`conflict_evidence_cards_20261212/`）已修证据字段口径并新增③焦点放大图。
+
 ## 画法
 
 - 窗口：每组全部附着点 / BX 点 / 虚拟投影点的包围盒，外扩

@@ -1,0 +1,1009 @@
+{
+ "generated_by": "code/make_evidence_manifest.py",
+ "generated_at": "2026-12-12",
+ "baseline_remote_main": "bdad3721",
+ "remote_inventory": {
+  "source": "GitHub contents API（只读 get_file_contents），远程 main bdad3721",
+  "verified_at": "2026-12-12",
+  "method": "对 qa/stitch_pilot/conflict_evidence_cards_20261210/ 整目录逐文件核对（40 个文件）；对 qa/work_acceptance_r03c04/visual_check_20261208/ 与 qa/stitch_pilot/whole_image_check_20261208/ 逐目录查询，均返回不存在"
+ },
+ "cards_v1_dir": "qa/stitch_pilot/conflict_evidence_cards_20261210",
+ "cards_v2_dir": "qa/stitch_pilot/conflict_evidence_cards_20261212",
+ "summary": {
+  "groups": 22,
+  "v1_json": 22,
+  "v1_png": 22,
+  "v1_png_decodable": 22,
+  "v1_remote_b64": 17,
+  "v1_remote_b64_missing": [
+   "CG018",
+   "CG019",
+   "CG020",
+   "CG021",
+   "CG022"
+  ],
+  "v2_json": 22,
+  "v2_png": 22,
+  "v2_png_decodable": 22,
+  "v2_ce_total": 49,
+  "manual_truth_all_unannotated": true
+ },
+ "groups": {
+  "CG001": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "dd8b05e1c6bf1059e25618c7086d13d88065d9e5c3f3b97924745280728908e4",
+    "png_bytes": 677982,
+    "b64_present_local": true,
+    "b64_bytes": 903976,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE003",
+     "CE005"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "00f03ec925faccf585202fdbba10b57f780ca8f9fd62a50c2ee3a9f0bebb1d79",
+    "png_bytes": 769644,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE003",
+     "CE005"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG002": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "ebeed42664eb7ed508db5d4fa93252037c323d26d203d5a2d5efe4a2185a895a",
+    "png_bytes": 792336,
+    "b64_present_local": true,
+    "b64_bytes": 1056448,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE004",
+     "CE006"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "487bcba339e1b003e533e679ca520bcfd6461caf5c204541c57abadb6e086ba6",
+    "png_bytes": 884700,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE004",
+     "CE006"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG003": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "72625526132a1ead87de605d363f38738eb507d38f6811978dde85784418e866",
+    "png_bytes": 677205,
+    "b64_present_local": true,
+    "b64_bytes": 902940,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE009",
+     "CE008"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "770937dbd048be19c395bf7ce51e305598f0502f58b6678a47b88947f0dba5d9",
+    "png_bytes": 768530,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE009",
+     "CE008"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG004": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "ff68ffdde921f6dc4ccab308f714c253adeb4e5d040ddc5c0f6ab3460ba7d7cb",
+    "png_bytes": 789069,
+    "b64_present_local": true,
+    "b64_bytes": 1052092,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE010",
+     "CE007"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "4e73082427f084664282aa8daf67bbe7a8b19b16864ce5252bc1f59bdf8d4096",
+    "png_bytes": 881071,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE010",
+     "CE007"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG005": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "5f1f026c3e0029b67f17aedbb7422ff90bf8ae296dc4f25251960b85f890f6ca",
+    "png_bytes": 853659,
+    "b64_present_local": true,
+    "b64_bytes": 1138212,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE041",
+     "CE043"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "34814fd6a1653462387f59cc04334f08828d4abc9e02cc69171f6adcd33fe226",
+    "png_bytes": 948109,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE041",
+     "CE043"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG006": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "1a75203b9ae964c5ee8045143e7645c60b3b66e44a33a525e71e7fe014e449bc",
+    "png_bytes": 1877327,
+    "b64_present_local": true,
+    "b64_bytes": 2503104,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE055",
+     "CE058"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "9a6c0f45c6ae8d36fd636a77485b4b7a76f80eed1c1350565327f277072a7466",
+    "png_bytes": 1980220,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE055",
+     "CE058"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG007": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "53ee2f06b581b554d740e843664df4c517ad0a6d4a8f889c629011d63ef2f4ea",
+    "png_bytes": 1781194,
+    "b64_present_local": true,
+    "b64_bytes": 2374928,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE061",
+     "CE062"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "660ccbc4fa3c0b2d5d47f170a55453d93d065f9649f82168ceb9f42cb8aeae7f",
+    "png_bytes": 1880699,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE061",
+     "CE062"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG008": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "23cdc09fcff0ed1290ae77e7f2e399c0f45be07353d4634544aadb824c6e4fbc",
+    "png_bytes": 1839206,
+    "b64_present_local": true,
+    "b64_bytes": 2452276,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE064",
+     "CE065"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "65f961136fcfe673781b4bd1fc71fc3741654b0b85bb042c5ab5e5663205f1b0",
+    "png_bytes": 1939397,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE064",
+     "CE065"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG009": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "320663db535e34f34375e609f80c7f08a3b3f7470680a8094f457c6f572513f4",
+    "png_bytes": 1126307,
+    "b64_present_local": true,
+    "b64_bytes": 1501744,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE085",
+     "CE083",
+     "CE084"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "69aaf86fe8f9cda09d073f6dbf403af5189691c046b328aca7fbb3be70c50404",
+    "png_bytes": 1231811,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE085",
+     "CE083",
+     "CE084"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG010": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "54632b07edb8aa51e23eef6b102bc8571cc6fd1136e44a1df5a5114b42f6c1b9",
+    "png_bytes": 1585599,
+    "b64_present_local": true,
+    "b64_bytes": 2114132,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE093",
+     "CE095",
+     "CE097"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "69d1068c95a1fd8b897ab7b8bd5eab7505886374e3646a9698236fd44785095d",
+    "png_bytes": 1686258,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE093",
+     "CE095",
+     "CE097"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG011": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "6ac098be15220fd96d036a06d4ed575ee6671e8e70f9464d789ac7b3c1511a53",
+    "png_bytes": 1581078,
+    "b64_present_local": true,
+    "b64_bytes": 2108104,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE095",
+     "CE099",
+     "CE103"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "6af7c480eab832451b44eb891c9cdb4d994b524f5146e24088157028304eba49",
+    "png_bytes": 1680056,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE095",
+     "CE099",
+     "CE103"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG012": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "7457db90f9edd658eddba0171208f568a4563a3c5e2b16a45d34dfc770bb433d",
+    "png_bytes": 1578434,
+    "b64_present_local": true,
+    "b64_bytes": 2104580,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE096",
+     "CE100",
+     "CE104"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "a6b6e178e8c884fd53cd49adfff02910a50e690de77bd46b62cd0146fa030440",
+    "png_bytes": 1677003,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE096",
+     "CE100",
+     "CE104"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG013": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "c6e9b1e4753f7e70c9e5b86ac6e425f73c85c1265ff23d1dc3347d66b3b82cb0",
+    "png_bytes": 1581972,
+    "b64_present_local": true,
+    "b64_bytes": 2109296,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE098",
+     "CE102",
+     "CE104"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "09996dc91ff6b5fae57bd65dee6f9b027760693ceb410f94a6a3816dd212edd2",
+    "png_bytes": 1681460,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 3,
+    "ce_ids": [
+     "CE098",
+     "CE102",
+     "CE104"
+    ],
+    "tile_count": 4,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG014": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "6d6a270ec421c0f613797aa58a787b4a1f332988a44264449f521f04ceeb3a8b",
+    "png_bytes": 795317,
+    "b64_present_local": true,
+    "b64_bytes": 1060424,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE004",
+     "CE007"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "0249b17e9fc65749ab575fe231267cad2ca5a57d2eff94ac4c3ddf5915cd975e",
+    "png_bytes": 889224,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE004",
+     "CE007"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG015": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "a2bbc1bf5831e0ec6038c89e6ad48f7c79a9c9bb9b4e17f0dce541272de0c7cc",
+    "png_bytes": 687987,
+    "b64_present_local": true,
+    "b64_bytes": 917316,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE003",
+     "CE008"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "0a79625f773e668628f7c28a8910b356960720b7d4ad3369c4d2584e8767a382",
+    "png_bytes": 783559,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE003",
+     "CE008"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG016": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "26a4327de9c0754bb8e54cc38968923be76b465d1fc97d4d067f79476f966338",
+    "png_bytes": 795594,
+    "b64_present_local": true,
+    "b64_bytes": 1060792,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE010",
+     "CE006"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "cf2120a11800b07af8a7f2e66de826126b46f0e4096aae32d302e4a5315ae0cc",
+    "png_bytes": 888694,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE010",
+     "CE006"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG017": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "303f8c64430a9fb8b9b8c4c0562ef413dbfcc1567008c7ec2ba6ec5738290400",
+    "png_bytes": 684427,
+    "b64_present_local": true,
+    "b64_bytes": 912572,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE009",
+     "CE005"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": true
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "2bae8efb4183c53d0a3353a676edd443de4147ad1f7c2f4ab2270047438e3049",
+    "png_bytes": 777605,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE009",
+     "CE005"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG018": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "bb4bac45972545059fc31dd1d1242e004a5659bc518f089902642da129e7ea03",
+    "png_bytes": 862793,
+    "b64_present_local": true,
+    "b64_bytes": 1150392,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE047",
+     "CE043"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": false
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "042930b461187181450511e35f62342a87974b98b2e352ec711ad7ad48c555a0",
+    "png_bytes": 963413,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE047",
+     "CE043"
+    ],
+    "tile_count": 2,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG019": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "963842a612ff5f888310bc09de462f5c52f614c9e650b1a3897e94d88fc9e18c",
+    "png_bytes": 1213328,
+    "b64_present_local": true,
+    "b64_bytes": 1617772,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE096",
+     "CE098"
+    ],
+    "tile_count": 3,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": false
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "b69faa614d2ac379592f5d5f06dcecd9555c353f0020900bbb9f670a60e0e2d1",
+    "png_bytes": 1306569,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE096",
+     "CE098"
+    ],
+    "tile_count": 3,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG020": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "db37066d9cec021238a23048932db9ffd9ad7570903b007283979646099dadde",
+    "png_bytes": 1350641,
+    "b64_present_local": true,
+    "b64_bytes": 1800856,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE093",
+     "CE099"
+    ],
+    "tile_count": 3,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": false
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "19530820102c4ae7d16794b60993f41a6c24370b4b0f61a49f98ce7347edbde8",
+    "png_bytes": 1443452,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE093",
+     "CE099"
+    ],
+    "tile_count": 3,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG021": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "0ab6a6fbfffd3eb73cc44de49fd4257f5b6a8dc6a534c5bd9ee6f8cd316853f8",
+    "png_bytes": 1076101,
+    "b64_present_local": true,
+    "b64_bytes": 1434804,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE100",
+     "CE102"
+    ],
+    "tile_count": 3,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": false
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "ed1a74e8592421894bf804cf4025084ed3b113e8d98d220560c81e5f008ec28c",
+    "png_bytes": 1168261,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE100",
+     "CE102"
+    ],
+    "tile_count": 3,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  },
+  "CG022": {
+   "v1": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "241bc59a5b498fb57723988fd80895a765c971cf73fca1f09e96c7461ff2e4b9",
+    "png_bytes": 1244534,
+    "b64_present_local": true,
+    "b64_bytes": 1659380,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE097",
+     "CE103"
+    ],
+    "tile_count": 3,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v1",
+    "remote_b64_present": false
+   },
+   "v2": {
+    "json_present": true,
+    "png_present": true,
+    "png_decodable": true,
+    "png_sha256": "1d7552c089f5b3e446ee9b375ef90f11852731e2e288261bc030b22784243514",
+    "png_bytes": 1340421,
+    "b64_present_local": false,
+    "b64_bytes": null,
+    "ce_count": 2,
+    "ce_ids": [
+     "CE097",
+     "CE103"
+    ],
+    "tile_count": 3,
+    "manual_truth_verdict": "未标注",
+    "card_version": "v2-20261212"
+   }
+  }
+ },
+ "visual_materials": {
+  "qa/work_acceptance_r03c04/visual_check_20261208": {
+   "files": [
+    {
+     "name": "check_east.png",
+     "bytes": 621479,
+     "sha256": "019f353e545bf171319014fa8dd242fbd5a964e6a04c859f3820ca0f8b9c3a30"
+    },
+    {
+     "name": "check_east_small.jpg",
+     "bytes": 695697,
+     "sha256": "7c829102d77f03a88a077657ad7c14ce5ad088b2f62958c1624ad6c404c6371f"
+    },
+    {
+     "name": "check_full.png",
+     "bytes": 1505951,
+     "sha256": "5f499a4441695e1355d629fa3552b8b863c90694c0cd7b2b02cc97739638d197"
+    },
+    {
+     "name": "check_full_small.jpg",
+     "bytes": 550262,
+     "sha256": "e228f4e0876f6154096f1512c67e977067aadbeeba10f8651782943628fb4727"
+    },
+    {
+     "name": "check_table.png",
+     "bytes": 1517023,
+     "sha256": "adbc6f51ca5c2dd950d38ab95f2ebd4999cfac00c4629a91e2e910752b05c445"
+    },
+    {
+     "name": "check_table_data.json",
+     "bytes": 18215,
+     "sha256": "9ca157676990a2100f61625446ddfd0a379ac579c6531c6af07974bffada73a8"
+    },
+    {
+     "name": "check_table_small.jpg",
+     "bytes": 1104852,
+     "sha256": "a50f185338b0cafa92e2590a409d968f0a513e6aa5fadd7be730b3db5c37ed6d"
+    },
+    {
+     "name": "check_west.png",
+     "bytes": 707304,
+     "sha256": "990ce30a3b54cef670c87f4a4fa6b1ecd74b1d64b04c589d85503d91a5f6a40b"
+    },
+    {
+     "name": "check_west_small.jpg",
+     "bytes": 597438,
+     "sha256": "6deea72c275edbddca00857a284c68ea329ac52011f81a2a0f0f0f80260b0b1a"
+    },
+    {
+     "name": "gimi_prompt_r03c04.txt",
+     "bytes": 1158,
+     "sha256": "958c118adfd80da23703e46de9f8280d044800bbd7661406d62577c0e9e01d79"
+    },
+    {
+     "name": "make_table.py",
+     "bytes": 6667,
+     "sha256": "7610fefe95429342cf161f1d7f5786232ada34205a8f471228ac6f89ad8f0285"
+    },
+    {
+     "name": "make_visual_check.py",
+     "bytes": 19175,
+     "sha256": "4814e7d9080dac116dd2956610b0f1cb5ff9234b594ec59fa2b6dc6ac9fab233"
+    },
+    {
+     "name": "说明.md",
+     "bytes": 3077,
+     "sha256": "ba357ba88abc0bf325d27a4aa1822d00519cd0bb193fbcd62e7eb9f718f63e05"
+    }
+   ],
+   "total_bytes": 7348298
+  },
+  "qa/stitch_pilot/whole_image_check_20261208": {
+   "files": [
+    {
+     "name": "README.md",
+     "bytes": 5533,
+     "sha256": "bdd53c72f8d7173f2f2d9452e7824cfc0c004c2dbd1d691495cf20b58eedc3e8"
+    },
+    {
+     "name": "build_data.py",
+     "bytes": 5837,
+     "sha256": "8c4824c715a19fce1a91af23c1ad6a40db5e94a30d224931831cd6df06908757"
+    },
+    {
+     "name": "draw_whole_image.py",
+     "bytes": 15719,
+     "sha256": "2c4f552024971ed02fb101c510d2865b1f13d62b8876a09fbccc0b0e8b9f8522"
+    },
+    {
+     "name": "gimi_prompt_conflict_tiles.txt",
+     "bytes": 1052,
+     "sha256": "acac72914802b1a91cb8d368aa27485e60d046ac47a45490763d000e759f65e4"
+    },
+    {
+     "name": "gimi_prompt_whole.txt",
+     "bytes": 1195,
+     "sha256": "2416e390b69b39e0fe02251976146b2790a1ad795e426c9198abd042c24b8d43"
+    },
+    {
+     "name": "markers.json",
+     "bytes": 5106,
+     "sha256": "4824131cbf93c32882e7c0cef926d5d0967bf03947e385a0cb19f28d87a74722"
+    },
+    {
+     "name": "nodes_data.json",
+     "bytes": 69038,
+     "sha256": "5ad0d3578ad6dfb1064f594c041da49133aff8c6e671bfc707d81140a8f873b4"
+    },
+    {
+     "name": "paths_data.json",
+     "bytes": 594135,
+     "sha256": "8d0b6b4601c356897550cf035387376d20511f1955717604535a29f00dd9fd98"
+    },
+    {
+     "name": "whole_overview.png",
+     "bytes": 5340461,
+     "sha256": "431532aaba1f34ccf78915a2fc0b92d7a79b5646edd1d807323cf33cb8db684f"
+    },
+    {
+     "name": "whole_zone_A.png",
+     "bytes": 1655811,
+     "sha256": "7029d08eb7d568d39e1b0acce5c61faecaa20f3210648e64114d1910419500c4"
+    },
+    {
+     "name": "whole_zone_B.png",
+     "bytes": 1874721,
+     "sha256": "f2f2b23bec9aee0aee9506e7a9c29373ee699d4d16204a94572857ef08086e2a"
+    },
+    {
+     "name": "whole_zone_C.png",
+     "bytes": 1029094,
+     "sha256": "9a7a9ab6f6cbbba74db46179f34f796449f90540223645ba45aabf9cb4b7a338"
+    },
+    {
+     "name": "whole_zone_D.png",
+     "bytes": 1016686,
+     "sha256": "9396b1627a16dfc5f91cefe9ab44fe47610d38283f7ae28af234891c50b6df39"
+    }
+   ],
+   "total_bytes": 11614388
+  }
+ },
+ "visual_materials_remote": {
+  "qa/stitch_pilot/whole_image_check_20261208": "absent（远程无此目录）",
+  "qa/work_acceptance_r03c04/visual_check_20261208": "absent（远程无此目录）"
+ },
+ "regeneration": {
+  "cards": "PYTHONPATH=.pylibs <py312>/python3.12 code/make_conflict_evidence_cards.py（v2，写新目录；重跑逐字节一致，2026-12-12 实测）",
+  "visual_check": "qa/work_acceptance_r03c04/visual_check_20261208/make_visual_check.py + make_table.py",
+  "whole_image": "qa/stitch_pilot/whole_image_check_20261208/build_data.py + draw_whole_image.py"
+ },
+ "problems": []
+}

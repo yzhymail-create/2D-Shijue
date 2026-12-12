@@ -1,0 +1,469 @@
+{
+ "conflict_group_id": "CG018",
+ "card_version": "v2-20261212",
+ "source": {
+  "stitch_result": "qa/stitch_pilot/stitch_result_65tiles.json",
+  "stitch_result_sha256": "2977f8745eb51174e2bb44a53ffa761770a26d6fc05215e7d1d84a2ecbbded0d",
+  "generator": "code/make_conflict_evidence_cards.py",
+  "gpt_review": "docs/GPT第十三轮独立复审反馈_main_fad212fa_20261209.md §2 P1 任务B"
+ },
+ "evidence_image": "CG018_evidence.png",
+ "attachment": {
+  "global_arc_id": "GA516",
+  "attach_kind": "interior",
+  "arc_length_pos_px": 715.0,
+  "pos_min_px": 715.0,
+  "pos_max_px": 715.0
+ },
+ "decision": "probable 全部降 candidate（1 条），candidate 保持；无真值不强选",
+ "reason": "同一附着位置（GA516 内部 715.0px）被 2 条接续边竞争（probable 1 条）：跨 BX 全局冲突，无真值验收不强选，probable 全部降 candidate（不得同时 probable）",
+ "ranking_basis": "证据完整度（缺失切线在后，缺失不作 0°）→ dist_units 升序 → max(bx/arc 切线差) 升序 → continuation_id；排序只供人工复核，不自动选胜者",
+ "threshold_version": {
+  "version": "P1-4 v1 (2026-12-05)",
+  "endpoint_rule": "same (global_arc_id, end)",
+  "interior_pos_tol_px": 16,
+  "interior_cluster": "complete-link（簇内最大位置差<=tol）"
+ },
+ "window_drawing": [
+  26717.375,
+  173.875,
+  26838.9,
+  294.0
+ ],
+ "window_context_units_each_side": 60.0,
+ "window_note": "窗口=全部附着点/BX点/虚拟投影点的包围盒外扩 60 图纸单位（8px/单位下=480px/侧，高于GPT要求的边界两侧各40–80px）；裁剪图按面板宽度等比显示（本卡实测 1.18x）",
+ "focus_points_drawing": [
+  [
+   26778.875,
+   233.875
+  ],
+  [
+   26778.875,
+   234.0
+  ],
+  [
+   26778.875,
+   234.0
+  ],
+  [
+   26777.375,
+   233.875
+  ],
+  [
+   26778.875,
+   234.0
+  ],
+  [
+   26778.875,
+   234.0
+  ],
+  [
+   26777.4,
+   234.0
+  ],
+  [
+   26778.9,
+   234.0
+  ]
+ ],
+ "tiles": [
+  {
+   "tile": "T_r03_c03",
+   "bbox_drawing": [
+    26570.0,
+    174.0,
+    26970.0,
+    474.0
+   ],
+   "render_png": "qa/tiles/T_r03_c03/T_r03_c03_full_8px.png",
+   "overlap_bands_with_involved_tiles": [
+    {
+     "tile_id": "T_r04_c03",
+     "overlap_rect_drawing": [
+      26570.0,
+      174.0,
+      26970.0,
+      234.0
+     ]
+    }
+   ]
+  },
+  {
+   "tile": "T_r04_c03",
+   "bbox_drawing": [
+    26570.0,
+    -66.0,
+    26970.0,
+    234.0
+   ],
+   "render_png": "qa/tiles/T_r04_c03/T_r04_c03_full_8px.png",
+   "overlap_bands_with_involved_tiles": [
+    {
+     "tile_id": "T_r03_c03",
+     "overlap_rect_drawing": [
+      26570.0,
+      174.0,
+      26970.0,
+      234.0
+     ]
+    }
+   ]
+  }
+ ],
+ "bx_list": [
+  {
+   "bx_id": "channel_fix_20261206_083228:T_r04_c03:T_r04_c03-BX-001",
+   "short_id": "T_r04_c03-BX-001",
+   "point_drawing": [
+    26777.4,
+    234.0
+   ],
+   "tangent_drawing": [
+    -0.287,
+    0.958
+   ],
+   "sides": [
+    "N"
+   ],
+   "tile": "T_r04_c03",
+   "found_in_tile_work_json": true
+  },
+  {
+   "bx_id": "channel_fix_20261206_083228:T_r04_c03:T_r04_c03-BX-002",
+   "short_id": "T_r04_c03-BX-002",
+   "point_drawing": [
+    26778.9,
+    234.0
+   ],
+   "tangent_drawing": [
+    -0.0,
+    1.0
+   ],
+   "sides": [
+    "N"
+   ],
+   "tile": "T_r04_c03",
+   "found_in_tile_work_json": true
+  }
+ ],
+ "global_arcs_involved": [
+  {
+   "global_arc_id": "GA516",
+   "n_points_drawing": 736,
+   "source_observations": [
+    "channel_fix_20261206_083046:T_r03_c03:ARC049"
+   ]
+  },
+  {
+   "global_arc_id": "GA515",
+   "n_points_drawing": 20,
+   "source_observations": [
+    "channel_fix_20261206_083228:T_r04_c03:ARC002"
+   ]
+  },
+  {
+   "global_arc_id": "GA493",
+   "n_points_drawing": 20,
+   "source_observations": [
+    "channel_fix_20261206_083228:T_r04_c03:ARC001"
+   ]
+  }
+ ],
+ "continuation_edges": [
+  {
+   "continuation_id": "CE047",
+   "kind": "through_arc",
+   "status": "candidate",
+   "status_reason": "双方有效弧+距离/切线检查全过且唯一候选（未真值验收，不确认）；全局冲突裁决降级：同一附着位置（GA516 内部 715.0px）被 2 条接续边竞争（probable 1 条）：跨 BX 全局冲突，无真值验收不强选，probable 全部降 candidate（不得同时 probable）",
+   "tile_pair": [
+    "T_r04_c03",
+    "T_r03_c03"
+   ],
+   "bx_a": "channel_fix_20261206_083228:T_r04_c03:T_r04_c03-BX-002",
+   "bx_b": null,
+   "bx_b_virtual_point": [
+    26778.875,
+    234.0
+   ],
+   "local_arc_observation_ids": [
+    "channel_fix_20261206_083228:T_r04_c03:ARC002",
+    "channel_fix_20261206_083046:T_r03_c03:ARC049"
+   ],
+   "global_arc_a": "GA515",
+   "global_arc_b": "GA516",
+   "claim_sides": [
+    "b"
+   ],
+   "claim_local_sources": [
+    {
+     "side": "b",
+     "local_arc_observation_id": "channel_fix_20261206_083046:T_r03_c03:ARC049",
+     "tile": "T_r03_c03",
+     "local_attachment": {
+      "end": "interior",
+      "arc_length_pos_px": 715.0,
+      "segment_index": 714
+     }
+    }
+   ],
+   "attachment_a_global": {
+    "valid": true,
+    "end": "a",
+    "arc_length_pos_px": 0.0,
+    "point_drawing": [
+     26778.875,
+     233.875
+    ]
+   },
+   "attachment_b_global": {
+    "valid": true,
+    "end": "interior",
+    "arc_length_pos_px": 715.0,
+    "point_drawing": [
+     26778.875,
+     234.0
+    ]
+   },
+   "dist_units": 0.025,
+   "bx_tangent_diff_deg": 0.0,
+   "arc_tangent_diff_deg": 0.0,
+   "endpoint_a_to_bx_dist_units": 0.127,
+   "endpoint_b_to_bx_dist_units": null,
+   "curve_overlap": {
+    "overlap_length_px_on_a": 19.0,
+    "overlap_length_px_on_b": 19.0,
+    "intervals_on_a_px": [
+     [
+      0.0,
+      19.0
+     ]
+    ],
+    "intervals_on_b_px": [
+     [
+      716.0,
+      735.0
+     ]
+    ],
+    "ambiguous_on_a": false,
+    "ambiguous_on_b": false,
+    "ambiguity_on_a": {
+     "jump_splits": 0,
+     "foldback_splits": 0,
+     "tangent_rejects": 0
+    },
+    "ambiguity_on_b": {
+     "jump_splits": 0,
+     "foldback_splits": 0,
+     "tangent_rejects": 0
+    },
+    "overlap_relations": [
+     {
+      "relation_id": "REL040",
+      "relation": "covered_by",
+      "cover_frac_on_a": 1.0,
+      "cover_frac_on_b": 0.026,
+      "overlap_length_px": 19.0,
+      "geometric_union_length_px": 735.0,
+      "direction_correspondence": "same",
+      "overlap_ambiguous": false
+     }
+    ]
+   },
+   "evidence_completeness": "complete",
+   "missing_fields": [],
+   "informational_missing_fields": [
+    "bx_b缺失（through_arc：对侧无重合BX，只有虚拟投影点）",
+    "supporting为空（无其他BX对同物理接续的重复观测）"
+   ],
+   "supporting_sources": [],
+   "duplicate_observation_relations": [
+    {
+     "continuation_id": "CE043",
+     "shared_local_arc_observations": [
+      "channel_fix_20261206_083046:T_r03_c03:ARC049"
+     ],
+     "shared_bx_ids": [],
+     "same_conflict_group": true
+    }
+   ],
+   "fail_reasons": []
+  },
+  {
+   "continuation_id": "CE043",
+   "kind": "through_arc",
+   "status": "candidate",
+   "status_reason": "存在 2 个竞争候选接续（弧对+位置），保留 ambiguous 不强选",
+   "tile_pair": [
+    "T_r04_c03",
+    "T_r03_c03"
+   ],
+   "bx_a": "channel_fix_20261206_083228:T_r04_c03:T_r04_c03-BX-001",
+   "bx_b": null,
+   "bx_b_virtual_point": [
+    26778.875,
+    234.0
+   ],
+   "local_arc_observation_ids": [
+    "channel_fix_20261206_083228:T_r04_c03:ARC001",
+    "channel_fix_20261206_083046:T_r03_c03:ARC049"
+   ],
+   "global_arc_a": "GA493",
+   "global_arc_b": "GA516",
+   "claim_sides": [
+    "b"
+   ],
+   "claim_local_sources": [
+    {
+     "side": "b",
+     "local_arc_observation_id": "channel_fix_20261206_083046:T_r03_c03:ARC049",
+     "tile": "T_r03_c03",
+     "local_attachment": {
+      "end": "interior",
+      "arc_length_pos_px": 715.0,
+      "segment_index": 714
+     }
+    }
+   ],
+   "attachment_a_global": {
+    "valid": true,
+    "end": "a",
+    "arc_length_pos_px": 0.0,
+    "point_drawing": [
+     26777.375,
+     233.875
+    ]
+   },
+   "attachment_b_global": {
+    "valid": true,
+    "end": "interior",
+    "arc_length_pos_px": 715.0,
+    "point_drawing": [
+     26778.875,
+     234.0
+    ]
+   },
+   "dist_units": 1.475,
+   "bx_tangent_diff_deg": 16.7,
+   "arc_tangent_diff_deg": 20.6,
+   "endpoint_a_to_bx_dist_units": 0.127,
+   "endpoint_b_to_bx_dist_units": null,
+   "curve_overlap": {
+    "overlap_length_px_on_a": 0.0,
+    "overlap_length_px_on_b": 0.0,
+    "intervals_on_a_px": [],
+    "intervals_on_b_px": [],
+    "ambiguous_on_a": false,
+    "ambiguous_on_b": false,
+    "ambiguity_on_a": {
+     "jump_splits": 0,
+     "foldback_splits": 0,
+     "tangent_rejects": 0
+    },
+    "ambiguity_on_b": {
+     "jump_splits": 0,
+     "foldback_splits": 0,
+     "tangent_rejects": 0
+    },
+    "overlap_relations": [
+     {
+      "relation_id": "REL036",
+      "relation": "none",
+      "cover_frac_on_a": 0.0,
+      "cover_frac_on_b": 0.0,
+      "overlap_length_px": 0.0,
+      "geometric_union_length_px": 756.5,
+      "direction_correspondence": null,
+      "overlap_ambiguous": false
+     }
+    ]
+   },
+   "evidence_completeness": "complete",
+   "missing_fields": [],
+   "informational_missing_fields": [
+    "bx_b缺失（through_arc：对侧无重合BX，只有虚拟投影点）",
+    "supporting为空（无其他BX对同物理接续的重复观测）"
+   ],
+   "supporting_sources": [],
+   "duplicate_observation_relations": [
+    {
+     "continuation_id": "CE041",
+     "shared_local_arc_observations": [
+      "channel_fix_20261206_083228:T_r04_c03:ARC001"
+     ],
+     "shared_bx_ids": [
+      "channel_fix_20261206_083228:T_r04_c03:T_r04_c03-BX-001"
+     ],
+     "same_conflict_group": false
+    },
+    {
+     "continuation_id": "CE047",
+     "shared_local_arc_observations": [
+      "channel_fix_20261206_083046:T_r03_c03:ARC049"
+     ],
+     "shared_bx_ids": [],
+     "same_conflict_group": true
+    }
+   ],
+   "fail_reasons": []
+  }
+ ],
+ "evidence_ranking": [
+  {
+   "continuation_id": "CE047",
+   "status_after": "candidate",
+   "dist_units": 0.025,
+   "bx_tangent_diff_deg": 0.0,
+   "arc_tangent_diff_deg": 0.0,
+   "evidence_completeness": "complete",
+   "missing_fields": []
+  },
+  {
+   "continuation_id": "CE043",
+   "status_after": "candidate",
+   "dist_units": 1.475,
+   "bx_tangent_diff_deg": 16.7,
+   "arc_tangent_diff_deg": 20.6,
+   "evidence_completeness": "complete",
+   "missing_fields": []
+  }
+ ],
+ "marker_check": [
+  {
+   "bx_id": "channel_fix_20261206_083228:T_r04_c03:T_r04_c03-BX-001",
+   "found": true,
+   "point_drawing": [
+    26777.4,
+    234.0
+   ]
+  },
+  {
+   "bx_id": "channel_fix_20261206_083228:T_r04_c03:T_r04_c03-BX-002",
+   "found": true,
+   "point_drawing": [
+    26778.9,
+    234.0
+   ]
+  }
+ ],
+ "manual_truth": {
+  "verdict": "未标注",
+  "options": [
+   "未标注",
+   "合法连接",
+   "同一多分支节点",
+   "重复观测",
+   "错误连接",
+   "无法判断"
+  ],
+  "annotator": null,
+  "annotated_at": null,
+  "confidence": null,
+  "note": ""
+ },
+ "notes": [
+  "本卡只呈现证据，不自动选胜者；probable/candidate 状态以 stitch_result 为准。",
+  "missing_fields 只含必需缺失（与 evidence_ranking 同源，生成时已断言一致）；说明性缺失见 informational_missing_fields，不降低 evidence_completeness（v2 口径，2026-12-12）。",
+  "CE 两端重合（dist≈0）时，图中箭头沿 BX 切线方向画一段短箭表示 CE 方向，不代表真实几何位移。",
+  "重叠区（黄区/橙框）取各块 work JSON boundary_continuation.overlap_bands。"
+ ]
+}
