@@ -227,6 +227,289 @@ try:
 finally:
     shutil.rmtree(tmp10, ignore_errors=True)
 
+# --- 11. 数据集成员集合门（GPT 第十七轮 F17-01）---
+v2 = valid_v2()
+v2["CG023"] = entry("未标注", ["CE001"])
+p = mem.check_truth_gates(valid_v1(), v2)
+check("11a v2 增加一张合法未标注卡（CG023）时报问题",
+      any("CG023" in x and "多余" in x for x in p))
+v2 = valid_v2()
+del v2["CG010"]
+try:
+    p = mem.check_truth_gates(valid_v1(), v2)
+    check("11b v2 缺少一张卡（CG010）时返回明确问题、不抛异常",
+          any("CG010" in x and "缺卡" in x for x in p))
+except Exception as e:
+    check("11b v2 缺少一张卡（CG010）时返回明确问题、不抛异常", False)
+    print("  EXCEPTION: %r" % e)
+v2 = valid_v2()
+del v2["CG010"]
+v2["CG999"] = entry("未标注", ["CE001"])
+p = mem.check_truth_gates(valid_v1(), v2)
+check("11c v2 用错误 CG ID 替换一个 ID（CG010→CG999）时报问题",
+      any("CG010" in x and "缺卡" in x for x in p)
+      and any("CG999" in x and "多余" in x for x in p))
+v1 = valid_v1()
+v1["CG023"] = entry("合法连接", ["CE001", "CE002"], "CE001", [],
+                    {"CE001": "胜者", "CE002": "非胜者"})
+p = mem.check_truth_gates(v1, valid_v2())
+check("11d v1 增加一张卡（CG023）时报问题",
+      any("CG023" in x and "多余" in x for x in p))
+check("11e 正常 22 组 v1/v2：成员集合门 0 问题",
+      mem.check_truth_gates(valid_v1(), valid_v2()) == [])
+
+# --- 12. main() 集成：磁盘多卡/缺卡不再静默忽略或 KeyError ---
+tmp12 = Path(tempfile.mkdtemp(prefix="mem_main12_"))
+try:
+    v1d, v2d = _copy_cards(mem.V1_DIR, mem.V2_DIR, tmp12)
+    inv = tmp12 / "remote_inventory.json"
+    inv.write_text(json.dumps(
+        {"baseline_remote_main": "test",
+         "source": "test", "verified_at": "2026-12-12",
+         "method": "test", "remote_b64_present": []},
+        ensure_ascii=False), encoding="utf-8")
+    code12 = (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, %r)\n"
+        "import make_evidence_manifest as mem\n"
+        "mem.V1_DIR = Path(%r)\n"
+        "mem.V2_DIR = Path(%r)\n"
+        "sys.argv = ['make_evidence_manifest.py', '--remote-inventory', %r]\n"
+        "mem.main()\n"
+        % (str(_CODE_DIR), str(v1d), str(v2d), str(inv)))
+    driver12 = tmp12 / "driver_main12.py"
+    driver12.write_text(code12, encoding="utf-8")
+    # 12a：v2 目录多一张合法未标注卡 CG023
+    extra = {"continuation_edges": [],
+             "tiles": [],
+             "manual_truth": {"verdict": "未标注", "winner_ce": None,
+                              "duplicate_ces": [], "per_ce": {}},
+             "card_version": "v2"}
+    (v2d / "CG023_evidence.json").write_text(
+        json.dumps(extra, ensure_ascii=False, indent=1), encoding="utf-8")
+    r = subprocess.run([sys.executable, str(driver12)], capture_output=True,
+                       text=True, timeout=180)
+    m = json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+    check("12a main() v2 目录多一张合法未标注卡：退出码非零、problems 点名 CG023",
+          r.returncode != 0
+          and any("CG023" in x for x in m["problems"])
+          and "KeyError" not in r.stderr)
+    check("12b main() 成员集合无效时 summary 明确标记 groups_membership_valid=false",
+          m["summary"].get("groups_membership_valid") is False)
+    (v2d / "CG023_evidence.json").unlink()
+    # 12c：v2 目录缺一张卡 CG010 的 JSON
+    (v2d / "CG010_evidence.json").unlink()
+    r = subprocess.run([sys.executable, str(driver12)], capture_output=True,
+                       text=True, timeout=180)
+    m = json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+    check("12c main() v2 缺一张卡：退出码非零、problems 点名 CG010、无 KeyError",
+          r.returncode != 0
+          and any("CG010" in x for x in m["problems"])
+          and "KeyError" not in r.stderr
+          and "Traceback" not in r.stderr)
+    check("12d main() 缺卡时 summary groups 按实际入 manifest 组数计（22）；"
+          "ID 集合本身完整，groups_membership_valid 仍为 true（缺的是文件，"
+          "由 JSON 缺失问题报出）",
+          m["summary"]["groups"] == 22
+          and m["summary"].get("groups_membership_valid") is True
+          and any("JSON 缺失" in x and "CG010" in x for x in m["problems"]))
+finally:
+    shutil.rmtree(tmp12, ignore_errors=True)
+
+# --- 13. 双查复核修补（冷读 Y-1/Y-2、Gimi 中-1/中-2/低-3）---
+v1 = valid_v1()
+v1["CG001"]["manual_truth_verdict"] = ["合法连接"]
+try:
+    p = mem.check_truth_gates(v1, valid_v2())
+    check("13a v1 verdict 为列表时记问题、不崩溃",
+          any("CG001" in x and "字符串" in x for x in p))
+except Exception as e:
+    check("13a v1 verdict 为列表时记问题、不崩溃", False)
+    print("  EXCEPTION: %r" % e)
+v1 = valid_v1()
+v1["CG001"]["manual_truth_verdict"] = 5
+try:
+    p = mem.check_truth_gates(v1, valid_v2())
+    check("13b v1 verdict 为整数时记问题、不崩溃",
+          any("CG001" in x and "字符串" in x for x in p))
+except Exception as e:
+    check("13b v1 verdict 为整数时记问题、不崩溃", False)
+    print("  EXCEPTION: %r" % e)
+v2 = valid_v2()
+v2["CG001"]["manual_truth_verdict"] = ["未标注"]
+try:
+    p = mem.check_truth_gates(valid_v1(), v2)
+    check("13c v2 verdict 为列表时记问题、不崩溃",
+          any("CG001" in x and "字符串" in x for x in p))
+except Exception as e:
+    check("13c v2 verdict 为列表时记问题、不崩溃", False)
+    print("  EXCEPTION: %r" % e)
+
+tmp13 = Path(tempfile.mkdtemp(prefix="mem_main13_"))
+try:
+    v1d, v2d = _copy_cards(mem.V1_DIR, mem.V2_DIR, tmp13)
+    inv = tmp13 / "remote_inventory.json"
+    inv.write_text(json.dumps(
+        {"baseline_remote_main": "test",
+         "source": "test", "verified_at": "2026-12-12",
+         "method": "test", "remote_b64_present": []},
+        ensure_ascii=False), encoding="utf-8")
+    code13 = (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, %r)\n"
+        "import make_evidence_manifest as mem\n"
+        "mem.V1_DIR = Path(%r)\n"
+        "mem.V2_DIR = Path(%r)\n"
+        "sys.argv = ['make_evidence_manifest.py', '--remote-inventory', %r]\n"
+        "mem.main()\n"
+        % (str(_CODE_DIR), str(v1d), str(v2d), str(inv)))
+    driver13 = tmp13 / "driver_main13.py"
+    driver13.write_text(code13, encoding="utf-8")
+
+    def _run13():
+        return subprocess.run([sys.executable, str(driver13)],
+                              capture_output=True, text=True, timeout=180)
+
+    def _manifest13():
+        return json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+    # 13d：v2 verdict 为整数 123——门能记问题，main() 写 manifest 不崩
+    bad = json.loads((v2d / "CG001_evidence.json").read_text(encoding="utf-8"))
+    bad["manual_truth"]["verdict"] = 123
+    (v2d / "CG001_evidence.json").write_text(
+        json.dumps(bad, ensure_ascii=False, indent=1), encoding="utf-8")
+    r = _run13()
+    m = _manifest13()
+    check("13d main() v2 verdict 为整数：退出码非零、manifest 仍写出、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG001" in x for x in m["problems"]))
+    check("13e main() 非字符串 verdict 计数进 manifest、不崩（<非字符串:int>）",
+          m["summary"]["manual_truth_annotated_v2"].get("<非字符串:int>") == 1)
+    shutil.copytree(mem.V2_DIR, v2d, dirs_exist_ok=True)
+    # 13f：v2 目录 CG010 JSON 损坏——清点不崩，报“JSON 无法解析”
+    (v2d / "CG010_evidence.json").write_text("{not json", encoding="utf-8")
+    r = _run13()
+    m = _manifest13()
+    check("13f main() v2 JSON 损坏：退出码非零、problems 点名 CG010 无法解析、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG010" in x and "无法解析" in x for x in m["problems"]))
+    shutil.copytree(mem.V2_DIR, v2d, dirs_exist_ok=True)
+    # 13g：v2 多一张合法未标注卡——groups 含 CG023、summary groups 与 v2 计数一致
+    extra = {"continuation_edges": [],
+             "tiles": [],
+             "manual_truth": {"verdict": "未标注", "winner_ce": None,
+                              "duplicate_ces": [], "per_ce": {}},
+             "card_version": "v2"}
+    (v2d / "CG023_evidence.json").write_text(
+        json.dumps(extra, ensure_ascii=False, indent=1), encoding="utf-8")
+    r = _run13()
+    m = _manifest13()
+    check("13g main() v2 多一张卡：groups 含 CG023（v1 为 None 占位），"
+          "summary groups=23 与 v2_json=23 一致",
+          "CG023" in m["groups"] and m["groups"]["CG023"]["v1"] is None
+          and m["summary"]["groups"] == 23
+          and m["summary"]["v2_json"] == 23
+          and r.returncode != 0)
+    check("13h main() manifest 写明本次远程清点输入文件（remote_inventory_file）",
+          m.get("remote_inventory_file", "").endswith("remote_inventory.json"))
+finally:
+    shutil.rmtree(tmp13, ignore_errors=True)
+
+# --- 14. 复审修补（冷读复审 Y-1/Y-2/Y-3、Gimi 复审 Y-2R/L-2/L-3）---
+import copy as _copy
+
+
+def _bad_card_entry(payload, name="CG001"):
+    d = Path(tempfile.mkdtemp(prefix="mem_badcard_"))
+    try:
+        (d / ("%s_evidence.json" % name)).write_text(
+            payload if isinstance(payload, str) else json.dumps(
+                payload, ensure_ascii=False), encoding="utf-8")
+        return mem._card_entry(d, name)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+for _label, _payload in (
+        ("14a 顶层为列表的 JSON", "[1, 2]"),
+        ("14b CE 缺 continuation_id", {"continuation_edges": [{"x": 1}]}),
+        ("14c continuation_edges 非列表", {"continuation_edges": 5}),
+        ("14d manual_truth 非 dict", {"continuation_edges": [],
+                                      "manual_truth": ["合法连接"]})):
+    try:
+        _e = _bad_card_entry(_payload)
+        check("%s：记 json_parse_error、不崩溃" % _label,
+              _e.get("json_parse_error") is True)
+    except Exception as e:
+        check("%s：记 json_parse_error、不崩溃" % _label, False)
+        print("  EXCEPTION: %r" % e)
+_e = _bad_card_entry({"continuation_edges": [{"continuation_id": "CE001"}],
+                      "manual_truth": {"verdict": "未标注"}})
+check("14e 结构正常卡：json_parse_error 为 False",
+      _e.get("json_parse_error") is False)
+
+tmp14 = Path(tempfile.mkdtemp(prefix="mem_main14_"))
+try:
+    v1d, v2d = _copy_cards(mem.V1_DIR, mem.V2_DIR, tmp14)
+    inv = tmp14 / "remote_inventory.json"
+    inv.write_text(json.dumps(
+        {"baseline_remote_main": "test",
+         "source": "test", "verified_at": "2026-12-12",
+         "method": "test", "remote_b64_present": []},
+        ensure_ascii=False), encoding="utf-8")
+    code14 = (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, %r)\n"
+        "import make_evidence_manifest as mem\n"
+        "mem.V1_DIR = Path(%r)\n"
+        "mem.V2_DIR = Path(%r)\n"
+        "sys.argv = ['make_evidence_manifest.py', '--remote-inventory', %r]\n"
+        "mem.main()\n"
+        % (str(_CODE_DIR), str(v1d), str(v2d), str(inv)))
+    driver14 = tmp14 / "driver_main14.py"
+    driver14.write_text(code14, encoding="utf-8")
+
+    def _run14():
+        return subprocess.run([sys.executable, str(driver14)],
+                              capture_output=True, text=True, timeout=180)
+
+    def _manifest14():
+        return json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+    # 14f：损坏 JSON 时 ce_count 置 None，不多报假的“CE 数不一致”
+    (v2d / "CG010_evidence.json").write_text("{not json", encoding="utf-8")
+    r = _run14()
+    m = _manifest14()
+    check("14f main() v2 JSON 损坏：只报无法解析、不多报 CE 数不一致、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG010" in x and "无法解析" in x for x in m["problems"])
+          and not any("CG010" in x and "CE 数不一致" in x
+                      for x in m["problems"]))
+    shutil.copytree(mem.V2_DIR, v2d, dirs_exist_ok=True)
+    # 14g：单侧 v2-only 卡 + 损坏 PNG——补 PNG 检查
+    extra = {"continuation_edges": [],
+             "tiles": [],
+             "manual_truth": {"verdict": "未标注", "winner_ce": None,
+                              "duplicate_ces": [], "per_ce": {}},
+             "card_version": "v2"}
+    (v2d / "CG023_evidence.json").write_text(
+        json.dumps(extra, ensure_ascii=False, indent=1), encoding="utf-8")
+    (v2d / "CG023_evidence.png").write_bytes(b"not a png")
+    r = _run14()
+    m = _manifest14()
+    check("14g main() 单侧 v2-only 卡损坏 PNG：报 PNG 不可解码、无 Traceback",
+          r.returncode != 0 and "Traceback" not in r.stderr
+          and any("CG023" in x and "PNG 不可解码" in x for x in m["problems"]))
+    check("14h main() 单侧卡进 groups 后有 remote_b64_present 键",
+          "remote_b64_present" in m["groups"]["CG023"]["v2"])
+    # 14i：13h 加强——输入文件字段须等于本次实际传入的路径（旧断言只验
+    # endswith("remote_inventory.json")，旧输入同样通过，验不出写回输入）
+    check("14i manifest remote_inventory_file 等于本次实际传入的输入路径",
+          m.get("remote_inventory_file") == str(inv))
+finally:
+    shutil.rmtree(tmp14, ignore_errors=True)
+
 fails = [n for n, ok in PASS if not ok]
 print("\n%d/%d PASS" % (len(PASS) - len(fails), len(PASS)))
 for n in fails:

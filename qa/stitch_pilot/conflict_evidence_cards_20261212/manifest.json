@@ -7,10 +7,12 @@
   "verified_at": "2026-12-12",
   "method": "对 qa/stitch_pilot/conflict_evidence_cards_20261210/ 整目录逐文件核对（40 个文件）；对 qa/work_acceptance_r03c04/visual_check_20261208/ 与 qa/stitch_pilot/whole_image_check_20261208/ 逐目录查询，均存在"
  },
+ "remote_inventory_file": "qa/stitch_pilot/conflict_evidence_cards_20261212/remote_inventory_20261212_writeback.json",
  "cards_v1_dir": "qa/stitch_pilot/conflict_evidence_cards_20261210",
  "cards_v2_dir": "qa/stitch_pilot/conflict_evidence_cards_20261212",
  "summary": {
   "groups": 22,
+  "groups_membership_valid": true,
   "v1_json": 22,
   "v1_png": 22,
   "v1_png_decodable": 22,
@@ -30,8 +32,8 @@
   "manual_truth_all_unannotated_v2": true,
   "manual_truth_annotated_v1": {
    "合法连接": 11,
-   "无法判断": 1,
-   "重复观测": 10
+   "重复观测": 10,
+   "无法判断": 1
   },
   "manual_truth_annotated_v2": {
    "未标注": 22
@@ -47,6 +49,7 @@
     "png_bytes": 677982,
     "b64_present_local": true,
     "b64_bytes": 903976,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE003",
@@ -71,6 +74,7 @@
     "png_bytes": 769644,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE003",
@@ -81,7 +85,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG002": {
@@ -93,6 +98,7 @@
     "png_bytes": 792336,
     "b64_present_local": true,
     "b64_bytes": 1056448,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE004",
@@ -117,6 +123,7 @@
     "png_bytes": 884700,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE004",
@@ -127,7 +134,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG003": {
@@ -139,6 +147,7 @@
     "png_bytes": 677205,
     "b64_present_local": true,
     "b64_bytes": 902940,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE009",
@@ -163,6 +172,7 @@
     "png_bytes": 768530,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE009",
@@ -173,7 +183,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG004": {
@@ -185,6 +196,7 @@
     "png_bytes": 789069,
     "b64_present_local": true,
     "b64_bytes": 1052092,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE010",
@@ -209,6 +221,7 @@
     "png_bytes": 881071,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE010",
@@ -219,7 +232,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG005": {
@@ -231,6 +245,7 @@
     "png_bytes": 853659,
     "b64_present_local": true,
     "b64_bytes": 1138212,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE041",
@@ -255,6 +270,7 @@
     "png_bytes": 948109,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE041",
@@ -265,7 +281,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG006": {
@@ -277,6 +294,7 @@
     "png_bytes": 1877327,
     "b64_present_local": true,
     "b64_bytes": 2503104,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE055",
@@ -304,6 +322,7 @@
     "png_bytes": 1980220,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE055",
@@ -314,7 +333,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG007": {
@@ -326,6 +346,7 @@
     "png_bytes": 1781194,
     "b64_present_local": true,
     "b64_bytes": 2374928,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE061",
@@ -353,6 +374,7 @@
     "png_bytes": 1880699,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE061",
@@ -363,7 +385,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG008": {
@@ -375,6 +398,7 @@
     "png_bytes": 1839206,
     "b64_present_local": true,
     "b64_bytes": 2452276,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE064",
@@ -399,6 +423,7 @@
     "png_bytes": 1939397,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE064",
@@ -409,7 +434,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG009": {
@@ -421,6 +447,7 @@
     "png_bytes": 1126307,
     "b64_present_local": true,
     "b64_bytes": 1501744,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE085",
@@ -447,6 +474,7 @@
     "png_bytes": 1231811,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE085",
@@ -458,7 +486,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG010": {
@@ -470,6 +499,7 @@
     "png_bytes": 1585599,
     "b64_present_local": true,
     "b64_bytes": 2114132,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE093",
@@ -500,6 +530,7 @@
     "png_bytes": 1686258,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE093",
@@ -511,7 +542,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG011": {
@@ -523,6 +555,7 @@
     "png_bytes": 1581078,
     "b64_present_local": true,
     "b64_bytes": 2108104,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE095",
@@ -553,6 +586,7 @@
     "png_bytes": 1680056,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE095",
@@ -564,7 +598,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG012": {
@@ -576,6 +611,7 @@
     "png_bytes": 1578434,
     "b64_present_local": true,
     "b64_bytes": 2104580,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE096",
@@ -605,6 +641,7 @@
     "png_bytes": 1677003,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE096",
@@ -616,7 +653,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG013": {
@@ -628,6 +666,7 @@
     "png_bytes": 1581972,
     "b64_present_local": true,
     "b64_bytes": 2109296,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE098",
@@ -657,6 +696,7 @@
     "png_bytes": 1681460,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 3,
     "ce_ids": [
      "CE098",
@@ -668,7 +708,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG014": {
@@ -680,6 +721,7 @@
     "png_bytes": 795317,
     "b64_present_local": true,
     "b64_bytes": 1060424,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE004",
@@ -704,6 +746,7 @@
     "png_bytes": 889224,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE004",
@@ -714,7 +757,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG015": {
@@ -726,6 +770,7 @@
     "png_bytes": 687987,
     "b64_present_local": true,
     "b64_bytes": 917316,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE003",
@@ -750,6 +795,7 @@
     "png_bytes": 783559,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE003",
@@ -760,7 +806,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG016": {
@@ -772,6 +819,7 @@
     "png_bytes": 795594,
     "b64_present_local": true,
     "b64_bytes": 1060792,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE010",
@@ -796,6 +844,7 @@
     "png_bytes": 888694,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE010",
@@ -806,7 +855,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG017": {
@@ -818,6 +868,7 @@
     "png_bytes": 684427,
     "b64_present_local": true,
     "b64_bytes": 912572,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE009",
@@ -842,6 +893,7 @@
     "png_bytes": 777605,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE009",
@@ -852,7 +904,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": true
    }
   },
   "CG018": {
@@ -864,6 +917,7 @@
     "png_bytes": 862793,
     "b64_present_local": true,
     "b64_bytes": 1150392,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE047",
@@ -888,6 +942,7 @@
     "png_bytes": 963413,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE047",
@@ -898,7 +953,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": false
    }
   },
   "CG019": {
@@ -910,6 +966,7 @@
     "png_bytes": 1213328,
     "b64_present_local": true,
     "b64_bytes": 1617772,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE096",
@@ -937,6 +994,7 @@
     "png_bytes": 1306569,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE096",
@@ -947,7 +1005,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": false
    }
   },
   "CG020": {
@@ -959,6 +1018,7 @@
     "png_bytes": 1350641,
     "b64_present_local": true,
     "b64_bytes": 1800856,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE093",
@@ -986,6 +1046,7 @@
     "png_bytes": 1443452,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE093",
@@ -996,7 +1057,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": false
    }
   },
   "CG021": {
@@ -1008,6 +1070,7 @@
     "png_bytes": 1076101,
     "b64_present_local": true,
     "b64_bytes": 1434804,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE100",
@@ -1035,6 +1098,7 @@
     "png_bytes": 1168261,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE100",
@@ -1045,7 +1109,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": false
    }
   },
   "CG022": {
@@ -1057,6 +1122,7 @@
     "png_bytes": 1244534,
     "b64_present_local": true,
     "b64_bytes": 1659380,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE097",
@@ -1084,6 +1150,7 @@
     "png_bytes": 1340421,
     "b64_present_local": false,
     "b64_bytes": null,
+    "json_parse_error": false,
     "ce_count": 2,
     "ce_ids": [
      "CE097",
@@ -1094,7 +1161,8 @@
     "manual_truth_winner_ce": null,
     "manual_truth_duplicate_ces": null,
     "manual_truth_per_ce": null,
-    "card_version": "v2-20261212"
+    "card_version": "v2-20261212",
+    "remote_b64_present": false
    }
   }
  },
