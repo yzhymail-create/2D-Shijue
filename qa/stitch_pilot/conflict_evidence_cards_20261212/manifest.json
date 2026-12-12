@@ -26,7 +26,8 @@
   "v2_png": 22,
   "v2_png_decodable": 22,
   "v2_ce_total": 49,
-  "manual_truth_all_unannotated": false,
+  "manual_truth_all_unannotated_v1": false,
+  "manual_truth_all_unannotated_v2": true,
   "manual_truth_annotated_v1": {
    "合法连接": 11,
    "无法判断": 1,
@@ -53,6 +54,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE003",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE003": "胜者",
+     "CE005": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -71,6 +78,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -90,6 +100,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE004",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE004": "胜者",
+     "CE006": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -108,6 +124,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -127,6 +146,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE009",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE009": "胜者",
+     "CE008": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -145,6 +170,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -164,6 +192,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE010",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE010": "胜者",
+     "CE007": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -182,6 +216,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -201,6 +238,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE041",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE041": "胜者",
+     "CE043": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -219,6 +262,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -238,6 +284,15 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE055",
+     "CE058"
+    ],
+    "manual_truth_per_ce": {
+     "CE055": "无法判断",
+     "CE058": "无法判断"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -256,6 +311,9 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -275,6 +333,15 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE061",
+     "CE062"
+    ],
+    "manual_truth_per_ce": {
+     "CE061": "无法判断",
+     "CE062": "无法判断"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -293,6 +360,9 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -312,6 +382,12 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "无法判断",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE064": "无法判断",
+     "CE065": "无法判断"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -330,6 +406,9 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -350,6 +429,13 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE085",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE085": "胜者",
+     "CE083": "非胜者",
+     "CE084": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -369,6 +455,9 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -389,6 +478,17 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE093",
+     "CE095",
+     "CE097"
+    ],
+    "manual_truth_per_ce": {
+     "CE093": "非胜者",
+     "CE095": "非胜者",
+     "CE097": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -408,6 +508,9 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -428,6 +531,17 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE095",
+     "CE099",
+     "CE103"
+    ],
+    "manual_truth_per_ce": {
+     "CE095": "非胜者",
+     "CE099": "无法判断",
+     "CE103": "无法判断"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -447,6 +561,9 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -467,6 +584,16 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE096",
+     "CE100"
+    ],
+    "manual_truth_per_ce": {
+     "CE096": "无法判断",
+     "CE100": "无法判断",
+     "CE104": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -486,6 +613,9 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -506,6 +636,16 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE098",
+     "CE102"
+    ],
+    "manual_truth_per_ce": {
+     "CE098": "无法判断",
+     "CE102": "无法判断",
+     "CE104": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -525,6 +665,9 @@
     ],
     "tile_count": 4,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -544,6 +687,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE004",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE004": "胜者",
+     "CE007": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -562,6 +711,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -581,6 +733,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE003",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE003": "胜者",
+     "CE008": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -599,6 +757,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -618,6 +779,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE010",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE010": "胜者",
+     "CE006": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -636,6 +803,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -655,6 +825,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE009",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE009": "胜者",
+     "CE005": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": true
    },
@@ -673,6 +849,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -692,6 +871,12 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "合法连接",
+    "manual_truth_winner_ce": "CE047",
+    "manual_truth_duplicate_ces": [],
+    "manual_truth_per_ce": {
+     "CE047": "胜者",
+     "CE043": "非胜者"
+    },
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -710,6 +895,9 @@
     ],
     "tile_count": 2,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -729,6 +917,15 @@
     ],
     "tile_count": 3,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE096",
+     "CE098"
+    ],
+    "manual_truth_per_ce": {
+     "CE096": "无法判断",
+     "CE098": "无法判断"
+    },
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -747,6 +944,9 @@
     ],
     "tile_count": 3,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -766,6 +966,15 @@
     ],
     "tile_count": 3,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE093",
+     "CE099"
+    ],
+    "manual_truth_per_ce": {
+     "CE093": "无法判断",
+     "CE099": "无法判断"
+    },
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -784,6 +993,9 @@
     ],
     "tile_count": 3,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -803,6 +1015,15 @@
     ],
     "tile_count": 3,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE100",
+     "CE102"
+    ],
+    "manual_truth_per_ce": {
+     "CE100": "无法判断",
+     "CE102": "无法判断"
+    },
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -821,6 +1042,9 @@
     ],
     "tile_count": 3,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   },
@@ -840,6 +1064,15 @@
     ],
     "tile_count": 3,
     "manual_truth_verdict": "重复观测",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": [
+     "CE097",
+     "CE103"
+    ],
+    "manual_truth_per_ce": {
+     "CE097": "无法判断",
+     "CE103": "无法判断"
+    },
     "card_version": "v1",
     "remote_b64_present": false
    },
@@ -858,6 +1091,9 @@
     ],
     "tile_count": 3,
     "manual_truth_verdict": "未标注",
+    "manual_truth_winner_ce": null,
+    "manual_truth_duplicate_ces": null,
+    "manual_truth_per_ce": null,
     "card_version": "v2-20261212"
    }
   }

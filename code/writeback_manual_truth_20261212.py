@@ -28,9 +28,27 @@
 
 运行：~/workspace/.py312/python/bin/python3.12 code/writeback_manual_truth_20261212.py
 （只改 v1 目录 22 个 JSON；v2 卡（20261212 目录）不改。）
+
+两阶段落盘（GPT 第十六轮 F16-03）：`build_writeback` 先对 22 组全部完成读取、
+字段和映射校验，在内存中生成全部目标内容；全部通过后 `apply_writeback`
+才落盘。中途任一组校验失败时不写任何文件，不留半套结果
+（见 code/test_writeback_manual_truth.py 故障注入测试）。
+落盘阶段（`apply_writeback`）：先写全部临时文件（权限与原文件一致），
+再逐组原子替换；替换中途失败时用备份恢复已替换的文件。注意：这仍不是
+跨 22 个文件的真正事务——备份恢复只覆盖替换阶段的失败，进程被 SIGKILL
+杀掉时无法回滚；幂等重跑可续做。
+
+组 confidence 取法：取重复/胜负判定本身的置信度，不取可明确排除项的
+置信度（CG012/CG013：CE096/CE100 置信度“中”、CE104“高”，组记“中”）。
+
+校验一律用显式 `_require` 抛 ValueError，不用 `assert`（`python -O`
+会剥掉 assert；GPT 第十六轮双查 Y-4/中-2）。
 """
 import json
+import os
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 _CODE_DIR = Path(__file__).resolve().parent
@@ -169,40 +187,89 @@ WRITEBACK = {
 }
 
 
-def main():
-    gids = sorted(WRITEBACK)
-    assert len(gids) == 22, "应为 22 组，实得 %d" % len(gids)
-    changed, skipped = [], []
+def _require(cond, msg):
+    """显式校验（不用 assert：python -O 会剥掉 assert）。"""
+    if not cond:
+        raise ValueError(msg)
+
+
+# 写回允许的 verdict（GPT 第十六轮双查 Y-3/中-2）：只认三态，不认 options
+# 里其余值（“同一多分支节点”“错误连接”也在 v2 JSON 的 options 内，必须另拦）。
+ALLOWED_WRITEBACK_VERDICTS = {"合法连接", "重复观测", "无法判断"}
+ALLOWED_CONFIDENCE = {"高", "中", "低"}
+ALLOWED_PER_CE = {"胜者", "非胜者", "无法判断"}
+
+
+def build_writeback(v1_dir, writeback):
+    """第一阶段：全量预检 + 内存生成目标内容，不写任何文件。
+
+    返回 (built, skipped)：built 为 {gid: (path, new_text)}（仅需改动的组），
+    skipped 为已一致跳过的组。任一组校验失败即抛错，调用方不得落盘。
+    """
+    v1_dir = Path(v1_dir)
+    gids = sorted(writeback)
+    _require(len(gids) == 22, "应为 22 组，实得 %d" % len(gids))
+    built, skipped = {}, []
     for gid in gids:
-        verdict, winner, dups, conf, model, rnd, per_ce, note = WRITEBACK[gid]
-        path = V1_DIR / ("%s_evidence.json" % gid)
-        assert path.is_file(), "缺文件 %s" % path
+        verdict, winner, dups, conf, model, rnd, per_ce, note = writeback[gid]
+        _require(verdict in ALLOWED_WRITEBACK_VERDICTS,
+                 "%s verdict %r 不在允许值内" % (gid, verdict))
+        _require(conf in ALLOWED_CONFIDENCE,
+                 "%s confidence %r 不在允许值内" % (gid, conf))
+        _require(isinstance(note, str) and note.strip(),
+                 "%s note 为空" % gid)
+        _require(isinstance(model, str) and model.strip(),
+                 "%s review_model 为空" % gid)
+        _require(isinstance(rnd, str) and rnd.strip(),
+                 "%s review_round 为空" % gid)
+        _require(isinstance(per_ce, dict),
+                 "%s per_ce 应为对象" % gid)
+        _require(all(isinstance(k, str) and isinstance(v, str)
+                     for k, v in per_ce.items()),
+                 "%s per_ce 键/值应为字符串" % gid)
+        _require(set(per_ce.values()) <= ALLOWED_PER_CE,
+                 "%s per_ce 含值域外取值：%s"
+                 % (gid, sorted(set(per_ce.values()) - ALLOWED_PER_CE)))
+        _require(isinstance(dups, list),
+                 "%s duplicate_ces 应为列表" % gid)
+        _require(all(isinstance(d, str) for d in dups),
+                 "%s duplicate_ces 元素应为字符串" % gid)
+        _require(len(dups) == len(set(dups)),
+                 "%s duplicate_ces 含重复项" % gid)
+        path = v1_dir / ("%s_evidence.json" % gid)
+        _require(path.is_file(), "缺文件 %s" % path)
         data = json.loads(path.read_text(encoding="utf-8"))
         ce_ids = [c["continuation_id"] for c in data["continuation_edges"]]
-        assert set(per_ce) == set(ce_ids), \
-            "%s per_ce 与 CE 清单不一致：%s vs %s" % (gid, sorted(per_ce), ce_ids)
+        _require(set(per_ce) == set(ce_ids),
+                 "%s per_ce 与 CE 清单不一致：%s vs %s"
+                 % (gid, sorted(per_ce), ce_ids))
         if winner is not None:
-            assert winner in ce_ids, "%s winner %s 不在 CE 清单" % (gid, winner)
+            _require(winner in ce_ids,
+                     "%s winner %s 不在 CE 清单" % (gid, winner))
         for d in dups:
-            assert d in ce_ids, "%s duplicate %s 不在 CE 清单" % (gid, d)
-        assert set(per_ce.values()) <= {"胜者", "非胜者", "无法判断"}, \
-            "%s per_ce 值域非法：%s" % (gid, sorted(set(per_ce.values())))
+            _require(d in ce_ids,
+                     "%s duplicate %s 不在 CE 清单" % (gid, d))
         # Y-3（冷读）：结构不变式——合法连接组胜者唯一、其余全非胜者、无重复；
         # 重复观测组无胜者、duplicate_ces 非空。防不住逐字转录错，但防口径错。
         if verdict == "合法连接":
-            assert winner is not None and per_ce[winner] == "胜者", \
-                "%s 合法连接组 winner 的 per_ce 不是胜者" % gid
-            assert all(v == "非胜者" for k, v in per_ce.items() if k != winner), \
-                "%s 合法连接组非 winner 的 per_ce 不全是非胜者" % gid
-            assert dups == [], "%s 合法连接组 duplicate_ces 应为空" % gid
+            _require(winner is not None and per_ce[winner] == "胜者",
+                     "%s 合法连接组 winner 的 per_ce 不是胜者" % gid)
+            _require(all(v == "非胜者" for k, v in per_ce.items()
+                         if k != winner),
+                     "%s 合法连接组非 winner 的 per_ce 不全是非胜者" % gid)
+            _require(dups == [], "%s 合法连接组 duplicate_ces 应为空" % gid)
         if verdict == "重复观测":
-            assert winner is None and dups, \
-                "%s 重复观测组 winner 应为 null 且 duplicate_ces 非空" % gid
+            _require(winner is None and dups,
+                     "%s 重复观测组 winner 应为 null 且 duplicate_ces 非空" % gid)
+            _require("胜者" not in per_ce.values(),
+                     "%s 重复观测组 per_ce 不得含胜者" % gid)
         if verdict == "无法判断":
-            assert winner is None and not dups, \
-                "%s 无法判断组 winner 应为 null 且 duplicate_ces 为空" % gid
-        assert verdict in data["manual_truth"]["options"], \
-            "%s verdict %s 不在选项内" % (gid, verdict)
+            _require(winner is None and not dups,
+                     "%s 无法判断组 winner 应为 null 且 duplicate_ces 为空" % gid)
+            _require(all(v == "无法判断" for v in per_ce.values()),
+                     "%s 无法判断组 per_ce 应全为“无法判断”" % gid)
+        _require(verdict in data["manual_truth"]["options"],
+                 "%s verdict %s 不在选项内" % (gid, verdict))
         new_truth = {
             "verdict": verdict,
             "options": list(data["manual_truth"]["options"]),
@@ -223,13 +290,72 @@ def main():
         if old.get("verdict") not in (None, "未标注"):
             raise SystemExit("%s 已有非默认值真值，拒绝覆盖：%s" % (gid, old))
         data["manual_truth"] = new_truth
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=1),
-                        encoding="utf-8")
-        changed.append(gid)
+        built[gid] = (path, json.dumps(data, ensure_ascii=False, indent=1))
+    return built, skipped
+
+
+def apply_writeback(built):
+    """第二阶段：先写全部临时文件（权限与原文件一致），再逐组原子替换。
+
+    替换中途失败时用备份恢复已替换的文件；临时文件写失败发生在任何
+    替换之前。仍不是跨 22 个文件的真正事务：进程被 SIGKILL 时无法回滚，
+    靠幂等重跑续做。
+    """
+    tmps, backups = {}, {}
+    try:
+        for gid in sorted(built):
+            path, new_text = built[gid]
+            fd, tmp = tempfile.mkstemp(dir=str(path.parent),
+                                       prefix=path.name + ".",
+                                       suffix=".tmp")
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    f.write(new_text)
+                if path.is_file():
+                    os.chmod(tmp, path.stat().st_mode & 0o777)
+            except BaseException:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+                raise
+            tmps[gid] = tmp
+        for gid in sorted(built):
+            path, _ = built[gid]
+            if path.is_file():
+                fd, bak = tempfile.mkstemp(dir=str(path.parent),
+                                           prefix=path.name + ".",
+                                           suffix=".bak")
+                os.close(fd)
+                shutil.copyfile(path, bak)
+                backups[gid] = bak
+        for gid in sorted(built):
+            path, _ = built[gid]
+            os.replace(tmps[gid], path)
+    except BaseException:
+        for gid in sorted(backups):
+            path, _ = built[gid]
+            try:
+                shutil.copyfile(backups[gid], path)
+            except OSError:
+                pass
+        raise
+    finally:
+        for tmp in list(tmps.values()) + list(backups.values()):
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+
+
+def main():
+    built, skipped = build_writeback(V1_DIR, WRITEBACK)
+    apply_writeback(built)
+    changed = sorted(built)
     print("写回：%d 组（%s）" % (len(changed), "、".join(changed) if changed else "无"))
     print("跳过（已一致）：%d 组（%s）" % (len(skipped), "、".join(skipped) if skipped else "无"))
     by_verdict = {}
-    for gid in gids:
+    for gid in sorted(WRITEBACK):
         by_verdict.setdefault(WRITEBACK[gid][0], []).append(gid)
     for v, gs in by_verdict.items():
         print("  %s：%d 组（%s）" % (v, len(gs), "、".join(gs)))
