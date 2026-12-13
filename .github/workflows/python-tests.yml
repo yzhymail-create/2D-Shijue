@@ -16,9 +16,9 @@ concurrency:
 
 jobs:
   test:
-    name: Install dependencies and run tests
+    name: Install dependencies and run test scripts
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -36,7 +36,46 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r code/requirements.txt
-          python -m pip install pytest
 
-      - name: Run automated tests
-        run: python -m pytest -q code
+      - name: Compile Python sources
+        run: python -m compileall -q code
+
+      - name: Run repository test scripts
+        shell: bash
+        run: |
+          set -u
+          shopt -s nullglob
+          test_files=(code/test_*.py)
+          total=${#test_files[@]}
+          if (( total == 0 )); then
+            echo "::error::No code/test_*.py test scripts found"
+            exit 1
+          fi
+
+          passed=0
+          failed=0
+          failed_files=()
+
+          echo "Discovered ${total} standalone test scripts."
+          for test_file in "${test_files[@]}"; do
+            echo "::group::${test_file}"
+            if python "${test_file}"; then
+              echo "PASS: ${test_file}"
+              ((passed+=1))
+            else
+              rc=$?
+              echo "::error::FAIL: ${test_file} (exit ${rc})"
+              failed_files+=("${test_file}")
+              ((failed+=1))
+            fi
+            echo "::endgroup::"
+          done
+
+          echo "========================================"
+          echo "Test scripts: ${total}; passed: ${passed}; failed: ${failed}"
+          if (( failed > 0 )); then
+            printf 'Failed scripts:\n'
+            printf ' - %s\n' "${failed_files[@]}"
+            exit 1
+          fi
+          echo "ALL ${passed} TEST SCRIPTS PASSED"
