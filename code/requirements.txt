@@ -1,5 +1,12 @@
 ezdxf==1.4.5
-opencv-python==5.0.0
+# OpenCV：注意 opencv-python==5.0.0 在 PyPI 上不存在（5.x 真实版本号为
+# 5.0.0.93 / 5.1.0.95），2026-12-13 CI 首次运行即因此在安装依赖阶段失败。
+# 此处 pin 5.0.0.93：与本地 .pylibs 的 cv2 5.0.0 同版，Kaggle 验收
+# （requirements_kaggle.txt）同版已跑通。必须用非 headless 版：rapidocr-onnxruntime
+# 声明依赖 opencv-python>=4.5.1.48，headless 版与它不能共存（同名 cv2 模块会互相
+# 覆盖），pip 实测会同时装上 5.1.0.95 + headless 5.0.0.93，cv2 版本不可控。
+# 代码本身无任何 GUI 调用（无 imshow/waitKey），只用它做图像处理。
+opencv-python==5.0.0.93
 numpy==2.5.4
 Pillow==13.0.0
 matplotlib==3.11.2
