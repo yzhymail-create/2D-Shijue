@@ -154,12 +154,14 @@ check("4d CG008：无法判断、winner 为 null、duplicate_ces 为空、per_ce
 check("4e CG008：note 写明缺的证据（对侧更大范围裁剪 + 局部走向依据）",
       "更大范围" in mt08["note"] and "走向" in mt08["note"])
 mt21 = data["CG021"]["manual_truth"]
-check("4f CG021：重复观测、confidence 中、review_model 为 flash-lite（非 hydrogen）",
-      mt21["verdict"] == "重复观测" and mt21["confidence"] == "中"
-      and mt21["review_model"] == "gemini-flash-lite-latest")
-check("4g CG021：note 写明 hydrogen 429 待最终确认、不得当高置信最终真值",
-      "429" in mt21["note"] and "待" in mt21["note"]
-      and "hydrogen" in mt21["note"])
+check("4f CG021：重复观测、confidence 高、review_model 为 hydrogen（2026-12-13 最终确认）",
+      mt21["verdict"] == "重复观测" and mt21["confidence"] == "高"
+      and mt21["review_model"] == "gemini-4-hydrogen"
+      and mt21["review_round"] == "hydrogen 最终确认（2026-12-13）")
+check("4g CG021：note 写明 hydrogen 2026-12-13 最终确认、置信度由中升为高、保留 429 历史",
+      "hydrogen 最终确认" in mt21["note"] and "2026-12-13" in mt21["note"]
+      and "由中升为高" in mt21["note"] and "429" in mt21["note"]
+      and "待 hydrogen 最终确认" not in mt21["note"])
 
 # --- 5. F16-03 故障注入：中途校验失败不留半套结果 ---
 tmp = Path(tempfile.mkdtemp(prefix="wb_fault_"))
