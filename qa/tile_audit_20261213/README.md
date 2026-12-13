@@ -8,7 +8,7 @@
 - 包根目录整图材料 5 个：`whole_overview.png`、`whole_zone_A.png`、`whole_zone_B.png`、`whole_zone_C.png`、`whole_zone_D.png`（复制自 `qa/stitch_pilot/whole_image_check_20261208/`）。
 - 本 README。
 
-总计：65 块 × 3 文件 = 195 个文件 + 整图 5 个 + README 1 个 = **201 个文件**；图块文件合计 99,784,596 字节（约 95.2 MiB），整图 5 个合计 10916773 字节。
+总计：65 块 × 3 文件 = 195 个文件 + 整图 5 个 + README 1 个 = **201 个文件**；图块文件合计 99,785,661 字节（约 95.2 MiB），整图 5 个合计 10916773 字节。
 
 ## 图例（叠加图 _overlay.png，3200×2400，与原图同尺寸可直接像素对照）
 
