@@ -18,12 +18,18 @@
   seg_on_skel  正式段 path_px 采样点距骨架的平均距离；> 3px 记异常段。
   node_on_ink  节点 px 距最近墨迹 > 5px 记异常节点；段端点距最近节点 > 5px 记异常端点；
                节点 degree 与实际关联段数不符记度数不符。
-  boundary     边界穿越：按生产口径（code/check_boundary_alignment.py）——
-               把穿越点图纸坐标换算到每个包含该点的相邻块像素坐标，
-               量到该块骨架的距离；> 5px 记边界断线（gap）。登记表
-               跨块配对是错的：同一穿越点在多块边界上重复登记、且
-               相对块的对边相距 60 单位重叠带，点对点配对恒不匹配。
-               本轮 162 个穿越全部用此法重测。
+  boundary     边界穿越：按 manifest 的方向邻接关系逐条核对（E/W/N/S）——
+               穿越点的 `sides` 决定方向，`neighbors[方向]` 决定应检查的
+               相邻块；对每个（穿越点，方向，相邻块）分别量到该块骨架的
+               距离，> 5px 记边界断线（gap），骨架为空另记
+               `neighbor_skel_empty`。不跨邻块取最小距离（旧版取所有
+               包含该点的图块中最小距离，掩盖了 10 处断线，见 GPT 复核
+               F2）。`nbrs` 参数本轮真正使用。全部已核对行（含通过行）
+               存入 `boundary_rows`（每行：距离、阈值、骨架是否为空、
+               映射是否越界）；overlap 区域（60 图纸单位重叠带）内穿越点
+               的方向归属以登记表 `sides` 为准，角点（sides 含两方向）
+               按两方向分别核对、各记一行，`sides` 缺失时按图纸坐标与
+               本块 bbox 四边的距离（<=5 图纸单位）推导。
   ocr          OCR 框中心距最近正式段（无正式段时距骨架）> 60px 记孤儿标签；
                仅作量测指标，不计入结论（表/注释文字本就远离路径）。
   missed_wire  疑似漏线候选再分 wire-like：PCA 主轴长度 >= 150px 且
@@ -33,16 +39,30 @@
                中心距正式段 <= 5px 的是骨架漏段（拓扑里有线，只是骨架
                断了），不算遗漏；1–2px 横线落在 tables_masked 的 y 带
                内且 x 与掩膜相邻的是表横线（掩膜缺口/外沿），不算遗漏。
-               只剩单曲线才判线状遗漏。
-  pilot        T_r03_c04：独立重算真值节点→机器节点位置配对（160px 容差
+               只剩单曲线才判线状遗漏。结论措辞为“当前筛查器未确认
+               漏线”，筛查阴性不是“不存在漏线”的证明；18 条表横线逐
+               条保留裁切图与人工确认状态（T_r04_c09 上一轮已看图确认，
+               其余待人工确认），短线/分叉线/遮挡断线是本筛查器的召回
+               盲区，见报告。
+  pilot        T_r03_c04：真值节点→机器节点全局一对一分配（Hungarian，
+               scipy 不可用时退回按距离贪心并注明方法；160px 容差
                = 20 图纸单位；冻结 12 对实测距离 15.9–153.9px，160px 为
                盖住冻结 spread 的最小整容差；y 翻错时距离 460–2091px，
                故映射本身已验证）；只比对冻结的 12 个可比标签，其余
-               真值节点配对另列。
+               真值节点配对另列；输出未匹配真值/机器节点与重复候选。
+  seg_sampling 正式段贴骨架量测先沿 path_px 折线按 1px 等距插值再
+               取距离变换值（F7：path_px 实测中位间距 5px、P95 7.1px、
+               最大 1651px，直接取顶点会漏掉长线段中间的偏离）。
+               段上覆盖与 OCR 参考掩膜同样用插值后采样点。
 
-逐块结论：遗漏（有 wire-like 漏线候选）/ 错误（段/节点/端点/边界
-量测超差）/ 无法判断（空拓扑且有墨迹无骨架，无法区分原图无路径
-与管线未提取）/ 正确（定义见报告）。
+逐块结论（量测口径未冻结前不称“错误”）：疑似遗漏（有 wire-like
+漏线候选）/ 量测超差（待工程口径确认）（段/节点/端点/边界量测
+超差，或骨架有提取而正式拓扑为空）/ 无法判断（空拓扑且有墨迹无
+骨架，无法区分原图无路径与管线未提取）/ 正确 / 空白/无对象。
+结论栏已删除“明确几何错误”分类（中-6：无任何分支能产出它，也无
+已冻结的判定规则，占位分类删掉、不留死分类；待工程口径冻结、定出
+可执行规则后再补）。所有超差都只是临时量测口径下的超差，工程门槛
+尚未冻结（见 GPT 复核 F4）。
 用法：PYTHONPATH=.pylibs python3.12 code/muse_tile_audit_20261213.py
 输出：qa/muse_tile_audit_20261213/results.json、crops/（最严重 10 处放大裁切）。
 """
@@ -87,6 +107,19 @@ WIRE_PC_LEN_MIN = 150.0  # wire-like：PCA 主轴长度下限 px
 WIRE_PC_WID_MAX = 60.0   # wire-like：PCA 次轴宽度上限 px
 BORDER_EXIT_PX = 8.0     # 段端点距图块边缘 <= 此值视为边界出口，不与节点比对
 BLANK_SKEL_MAX = 1000
+INTERP_STEP_PX = 1.0     # F7：段贴骨架量测沿折线的插值步长 px
+TABLE_RULE_MANUAL_CHECKED = set()  # F6 低-4：逐条人工确认键 {(tile, 表横线中心 y px)}。
+# 上一轮只确认到 y 带级别（T_r04_c09 的 4 条同属 y=2085–2271 缺口带），
+# 无逐条看图记录，故本轮 18 条全部标“待人工确认”；以后逐条看图确认
+# 后把 (tile, int(中心 y)) 加进本集合，不要按块 blanket 标记。
+
+
+def table_rule_check_status(tile, center_y):
+    """F6 低-4：表横线人工确认状态按逐条键查，不按块 blanket 标记。"""
+    if (tile, int(round(float(center_y)))) in TABLE_RULE_MANUAL_CHECKED:
+        return "已人工确认（逐条看图确认）"
+    return "待人工确认"
+_PATH_SPACING_ALL = []   # 全局 path_px 相邻点间距（65 块汇总，供 main() 出整体分布）
 
 
 def load_gray(path):
@@ -137,6 +170,201 @@ def polyline_points(path_px):
     return np.array(path_px, dtype=np.float32)
 
 
+def interpolate_polyline(pts, step=INTERP_STEP_PX):
+    """F7：沿折线按 step px 等距插值（含首尾点），返回采样点数组。
+
+    path_px 实测中位间距 5px，直接取顶点量距离变换会漏掉长线段中间
+    的偏离；插值后采样点间距 <= step，段均距/P95/最大值才可信。
+    """
+    pts = np.asarray(pts, dtype=np.float64)
+    if len(pts) < 2:
+        return pts.astype(np.float32)
+    # Y8c/低-5b：先剔除连续重复点（零长子段），否则 cum 出现重复值、
+    # np.interp 在非严格递增横坐标上行为未定义；去重后首尾坐标不变。
+    keep = np.ones(len(pts), dtype=bool)
+    keep[1:] = np.any(np.diff(pts, axis=0) != 0, axis=1)
+    pts = pts[keep]
+    if len(pts) < 2:
+        return pts.astype(np.float32)
+    seg = np.diff(pts, axis=0)
+    seg_len = np.hypot(seg[:, 0], seg[:, 1])
+    total = float(seg_len.sum())
+    if total == 0:
+        return pts[:1].astype(np.float32)
+    n = max(int(np.ceil(total / step)), 1)
+    dists = np.linspace(0.0, total, n + 1)
+    cum = np.concatenate([[0.0], np.cumsum(seg_len)])
+    out = np.empty((n + 1, 2), dtype=np.float64)
+    out[:, 0] = np.interp(dists, cum, pts[:, 0])
+    out[:, 1] = np.interp(dists, cum, pts[:, 1])
+    return out.astype(np.float32)
+
+
+def pair_segment_endpoints(ends, end_nodes, node_xy, exit_flags, shape):
+    """F1：按段声明的 end_nodes 配对段端点，不用“最近任意节点”。
+
+    ends: [端点0 xy, 端点1 xy]（np 数组）；end_nodes: 段声明的两个节点 id；
+    exit_flags: [bool, bool] 该端是否为边界出口（出口端不配对、不判）；
+    shape: (H, W) 图块像素尺寸，用于节点越界检查。
+    路径方向可能反转：比较直连与交换两种分配的总误差，取最小的一种
+    （总误差只计非出口端；中-3 取舍：出口端不参与方向判定——出口端
+    的声明节点可能在邻块，不宜按本块坐标计距；分歧情形见测试
+    “F1 出口端分歧”）。返回 (paired, unpaired)：
+    paired 每项 {end_index, declared_node_id, dist_px, assignment}；
+    unpaired 每项 {end_index, reason, detail}，reason ∈
+    end_nodes_count / duplicate_node / missing_node / out_of_bounds。
+    中-1：声明节点逐个判有效（在节点表内且在界内），只有一个无效时
+    仍把有效节点配给距其最近的非出口端，同时保留无效节点的 unpaired
+    记录；只有两个声明节点都无效时整段不配对。两端声明同一节点
+    （duplicate_node）时：该节点有效则两端各测其距该节点的距离
+    （assignment 记 "duplicate"），并仍记一条 duplicate_node 记录，
+    使重复声明不静默消失；该节点无效则整段不配对。
+    """
+    paired, unpaired = [], []
+    if len(end_nodes) != 2:
+        unpaired.append({"end_index": None, "reason": "end_nodes_count",
+                         "detail": "end_nodes n=%d" % len(end_nodes)})
+        return paired, unpaired
+    H, W = shape
+
+    def _valid(nid):
+        if nid not in node_xy:
+            return False, "missing_node", "声明节点 %s 不在节点表中" % nid
+        x, y = node_xy[nid]
+        if not (0 <= float(x) < W and 0 <= float(y) < H):
+            return False, "out_of_bounds", "声明节点 %s px=%s 越界" % (
+                nid, [round(float(v), 1) for v in node_xy[nid]])
+        return True, None, None
+
+    def _nearest_non_exit_end(nid):
+        """距声明节点最近的非出口端下标；两端都出口时返回 None。"""
+        idx = [i for i in range(2) if not exit_flags[i]]
+        if not idx:
+            return None
+        d = [float(np.linalg.norm(ends[i] - node_xy[nid])) for i in idx]
+        return idx[int(np.argmin(d))]
+
+    if end_nodes[0] == end_nodes[1]:
+        ok, reason, detail = _valid(end_nodes[0])
+        if not ok:
+            unpaired.append({"end_index": None, "reason": reason, "detail": detail})
+            return paired, unpaired
+        for i in range(2):
+            if exit_flags[i]:
+                continue
+            paired.append({"end_index": i, "declared_node_id": end_nodes[0],
+                           "dist_px": float(np.linalg.norm(ends[i] - node_xy[end_nodes[0]])),
+                           "assignment": "duplicate"})
+        unpaired.append({"end_index": None, "reason": "duplicate_node",
+                         "detail": "end_nodes 均为 %s" % end_nodes[0]})
+        return paired, unpaired
+    valid = [_valid(nid) for nid in end_nodes]
+    if not valid[0][0] and not valid[1][0]:
+        for ok, reason, detail in valid:
+            unpaired.append({"end_index": None, "reason": reason, "detail": detail})
+        return paired, unpaired
+    if valid[0][0] != valid[1][0]:
+        # 只有一个声明节点有效：配给距其最近的非出口端，无效节点记 unpaired。
+        j = 0 if valid[0][0] else 1
+        _ok, reason, detail = valid[1 - j]
+        unpaired.append({"end_index": None, "reason": reason, "detail": detail})
+        i = _nearest_non_exit_end(end_nodes[j])
+        if i is None:
+            return paired, unpaired
+        assignment = "straight" if i == j else "swapped"
+        paired.append({"end_index": i, "declared_node_id": end_nodes[j],
+                       "dist_px": float(np.linalg.norm(ends[i] - node_xy[end_nodes[j]])),
+                       "assignment": assignment})
+        return paired, unpaired
+    d = [[float(np.linalg.norm(ends[i] - node_xy[end_nodes[j]]))
+          for j in range(2)] for i in range(2)]
+    # 只计非出口端：两端都出口时无配对；一端出口时按另一端择优
+    idx = [i for i in range(2) if not exit_flags[i]]
+    if not idx:
+        return paired, unpaired
+    straight = sum(d[i][i] for i in idx)
+    swapped = sum(d[i][1 - i] for i in idx)
+    assignment = "straight" if straight <= swapped else "swapped"
+    for i in idx:
+        j = i if assignment == "straight" else 1 - i
+        paired.append({"end_index": i, "declared_node_id": end_nodes[j],
+                       "dist_px": d[i][j], "assignment": assignment})
+    return paired, unpaired
+
+
+def assign_pilot_pairs(truth_xy, machine_xy, tol):
+    """F3：真值节点→机器节点全局一对一分配。
+
+    truth_xy: [(label, (x, y)), ...]；machine_xy: [(machine_id, (x, y)), ...]。
+    优先 Hungarian（scipy.optimize.linear_sum_assignment，代价 > tol 的
+    配对记大代价、事后按 tol 过滤）；scipy 不可用时退回按距离升序贪心，
+    并在 method 中注明。返回 {pairs, unmatched_truth, unmatched_machine,
+    contested, method}；contested 是“最近机器节点被多个真值节点同时
+    指为最近”的真值标签（分配前的一对多冲突，供复核）。
+    """
+    pairs, contested = {}, {}
+    if not truth_xy or not machine_xy:
+        return {"pairs": pairs,
+                "unmatched_truth": [t[0] for t in truth_xy],
+                "unmatched_machine": [m[0] for m in machine_xy],
+                "contested": contested, "method": "no_candidates"}
+    cost = np.array([[float(np.hypot(tx - mx, ty - my))
+                      for (_mid, (mx, my)) in machine_xy]
+                     for (_lab, (tx, ty)) in truth_xy], dtype=np.float64)
+    nearest = {}
+    for ti, (_lab, _xy) in enumerate(truth_xy):
+        mi = int(np.argmin(cost[ti]))
+        if cost[ti, mi] <= tol:
+            nearest.setdefault(mi, []).append(truth_xy[ti][0])
+    for mi, labs in nearest.items():
+        if len(labs) > 1:
+            for lab in labs:
+                contested[lab] = machine_xy[mi][0]
+    BIG = 1e9
+
+    def _greedy():
+        cands = sorted(((float(cost[ti, mi]), ti, mi)
+                        for ti in range(len(truth_xy))
+                        for mi in range(len(machine_xy))
+                        if cost[ti, mi] <= tol))
+        used_t, used_m, chosen = set(), set(), []
+        for _d, ti, mi in cands:
+            if ti in used_t or mi in used_m:
+                continue
+            used_t.add(ti)
+            used_m.add(mi)
+            chosen.append((ti, mi))
+        return chosen
+
+    method = "greedy_fallback_no_scipy"
+    try:
+        from scipy.optimize import linear_sum_assignment
+        rows, cols = linear_sum_assignment(np.where(cost <= tol, cost, BIG))
+        method = "hungarian_scipy"
+        chosen = [(int(r), int(c)) for r, c in zip(rows, cols)
+                  if cost[int(r), int(c)] <= tol]
+    except ImportError:
+        # Y8b：scipy 不可用时退回贪心（原只捕获 ImportError）。
+        chosen = _greedy()
+    except Exception:
+        # Y8b：scipy 已装但加载/求解抛其他异常（如损坏的安装）时同样
+        # 退回贪心，不让整轮试点重数中断；方法名区分两种降级。
+        method = "greedy_fallback_scipy_error"
+        chosen = _greedy()
+    used_t = {ti for ti, _mi in chosen}
+    used_m = {mi for _ti, mi in chosen}
+    for ti, mi in chosen:
+        lab = truth_xy[ti][0]
+        pairs[lab] = {"machine_id": machine_xy[mi][0],
+                      "dist_px": round(float(cost[ti, mi]), 1)}
+    return {"pairs": pairs,
+            "unmatched_truth": [truth_xy[ti][0] for ti in range(len(truth_xy))
+                                if ti not in used_t],
+            "unmatched_machine": [machine_xy[mi][0] for mi in range(len(machine_xy))
+                                  if mi not in used_m],
+            "contested": contested, "method": method}
+
+
 def main():
     t0 = datetime.now()
     manifest = json.loads((ROOT / "qa" / "tiles" / "manifest.json").read_text())
@@ -168,9 +396,9 @@ def main():
                   "boundary_crossings", "clip_zones", "ocr_entries"):
             totals[k] += r.get("counts", {}).get(k, 0) or 0
 
-    # T_r03_c04 试点独立重数
-    pilot = pilot_recount()
-    results["T_r03_c04"]["pilot_recount"] = pilot
+    # T_r03_c04 试点独立重数（Y8a：包进 helper 的 try，失败只记错、
+    # 不让整轮在 65 块跑完后崩溃、丢 results.json）
+    _attach_pilot_recount(results, run_log)
 
     # 最严重 10 处：按 wire-like 漏线面积 + 异常段/节点/边界断线数排序
     ranked = sorted(
@@ -182,11 +410,36 @@ def main():
         reverse=True)
     worst10 = [v["tile"] for v in ranked[:10]]
     crops = make_crops(worst10, results)
+    table_rule_crops = make_table_rule_crops(results)
+    spacing = np.array(_PATH_SPACING_ALL, dtype=float) if _PATH_SPACING_ALL else np.zeros(0)
 
     out = {"generated_by": "code/muse_tile_audit_20261213.py",
            "generated_at": datetime.now().isoformat(),
            "run_seconds": (datetime.now() - t0).total_seconds(),
            "run_log": run_log,
+           "method_revision": ("GPT 复核 F1–F7 修正（复核报告 328fee41）：端点按 end_nodes 配对、"
+                               "边界逐方向邻块并逐行输出距离/阈值/骨架空否、试点 Hungarian 一对一、"
+                               "结论分栏量测超差、表横线逐条证据、path_px 1px 插值采样"),
+           "verdict_legend": {
+               "疑似遗漏": "有 wire-like 漏线候选（需人工确认）",
+               "量测超差（待工程口径确认）": "段/节点/端点/边界量测超差，或骨架有提取而正式拓扑为空；"
+                                       "所用量测口径（5px/3px 等）是临时口径、不是已冻结验收门槛",
+               "无法判断": "空拓扑且有墨迹无骨架，证据不足拒判",
+               "正确": "非空拓扑且无量测超差、无漏线候选",
+               "空白/无对象": "原图基本无墨迹的空白块"},
+           "missed_wire_conclusion": "当前筛查器未确认漏线（筛查阴性，非不存在漏线的证明）",
+           "missed_wire_blind_spots": [
+               "短线（PCA 主轴 < 150px 的 wire-like 初筛门槛以下）",
+               "分叉线（骨架分支点 > 0，被单曲线检验排除）",
+               "遮挡后断成多段的真实线束路径（每段单独筛查）",
+               "紧贴表区、穿过掩膜缺口或与表线同向的路径（可能被归为 table_rule）"],
+           "path_spacing_px": {
+               "n_gaps": int(len(spacing)),
+               "median": round(float(np.median(spacing)), 2) if len(spacing) else None,
+               "p95": round(float(np.percentile(spacing, 95)), 2) if len(spacing) else None,
+               "max": round(float(spacing.max()), 2) if len(spacing) else None,
+               "interp_step_px": INTERP_STEP_PX,
+               "note": "path_px 相邻点间距分布；段贴骨架量测已按 interp_step_px 插值采样"},
            "thresholds": {
                "ink_gray_lt": INK_T, "skel_on_ink_tol_px": SKEL_ON_INK_TOL,
                "ink_near_skel_tol_px": INK_NEAR_SKEL_TOL,
@@ -204,10 +457,14 @@ def main():
                "missed_min_area_px": MISSED_MIN_AREA,
                "missed_min_side_px": MISSED_MIN_SIDE,
                "pilot_match_tol_px": PILOT_MATCH_TOL,
+               "interp_step_px": INTERP_STEP_PX,
+               "endpoint_pairing": "declared end_nodes; best of straight/swapped",
+               "pilot_assignment": "hungarian_scipy (greedy fallback if scipy missing or errors)",
                "blank_ink_max_px": BLANK_INK_MAX},
            "totals_recounted": dict(totals),
            "worst10": worst10,
            "crops": crops,
+           "table_rule_crops": table_rule_crops,
            "tiles": results}
     (OUTDIR / "results.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -217,6 +474,97 @@ def main():
     print("worst10:", worst10)
     print("wrote", OUTDIR / "results.json")
     return 0
+
+
+def check_boundary_rows(crossings, bbox, nbrs, all_bbox, dist_for,
+                        tol_px=BOUNDARY_GAP_TOL_PX):
+    """F2：按 manifest 方向邻接逐条核对边界穿越（纯核对逻辑，可单测）。
+
+    crossings: 登记表 boundary_crossing 观测（每项含 drawing/sides/local_id）；
+    bbox: 本块 bbox_drawing [x0,y0,x1,y1]；nbrs: manifest neighbors
+    {方向: 相邻块}；all_bbox: {tile: bbox_drawing}；dist_for: 相邻块 ->
+    该块骨架距离变换数组（np.inf 表示该像素无骨架；全 inf 表示骨架为空）。
+    对每个（穿越点，方向，相邻块）各记一行：距离、阈值、骨架是否为空、
+    映射是否越界；不跨邻块取最小距离（旧版取所有包含该点的图块中最小
+    距离，会掩盖另一应接续邻块的断线）。
+    overlap 归属：重叠带（60 图纸单位）内的穿越点归属哪个邻接方向以登记表
+    sides 为准；角点（sides 含两方向）按两方向分别核对、各记一行；sides
+    缺失时按图纸坐标与本块 bbox 四边的距离（<=5 图纸单位）推导。
+    返回 (rows, gaps, outer)：rows 为全部已核对行（含通过行）；gaps 为
+    其中 dist > tol 的断线行；outer 为该方向无 manifest 相邻块
+    （整图外边界）、邻块不在 manifest 中，或 sides 缺失且推导不出方向
+    （side 为 None、reason 为 sides_missing_uninferable）的记录。
+    """
+    rows, gaps, outer = [], [], []
+    for c in crossings:
+        dx, dy = c["drawing"]
+        sides = list(c.get("sides") or [])
+        if not sides:
+            if abs(dx - bbox[0]) <= 5.0:
+                sides.append("W")
+            if abs(dx - bbox[2]) <= 5.0:
+                sides.append("E")
+            if abs(dy - bbox[1]) <= 5.0:
+                sides.append("S")
+            if abs(dy - bbox[3]) <= 5.0:
+                sides.append("N")
+        # Y8：sides 去重（保序），重复方向否则会产出完全相同的核对行、
+        # 断线 gap 被 double-count（本轮登记表无重复，已核对）。
+        sides = list(dict.fromkeys(sides))
+        # Gimi 🟡-5：sides 为空且推导不出方向时记一条 outer 记录，不静默丢弃
+        #（本轮 162 个穿越全部核对到了；登记表一旦有错点，旧逻辑会无声少算）。
+        if not sides:
+            outer.append({"local_id": c.get("local_id"), "drawing": c.get("drawing"),
+                          "side": None, "reason": "sides_missing_uninferable"})
+            continue
+        for side in sides:
+            nb = (nbrs or {}).get(side)
+            if not nb:
+                outer.append({"local_id": c.get("local_id"), "drawing": c.get("drawing"),
+                              "side": side})
+                continue
+            # Y10：邻块不在 all_bbox 中时记入 outer，不抛 KeyError（main()
+            # 的逐块 try 原会接住、只记该块“未跑成”，失败方式难看）。
+            if nb not in all_bbox:
+                outer.append({"local_id": c.get("local_id"), "drawing": c.get("drawing"),
+                              "side": side, "neighbor_tile": nb,
+                              "neighbor_missing": True})
+                continue
+            bb = all_bbox[nb]
+            d_nb = dist_for(nb)
+            skel_empty = not bool(np.isfinite(d_nb).any())
+            H, W = d_nb.shape
+            raw_px = (dx - bb[0]) * 8.0
+            raw_py = (bb[3] - dy) * 8.0
+            # 低-2b：越界判定用舍入后的像素坐标（raw 3199.6 在 W=3200 内、
+            # round 后 3200 已越界，须与夹取逻辑一致）。
+            rx, ry = int(round(raw_px)), int(round(raw_py))
+            out_of_range = bool(rx < 0 or rx >= W or ry < 0 or ry >= H)
+            px = min(max(rx, 0), W - 1)
+            py = min(max(ry, 0), H - 1)
+            edge_dist = float(d_nb[py, px])
+            if out_of_range:
+                # 中-4：越界时不以夹取点距离直接判通过——有效距离 =
+                # 越界偏移量（舍入后坐标超出邻块范围的欧氏距离）+
+                # 边缘夹取点骨架距离；overshoot_px 随行记录。
+                overshoot = float(np.hypot(max(0, -rx, rx - (W - 1)),
+                                           max(0, -ry, ry - (H - 1))))
+                dist = overshoot + edge_dist if np.isfinite(edge_dist) else float("inf")
+            else:
+                overshoot = 0.0
+                dist = edge_dist
+            row = {"local_id": c.get("local_id"), "drawing": c.get("drawing"),
+                   "side": side, "neighbor_tile": nb,
+                   "dist_px": round(dist, 1) if np.isfinite(dist) else None,
+                   "threshold_px": tol_px,
+                   "neighbor_skel_empty": skel_empty,
+                   "mapped_out_of_range": out_of_range,
+                   "overshoot_px": round(overshoot, 1),
+                   "is_gap": bool(dist > tol_px)}
+            rows.append(row)
+            if row["is_gap"]:
+                gaps.append(row)
+    return rows, gaps, outer
 
 
 def audit_tile(tile, bbox, nbrs, obs, all_bbox):
@@ -348,9 +696,14 @@ def audit_tile(tile, bbox, nbrs, obs, all_bbox):
     r["missed_wire_like_screened_n"] = sum(1 for m in missed if m["wire_like"])
     r["missed_wire_like_screened"] = [m for m in missed if m["wire_like"]][:5]
 
-    # 3. 正式段：是否贴合骨架；端点是否落在节点上
+    # 3. 正式段：是否贴合骨架；端点是否落在声明节点上
+    # F7：段贴骨架先沿 path_px 折线按 1px 插值再量距离变换（path_px
+    # 中位间距 5px，直接取顶点会漏长线段中间偏离）；F1：端点按段声明
+    # 的 end_nodes 配对（直连/交换取总误差最小），不用最近任意节点。
     node_xy = {n["machine_id"]: np.array(n["px"], dtype=np.float32) for n in nodes}
     bad_segs, bad_endpoints = [], []
+    endpoint_unpaired = []
+    endpoint_pairing = {"paired_ends": 0, "border_exit_ends": 0}
     border_exits = 0
     seg_pts_all = []
     for s in segs:
@@ -358,35 +711,58 @@ def audit_tile(tile, bbox, nbrs, obs, all_bbox):
         if len(pts) == 0:
             bad_segs.append({"seg_id": s.get("seg_id"), "reason": "path_px 为空"})
             continue
-        seg_pts_all.append(pts)
-        xs = np.clip(pts[:, 0].astype(int), 0, ink.shape[1] - 1)
-        ys = np.clip(pts[:, 1].astype(int), 0, ink.shape[0] - 1)
+        if len(pts) >= 2:
+            gaps = np.hypot(np.diff(pts[:, 0]), np.diff(pts[:, 1]))
+            _PATH_SPACING_ALL.extend(float(g) for g in gaps)
+        sampled = interpolate_polyline(pts)
+        seg_pts_all.append(sampled)
+        xs = np.clip(sampled[:, 0].astype(int), 0, ink.shape[1] - 1)
+        ys = np.clip(sampled[:, 1].astype(int), 0, ink.shape[0] - 1)
         d = d_skel[ys, xs]
         d = d[np.isfinite(d)]
         mean_d = float(d.mean()) if len(d) else float("inf")
         max_d = float(d.max()) if len(d) else float("inf")
+        p95_d = float(np.percentile(d, 95)) if len(d) else float("inf")
         if mean_d > SEG_ON_SKEL_TOL:
+            # 低-5a：mid_px 取插值采样点中点，与均距/P95/最大值同一口径
+            #（原取原始 path_px 顶点中点，顶点稀疏时中点可能落在弦外）。
             bad_segs.append({"seg_id": s.get("seg_id"), "mean_dist_to_skel_px": round(mean_d, 2),
+                             "p95_dist_px": round(p95_d, 2),
                              "max_dist_px": round(max_d, 2),
-                             "mid_px": [round(float(pts[len(pts) // 2][0]), 1),
-                                        round(float(pts[len(pts) // 2][1]), 1)]})
-        for end in (pts[0], pts[-1]):
-            # 边界出口（端点贴着图块边缘）不是节点接头，不与节点比对
-            if (end[0] <= BORDER_EXIT_PX or end[0] >= ink.shape[1] - 1 - BORDER_EXIT_PX
-                    or end[1] <= BORDER_EXIT_PX or end[1] >= ink.shape[0] - 1 - BORDER_EXIT_PX):
-                border_exits += 1
-                continue
-            if node_xy:
-                best = min(float(np.linalg.norm(end - p)) for p in node_xy.values())
-                if best > ENDPOINT_NODE_TOL:
-                    bad_endpoints.append({"seg_id": s.get("seg_id"),
-                                          "end_px": [round(float(end[0]), 1), round(float(end[1]), 1)],
-                                          "nearest_node_dist_px": round(best, 1)})
+                             "sampled_points": int(len(sampled)),
+                             "mid_px": [round(float(sampled[len(sampled) // 2][0]), 1),
+                                        round(float(sampled[len(sampled) // 2][1]), 1)]})
+        # 端点配对：边界出口端不与节点比对（出口端数单独计）
+        ends = [pts[0], pts[-1]]
+        exit_flags = [
+            bool(end[0] <= BORDER_EXIT_PX or end[0] >= ink.shape[1] - 1 - BORDER_EXIT_PX
+                 or end[1] <= BORDER_EXIT_PX or end[1] >= ink.shape[0] - 1 - BORDER_EXIT_PX)
+            for end in ends]
+        border_exits += sum(exit_flags)
+        endpoint_pairing["border_exit_ends"] += sum(exit_flags)
+        paired, unpaired = pair_segment_endpoints(
+            ends, s.get("end_nodes") or [], node_xy, exit_flags, ink.shape)
+        endpoint_pairing["paired_ends"] += len(paired)
+        for u in unpaired:
+            endpoint_unpaired.append({"seg_id": s.get("seg_id"), **u})
+        for p in paired:
+            if p["dist_px"] > ENDPOINT_NODE_TOL:
+                bad_endpoints.append({"seg_id": s.get("seg_id"),
+                                      "end_index": p["end_index"],
+                                      "end_px": [round(float(ends[p["end_index"]][0]), 1),
+                                                 round(float(ends[p["end_index"]][1]), 1)],
+                                      "declared_node_id": p["declared_node_id"],
+                                      "declared_node_dist_px": round(p["dist_px"], 1),
+                                      "assignment": p["assignment"]})
     r["bad_segments"] = bad_segs
-    r["bad_endpoints"] = bad_endpoints[:10]
-    r["bad_endpoints_total"] = len(bad_endpoints)  # 未截断总数（列表只存前 10）
+    # 坏端点全量存入（共 353 处，数据量小）：旧版只存每块前 10 处，
+    # 附录 TOP 10 若按截断后清单取数，可能漏掉端点数 > 10 的块里的更大值。
+    r["bad_endpoints"] = bad_endpoints
+    r["bad_endpoints_total"] = len(bad_endpoints)
     r["bad_segments_total"] = len(bad_segs)
     r["border_exits_n"] = border_exits
+    r["endpoint_unpaired"] = endpoint_unpaired
+    r["endpoint_pairing"] = endpoint_pairing
 
     # wire-like 候选再分类（只认“原图有线、骨架/段上都没有”的真遗漏）：
     # ①中心距正式段 <= 5px → 骨架漏段（拓扑里有线，只是骨架断了）；
@@ -414,6 +790,9 @@ def audit_tile(tile, bbox, nbrs, obs, all_bbox):
                     break
         if is_rule:
             m["reclass"] = "table_rule"
+            # F6 低-4：逐条查确认键（见 table_rule_check_status）；本轮
+            # 集合为空，18 条全部“待人工确认”，不得以筛查分类代替人工确认。
+            m["manual_check_status"] = table_rule_check_status(tile, m["center_px"][1])
             table_rules.append(m)
             continue
         kept.append(m)
@@ -447,39 +826,27 @@ def audit_tile(tile, bbox, nbrs, obs, all_bbox):
     r["bad_nodes_total"] = len(bad_nodes)
     r["degree_mismatch"] = degree_mismatch
 
-    # 5. 边界穿越：生产口径（check_boundary_alignment.py）——穿越点图纸坐标
-    #    换算到每个包含该点的相邻块像素坐标，量到该块骨架的距离；> 5px 记断线。
-    #    不配对登记表：同一穿越点在多块边界上重复登记，且相对块对边相距
-    #    60 单位重叠带，点对点配对恒不匹配（首版 162/162 未配对即由此造成）。
+    # 5. 边界穿越：F2——按 manifest 的方向邻接关系逐条核对（E/W/N/S），
+    #    逻辑见 check_boundary_rows：每（穿越点，方向，相邻块）各记一行
+    #    （boundary_rows，含通过行：距离、阈值、骨架是否为空、映射是否
+    #    越界），不跨邻块取最小距离。overlap 区域方向归属以登记表 sides
+    #    为准，角点按两方向分别核对。
+    #    不配对登记表：同一穿越点在多块边界上重复登记，且相对块的对边
+    #    相距 60 单位重叠带，点对点配对恒不匹配（首版 162/162 未配对
+    #    即由此造成）。
     crossings = [o for o in obs if o["kind"] == "boundary_crossing"]
-    gaps, outer = [], []
-    for c in crossings:
-        dx, dy = c["drawing"]
-        containing = [nb for nb, bb in all_bbox.items() if nb != tile
-                      and bb[0] <= dx <= bb[2] and bb[1] <= dy <= bb[3]]
-        if not containing:
-            outer.append({"local_id": c.get("local_id"), "drawing": c.get("drawing"),
-                          "sides": c.get("sides")})
-            continue
-        best = None
-        for nb in containing:
-            bb = all_bbox[nb]
-            d_nb = get_skel_dist(nb)
-            H, W = d_nb.shape
-            px = int(round((dx - bb[0]) * 8.0))
-            py = int(round((bb[3] - dy) * 8.0))
-            px = min(max(px, 0), W - 1)
-            py = min(max(py, 0), H - 1)
-            dist = float(d_nb[py, px])
-            if best is None or dist < best[0]:
-                best = (dist, nb)
-        if best is not None and best[0] > BOUNDARY_GAP_TOL_PX:
-            gaps.append({"local_id": c.get("local_id"), "drawing": c.get("drawing"),
-                         "sides": c.get("sides"), "nearest_skel_dist_px": round(best[0], 1),
-                         "checked_tile": best[1]})
+    rows, gaps, outer = check_boundary_rows(
+        crossings, bbox, nbrs, all_bbox, get_skel_dist)
     r["boundary_total"] = len(crossings)
-    r["boundary_checked"] = len(crossings) - len(outer)
-    r["boundary_outer"] = outer
+    r["boundary_checked"] = len(rows)  # 逐方向核对行数（穿越点×方向，含通过行）
+    r["boundary_rows"] = rows
+    r["boundary_outer"] = outer  # 该方向无 manifest 相邻块（整图外边界）
+    # 低-1/低-2a：outer 中真正是核对失败的行（sides 推导不出方向、
+    # 邻块不在 manifest 中）不进“整图外边界”放过，单独记并计入定性。
+    boundary_errors = [o for o in outer
+                       if o.get("reason") == "sides_missing_uninferable"
+                       or o.get("neighbor_missing")]
+    r["boundary_errors"] = boundary_errors
     r["boundary_gaps"] = gaps
     r["boundary_gaps_total"] = len(gaps)
     r["unmatched_boundary"] = gaps  # 兼容旧字段名：现指断线 gap，不再是配对失败
@@ -518,28 +885,51 @@ def audit_tile(tile, bbox, nbrs, obs, all_bbox):
     else:
         r["ocr"] = {"n": 0, "note": "无 OCR 数据（N/A）"}
 
-    # 结论（口径见报告）：遗漏只认 wire-like 漏线候选；非线状未解释墨迹
-    # （框/表/文字）只进筛查清单，不直接判遗漏。OCR 孤儿标签不计入结论
-    # （表/注释文字本就远离路径）。空拓扑且有墨迹无骨架时拒判。
+    # 结论（口径见报告；F4：量测口径未冻结前不称“错误”）：疑似遗漏只认
+    # wire-like 漏线候选；非线状未解释墨迹（框/表/文字）只进筛查清单，
+    # 不直接判遗漏。OCR 孤儿标签不计入结论（表/注释文字本就远离路径）。
+    # 空拓扑且有墨迹无骨架时拒判。结论栏无“明确几何错误”分类
+    # （中-6 已删：无任何分支能产出它，也无已冻结的判定规则）。
+    verdict_basis = []
     if r["missed_wire_like_n"] > 0:
-        verdict = "遗漏"
-    elif bad_segs or bad_nodes or degree_mismatch or bad_endpoints or gaps:
-        verdict = "错误"
+        verdict = "疑似遗漏"
+        verdict_basis.append("missed_wire_like:%d" % r["missed_wire_like_n"])
+    elif bad_segs or bad_nodes or degree_mismatch or bad_endpoints or gaps \
+            or endpoint_unpaired or boundary_errors:
+        verdict = "量测超差（待工程口径确认）"
+        if bad_segs:
+            verdict_basis.append("bad_segments:%d" % len(bad_segs))
+        if bad_nodes:
+            verdict_basis.append("bad_nodes:%d" % len(bad_nodes))
+        if degree_mismatch:
+            verdict_basis.append("degree_mismatch:%d" % len(degree_mismatch))
+        if bad_endpoints:
+            verdict_basis.append("bad_endpoints:%d" % len(bad_endpoints))
+        if gaps:
+            verdict_basis.append("boundary_gaps:%d" % len(gaps))
+        if endpoint_unpaired:
+            # 中-2：未配对端点（缺节点/重复/越界/数量不对）进定性判定，
+            # 不再静默判“正确”。
+            verdict_basis.append("endpoint_unpaired:%d" % len(endpoint_unpaired))
+        if boundary_errors:
+            verdict_basis.append("boundary_errors:%d" % len(boundary_errors))
     elif r["formal_topology_empty"]:
         if r["ink_px"] >= BLANK_INK_MAX and r["skel_px"] >= BLANK_SKEL_MAX:
-            verdict = "错误"  # 骨架已提路径、正式拓扑为空：拓扑构建缺失
+            verdict = "量测超差（待工程口径确认）"  # 骨架有提取、正式拓扑为空
+            verdict_basis.append("empty_topology_with_skeleton")
             r["empty_topology_note"] = "骨架有提取、正式拓扑为空"
         elif r["ink_px"] >= BLANK_INK_MAX:
             verdict = "无法判断"
             r["empty_topology_note"] = "原图有墨迹但骨架/拓扑均无提取，证据不足拒判"
         else:
-            verdict = "正确"
+            verdict = "空白/无对象"
             r["empty_topology_note"] = "空白块：原图基本无墨迹"
     else:
         verdict = "正确"
         if r["missed_n"] > 0:
             r["note"] = "有未解释墨迹，但无 wire-like 候选（筛查清单见 missed_candidates）"
     r["verdict"] = verdict
+    r["verdict_basis"] = verdict_basis
     r["status"] = "done"
     return r
 
@@ -557,8 +947,29 @@ def obs_by_tile_global(tile):
     return _OBS_CACHE["all"].get(tile, [])
 
 
+def _attach_pilot_recount(results, run_log):
+    """Y8a：把试点重数挂到 results["T_r03_c04"] 上。
+
+    pilot_recount() 抛错（T_r03_c04 当块失败、试点输入缺失）或该块
+    不在 results 里时，只记 pilot_recount_error，不抛、不丢整轮结果。
+    返回 pilot_recount() 的返回值，失败时返回 None。
+    """
+    try:
+        pilot = pilot_recount()
+    except Exception as e:  # noqa: BLE001 - 试点失败不中断整轮
+        err = "%s: %s" % (type(e).__name__, e)
+        run_log["pilot_recount_error"] = err
+        results.setdefault("T_r03_c04", {})["pilot_recount_error"] = err
+        return None
+    results.setdefault("T_r03_c04", {})["pilot_recount"] = pilot
+    return pilot
+
+
 def pilot_recount():
-    """T_r03_c04 位置层独立重数：真值节点（图纸坐标→图块 px）与机器节点最近邻配对。"""
+    """T_r03_c04 位置层独立重数：真值节点（图纸坐标→图块 px）与机器节点
+    全局一对一分配（F3：Hungarian，scipy 不可用时退回贪心并注明方法），
+    不再逐个真值节点独立找最近机器节点（旧版 used 集合声明了却未用
+    于排除重复分配，多个真值节点可配给同一机器节点）。"""
     truth = json.loads((ROOT / "code" / "truth_T_r03_c04.json").read_text())
     metrics = json.loads((ROOT / "qa" / "tiles" / "T_r03_c04"
                           / "acceptance_metrics_20261207_232726.json").read_text())
@@ -568,19 +979,13 @@ def pilot_recount():
     nodes = params["formal_topology"]["nodes"]
     segs = params["formal_topology"]["segments"]
     # 真值节点图纸坐标 → 图块 px：x_px=(x-x0)*8，y_px=(y1-y)*8（y 向上）
-    pairs = {}
-    used = set()
-    for tn in truth["nodes"]:
-        tx = (tn["x"] - bbox[0]) * 8.0
-        ty = (bbox[3] - tn["y"]) * 8.0
-        best, bestd = None, 1e9
-        for n in nodes:
-            d = float(np.hypot(n["px"][0] - tx, n["px"][1] - ty))
-            if d < bestd:
-                best, bestd = n["machine_id"], d
-        if bestd <= PILOT_MATCH_TOL:
-            pairs[tn["label"]] = {"machine_id": best, "dist_px": round(bestd, 1)}
-            used.add(best)
+    truth_xy = [ (tn["label"], ((tn["x"] - bbox[0]) * 8.0,
+                                 (bbox[3] - tn["y"]) * 8.0))
+                 for tn in truth["nodes"] ]
+    machine_xy = [ (n["machine_id"], (float(n["px"][0]), float(n["px"][1])))
+                   for n in nodes ]
+    assigned = assign_pilot_pairs(truth_xy, machine_xy, PILOT_MATCH_TOL)
+    pairs = assigned["pairs"]
     frozen_pairs = f["node_pairs_position"]
     # 只比对冻结的 12 个可比标签；其余真值节点（如 B_* 分支点）的位置配对另列
     agree = {k: v for k, v in pairs.items()
@@ -594,6 +999,11 @@ def pilot_recount():
         "machine_nodes": len(nodes), "machine_segments": len(segs),
         "position_pairs_recounted": len(pairs),
         "position_pairs_frozen": len(frozen_pairs),
+        "assignment_method": assigned["method"],
+        "pairs": pairs,
+        "unmatched_truth": assigned["unmatched_truth"],
+        "unmatched_machine": assigned["unmatched_machine"],
+        "contested_nearest": assigned["contested"],
         "agree": agree, "disagree": disagree, "missing_vs_frozen": missing,
         "extra_pairs_noncomparable": extra_pairs,
         "position_match_consistent": (len(disagree) == 0 and len(missing) == 0
@@ -628,9 +1038,12 @@ def make_crops(worst10, results):
         r = results[tile]
         overlay = PKG / tile / f"{tile}_overlay.png"
         if not overlay.exists():
+            # Y9 同款：overlay 缺失时留一条记录，不静默跳过（本轮 10/10 齐全，无影响）。
+            crops.append({"tile": tile, "missing_overlay": True, "file": None})
             continue
         im = cv2.imread(str(overlay))
         if im is None:
+            crops.append({"tile": tile, "missing_overlay": True, "file": None})
             continue
         H, W = im.shape[:2]
         cx, cy, why = None, None, ""
@@ -663,6 +1076,45 @@ def make_crops(worst10, results):
         cv2.imwrite(str(cdir / name), crop)
         crops.append({"tile": tile, "file": f"qa/muse_tile_audit_20261213/crops/{name}",
                       "center_px": [cx, cy], "crop_px": [x1, y1, x2, y2], "why": why})
+    return crops
+
+
+def make_table_rule_crops(results):
+    """F6：18 条表横线逐条裁切图证据（每条 1 张，中心 800×800px 区域
+    1.5 倍放大标中心），与 manual_check_status 一一对应，供人工逐条复核。"""
+    crops = []
+    cdir = OUTDIR / "crops"
+    cdir.mkdir(parents=True, exist_ok=True)
+    for tile in sorted(results):
+        r = results[tile]
+        if not isinstance(r, dict) or not r.get("table_rules"):
+            continue
+        overlay = PKG / tile / f"{tile}_overlay.png"
+        if not overlay.exists():
+            # Y9：overlay 缺失时留一条记录，不静默跳过（否则某块的表横线
+            # 证据会无声缺失；本轮 18/18 齐全，无影响）。
+            crops.append({"tile": tile, "missing_overlay": True, "file": None})
+            continue
+        im = cv2.imread(str(overlay))
+        if im is None:
+            crops.append({"tile": tile, "missing_overlay": True, "file": None})
+            continue
+        H, W = im.shape[:2]
+        for i, m in enumerate(r["table_rules"]):
+            cx, cy = int(m["center_px"][0]), int(m["center_px"][1])
+            x1, y1 = max(0, cx - 400), max(0, cy - 400)
+            x2, y2 = min(W, cx + 400), min(H, cy + 400)
+            crop = im[y1:y2, x1:x2]
+            crop = cv2.resize(crop, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_NEAREST)
+            ccx, ccy = int((cx - x1) * 1.5), int((cy - y1) * 1.5)
+            cv2.circle(crop, (ccx, ccy), 18, (0, 0, 255), 3)
+            name = f"{tile}_tablerule_{i + 1}.png"
+            cv2.imwrite(str(cdir / name), crop)
+            crops.append({"tile": tile, "file": f"qa/muse_tile_audit_20261213/crops/{name}",
+                          "center_px": [cx, cy], "crop_px": [x1, y1, x2, y2],
+                          "bbox_px": m["bbox_px"], "area_px": m["area_px"],
+                          "manual_check_status": m.get("manual_check_status", "待人工确认"),
+                          "why": "表横线逐条证据（table_rule）"})
     return crops
 
 
