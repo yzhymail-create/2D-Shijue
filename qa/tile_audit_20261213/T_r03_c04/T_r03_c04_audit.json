@@ -53,8 +53,60 @@
   },
   {
    "name": "T_r03_c04_audit.json",
-   "bytes": 1469,
+   "bytes": 2454,
    "sha256": null
   }
- ]
+ ],
+ "pilot_frozen_truth_check": {
+  "tile": "T_r03_c04",
+  "truth_nodes": 28,
+  "truth_edges": 26,
+  "machine_nodes": 25,
+  "machine_segments": 22,
+  "comparable_truth_nodes": 12,
+  "comparable_truth_edges": 7,
+  "nodes_recounted": {
+   "TP": 11,
+   "FP": 13,
+   "FN": 2
+  },
+  "nodes_expected": {
+   "TP": 11,
+   "FP": 13,
+   "FN": 2
+  },
+  "nodes_summary_in_metrics": {
+   "TP": 11,
+   "FP": 13,
+   "FN": 2
+  },
+  "edges_recounted": {
+   "TP": 6,
+   "FP": 16,
+   "FN": 1
+  },
+  "edges_expected": {
+   "TP": 6,
+   "FP": 16,
+   "FN": 1
+  },
+  "edges_summary_in_metrics": {
+   "TP": 6,
+   "FP": 16,
+   "FN": 1
+  },
+  "nodes_match": true,
+  "edges_match": true,
+  "summary_match": true,
+  "consistency": {
+   "node_tp_plus_fn_eq_position_plus_type_bad": true,
+   "node_fn_type_bad": 1,
+   "node_fn_not_position_matched": 1,
+   "machine_nodes_eq_tp_fp_plus_type_bad_1": true,
+   "edge_tp_plus_fn_eq_comparable": true
+  },
+  "verdict": "PASS",
+  "metrics_file": "qa/tiles/T_r03_c04/acceptance_metrics_20261207_232726.json",
+  "truth_file": "code/truth_T_r03_c04.json"
+ }
 }
