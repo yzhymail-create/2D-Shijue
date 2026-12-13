@@ -1,0 +1,8 @@
+shapely 2.2.0
+tiles 12 entries 9089 no-box4 0
+poly-NMS suppressed 427  aabb-NMS suppressed 436
+pairs quad_iou>=0.5: 531
+shapely max diff: 2.399e-13
+AABB IoU median over quad>=0.5 pairs: 0.5799
+AABB IoU mean over quad>=0.5 pairs: 0.5887
+VERDICT PASS

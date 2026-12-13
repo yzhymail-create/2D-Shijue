@@ -16,7 +16,7 @@
   <tile>_orig.png    原图复制
   <tile>_overlay.png 原图打底 + 骨架红半透明 + 段 path_px 红 2px 折线
                      + 节点黄圈 + machine_id 标签 + 卡扣眼孔青圈
-                     + 边界穿越品红方块 + 有 OCR 的块加绿文字框与文字
+                     + 边界穿越品红方块 + 有 OCR 的块加绿框（IoU 去重后，只画框不画字）
   <tile>_audit.json  bbox、各类计数、OCR 有无、文件清单、来源路径
 
 图例：红=提取骨架与段、黄=节点、青=卡扣眼孔、品红=边界穿越、绿=OCR。
@@ -52,6 +52,116 @@ BLACK = (0, 0, 0)
 
 EXPECTED_NODES = (11, 13, 2)   # TP, FP, FN（冻结指标）
 EXPECTED_EDGES = (6, 16, 1)    # TP, FP, FN（冻结指标）
+
+# OCR 框去重（R19-33；whole_说明曾称此问题为“R19-13（新）”，但台账 R19-13
+# 已是 GPT 复核 F1 端点配对项，为免撞号本项登记为 R19-33）：
+# 多角度 OCR 对同一处印刷出多条旋转角度不同的重复读数，旧版把框全部画出
+# 即重影；绿字标签与底图印刷错位重叠，是重影的另一半来源，故只画框不画字。
+# 去重法：旋转四边形的多边形 IoU 做 NMS，IoU >= 阈值只留置信度最高的一条。
+# 阈值 OCR_IOU_DEDUP = 0.5（标准 NMS 值，非魔法数字；校准见下）：
+#   12 块实测 9089 条：0.5 压掉 427 条（4.7%），抽查被压的均为同处印刷的
+#   重叠读数（如“副驾安全气囊开关”/“副驾安全”、“Terminal”/“TerminalSeal”，
+#   不同 source_rot_deg 的两次读数）；0.3 会压掉 15.4%（含相邻不同格），
+#   0.7 只压 44 条、去不掉重影。多边形 IoU 比轴对齐框更贴合旋转框、
+#   略精细，故用它不用 AABB：同口径复核，AABB-NMS@0.5 会压掉 436 条
+#   （多边形 IoU 为 427 条），被压对（多边形 IoU>=0.5 的 531 对）上
+#   AABB IoU 中位 0.58——AABB 并非判不出重复，只是略粗。
+#   （旧注“AABB IoU 中位仅 0.21”已删：任何配对定义下都复现不出，
+#   见台账 §四十六双查修补；核对见 qa/r19-33_quad_iou_crosscheck_20261213/。）
+OCR_IOU_DEDUP = 0.5
+
+
+def _poly_area(poly):
+    """多边形面积（鞋带公式；poly 为 [(x, y), ...]，顶点按序）"""
+    a = 0.0
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        a += x1 * y2 - x2 * y1
+    return abs(a) * 0.5
+
+
+def _clip_halfplane(poly, ax, ay, bx, by):
+    """Sutherland-Hodgman：用有向边 a->b 的左侧半平面裁 poly。
+    凸四边形求交用此法精确，无需 shapely（叠加图生成器只依赖 numpy/PIL）。"""
+    if not poly:
+        return []
+    out = []
+    # 叉积 >0 表示点在边 a->b 左侧（含边上）
+    def cross(px, py):
+        return (bx - ax) * (py - ay) - (by - ay) * (px - ax)
+    def intersect(p1, p2):
+        x1, y1 = p1
+        x2, y2 = p2
+        d = (bx - ax) * (y2 - y1) - (by - ay) * (x2 - x1)
+        if abs(d) < 1e-12:
+            return p1
+        t = ((bx - ax) * (ay - y1) - (by - ay) * (ax - x1)) / d
+        return (x1 + t * (x2 - x1), y1 + t * (y2 - y1))
+    prev, prev_in = poly[-1], cross(*poly[-1]) >= -1e-9
+    for cur in poly:
+        cur_in = cross(*cur) >= -1e-9
+        if cur_in:
+            if not prev_in:
+                out.append(intersect(prev, cur))
+            out.append(cur)
+        elif prev_in:
+            out.append(intersect(prev, cur))
+        prev, prev_in = cur, cur_in
+    return out
+
+
+def quad_iou(a, b):
+    """两旋转四边形（各 4 个 (x, y) 点）的多边形 IoU；退化框（面积 0）返回 0。
+    前提：输入须为按序顶点（简单四边形，不自交）；顶点顺序错乱/自交四边形
+    不在约定内，结果无定义（不抛错，见 code/test_ocr_overlay_dedup.py 前提用例）。
+    先用 AABB 判不交剪枝：AABB 不交则多边形必不交，IoU 为 0。"""
+    ax = [p[0] for p in a]
+    ay = [p[1] for p in a]
+    bx = [p[0] for p in b]
+    by = [p[1] for p in b]
+    if max(ax) < min(bx) or max(bx) < min(ax) or max(ay) < min(by) or max(by) < min(ay):
+        return 0.0
+    area_a = _poly_area(a)
+    area_b = _poly_area(b)
+    if area_a <= 0.0 or area_b <= 0.0:
+        return 0.0
+    inter_poly = list(a)
+    # 裁剪多边形 b 须为逆时针（内侧在边左侧）；box4 顶点方向不一，先归一化。
+    b_ccw = list(b)
+    signed = 0.0
+    for (x1, y1), (x2, y2) in zip(b, b[1:] + b[:1]):
+        signed += x1 * y2 - x2 * y1
+    if signed < 0:
+        b_ccw = list(reversed(b))
+    for i in range(4):
+        inter_poly = _clip_halfplane(inter_poly, b_ccw[i][0], b_ccw[i][1],
+                                     b_ccw[(i + 1) % 4][0], b_ccw[(i + 1) % 4][1])
+        if not inter_poly:
+            return 0.0
+    inter = _poly_area(inter_poly)
+    union = area_a + area_b - inter
+    return inter / union if union > 0.0 else 0.0
+
+
+def dedup_ocr_boxes(entries):
+    """OCR 框 NMS 去重：按置信度降序，IoU >= OCR_IOU_DEDUP 的只留最高一条。
+    置信度相同时按 ocr_merged.json 原顺序（先出现者留），结果确定。
+    返回 (kept_entries, n_suppressed)。无有效 box4 的条目不画框、不计入压制数；
+    故 audit.json 里“画出 + 压掉 = 条目”仅在全部条目都有有效 box4 时成立
+    （本批 12 块实测 9089 条全有 box4，恒等式成立，见台账 §四十六）。
+    只去重叠加图的绘制，不改 ocr_merged.json 与任何提取数据。"""
+    valid = []
+    for idx, o in enumerate(entries):
+        box4 = o.get('box4') or []
+        if len(box4) == 4:
+            valid.append((idx, o, [(float(x), float(y)) for x, y in box4]))
+    order = sorted(valid, key=lambda t: (-float(t[1].get('confidence') or 0.0), t[0]))
+    kept, kept_polys = [], []
+    for idx, o, poly in order:
+        if any(quad_iou(poly, kp) >= OCR_IOU_DEDUP for kp in kept_polys):
+            continue
+        kept.append(o)
+        kept_polys.append(poly)
+    return kept, len(valid) - len(kept)
 
 
 def font(size, bold=False):
@@ -219,27 +329,22 @@ def build_tile(tile, stitch_entry, registry_by_tile, pilot_result=None):
         if len(pts) >= 2:
             d.line(pts, fill=RED, width=2, joint='curve')
 
-    # OCR 文字框：绿框 + 文字（仅有 ocr_merged.json 的块）。
-    # 多角度 OCR 会对同一处文字出多条重复读数：框全部画出，文字只画一次
-    #（同一文字在 24px 格内重复出现时去重），否则满屏重叠无法看。
+    # OCR 文字框：只画框，不画字（R19-33）。
+    # 旧版框全部画出 + 每个框旁画绿字标签：多角度 OCR 对同一处印刷出多条
+    # 旋转角度不同的重复读数，框与字都重影糊片、遮住表格；绿字与底图印刷
+    # 错位重叠，即使框去重后字仍是重影。框已能标出 OCR 覆盖范围，字不画。
+    # 框先按多边形 IoU 做 NMS（dedup_ocr_boxes，阈值 OCR_IOU_DEDUP），
+    # 重复读数只留置信度最高的一条。
+    ocr_boxes_drawn = 0
+    ocr_boxes_suppressed = 0
     if has_ocr:
-        f_ocr = font(26)
-        seen_text = set()
-        n_ocr_text_drawn = 0
-        for o in ocr_entries:
+        kept_ocr, ocr_boxes_suppressed = dedup_ocr_boxes(ocr_entries)
+        for o in kept_ocr:
             box4 = o.get('box4') or []
-            text = (o.get('text') or '').strip()
             if len(box4) == 4:
                 poly = [(float(x), float(y)) for x, y in box4]
                 d.line(poly + [poly[0]], fill=GREEN, width=3)
-            if text:
-                cx, cy = float(o.get('cx', 0)), float(o.get('cy', 0))
-                key = (text, int(cx // 24), int(cy // 24))
-                if key in seen_text:
-                    continue
-                seen_text.add(key)
-                n_ocr_text_drawn += 1
-                text_halo(d, (cx + 6, cy - 14), text, f_ocr, GREEN, bounds=(W, H), w=2)
+                ocr_boxes_drawn += 1
 
     # 卡扣眼孔：青圈（半径 r_px）
     for e in eyelets:
@@ -298,12 +403,19 @@ def build_tile(tile, stitch_entry, registry_by_tile, pilot_result=None):
             'boundary_crossings': len(crossings),
             'clip_zones': len(clip_zones),
             'ocr_entries': len(ocr_entries),
-            'ocr_text_labels_drawn': n_ocr_text_drawn if has_ocr else 0,
+            # 画出 + 压掉 = 条目 的前提：全部条目都有有效 box4（无 box4 的条目
+            # 不画框也不计压制，见 dedup_ocr_boxes docstring；本批 12 块全有 box4）。
+            'ocr_boxes_drawn': ocr_boxes_drawn if has_ocr else 0,
+            'ocr_boxes_suppressed_by_iou': ocr_boxes_suppressed if has_ocr else 0,
+            # 只画框不画字（R19-33）：绿字标签已取消，该计数恒为 0，键保留防旧读数报错。
+            'ocr_text_labels_drawn': 0,
         },
         'ocr': {
             'has_ocr': has_ocr,
             'source': ('qa/tiles/%s/ocr_merged.json' % tile) if has_ocr else None,
-            'note': '无 OCR 数据' if not has_ocr else None,
+            'note': ('无 OCR 数据' if not has_ocr else
+                     '绿框按多边形 IoU>=%.2f 去重后画，重复读数只留置信度最高一条；'
+                     '不画绿字标签（标签与底图印刷错位重影）' % OCR_IOU_DEDUP),
         },
         'objects_json_present': os.path.exists(objects_path),
         'formal_topology_empty': (len(nodes) == 0 and len(segments) == 0),
