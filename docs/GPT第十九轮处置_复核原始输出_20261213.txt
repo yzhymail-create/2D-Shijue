@@ -1,0 +1,96 @@
+# GPT 第十九轮处置 · 复核原始输出（2026-12-13）
+# 用途：台账 §四十二 R19-01 / R19-02 / R19-10 的“记录见本节”指向此处。
+# 以下均为 2026-12-13 实测原始输出（命令 + 关键输出原文），未改一字；
+# 省略号 […] 处为与本轮无关的长列表中间段，省略处已注明。
+# 运行环境：~/workspace/.py312/python/bin/python3.12（Python 3.12），
+# 仓库 ~/workspace/harness_2d_reverse，Dropbox 连接账号与上午核对时同一账号。
+
+================================================================
+pip index versions opencv-python
+命令：python3.12 -m pip index versions opencv-python
+----------------------------------------------------------------
+WARNING: pip index is currently an experimental command. It may be removed/changed in a future release without prior warning.
+opencv-python (5.1.0.95)
+Available versions: 5.1.0.95, 5.0.0.93, 4.14.0.94, 4.13.0.92, 4.13.0.90, 4.12.0.88, 4.11.0.86, 4.10.0.84, 4.10.0.82, 4.9.0.80, 4.8.1.78, 4.8.0.76, 4.8.0.74, 4.7.0.72, 4.6.0.66, 4.5.5.64, 4.5.4.60, 4.5.3.56, 4.5.1.48, 4.4.0.46, 4.4.0.40, 4.3.0.38, 3.4.18.65, 3.4.17.63, 3.4.16.59, 3.4.16.57, 3.4.15.55, 3.4.13.47, 3.4.11.45, 3.4.11.43, 3.4.11.41, 3.4.10.37, 3.4.0.14
+
+LATEST: 5.1.0.95
+结论：无 5.0.0（故 code/requirements.txt 原 pin 5.0.0 不存在，CI 首次运行死于安装依赖阶段属实）；
+5.0.0.93 即 5.0.0 的 PyPI 构建号（本地.pylibs 的 cv2.__version__ 报告 5.0.0，dist-info 为 5.0.0.93）。
+
+================================================================
+pip install --dry-run -r code/requirements.txt（Python 3.12）
+命令：python3.12 -m pip install --dry-run -r code/requirements.txt
+----------------------------------------------------------------
+Would install ImageIO-2.38.2 PyYAML-6.0.4 contourpy-1.4.0 cycler-0.12.1 et_xmlfile-2.0.0 ezdxf-1.4.5 flatbuffers-26.12.11 fonttools-4.69.1 kiwisolver-1.5.1 lazy-loader-0.6 matplotlib-3.11.2 networkx-3.7 numpy-2.5.4 onnxruntime-1.31.0 opencv-python-5.0.0.93 openpyxl-3.1.5 protobuf-7.37.0 pyclipper-1.4.0 pyparsing-3.3.3 python-dateutil-4.0.0 rapidocr-onnxruntime-1.4.4 scikit-image-0.26.0 scipy-1.18.1 shapely-2.2.0 six-1.17.0 tifffile-2026.11.26 tqdm-4.70.1 tzdata-2026.6
+结论：唯一 opencv 为 opencv-python-5.0.0.93，与 rapidocr-onnxruntime-1.4.4 共存，
+无第二个 opencv（无 headless 版被同时装上）。
+
+================================================================
+pip install --dry-run --only-binary=:all: --python-version 3.11 -r code/requirements.txt
+（工作流原定 Python 3.11；--only-binary=:all: 为 --python-version 的必需搭配，
+否则 pip 报错“either --no-deps must be set, or --only-binary=:all: must be set”）
+----------------------------------------------------------------
+ERROR: Ignored the following yanked versions: 2.4.0
+ERROR: Could not find a version that satisfies the requirement numpy==2.5.4 (from versions: 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0, 1.24.1, 1.24.2, 1.24.3, 1.24.4, 1.25.0, 1.25.1, 1.25.2, 1.26.0, 1.26.1, 1.26.2, 1.26.3, 1.26.4, 2.0.0, 2.0.1, 2.0.2, 2.1.0, 2.1.1, 2.1.2, 2.1.3, 2.2.0, 2.2.1, 2.2.2, 2.2.3, 2.2.4, 2.2.5, 2.2.6, 2.3.0, 2.3.1, 2.3.2, 2.3.3, 2.3.4, 2.3.5, 2.4.0rc1, 2.4.1, 2.4.2, 2.4.3, 2.4.4, 2.4.5, 2.4.6)
+ERROR: No matching distribution found for numpy==2.5.4
+结论：requirements.txt 在 Python 3.11 下解析失败，工作流 Python 3.11→3.12 有据；
+rapidocr-onnxruntime==1.4.4 要求 Python <3.13，故 3.12 是唯一同时满足两者的版本。
+
+================================================================
+Dropbox：旧链接元数据（任务书原链接）
+命令：dropbox call-tool --name get_shared_link_metadata
+--arguments-json '{"url":"https://www.dropbox.com/scl/fo/6vzitulzxzoo8mltrtxbk/AGAaB8bfhVZNVSHx8ULnvtU?rlkey=62cfe5e4vsr66vrcqorybnhg4&dl=0"}'
+----------------------------------------------------------------
+{"access_level":"view","allow_download":true,"audience":"no_one","id":"id:gFcq9DNAaf8AAAAAAAAABw","link_type":"folder","name":"evidence_cards_20261212","path_lower":"/2d-shijue/evidence_cards_20261212","url":"https://www.dropbox.com/scl/fo/6vzitulzxzoo8mltrtxbk/AGAaB8bfhVZNVSHx8ULnvtU?rlkey=62cfe5e4vsr66vrcqorybnhg4&dl=0"}
+结论：旧链接实际指向 /2d-shijue/evidence_cards_20261212（22 张证据卡），R19-01 属实。
+
+================================================================
+Dropbox：新目录的分享链接
+命令：dropbox call-tool --name list_shared_links
+--arguments-json '{"path":"/2D-Shijue/tile_audit_20261213"}'
+----------------------------------------------------------------
+{"cursor":"","has_more":false,"links":[{"access_level":"view","allow_download":true,"audience":"no_one","link_type":"folder","name":"tile_audit_20261213","path_lower":"/2d-shijue/tile_audit_20261213","url":"https://www.dropbox.com/scl/fo/de769izqsb5ekhwix97lx/ABTUs-k_HeTFETHl8gzdhVY?rlkey=8jrkjl5zrbhva555n3mtgfka7&dl=0"}]}
+结论：新链接指向 /2d-shijue/tile_audit_20261213，allow_download=true，
+但 audience 同为 no_one（MCP 工具只能建 no_one 链接，公开链接须走 Dropbox 网页端）。
+
+================================================================
+Dropbox：新目录清点
+命令：dropbox call-tool --name list_folder
+--arguments-json '{"path":"/2D-Shijue/tile_audit_20261213","recursive":true}'
+及 '{"path":"/2D-Shijue/tile_audit_20261213","recursive":false}'
+及 '{"path":"/2D-Shijue/tile_audit_20261213/T_r03_c04","recursive":false}'
+----------------------------------------------------------------
+recursive=true：entries 266，folders 65，files 201，has_more false
+recursive=false：entries 71 = 65 个 T_* 子目录 + 6 个根文件
+（README.md、whole_overview.png、whole_zone_A.png、whole_zone_B.png、whole_zone_C.png、whole_zone_D.png）
+T_r03_c04：T_r03_c04_orig.png、T_r03_c04_audit.json、T_r03_c04_overlay.png（三件齐全）
+结论：任务书所写“65 子目录 + 201 文件”与 Dropbox 清点一致。
+
+================================================================
+pytest -q code 复现（R19-10）
+命令：python3.12 -m pytest -q code（仓库根目录）
+----------------------------------------------------------------
+INTERNALERROR> File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+INTERNALERROR> File "/home/hatch/workspace/.py312/python/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 185, in exec_module
+INTERNALERROR> exec(co, module.__dict__)
+INTERNALERROR> File "/home/hatch/workspace/harness_2d_reverse/code/test_arc_len_bounds.py", line 92, in <module>
+INTERNALERROR> sys.exit(1 if FAIL else 0)
+INTERNALERROR> SystemExit: 0
+
+1 error in 5.49s
+注：本次复现首个触发文件为 test_arc_len_bounds.py:92；本轮上午与冷读复现均为
+test_acceptance_filter_stats.py:258。首个触发文件随 pytest 收集顺序而变，
+故台账 R19-10 不再固定写某一文件为首个触发文件。核心不变：18 个 code/test_*.py
+均无 def test_*，其中 17 个含顶层 sys.exit，pytest 收集即 SystemExit，no tests ran。
+
+================================================================
+新链接匿名打开实测（任务书第 6 行措辞依据）
+时间：2026-12-13 03:19 UTC；方式：未登录的页面抓取
+地址：https://www.dropbox.com/scl/fo/de769izqsb5ekhwix97lx/ABTUs-k_HeTFETHl8gzdhVY?rlkey=8jrkjl5zrbhva555n3mtgfka7&dl=0
+----------------------------------------------------------------
+页面标题：Log in to Dropbox
+正文摘录：
+"To keep tile_audit_20261213 secure, we need to confirm your identity"
+"Already have an account? Log in"
+结论：匿名打开新链接确为 Dropbox 登录页，不能匿名下载；任务书第 6 行
+“匿名打开会跳转 Dropbox 登录页，不能匿名下载”属实。

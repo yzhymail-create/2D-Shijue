@@ -16,8 +16,14 @@ from pathlib import Path
 # 路径引导（GPT 完整方案复审 P1-5：清除开发机绝对路径，Windows 可运行）：
 # visual_tracer 目录由环境变量 HARNESS_VISUAL_TRACER 指定，缺省为
 # 项目上级 visual_tracer；本地依赖目录同理（HARNESS_LOCAL_LIBS，
-# 缺省项目上级 .pylibs），目录不存在时不硬插。找不到 ocr.py 时
-# 明确报错，不静默降级。
+# 缺省项目上级 .pylibs），目录不存在时不硬插。
+# 2026-12-13 R19-10：ocr 引擎改为懒加载（首次调 OCR 时才 import）。
+# 原因：本模块以前在顶层 import ocr，任何 import ocr_tile 的模块
+# （run_steps5/run_pilot2 等）在没有 visual_tracer 的干净环境
+# （CI 新检出、Windows 交付）里连 import 都失败，哪怕调用方根本
+# 不用 OCR（门禁/清单类测试只调纯函数）。懒加载后：不用 OCR 的
+# 调用方不再被拖累；真正调 OCR 时若引擎缺失，仍按原口径明确报错，
+# 不静默降级（报错文案与原来逐字一致）。
 _CODE_DIR = Path(__file__).resolve().parent
 _PROJECT_ROOT = _CODE_DIR.parent
 _vt_dir = Path(os.environ.get(
@@ -29,18 +35,28 @@ _local_libs = Path(os.environ.get(
 if _local_libs.is_dir():
     sys.path.insert(0, str(_local_libs))
 
-try:
-    import ocr as vt_ocr  # noqa: E402  visual_tracer OCR（纯像素）
-except ImportError as _e:
-    raise ImportError(
-        "找不到 visual_tracer/ocr.py：请把 visual_tracer 目录放在"
-        "项目上级目录，或设置环境变量 HARNESS_VISUAL_TRACER 指向它"
-        "（当前尝试路径：%s）。" % _vt_dir) from _e
-if not hasattr(vt_ocr, "recognize_tiled"):
-    raise ImportError(
-        "导入的 ocr 模块缺少 recognize_tiled，不是 visual_tracer 的 "
-        "ocr.py（当前路径：%s）；请检查 HARNESS_VISUAL_TRACER。"
-        % getattr(vt_ocr, "__file__", "?"))
+_vt_ocr = None
+
+
+def _get_vt_ocr():
+    """首次调 OCR 时才 import visual_tracer/ocr.py（见模块头注释）。"""
+    global _vt_ocr
+    if _vt_ocr is not None:
+        return _vt_ocr
+    try:
+        import ocr as _ocr  # noqa: E402  visual_tracer OCR（纯像素）
+    except ImportError as _e:
+        raise ImportError(
+            "找不到 visual_tracer/ocr.py：请把 visual_tracer 目录放在"
+            "项目上级目录，或设置环境变量 HARNESS_VISUAL_TRACER 指向它"
+            "（当前尝试路径：%s）。" % _vt_dir) from _e
+    if not hasattr(_ocr, "recognize_tiled"):
+        raise ImportError(
+            "导入的 ocr 模块缺少 recognize_tiled，不是 visual_tracer 的 "
+            "ocr.py（当前路径：%s）；请检查 HARNESS_VISUAL_TRACER。"
+            % getattr(_ocr, "__file__", "?"))
+    _vt_ocr = _ocr
+    return _vt_ocr
 
 
 def box_angle_deg(box4):
@@ -56,7 +72,7 @@ def box_angle_deg(box4):
 
 def recognize(gray):
     """整图分块OCR。返回列表[{box4,aabb,angle_deg,text,confidence}]。"""
-    raw = vt_ocr.recognize_tiled(gray)
+    raw = _get_vt_ocr().recognize_tiled(gray)
     out = []
     for aabb, text, conf in raw:
         x1, y1, x2, y2 = aabb
@@ -75,7 +91,7 @@ def recognize(gray):
 
 def recognize_with_angle(gray):
     """逐块直调引擎以保留四点框与真实角度。返回同recognize()。"""
-    engine = vt_ocr.get_engine()
+    engine = _get_vt_ocr().get_engine()
     import cv2
     H, W = gray.shape[:2]
     tile_h, tile_w, overlap = 1500, 1700, 250
