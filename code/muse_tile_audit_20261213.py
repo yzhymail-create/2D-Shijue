@@ -755,7 +755,7 @@ def audit_tile(tile, bbox, nbrs, obs, all_bbox):
                                       "declared_node_dist_px": round(p["dist_px"], 1),
                                       "assignment": p["assignment"]})
     r["bad_segments"] = bad_segs
-    # 坏端点全量存入（共 353 处，数据量小）：旧版只存每块前 10 处，
+    # 坏端点全量存入（共 355 处，数据量小）：旧版只存每块前 10 处，
     # 附录 TOP 10 若按截断后清单取数，可能漏掉端点数 > 10 的块里的更大值。
     r["bad_endpoints"] = bad_endpoints
     r["bad_endpoints_total"] = len(bad_endpoints)
