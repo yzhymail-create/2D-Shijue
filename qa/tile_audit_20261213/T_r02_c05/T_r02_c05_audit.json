@@ -1,0 +1,60 @@
+{
+ "tile": "T_r02_c05",
+ "generated_by": "code/make_tile_audit_overlays.py",
+ "bbox_drawing": [
+  27250.0,
+  414.0,
+  27650.0,
+  714.0
+ ],
+ "px_per_unit": 8.0,
+ "image_size_px": [
+  3200,
+  2400
+ ],
+ "counts": {
+  "nodes_formal": 12,
+  "segments_formal": 6,
+  "arcs": 27,
+  "arc_endpoints": 28,
+  "eyelet_nodes": 2,
+  "boundary_crossings": 9,
+  "clip_zones": 6,
+  "ocr_entries": 0,
+  "ocr_text_labels_drawn": 0
+ },
+ "ocr": {
+  "has_ocr": false,
+  "source": null,
+  "note": "无 OCR 数据"
+ },
+ "objects_json_present": false,
+ "formal_topology_empty": false,
+ "sources": {
+  "orig": "qa/tiles/T_r02_c05/T_r02_c05_full_8px.png",
+  "params": "qa/tiles/T_r02_c05/params.json",
+  "skeleton": "qa/work_T_r02_c05/skeleton_final_20261206_082903.png",
+  "skeleton_sha256": "baed4fb24754c6f8e09f13695f9a0583ae5446418c46d2fa31d4afd9242ee002",
+  "skeleton_run_id": "channel_fix_20261206_082903",
+  "observation_registry": "qa/stitch_pilot/observation_registry.json",
+  "ocr_merged": null,
+  "objects": null
+ },
+ "files": [
+  {
+   "name": "T_r02_c05_orig.png",
+   "bytes": 1409606,
+   "sha256": "c9bf2647f534df7265bec38f1afbb971a7d38cf51342c40766996b583adc6fba"
+  },
+  {
+   "name": "T_r02_c05_overlay.png",
+   "bytes": 1271760,
+   "sha256": "a7ae7fd2d213561d6c16e6927cad167fd5c1aabd5cac1a0121aea84874e5c925"
+  },
+  {
+   "name": "T_r02_c05_audit.json",
+   "bytes": 1384,
+   "sha256": null
+  }
+ ]
+}
