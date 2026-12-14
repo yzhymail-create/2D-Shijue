@@ -443,17 +443,20 @@ try:
            "F6 逐条确认：同 y 不同块不 blanket 标记")
     finally:
         mta.TABLE_RULE_MANUAL_CHECKED = _saved_set
-    # 2026-12-13 写回锁定：18 条表横线经 Gimi hydrogen 逐条看图确认
-    # （18/18 不是漏线），键已进确认集合；重跑审计脚本时状态自动为已确认。
+    # 2026-12-14：Gimi 输出仅是模型证据，GPT 未逐像素检查原图，不能升级人工真值。
     _want = {("T_r04_c06", y) for y in
              (1384, 1434, 1534, 1584, 1634, 1684, 1734, 1784, 2085, 2135)}
     _want |= {("T_r04_c09", y) for y in (2085, 2135, 2191, 2271)}
     _want |= {("T_r04_c10", y) for y in (2085, 2135, 2191, 2271)}
-    ok(mta.TABLE_RULE_MANUAL_CHECKED == _want,
-       "F6 写回锁定：18 条确认键全在集合内、无多余键")
-    ok(all(mta.table_rule_check_status(t, float(y))
-           == "已人工确认（逐条看图确认）" for t, y in _want),
-       "F6 写回锁定：18 条逐条查均为已确认")
+    ok(mta.TABLE_RULE_MANUAL_CHECKED == set(),
+       "F6 复核门禁：GPT 独立视觉复核未完成，确认集合必须为空")
+    ok(all(mta.table_rule_check_status(t, float(y)) == "待人工确认"
+           for t, y in _want),
+       "F6 复核门禁：18 条候选均保持待人工确认")
+    _writer = Path(__file__).resolve().parent / "writeback_table_rule_gimi_20261213.py"
+    ok("GPT_VISUAL_REVIEW_COMPLETE = False" in _writer.read_text(encoding="utf-8"),
+       "F6 复核门禁：旧写回脚本默认阻断")
+
 finally:
     mta.PKG, mta.OUTDIR = _old_pkg, _old_out
 

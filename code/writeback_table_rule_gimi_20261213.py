@@ -1,35 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""18 条表横线 Gimi 逐条看图确认写回（一次性脚本，2026-12-13）。
+"""已封存的 18 条表横线模型判读写回脚本（2026-12-14）。
 
-背景：GPT 第十九轮复核 F6 要求 18 条表横线逐条留证据、逐条确认，不能把
-筛查阴性解释为不存在漏线。2026-12-13 Gimi（gemini-4-hydrogen）逐条看
-证据图判完：18/18“不是漏线”（L01–L14 置信度 99%，L15–L18 100%），
-同日 hydrogen 第二次独立复核 18/18 一致（L01–L14 置信度 100%）。
-证据包：qa/muse_tile_audit_20261213/table_rule_evidence/
-汇总：同目录 表横线18条逐条判读_20261213.md
+本脚本曾把 Gimi（gemini-4-hydrogen）的模型判读写成“已人工确认”。
+复核发现：两轮来自同一模型；三块 overlay 与原图逐像素相同；当前没有
+GPT 对未标注原图的逐像素独立复核，也没有候选生成完整性证明。
 
-写回内容（两处，须一致）：
-1. code/muse_tile_audit_20261213.py 的 TABLE_RULE_MANUAL_CHECKED：
-   加进 18 个 (tile, 中心 y px) 键（按代码注释的设计，逐条键查，
-   不按块 blanket 标记）。重跑审计脚本时状态自动为已确认。
-2. qa/muse_tile_audit_20261213/results.json：
-   18 条在 table_rule_crops 与 tiles[块].table_rules 两处镜像条目
-   同步写回：manual_check_status -> "已人工确认（逐条看图确认）"，
-   并加 manual_verdict / manual_confidence / manual_reviewer /
-   manual_evidence / manual_checked_at；顶层加
-   table_rule_manual_writeback provenance 块。
-
-Fail-closed：前置校验任一不符即 exit 1、不写任何文件。
-- 18 行每行在两处镜像中恰好各命中 1 条，且原状态为“待人工确认”、
-  无 manual_verdict 字段；中心图面坐标与汇总表一致。
-- 18 张证据图存在。
-- 代码文件含 `TABLE_RULE_MANUAL_CHECKED = set()` 原文。
-已写回且内容完全一致时幂等跳过（exit 0，不改文件）；已写回但内容
-不一致时 exit 1，不静默覆盖。
-
-只动本轮 18 条表横线；missed_wire_like_screened 与其它条目不动；
-不改生产逻辑；不推仓（推仓等 GitHub 写权限恢复后随下一批）。
+因此默认 fail-closed：在 GPT_VISUAL_REVIEW_COMPLETE 明确改为 True 之前，
+脚本必须在读取或写入任何项目文件前退出。不得把模型输出冒充人工真值。
+只有完成未标注原图逐张检查、有效 overlay 对照和候选漏检检查后才可解锁。
 """
 import json
 import re
@@ -46,6 +25,9 @@ CONFIRMED = "已人工确认（逐条看图确认）"
 PENDING = "待人工确认"
 REVIEWER = "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）"
 CHECKED_AT = "2026-12-13"
+
+# 仅在完成独立视觉复核并留下可审计记录后才能改为 True。
+GPT_VISUAL_REVIEW_COMPLETE = False
 
 # (线号, 块, 中心 y px, 中心图面坐标, 置信度, 证据图文件名)
 ROWS = [
@@ -76,6 +58,8 @@ def fail(msg):
 
 
 def main():
+    if not GPT_VISUAL_REVIEW_COMPLETE:
+        fail("BLOCKED: GPT 独立视觉复核未完成；拒绝把模型判读写成已人工确认。")
     # ---- 前置校验：汇总表中心坐标与本脚本 ROWS 一致 ----
     text = SUMMARY.read_text(encoding="utf-8")
     for line_no, tile, _y, center, _c, _f in ROWS:
