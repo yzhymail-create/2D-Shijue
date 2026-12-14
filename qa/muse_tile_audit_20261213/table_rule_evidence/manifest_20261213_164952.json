@@ -1,0 +1,542 @@
+[
+ {
+  "line": "L01",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L01_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   1384
+  ],
+  "center_drawing": [
+   27757.9,
+   61.0
+  ],
+  "bbox_px": [
+   1093,
+   1384,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   984,
+   1743,
+   1784
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L02",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L02_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   1434
+  ],
+  "center_drawing": [
+   27757.9,
+   54.8
+  ],
+  "bbox_px": [
+   1093,
+   1434,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   1034,
+   1743,
+   1834
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L03",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L03_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   1534
+  ],
+  "center_drawing": [
+   27757.9,
+   42.2
+  ],
+  "bbox_px": [
+   1093,
+   1534,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   1134,
+   1743,
+   1934
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L04",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L04_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   1584
+  ],
+  "center_drawing": [
+   27757.9,
+   36.0
+  ],
+  "bbox_px": [
+   1093,
+   1584,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   1184,
+   1743,
+   1984
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L05",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L05_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   1634
+  ],
+  "center_drawing": [
+   27757.9,
+   29.8
+  ],
+  "bbox_px": [
+   1093,
+   1634,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   1234,
+   1743,
+   2034
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L06",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L06_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   1684
+  ],
+  "center_drawing": [
+   27757.9,
+   23.5
+  ],
+  "bbox_px": [
+   1093,
+   1684,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   1284,
+   1743,
+   2084
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L07",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L07_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   1734
+  ],
+  "center_drawing": [
+   27757.9,
+   17.2
+  ],
+  "bbox_px": [
+   1093,
+   1734,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   1334,
+   1743,
+   2134
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L08",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L08_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   1784
+  ],
+  "center_drawing": [
+   27757.9,
+   11.0
+  ],
+  "bbox_px": [
+   1093,
+   1784,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   1384,
+   1743,
+   2184
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L09",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L09_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   2085
+  ],
+  "center_drawing": [
+   27757.9,
+   -26.6
+  ],
+  "bbox_px": [
+   1093,
+   2085,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   1685,
+   1743,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L10",
+  "tile": "T_r04_c06",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L10_T_r04_c06_evidence_20261213_164952.png",
+  "center_px": [
+   1343,
+   2135
+  ],
+  "center_drawing": [
+   27757.9,
+   -32.9
+  ],
+  "bbox_px": [
+   1093,
+   2135,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   943,
+   1735,
+   1743,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L11",
+  "tile": "T_r04_c09",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L11_T_r04_c09_evidence_20261213_164952.png",
+  "center_px": [
+   2911,
+   2085
+  ],
+  "center_drawing": [
+   28973.9,
+   -26.6
+  ],
+  "bbox_px": [
+   2661,
+   2085,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   2511,
+   1685,
+   3200,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L12",
+  "tile": "T_r04_c09",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L12_T_r04_c09_evidence_20261213_164952.png",
+  "center_px": [
+   2911,
+   2135
+  ],
+  "center_drawing": [
+   28973.9,
+   -32.9
+  ],
+  "bbox_px": [
+   2661,
+   2135,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   2511,
+   1735,
+   3200,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L13",
+  "tile": "T_r04_c09",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L13_T_r04_c09_evidence_20261213_164952.png",
+  "center_px": [
+   2911,
+   2191
+  ],
+  "center_drawing": [
+   28973.9,
+   -39.9
+  ],
+  "bbox_px": [
+   2661,
+   2191,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   2511,
+   1791,
+   3200,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L14",
+  "tile": "T_r04_c09",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L14_T_r04_c09_evidence_20261213_164952.png",
+  "center_px": [
+   2911,
+   2271
+  ],
+  "center_drawing": [
+   28973.9,
+   -49.9
+  ],
+  "bbox_px": [
+   2661,
+   2271,
+   502,
+   1
+  ],
+  "area_px": 502,
+  "crop_px": [
+   2511,
+   1871,
+   3200,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L15",
+  "tile": "T_r04_c10",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L15_T_r04_c10_evidence_20261213_164952.png",
+  "center_px": [
+   221,
+   2085
+  ],
+  "center_drawing": [
+   28977.6,
+   -26.6
+  ],
+  "bbox_px": [
+   0,
+   2085,
+   443,
+   1
+  ],
+  "area_px": 443,
+  "crop_px": [
+   0,
+   1685,
+   621,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L16",
+  "tile": "T_r04_c10",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L16_T_r04_c10_evidence_20261213_164952.png",
+  "center_px": [
+   221,
+   2135
+  ],
+  "center_drawing": [
+   28977.6,
+   -32.9
+  ],
+  "bbox_px": [
+   0,
+   2135,
+   443,
+   1
+  ],
+  "area_px": 443,
+  "crop_px": [
+   0,
+   1735,
+   621,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L17",
+  "tile": "T_r04_c10",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L17_T_r04_c10_evidence_20261213_164952.png",
+  "center_px": [
+   221,
+   2191
+  ],
+  "center_drawing": [
+   28977.6,
+   -39.9
+  ],
+  "bbox_px": [
+   0,
+   2191,
+   443,
+   1
+  ],
+  "area_px": 443,
+  "crop_px": [
+   0,
+   1791,
+   621,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ },
+ {
+  "line": "L18",
+  "tile": "T_r04_c10",
+  "file": "qa/muse_tile_audit_20261213/table_rule_evidence/L18_T_r04_c10_evidence_20261213_164952.png",
+  "center_px": [
+   221,
+   2271
+  ],
+  "center_drawing": [
+   28977.6,
+   -49.9
+  ],
+  "bbox_px": [
+   0,
+   2271,
+   443,
+   1
+  ],
+  "area_px": 443,
+  "crop_px": [
+   0,
+   1871,
+   621,
+   2400
+  ],
+  "size": [
+   1612,
+   1012
+  ]
+ }
+]

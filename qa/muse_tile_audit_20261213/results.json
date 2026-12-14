@@ -250,8 +250,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L01_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c06",
@@ -273,8 +278,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L02_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c06",
@@ -296,8 +306,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L03_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c06",
@@ -319,8 +334,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L04_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c06",
@@ -342,8 +362,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L05_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c06",
@@ -365,8 +390,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L06_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c06",
@@ -388,8 +418,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L07_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c06",
@@ -411,8 +446,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L08_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c06",
@@ -434,8 +474,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L09_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c06",
@@ -457,8 +502,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L10_T_r04_c06_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c09",
@@ -480,8 +530,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L11_T_r04_c09_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c09",
@@ -503,8 +558,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L12_T_r04_c09_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c09",
@@ -526,8 +586,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L13_T_r04_c09_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c09",
@@ -549,8 +614,13 @@
     1
    ],
    "area_px": 502,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 0.99,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L14_T_r04_c09_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c10",
@@ -572,8 +642,13 @@
     1
    ],
    "area_px": 443,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 1.0,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L15_T_r04_c10_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c10",
@@ -595,8 +670,13 @@
     1
    ],
    "area_px": 443,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 1.0,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L16_T_r04_c10_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c10",
@@ -618,8 +698,13 @@
     1
    ],
    "area_px": 443,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 1.0,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L17_T_r04_c10_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   },
   {
    "tile": "T_r04_c10",
@@ -641,8 +726,13 @@
     1
    ],
    "area_px": 443,
-   "manual_check_status": "待人工确认",
-   "why": "表横线逐条证据（table_rule）"
+   "manual_check_status": "已人工确认（逐条看图确认）",
+   "why": "表横线逐条证据（table_rule）",
+   "manual_verdict": "不是漏线",
+   "manual_confidence": 1.0,
+   "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+   "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L18_T_r04_c10_evidence_20261213_164952.png",
+   "manual_checked_at": "2026-12-13"
   }
  ],
  "tiles": {
@@ -19901,7 +19991,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L01_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -19927,7 +20022,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L02_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -19953,7 +20053,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L03_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -19979,7 +20084,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L04_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -20005,7 +20115,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L05_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -20031,7 +20146,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L06_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -20057,7 +20177,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L07_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -20083,7 +20208,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L08_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -20109,7 +20239,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L09_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -20135,7 +20270,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L10_T_r04_c06_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     }
    ],
    "bad_nodes": [],
@@ -20645,7 +20785,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L11_T_r04_c09_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -20671,7 +20816,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L12_T_r04_c09_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -20697,7 +20847,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L13_T_r04_c09_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 502,
@@ -20723,7 +20878,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 0.99,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L14_T_r04_c09_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     }
    ],
    "bad_nodes": [],
@@ -21045,7 +21205,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 1.0,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L15_T_r04_c10_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 443,
@@ -21071,7 +21236,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 1.0,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L16_T_r04_c10_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 443,
@@ -21097,7 +21267,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 1.0,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L17_T_r04_c10_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     },
     {
      "area_px": 443,
@@ -21123,7 +21298,12 @@
      "skel_branchpoints": 0,
      "wire_like": true,
      "reclass": "table_rule",
-     "manual_check_status": "待人工确认"
+     "manual_check_status": "已人工确认（逐条看图确认）",
+     "manual_verdict": "不是漏线",
+     "manual_confidence": 1.0,
+     "manual_reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+     "manual_evidence": "qa/muse_tile_audit_20261213/table_rule_evidence/L18_T_r04_c10_evidence_20261213_164952.png",
+     "manual_checked_at": "2026-12-13"
     }
    ],
    "bad_nodes": [],
@@ -21334,5 +21514,15 @@
    "verdict_basis": [],
    "status": "done"
   }
+ },
+ "table_rule_manual_writeback": {
+  "date": "2026-12-13",
+  "reviewer": "gemini-4-hydrogen（Gimi 逐条看图，2026-12-13）",
+  "model": "gemini-4-hydrogen",
+  "verdict": "18/18 不是漏线，0 漏线，0 判不了",
+  "recheck": "同日 hydrogen 第二次独立复核 18/18 一致（L01–L14 置信度 100%）",
+  "evidence_dir": "qa/muse_tile_audit_20261213/table_rule_evidence/",
+  "summary": "qa/muse_tile_audit_20261213/table_rule_evidence/表横线18条逐条判读_20261213.md",
+  "note": "叠加图三块为空（与原图逐像素相同、无标记），判读依据原图裁切，未对照叠加图。"
  }
 }

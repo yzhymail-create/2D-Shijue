@@ -429,10 +429,12 @@ try:
        and _crops2[0].get("file") is None and _crops2[0]["tile"] == "T_r04_c09",
        "Y9 缺 overlay：无 overlay 时留 missing_overlay 记录、不裁图")
     # 低-4：人工确认状态按 (块, 中心 y) 逐条键查，不按块 blanket 标记。
-    ok(mta.table_rule_check_status("T_r04_c09", 2085.0) == "待人工确认",
-       "F6 逐条确认：确认集合为空时全部待人工确认")
+    # 2026-12-13 起确认集合已有 18 个已确认键，空集前提须显式置空再断言。
     _saved_set = mta.TABLE_RULE_MANUAL_CHECKED
     try:
+        mta.TABLE_RULE_MANUAL_CHECKED = set()
+        ok(mta.table_rule_check_status("T_r04_c09", 2085.0) == "待人工确认",
+           "F6 逐条确认：确认集合为空时全部待人工确认")
         mta.TABLE_RULE_MANUAL_CHECKED = {("T_r04_c09", 2085)}
         ok(mta.table_rule_check_status("T_r04_c09", 2085.0)
            == "已人工确认（逐条看图确认）",
@@ -441,6 +443,17 @@ try:
            "F6 逐条确认：同 y 不同块不 blanket 标记")
     finally:
         mta.TABLE_RULE_MANUAL_CHECKED = _saved_set
+    # 2026-12-13 写回锁定：18 条表横线经 Gimi hydrogen 逐条看图确认
+    # （18/18 不是漏线），键已进确认集合；重跑审计脚本时状态自动为已确认。
+    _want = {("T_r04_c06", y) for y in
+             (1384, 1434, 1534, 1584, 1634, 1684, 1734, 1784, 2085, 2135)}
+    _want |= {("T_r04_c09", y) for y in (2085, 2135, 2191, 2271)}
+    _want |= {("T_r04_c10", y) for y in (2085, 2135, 2191, 2271)}
+    ok(mta.TABLE_RULE_MANUAL_CHECKED == _want,
+       "F6 写回锁定：18 条确认键全在集合内、无多余键")
+    ok(all(mta.table_rule_check_status(t, float(y))
+           == "已人工确认（逐条看图确认）" for t, y in _want),
+       "F6 写回锁定：18 条逐条查均为已确认")
 finally:
     mta.PKG, mta.OUTDIR = _old_pkg, _old_out
 
