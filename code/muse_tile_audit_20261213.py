@@ -108,7 +108,7 @@ WIRE_PC_WID_MAX = 60.0   # wire-like：PCA 次轴宽度上限 px
 BORDER_EXIT_PX = 8.0     # 段端点距图块边缘 <= 此值视为边界出口，不与节点比对
 BLANK_SKEL_MAX = 1000
 INTERP_STEP_PX = 1.0     # F7：段贴骨架量测沿折线的插值步长 px
-TABLE_RULE_MANUAL_CHECKED = {
+TABLE_LINE_REREVIEW_CONFIRMED = {
     ('T_r04_c06', 1384),
     ('T_r04_c06', 1434),
     ('T_r04_c06', 1534),
@@ -127,17 +127,25 @@ TABLE_RULE_MANUAL_CHECKED = {
     ('T_r04_c10', 2135),
     ('T_r04_c10', 2191),
     ('T_r04_c10', 2271),
-}  # 2026-12-13 Gimi hydrogen 逐条看图确认 18/18 不是漏线（见写回脚本）  # F6 低-4：逐条人工确认键 {(tile, 表横线中心 y px)}。
+}  # 2026-12-14 处置：旧「已人工确认」撤销（同模型两轮判读+空overlay+候选漏检），
+# GPT 独立复审（PR #5）盲审定性 18/18 为表格行分隔线。键 {(tile, 中心 y px)}。
 # 上一轮只确认到 y 带级别（T_r04_c09 的 4 条同属 y=2085–2271 缺口带），
 # 无逐条看图记录，故本轮 18 条全部标“待人工确认”；以后逐条看图确认
 # 后把 (tile, int(中心 y)) 加进本集合，不要按块 blanket 标记。
 
 
 def table_rule_check_status(tile, center_y):
-    """F6 低-4：表横线人工确认状态按逐条键查，不按块 blanket 标记。"""
-    if (tile, int(round(float(center_y)))) in TABLE_RULE_MANUAL_CHECKED:
-        return "已人工确认（逐条看图确认）"
+    """表横线定性状态按逐条键查，不按块 blanket 标记。"""
+    if (tile, int(round(float(center_y)))) in TABLE_LINE_REREVIEW_CONFIRMED:
+        return "表格行线（GPT独立复审定性，2026-12-14）"
     return "待人工确认"
+
+# 三块表格网格 23 个 y 位置（px，完整性独立检查枚举，2026-12-14）：
+# 整体排除出主路径/分支/长度计算。竖/斜/弧/断续线未覆盖，门禁另卡补。
+TABLE_GRID_Y_POSITIONS_PX = (1116, 1166, 1216, 1284, 1334, 1384, 1434,
+                             1484, 1534, 1584, 1634, 1684, 1734, 1784,
+                             1834, 1885, 1935, 1985, 2035, 2085, 2135,
+                             2191, 2271)
 _PATH_SPACING_ALL = []   # 全局 path_px 相邻点间距（65 块汇总，供 main() 出整体分布）
 
 
