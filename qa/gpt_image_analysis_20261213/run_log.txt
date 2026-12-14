@@ -1,10 +1,104 @@
+== GPT 第十九轮图片代码分析（独立测量） ==
+root=/home/hatch/workspace/harness_2d_reverse out=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213
 command: code/gpt_image_analysis_20261213.py
-python: 3.12.3
-opencv: 5.1.0
-numpy: 2.5.5
-pillow: 13.0.0
-started: 2026-12-13 03:14:42
-finished: 2026-12-13 03:21:24
-elapsed_seconds: 402.8
+python: 3.12.7 opencv: 5.0.0 numpy: 2.5.4 pillow: 13.0.0
+started: 2026-12-14 12:04:32
+输入哈希门禁（全局 stitch+源渲染图 14 项）：通过
+groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 CG013 CG014 CG015 CG016 CG017 CG018 CG019 CG020 CG021 CG022
+--- CG001 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG002 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG003 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG004 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG005 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG006 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG007 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG008 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致（代码亦无法区分） fail_class=None
+--- CG009 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG010 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG011 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=无法判断（预期边失败：CE095–CE103） fail_class=None
+--- CG012 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG013 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG014 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG015 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG016 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG017 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG018 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG019 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG020 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG021 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+--- CG022 ---
+  输入哈希门禁：通过
+  status=完成 verdict_compare=一致 fail_class=None
+finished: 2026-12-14 12:06:50
+elapsed_seconds: 137.5
 groups: 22 completed: 22
+verdict_distribution_manual_truth: {'合法连接': 11, '重复观测': 10, '无法判断': 1}
+verdict_comparison_distribution: {'一致': 20, '一致（代码亦无法区分）': 1, '无法判断（预期边失败：CE095–CE103）': 1}
+终态 CG001 status=完成 conclusion=一致 fail_class=None
+终态 CG002 status=完成 conclusion=一致 fail_class=None
+终态 CG003 status=完成 conclusion=一致 fail_class=None
+终态 CG004 status=完成 conclusion=一致 fail_class=None
+终态 CG005 status=完成 conclusion=一致 fail_class=None
+终态 CG006 status=完成 conclusion=一致 fail_class=None
+终态 CG007 status=完成 conclusion=一致 fail_class=None
+终态 CG008 status=完成 conclusion=一致（代码亦无法区分） fail_class=None
+终态 CG009 status=完成 conclusion=一致 fail_class=None
+终态 CG010 status=完成 conclusion=一致 fail_class=None
+终态 CG011 status=完成 conclusion=无法判断（预期边失败：CE095–CE103） fail_class=None
+终态 CG012 status=完成 conclusion=一致 fail_class=None
+终态 CG013 status=完成 conclusion=一致 fail_class=None
+终态 CG014 status=完成 conclusion=一致 fail_class=None
+终态 CG015 status=完成 conclusion=一致 fail_class=None
+终态 CG016 status=完成 conclusion=一致 fail_class=None
+终态 CG017 status=完成 conclusion=一致 fail_class=None
+终态 CG018 status=完成 conclusion=一致 fail_class=None
+终态 CG019 status=完成 conclusion=一致 fail_class=None
+终态 CG020 status=完成 conclusion=一致 fail_class=None
+终态 CG021 status=完成 conclusion=一致 fail_class=None
+终态 CG022 status=完成 conclusion=一致 fail_class=None
 exit_code: 0
+== 完成：22/22 组，退出码 0，耗时 137.5s ==
+results: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/results.json
+table: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/report_table.md

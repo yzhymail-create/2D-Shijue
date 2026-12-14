@@ -1,17 +1,19 @@
 {
   "run": {
     "command": "code/gpt_image_analysis_20261213.py",
-    "python": "3.12.3",
-    "opencv": "5.1.0",
-    "numpy": "2.5.5",
+    "python": "3.12.7",
+    "opencv": "5.0.0",
+    "numpy": "2.5.4",
     "pillow": "13.0.0",
-    "started_at_local": "2026-12-13 03:14:42",
+    "started_at_local": "2026-12-14 12:04:32",
     "root": "/home/hatch/workspace/harness_2d_reverse",
     "out_dir": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213",
+    "input_manifest": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/input_manifest_frozen.json",
+    "input_manifest_sha256": "dca7e706a4735944510ac7defe021559385fab7d5702f9e60812120e6456b326",
     "stitch_result_sha256": "2977f8745eb51174e2bb44a53ffa761770a26d6fc05215e7d1d84a2ecbbded0d",
     "n_global_arcs": 1005,
-    "finished_at_local": "2026-12-13 03:21:24",
-    "elapsed_seconds": 402.8,
+    "finished_at_local": "2026-12-14 12:06:50",
+    "elapsed_seconds": 137.5,
     "n_groups": 22,
     "n_completed": 22,
     "verdict_distribution_manual_truth": {
@@ -20,8 +22,9 @@
       "无法判断": 1
     },
     "verdict_comparison_distribution": {
-      "一致": 21,
-      "一致（代码亦无法区分）": 1
+      "一致": 20,
+      "一致（代码亦无法区分）": 1,
+      "无法判断（预期边失败：CE095–CE103）": 1
     },
     "exit_code": 0
   },
@@ -31,6 +34,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 769644,
@@ -175,7 +182,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -319,7 +326,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -457,7 +464,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -691,7 +698,7 @@
           "overlap_ratio_shorter_covered_tol0p5": 0.0,
           "cover_frac_x_on_y": 0.0,
           "cover_frac_y_on_x": 0.0,
-          "mean_perp_dist_units_on_shorter": 7.8564,
+          "mean_perp_dist_units_on_shorter": 7.8541,
           "mean_perp_dist_units_on_overlap": null,
           "p95_perp_dist_units_on_overlap": null,
           "direction_diff_deg_on_overlap": null,
@@ -704,12 +711,12 @@
         "winner_ce": "CE003",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 5,
+          "source_ink_radial_clusters_at_r24px": 5,
           "candidate_separation": {
             "dist": 1.5048,
             "tangent": 0.0
@@ -718,7 +725,11 @@
           "missing_nongeometric_evidence": [
             "CE003 对侧无 BX 实体（只有虚拟投影点）",
             "CE005 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE003": "pass",
+            "CE005": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG001_overlay.png",
@@ -729,6 +740,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 884700,
@@ -873,7 +888,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -1011,7 +1026,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -1155,7 +1170,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 37.0,
@@ -1396,7 +1411,7 @@
           "overlap_ratio_shorter_covered_tol0p5": 0.0,
           "cover_frac_x_on_y": 0.0,
           "cover_frac_y_on_x": 0.0,
-          "mean_perp_dist_units_on_shorter": 7.8564,
+          "mean_perp_dist_units_on_shorter": 7.8541,
           "mean_perp_dist_units_on_overlap": null,
           "p95_perp_dist_units_on_overlap": null,
           "direction_diff_deg_on_overlap": null,
@@ -1409,12 +1424,12 @@
         "winner_ce": "CE004",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 4,
+          "source_ink_radial_clusters_at_r24px": 4,
           "candidate_separation": {
             "dist": 1.0069,
             "tangent": 0.0
@@ -1423,7 +1438,11 @@
           "missing_nongeometric_evidence": [
             "CE004 对侧无 BX 实体（只有虚拟投影点）",
             "CE006 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE004": "pass",
+            "CE006": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG002_overlay.png",
@@ -1434,6 +1453,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 768530,
@@ -1578,7 +1601,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -1728,7 +1751,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -1872,7 +1895,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -2010,7 +2033,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 89.0,
@@ -2252,7 +2275,7 @@
           "overlap_ratio_shorter_covered_tol0p5": 0.0,
           "cover_frac_x_on_y": 0.0,
           "cover_frac_y_on_x": 0.0,
-          "mean_perp_dist_units_on_shorter": 7.8564,
+          "mean_perp_dist_units_on_shorter": 7.8541,
           "mean_perp_dist_units_on_overlap": null,
           "p95_perp_dist_units_on_overlap": null,
           "direction_diff_deg_on_overlap": null,
@@ -2265,12 +2288,12 @@
         "winner_ce": "CE009",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 5,
+          "source_ink_radial_clusters_at_r24px": 5,
           "candidate_separation": {
             "dist": 1.5048,
             "tangent": 0.0
@@ -2279,7 +2302,11 @@
           "missing_nongeometric_evidence": [
             "CE008 对侧无 BX 实体（只有虚拟投影点）",
             "CE009 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE009": "pass",
+            "CE008": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG003_overlay.png",
@@ -2290,6 +2317,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 881071,
@@ -2434,7 +2465,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 37.0,
@@ -2584,7 +2615,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 37.0,
@@ -2734,7 +2765,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -2878,7 +2909,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 39.0,
@@ -3124,7 +3155,7 @@
           "overlap_ratio_shorter_covered_tol0p5": 0.0,
           "cover_frac_x_on_y": 0.0,
           "cover_frac_y_on_x": 0.0,
-          "mean_perp_dist_units_on_shorter": 7.8564,
+          "mean_perp_dist_units_on_shorter": 7.8541,
           "mean_perp_dist_units_on_overlap": null,
           "p95_perp_dist_units_on_overlap": null,
           "direction_diff_deg_on_overlap": null,
@@ -3137,12 +3168,12 @@
         "winner_ce": "CE010",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 4,
+          "source_ink_radial_clusters_at_r24px": 4,
           "candidate_separation": {
             "dist": 1.0069,
             "tangent": 0.0
@@ -3151,7 +3182,11 @@
           "missing_nongeometric_evidence": [
             "CE007 对侧无 BX 实体（只有虚拟投影点）",
             "CE010 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE010": "pass",
+            "CE007": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG004_overlay.png",
@@ -3162,6 +3197,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 948109,
@@ -3306,7 +3345,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -3486,7 +3525,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -3672,7 +3711,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -3834,7 +3873,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -4136,7 +4175,7 @@
           "overlap_ratio_shorter_covered_tol0p5": 0.0,
           "cover_frac_x_on_y": 0.0,
           "cover_frac_y_on_x": 0.0,
-          "mean_perp_dist_units_on_shorter": 6.9087,
+          "mean_perp_dist_units_on_shorter": 6.909,
           "mean_perp_dist_units_on_overlap": null,
           "p95_perp_dist_units_on_overlap": null,
           "direction_diff_deg_on_overlap": null,
@@ -4149,12 +4188,12 @@
         "winner_ce": "CE041",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 4,
+          "source_ink_radial_clusters_at_r24px": 4,
           "candidate_separation": {
             "dist": 1.3802,
             "tangent": 17.192
@@ -4163,7 +4202,11 @@
           "missing_nongeometric_evidence": [
             "CE041 对侧无 BX 实体（只有虚拟投影点）",
             "CE043 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE041": "pass",
+            "CE043": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG005_overlay.png",
@@ -4174,6 +4217,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1980220,
@@ -4295,7 +4342,7 @@
           "incoming_direction_deg": 154.4,
           "leaving_direction_deg": 154.3,
           "leaving_sample_points": 36,
-          "recomputed_cover_frac_on_b_tol0p5": 0.732,
+          "recomputed_cover_frac_on_b_tol0p5": 0.733,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.72,
           "stored_cover_frac_on_b": 1.0,
@@ -4321,7 +4368,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 26.5,
@@ -4417,7 +4464,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 28.8,
@@ -4507,7 +4554,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 27.5,
@@ -4694,8 +4741,8 @@
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
           "cover_frac_x_on_y": 0.716,
           "cover_frac_y_on_x": 1.0,
-          "mean_perp_dist_units_on_shorter": 0.0006,
-          "mean_perp_dist_units_on_overlap": 0.0006,
+          "mean_perp_dist_units_on_shorter": 0.0007,
+          "mean_perp_dist_units_on_overlap": 0.0007,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -4707,12 +4754,12 @@
         "winner_ce": null,
         "conclusion": "一致",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE055', 'CE058'], 'shorter_arc': 'GA570', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0006, 'direction_diff_deg_on_overlap': 0.0}]。"
+          "duplicate_ces ['CE055', 'CE058'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.0,
             "tangent": 0.0
@@ -4721,6 +4768,16 @@
           "missing_nongeometric_evidence": [
             "CE055 对侧无 BX 实体（只有虚拟投影点）",
             "CE058 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE055",
+                "CE058"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
@@ -4732,6 +4789,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1880699,
@@ -4879,7 +4940,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 107.5,
@@ -5005,7 +5066,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 112.5,
@@ -5125,7 +5186,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 111.8,
@@ -5348,8 +5409,8 @@
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
           "cover_frac_x_on_y": 1.0,
           "cover_frac_y_on_x": 1.0,
-          "mean_perp_dist_units_on_shorter": 0.0004,
-          "mean_perp_dist_units_on_overlap": 0.0004,
+          "mean_perp_dist_units_on_shorter": 0.0005,
+          "mean_perp_dist_units_on_overlap": 0.0005,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -5361,12 +5422,12 @@
         "winner_ce": null,
         "conclusion": "一致",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE061', 'CE062'], 'shorter_arc': 'GA618', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0004, 'direction_diff_deg_on_overlap': 0.0}]。"
+          "duplicate_ces ['CE061', 'CE062'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.0,
             "tangent": 0.0
@@ -5375,6 +5436,16 @@
           "missing_nongeometric_evidence": [
             "CE061 对侧无 BX 实体（只有虚拟投影点）",
             "CE062 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE061",
+                "CE062"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
@@ -5386,6 +5457,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1939397,
@@ -5466,7 +5541,7 @@
           "incoming_direction_deg": 50.9,
           "leaving_direction_deg": 50.9,
           "leaving_sample_points": 31,
-          "recomputed_cover_frac_on_b_tol0p5": 0.45,
+          "recomputed_cover_frac_on_b_tol0p5": 0.451,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 1.0,
           "stored_cover_frac_on_b": 0.441,
@@ -5530,7 +5605,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 127.5,
@@ -5644,7 +5719,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 128.5,
@@ -5758,7 +5833,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 130.0,
@@ -5882,7 +5957,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 126.2,
@@ -6060,7 +6135,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 127.2,
@@ -6174,7 +6249,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 128.5,
@@ -6406,13 +6481,13 @@
         "winner_ce": null,
         "conclusion": "一致（代码亦无法区分）",
         "reasons": [
-          "候选边在附着间距、局部弧切线差、接续共线性三项决策指标上均在区分阈值内，代码同样无法选边。",
+          "候选边在附着间距、局部弧切线差两项决策指标上均在区分阈值内，代码同样无法选边；接续共线性为参考量，不参与判定。",
           "所缺证据是非几何的：CE064 对侧无 BX 实体（只有虚拟投影点）；CE065 对侧无 BX 实体（只有虚拟投影点）；图像几何补不上，维持无法判断。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.0,
             "tangent": 0.0
@@ -6432,6 +6507,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1231811,
@@ -6513,7 +6592,7 @@
           "incoming_direction_deg": 90.0,
           "leaving_direction_deg": 179.6,
           "leaving_sample_points": 53,
-          "recomputed_cover_frac_on_b_tol0p5": 0.658,
+          "recomputed_cover_frac_on_b_tol0p5": 0.645,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 1.0,
           "stored_cover_frac_on_b": 0.623,
@@ -6615,7 +6694,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -6801,7 +6880,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 350.0,
@@ -6987,7 +7066,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -7167,7 +7246,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -7478,7 +7557,7 @@
           "overlap_ratio_shorter_covered_tol0p5": 0.0,
           "cover_frac_x_on_y": 0.0,
           "cover_frac_y_on_x": 0.0,
-          "mean_perp_dist_units_on_shorter": 2.0528,
+          "mean_perp_dist_units_on_shorter": 2.0474,
           "mean_perp_dist_units_on_overlap": null,
           "p95_perp_dist_units_on_overlap": null,
           "direction_diff_deg_on_overlap": null,
@@ -7504,7 +7583,7 @@
           "overlap_ratio_shorter_covered_tol0p5": 0.0,
           "cover_frac_x_on_y": 0.0,
           "cover_frac_y_on_x": 0.0,
-          "mean_perp_dist_units_on_shorter": 2.3744,
+          "mean_perp_dist_units_on_shorter": 2.3622,
           "mean_perp_dist_units_on_overlap": null,
           "p95_perp_dist_units_on_overlap": null,
           "direction_diff_deg_on_overlap": null,
@@ -7527,10 +7606,10 @@
           "shorter_arc_window_length_units": 6.1,
           "longer_arc": "GA897",
           "longer_arc_window_length_units": 11.2,
-          "overlap_ratio_shorter_covered_tol0p5": 0.02,
-          "cover_frac_x_on_y": 0.011,
-          "cover_frac_y_on_x": 0.02,
-          "mean_perp_dist_units_on_shorter": 3.2142,
+          "overlap_ratio_shorter_covered_tol0p5": 0.007,
+          "cover_frac_x_on_y": 0.004,
+          "cover_frac_y_on_x": 0.007,
+          "mean_perp_dist_units_on_shorter": 3.2229,
           "mean_perp_dist_units_on_overlap": 0.5,
           "p95_perp_dist_units_on_overlap": 0.5,
           "direction_diff_deg_on_overlap": null,
@@ -7543,12 +7622,12 @@
         "winner_ce": "CE085",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 7,
+          "source_ink_radial_clusters_at_r24px": 7,
           "candidate_separation": {
             "dist": 1.7789,
             "tangent": 2.9986
@@ -7558,7 +7637,12 @@
             "CE083 对侧无 BX 实体（只有虚拟投影点）",
             "CE084 对侧无 BX 实体（只有虚拟投影点）",
             "CE085 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE085": "pass",
+            "CE083": "fail",
+            "CE084": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG009_overlay.png",
@@ -7569,6 +7653,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1686258,
@@ -7654,7 +7742,7 @@
           "incoming_direction_deg": 0.0,
           "leaving_direction_deg": 0.0,
           "leaving_sample_points": 40,
-          "recomputed_cover_frac_on_b_tol0p5": 0.383,
+          "recomputed_cover_frac_on_b_tol0p5": 0.381,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.993,
           "stored_cover_frac_on_b": 0.372,
@@ -7692,7 +7780,7 @@
           "incoming_direction_deg": 0.0,
           "leaving_direction_deg": null,
           "leaving_sample_points": 0,
-          "recomputed_cover_frac_on_b_tol0p5": 0.712,
+          "recomputed_cover_frac_on_b_tol0p5": 0.711,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.699,
           "stored_cover_frac_on_b": 1.0,
@@ -7731,7 +7819,7 @@
           "leaving_direction_deg": 0.0,
           "leaving_sample_points": 40,
           "recomputed_cover_frac_on_b_tol0p5": 0.41,
-          "recomputed_cover_frac_on_a_tol0p5": 0.712,
+          "recomputed_cover_frac_on_a_tol0p5": 0.711,
           "stored_cover_frac_on_a": 0.699,
           "stored_cover_frac_on_b": 0.403,
           "stored_bx_tangent_diff_deg": 0.0
@@ -7756,7 +7844,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -7828,7 +7916,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -7978,10 +8066,10 @@
           "longer_arc": "GA991",
           "longer_arc_window_length_units": 112.4,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
-          "cover_frac_x_on_y": 0.27,
+          "cover_frac_x_on_y": 0.269,
           "cover_frac_y_on_x": 1.0,
-          "mean_perp_dist_units_on_shorter": 0.0005,
-          "mean_perp_dist_units_on_overlap": 0.0005,
+          "mean_perp_dist_units_on_shorter": 0.0007,
+          "mean_perp_dist_units_on_overlap": 0.0007,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -8004,10 +8092,10 @@
           "longer_arc": "GA991",
           "longer_arc_window_length_units": 112.4,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
-          "cover_frac_x_on_y": 0.659,
+          "cover_frac_x_on_y": 0.657,
           "cover_frac_y_on_x": 1.0,
-          "mean_perp_dist_units_on_shorter": 0.0002,
-          "mean_perp_dist_units_on_overlap": 0.0002,
+          "mean_perp_dist_units_on_shorter": 0.0003,
+          "mean_perp_dist_units_on_overlap": 0.0003,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -8045,12 +8133,12 @@
         "winner_ce": null,
         "conclusion": "一致",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE093', 'CE095'], 'shorter_arc': 'GA992', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0005, 'direction_diff_deg_on_overlap': 0.0}, {'ce_pair': ['CE093', 'CE097'], 'shorter_arc': 'GA993', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0002, 'direction_diff_deg_on_overlap': 0.0}, {'ce_pair': ['CE095', 'CE097'], 'shorter_arc': 'GA992', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0, 'direction_diff_deg_on_overlap': 0.0}]。"
+          "duplicate_ces ['CE093', 'CE095', 'CE097'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.05,
             "tangent": 0.0
@@ -8059,6 +8147,32 @@
           "missing_nongeometric_evidence": [
             "CE093 对侧无 BX 实体（只有虚拟投影点）",
             "CE097 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE093",
+                "CE095"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            },
+            {
+              "ce_pair": [
+                "CE093",
+                "CE097"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            },
+            {
+              "ce_pair": [
+                "CE095",
+                "CE097"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
@@ -8070,6 +8184,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1680056,
@@ -8155,7 +8273,7 @@
           "incoming_direction_deg": 0.0,
           "leaving_direction_deg": null,
           "leaving_sample_points": 0,
-          "recomputed_cover_frac_on_b_tol0p5": 0.712,
+          "recomputed_cover_frac_on_b_tol0p5": 0.711,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.699,
           "stored_cover_frac_on_b": 1.0,
@@ -8193,7 +8311,7 @@
           "incoming_direction_deg": 0.0,
           "leaving_direction_deg": 0.0,
           "leaving_sample_points": 40,
-          "recomputed_cover_frac_on_b_tol0p5": 0.27,
+          "recomputed_cover_frac_on_b_tol0p5": 0.269,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.259,
           "stored_cover_frac_on_b": 0.99,
@@ -8257,7 +8375,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -8329,7 +8447,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -8480,9 +8598,9 @@
           "longer_arc_window_length_units": 112.4,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
           "cover_frac_x_on_y": 1.0,
-          "cover_frac_y_on_x": 0.383,
-          "mean_perp_dist_units_on_shorter": 0.0004,
-          "mean_perp_dist_units_on_overlap": 0.0004,
+          "cover_frac_y_on_x": 0.381,
+          "mean_perp_dist_units_on_shorter": 0.0005,
+          "mean_perp_dist_units_on_overlap": 0.0005,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -8504,11 +8622,11 @@
           "shorter_arc_window_length_units": 42.1,
           "longer_arc": "GA993",
           "longer_arc_window_length_units": 73.1,
-          "overlap_ratio_shorter_covered_tol0p5": 0.712,
-          "cover_frac_x_on_y": 0.712,
+          "overlap_ratio_shorter_covered_tol0p5": 0.711,
+          "cover_frac_x_on_y": 0.711,
           "cover_frac_y_on_x": 0.41,
-          "mean_perp_dist_units_on_shorter": 1.5928,
-          "mean_perp_dist_units_on_overlap": 0.0052,
+          "mean_perp_dist_units_on_shorter": 1.592,
+          "mean_perp_dist_units_on_overlap": 0.0047,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -8531,10 +8649,10 @@
           "longer_arc": "GA991",
           "longer_arc_window_length_units": 112.4,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
-          "cover_frac_x_on_y": 0.659,
+          "cover_frac_x_on_y": 0.657,
           "cover_frac_y_on_x": 1.0,
-          "mean_perp_dist_units_on_shorter": 0.0002,
-          "mean_perp_dist_units_on_overlap": 0.0002,
+          "mean_perp_dist_units_on_shorter": 0.0003,
+          "mean_perp_dist_units_on_overlap": 0.0003,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -8544,15 +8662,14 @@
       "verdict_comparison": {
         "manual_verdict": "重复观测",
         "winner_ce": null,
-        "conclusion": "一致",
+        "conclusion": "无法判断（预期边失败：CE095–CE103）",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE095', 'CE099'], 'shorter_arc': 'GA990', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0004, 'direction_diff_deg_on_overlap': 0.0}, {'ce_pair': ['CE099', 'CE103'], 'shorter_arc': 'GA993', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0002, 'direction_diff_deg_on_overlap': 0.0}]。",
-          "其余 CE 对未通过重合检验（见 duplicate_tests），不影响已通过的对；重复观测 verdict 只要求 duplicate_ces 所列边为重复观测，逐对结果见表。"
+          "duplicate_ces ['CE095', 'CE099', 'CE103'] 的预期关系逐边见 flags.duplicate_expected_edges；失败边 [['CE095', 'CE103']] 未通过重合检验，环路一致性不成立，不许经其余通过边传递连通洗白，组级降为无法判断。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.05,
             "tangent": 0.0
@@ -8561,6 +8678,32 @@
           "missing_nongeometric_evidence": [
             "CE099 对侧无 BX 实体（只有虚拟投影点）",
             "CE103 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE095",
+                "CE099"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            },
+            {
+              "ce_pair": [
+                "CE095",
+                "CE103"
+              ],
+              "state": "失败",
+              "overlap_ratio": 0.711
+            },
+            {
+              "ce_pair": [
+                "CE099",
+                "CE103"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
@@ -8572,6 +8715,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1677003,
@@ -8656,7 +8803,7 @@
           "incoming_direction_deg": 270.0,
           "leaving_direction_deg": 175.1,
           "leaving_sample_points": 61,
-          "recomputed_cover_frac_on_b_tol0p5": 0.712,
+          "recomputed_cover_frac_on_b_tol0p5": 0.711,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.699,
           "stored_cover_frac_on_b": 1.0,
@@ -8694,7 +8841,7 @@
           "incoming_direction_deg": 270.0,
           "leaving_direction_deg": 176.3,
           "leaving_sample_points": 71,
-          "recomputed_cover_frac_on_b_tol0p5": 0.27,
+          "recomputed_cover_frac_on_b_tol0p5": 0.269,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.259,
           "stored_cover_frac_on_b": 0.99,
@@ -8758,7 +8905,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -8836,7 +8983,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -8993,9 +9140,9 @@
           "longer_arc_window_length_units": 112.4,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
           "cover_frac_x_on_y": 1.0,
-          "cover_frac_y_on_x": 0.383,
-          "mean_perp_dist_units_on_shorter": 0.0004,
-          "mean_perp_dist_units_on_overlap": 0.0004,
+          "cover_frac_y_on_x": 0.381,
+          "mean_perp_dist_units_on_shorter": 0.0005,
+          "mean_perp_dist_units_on_overlap": 0.0005,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -9017,11 +9164,11 @@
           "shorter_arc_window_length_units": 42.1,
           "longer_arc": "GA993",
           "longer_arc_window_length_units": 73.1,
-          "overlap_ratio_shorter_covered_tol0p5": 0.712,
-          "cover_frac_x_on_y": 0.712,
+          "overlap_ratio_shorter_covered_tol0p5": 0.711,
+          "cover_frac_x_on_y": 0.711,
           "cover_frac_y_on_x": 0.41,
-          "mean_perp_dist_units_on_shorter": 1.5928,
-          "mean_perp_dist_units_on_overlap": 0.0052,
+          "mean_perp_dist_units_on_shorter": 1.592,
+          "mean_perp_dist_units_on_overlap": 0.0047,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -9044,10 +9191,10 @@
           "longer_arc": "GA991",
           "longer_arc_window_length_units": 112.4,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
-          "cover_frac_x_on_y": 0.659,
+          "cover_frac_x_on_y": 0.657,
           "cover_frac_y_on_x": 1.0,
-          "mean_perp_dist_units_on_shorter": 0.0002,
-          "mean_perp_dist_units_on_overlap": 0.0002,
+          "mean_perp_dist_units_on_shorter": 0.0003,
+          "mean_perp_dist_units_on_overlap": 0.0003,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -9059,13 +9206,12 @@
         "winner_ce": null,
         "conclusion": "一致",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE096', 'CE100'], 'shorter_arc': 'GA990', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0004, 'direction_diff_deg_on_overlap': 0.0}, {'ce_pair': ['CE100', 'CE104'], 'shorter_arc': 'GA993', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0002, 'direction_diff_deg_on_overlap': 0.0}]。",
-          "其余 CE 对未通过重合检验（见 duplicate_tests），不影响已通过的对；重复观测 verdict 只要求 duplicate_ces 所列边为重复观测，逐对结果见表。"
+          "duplicate_ces ['CE096', 'CE100'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.05,
             "tangent": 0.0
@@ -9074,6 +9220,16 @@
           "missing_nongeometric_evidence": [
             "CE096 对侧无 BX 实体（只有虚拟投影点）",
             "CE100 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE096",
+                "CE100"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
@@ -9085,6 +9241,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1681460,
@@ -9169,7 +9329,7 @@
           "incoming_direction_deg": 270.0,
           "leaving_direction_deg": 175.1,
           "leaving_sample_points": 61,
-          "recomputed_cover_frac_on_b_tol0p5": 0.712,
+          "recomputed_cover_frac_on_b_tol0p5": 0.711,
           "recomputed_cover_frac_on_a_tol0p5": 0.41,
           "stored_cover_frac_on_a": 0.699,
           "stored_cover_frac_on_b": 0.403,
@@ -9207,7 +9367,7 @@
           "incoming_direction_deg": 270.0,
           "leaving_direction_deg": 176.3,
           "leaving_sample_points": 71,
-          "recomputed_cover_frac_on_b_tol0p5": 0.659,
+          "recomputed_cover_frac_on_b_tol0p5": 0.657,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.648,
           "stored_cover_frac_on_b": 0.996,
@@ -9271,7 +9431,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -9349,7 +9509,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -9506,9 +9666,9 @@
           "longer_arc_window_length_units": 112.4,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
           "cover_frac_x_on_y": 1.0,
-          "cover_frac_y_on_x": 0.383,
-          "mean_perp_dist_units_on_shorter": 0.0004,
-          "mean_perp_dist_units_on_overlap": 0.0004,
+          "cover_frac_y_on_x": 0.381,
+          "mean_perp_dist_units_on_shorter": 0.0005,
+          "mean_perp_dist_units_on_overlap": 0.0005,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -9531,7 +9691,7 @@
           "longer_arc": "GA990",
           "longer_arc_window_length_units": 42.1,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
-          "cover_frac_x_on_y": 0.712,
+          "cover_frac_x_on_y": 0.711,
           "cover_frac_y_on_x": 1.0,
           "mean_perp_dist_units_on_shorter": 0.0,
           "mean_perp_dist_units_on_overlap": 0.0,
@@ -9557,10 +9717,10 @@
           "longer_arc": "GA991",
           "longer_arc_window_length_units": 112.4,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
-          "cover_frac_x_on_y": 0.27,
+          "cover_frac_x_on_y": 0.269,
           "cover_frac_y_on_x": 1.0,
-          "mean_perp_dist_units_on_shorter": 0.0005,
-          "mean_perp_dist_units_on_overlap": 0.0005,
+          "mean_perp_dist_units_on_shorter": 0.0007,
+          "mean_perp_dist_units_on_overlap": 0.0007,
           "p95_perp_dist_units_on_overlap": 0.0,
           "direction_diff_deg_on_overlap": 0.0,
           "conclusive": true,
@@ -9572,12 +9732,12 @@
         "winner_ce": null,
         "conclusion": "一致",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE098', 'CE102'], 'shorter_arc': 'GA990', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0004, 'direction_diff_deg_on_overlap': 0.0}, {'ce_pair': ['CE098', 'CE104'], 'shorter_arc': 'GA992', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0, 'direction_diff_deg_on_overlap': 0.0}, {'ce_pair': ['CE102', 'CE104'], 'shorter_arc': 'GA992', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0005, 'direction_diff_deg_on_overlap': 0.0}]。"
+          "duplicate_ces ['CE098', 'CE102'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.05,
             "tangent": 0.0
@@ -9586,6 +9746,16 @@
           "missing_nongeometric_evidence": [
             "CE098 对侧无 BX 实体（只有虚拟投影点）",
             "CE102 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE098",
+                "CE102"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
@@ -9597,6 +9767,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 889224,
@@ -9741,7 +9915,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -9879,7 +10053,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -10023,7 +10197,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 37.0,
@@ -10173,7 +10347,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 39.0,
@@ -10439,12 +10613,12 @@
         "winner_ce": "CE004",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 4,
+          "source_ink_radial_clusters_at_r24px": 4,
           "candidate_separation": {
             "dist": 1.0069,
             "tangent": 0.0
@@ -10453,7 +10627,11 @@
           "missing_nongeometric_evidence": [
             "CE004 对侧无 BX 实体（只有虚拟投影点）",
             "CE007 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE004": "pass",
+            "CE007": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG014_overlay.png",
@@ -10464,6 +10642,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 783559,
@@ -10608,7 +10790,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -10752,7 +10934,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -10890,7 +11072,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -11040,7 +11222,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 89.0,
@@ -11292,12 +11474,12 @@
         "winner_ce": "CE003",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 5,
+          "source_ink_radial_clusters_at_r24px": 5,
           "candidate_separation": {
             "dist": 1.5048,
             "tangent": 0.0
@@ -11306,7 +11488,11 @@
           "missing_nongeometric_evidence": [
             "CE003 对侧无 BX 实体（只有虚拟投影点）",
             "CE008 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE003": "pass",
+            "CE008": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG015_overlay.png",
@@ -11317,6 +11503,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 888694,
@@ -11461,7 +11651,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 37.0,
@@ -11611,7 +11801,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 37.0,
@@ -11761,7 +11951,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -11899,7 +12089,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 39.0,
@@ -12043,7 +12233,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -12335,12 +12525,12 @@
         "winner_ce": "CE010",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 4,
+          "source_ink_radial_clusters_at_r24px": 4,
           "candidate_separation": {
             "dist": 1.0069,
             "tangent": 0.0
@@ -12349,7 +12539,11 @@
           "missing_nongeometric_evidence": [
             "CE006 对侧无 BX 实体（只有虚拟投影点）",
             "CE010 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE010": "pass",
+            "CE006": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG016_overlay.png",
@@ -12360,6 +12554,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 777605,
@@ -12504,7 +12702,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -12654,7 +12852,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -12798,7 +12996,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -12942,7 +13140,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -13080,7 +13278,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 89.0,
@@ -13360,12 +13558,12 @@
         "winner_ce": "CE009",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 5,
+          "source_ink_radial_clusters_at_r24px": 5,
           "candidate_separation": {
             "dist": 1.5048,
             "tangent": 0.0
@@ -13374,7 +13572,11 @@
           "missing_nongeometric_evidence": [
             "CE005 对侧无 BX 实体（只有虚拟投影点）",
             "CE009 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE009": "pass",
+            "CE005": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG017_overlay.png",
@@ -13385,6 +13587,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 963413,
@@ -13465,7 +13671,7 @@
           "incoming_direction_deg": 90.0,
           "leaving_direction_deg": 90.0,
           "leaving_sample_points": 40,
-          "recomputed_cover_frac_on_b_tol0p5": 0.048,
+          "recomputed_cover_frac_on_b_tol0p5": 0.047,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 1.0,
           "stored_cover_frac_on_b": 0.026,
@@ -13529,7 +13735,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -13691,7 +13897,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -13853,7 +14059,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -14033,7 +14239,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -14219,7 +14425,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 91.0,
@@ -14516,7 +14722,7 @@
           "overlap_ratio_shorter_covered_tol0p5": 0.0,
           "cover_frac_x_on_y": 0.0,
           "cover_frac_y_on_x": 0.0,
-          "mean_perp_dist_units_on_shorter": 1.0181,
+          "mean_perp_dist_units_on_shorter": 1.0148,
           "mean_perp_dist_units_on_overlap": null,
           "p95_perp_dist_units_on_overlap": null,
           "direction_diff_deg_on_overlap": null,
@@ -14529,12 +14735,12 @@
         "winner_ce": "CE047",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。"
+          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，且为唯一通过候选（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 4,
+          "source_ink_radial_clusters_at_r24px": 4,
           "candidate_separation": {
             "dist": 1.3802,
             "tangent": 17.2872
@@ -14543,7 +14749,11 @@
           "missing_nongeometric_evidence": [
             "CE043 对侧无 BX 实体（只有虚拟投影点）",
             "CE047 对侧无 BX 实体（只有虚拟投影点）"
-          ]
+          ],
+          "candidate_states": {
+            "CE047": "pass",
+            "CE043": "fail"
+          }
         }
       },
       "overlay_png": "overlays/CG018_overlay.png",
@@ -14554,6 +14764,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1306569,
@@ -14637,7 +14851,7 @@
           "incoming_direction_deg": 270.0,
           "leaving_direction_deg": 175.1,
           "leaving_sample_points": 61,
-          "recomputed_cover_frac_on_b_tol0p5": 0.712,
+          "recomputed_cover_frac_on_b_tol0p5": 0.711,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.699,
           "stored_cover_frac_on_b": 1.0,
@@ -14675,7 +14889,7 @@
           "incoming_direction_deg": 270.0,
           "leaving_direction_deg": 175.1,
           "leaving_sample_points": 61,
-          "recomputed_cover_frac_on_b_tol0p5": 0.712,
+          "recomputed_cover_frac_on_b_tol0p5": 0.711,
           "recomputed_cover_frac_on_a_tol0p5": 0.41,
           "stored_cover_frac_on_a": 0.699,
           "stored_cover_frac_on_b": 0.403,
@@ -14701,7 +14915,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -14772,7 +14986,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -14935,12 +15149,12 @@
         "winner_ce": null,
         "conclusion": "一致",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE096', 'CE098'], 'shorter_arc': 'GA992', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0, 'direction_diff_deg_on_overlap': 0.0}]。"
+          "duplicate_ces ['CE096', 'CE098'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.0,
             "tangent": 0.0
@@ -14949,6 +15163,16 @@
           "missing_nongeometric_evidence": [
             "CE096 对侧无 BX 实体（只有虚拟投影点）",
             "CE098 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE096",
+                "CE098"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
@@ -14960,6 +15184,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1443452,
@@ -15043,7 +15271,7 @@
           "incoming_direction_deg": 0.0,
           "leaving_direction_deg": 0.0,
           "leaving_sample_points": 40,
-          "recomputed_cover_frac_on_b_tol0p5": 0.383,
+          "recomputed_cover_frac_on_b_tol0p5": 0.381,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.993,
           "stored_cover_frac_on_b": 0.372,
@@ -15081,7 +15309,7 @@
           "incoming_direction_deg": 0.0,
           "leaving_direction_deg": 0.0,
           "leaving_sample_points": 40,
-          "recomputed_cover_frac_on_b_tol0p5": 0.27,
+          "recomputed_cover_frac_on_b_tol0p5": 0.269,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.259,
           "stored_cover_frac_on_b": 0.99,
@@ -15107,7 +15335,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -15179,7 +15407,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -15328,7 +15556,7 @@
           "longer_arc": "GA990",
           "longer_arc_window_length_units": 42.1,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
-          "cover_frac_x_on_y": 0.712,
+          "cover_frac_x_on_y": 0.711,
           "cover_frac_y_on_x": 1.0,
           "mean_perp_dist_units_on_shorter": 0.0,
           "mean_perp_dist_units_on_overlap": 0.0,
@@ -15343,12 +15571,12 @@
         "winner_ce": null,
         "conclusion": "一致",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE093', 'CE099'], 'shorter_arc': 'GA992', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0, 'direction_diff_deg_on_overlap': 0.0}]。"
+          "duplicate_ces ['CE093', 'CE099'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.0,
             "tangent": 0.0
@@ -15357,6 +15585,16 @@
           "missing_nongeometric_evidence": [
             "CE093 对侧无 BX 实体（只有虚拟投影点）",
             "CE099 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE093",
+                "CE099"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
@@ -15368,6 +15606,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1168261,
@@ -15384,8 +15626,8 @@
           "sha256": "9b7e39fcc7b796bb0068eb7309be6f65c387c4140faa944da8ee4819e5f656eb"
         },
         "truth_json": {
-          "bytes": 16506,
-          "sha256": "b163ba6dfac4d06b0d9fb7607ade1baf7f1e7f8fbec1fbb9954dc64596cd7595"
+          "bytes": 16767,
+          "sha256": "ef54a70ec6b7503b8b0ca2732deabb64a11b698427bf206637424f5cabb79610"
         },
         "manual_truth_source": "v1 truth_json",
         "v2_own_manual_truth_verdict": "未标注",
@@ -15400,9 +15642,9 @@
             "CE100": "无法判断",
             "CE102": "无法判断"
           },
-          "confidence": "中",
-          "review_model": "gemini-flash-lite-latest",
-          "review_round": "§6 复核（v2 卡）",
+          "confidence": "高",
+          "review_model": "gemini-4-hydrogen",
+          "review_round": "hydrogen 最终确认（2026-12-13）",
           "annotator": "Gimi（Gemini）"
         },
         "window_drawing": [
@@ -15451,7 +15693,7 @@
           "incoming_direction_deg": 270.0,
           "leaving_direction_deg": 176.4,
           "leaving_sample_points": 72,
-          "recomputed_cover_frac_on_b_tol0p5": 0.27,
+          "recomputed_cover_frac_on_b_tol0p5": 0.269,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.259,
           "stored_cover_frac_on_b": 0.99,
@@ -15489,7 +15731,7 @@
           "incoming_direction_deg": 270.0,
           "leaving_direction_deg": 176.4,
           "leaving_sample_points": 72,
-          "recomputed_cover_frac_on_b_tol0p5": 0.659,
+          "recomputed_cover_frac_on_b_tol0p5": 0.657,
           "recomputed_cover_frac_on_a_tol0p5": 1.0,
           "stored_cover_frac_on_a": 0.648,
           "stored_cover_frac_on_b": 0.996,
@@ -15515,7 +15757,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -15593,7 +15835,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 90.0,
@@ -15763,12 +16005,12 @@
         "winner_ce": null,
         "conclusion": "一致",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE100', 'CE102'], 'shorter_arc': 'GA992', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0, 'direction_diff_deg_on_overlap': 0.0}]。"
+          "duplicate_ces ['CE100', 'CE102'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.0,
             "tangent": 0.0
@@ -15777,6 +16019,16 @@
           "missing_nongeometric_evidence": [
             "CE100 对侧无 BX 实体（只有虚拟投影点）",
             "CE102 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE100",
+                "CE102"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
@@ -15788,6 +16040,10 @@
       "status": "完成",
       "fail_class": null,
       "fail_reason": null,
+      "input_hash_gate": {
+        "problems": [],
+        "passed": true
+      },
       "integrity": {
         "png": {
           "bytes": 1340421,
@@ -15872,7 +16128,7 @@
           "leaving_direction_deg": 0.0,
           "leaving_sample_points": 40,
           "recomputed_cover_frac_on_b_tol0p5": 0.41,
-          "recomputed_cover_frac_on_a_tol0p5": 0.712,
+          "recomputed_cover_frac_on_a_tol0p5": 0.711,
           "stored_cover_frac_on_a": 0.699,
           "stored_cover_frac_on_b": 0.403,
           "stored_bx_tangent_diff_deg": 0.0
@@ -15935,7 +16191,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -16007,7 +16263,7 @@
             ],
             "nearest_ink_px": 0.0,
             "nearest_ink_units": 0.0,
-            "radial_clusters_by_radius_px": {
+            "source_ink_radial_clusters_by_radius_px": {
               "12": [
                 {
                   "panel_angle_deg": 0.0,
@@ -16156,7 +16412,7 @@
           "longer_arc": "GA990",
           "longer_arc_window_length_units": 42.1,
           "overlap_ratio_shorter_covered_tol0p5": 1.0,
-          "cover_frac_x_on_y": 0.712,
+          "cover_frac_x_on_y": 0.711,
           "cover_frac_y_on_x": 1.0,
           "mean_perp_dist_units_on_shorter": 0.0,
           "mean_perp_dist_units_on_overlap": 0.0,
@@ -16171,12 +16427,12 @@
         "winner_ce": null,
         "conclusion": "一致",
         "reasons": [
-          "至少一对候选边通过重合检验（短弧覆盖率≥0.80、重叠段平均垂距≤0.50 单位、重叠段方向差≤10°）：[{'ce_pair': ['CE097', 'CE103'], 'shorter_arc': 'GA992', 'overlap_ratio_shorter_covered_tol0p5': 1.0, 'mean_perp_dist_units_on_overlap': 0.0, 'direction_diff_deg_on_overlap': 0.0}]。"
+          "duplicate_ces ['CE097', 'CE103'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
           "focus_ink_within_2_units": true,
-          "incident_directions_at_r24px": 2,
+          "source_ink_radial_clusters_at_r24px": 2,
           "candidate_separation": {
             "dist": 0.0,
             "tangent": 0.0
@@ -16185,6 +16441,16 @@
           "missing_nongeometric_evidence": [
             "CE097 对侧无 BX 实体（只有虚拟投影点）",
             "CE103 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE097",
+                "CE103"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },

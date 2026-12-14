@@ -40,6 +40,7 @@ import json
 import math
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import cv2
@@ -81,7 +82,7 @@ T_FOCUS_INK_UNITS = 2.0       # 焦点处最近墨迹距离判“有线经过”
 T_DUP_OVERLAP = 0.80          # 重复观测：短弧被覆盖比例下限
 T_DUP_PERP_UNITS = 0.50       # 重复观测：平均垂距上限（图纸单位）
 T_DUP_DIR_DEG = 10.0          # 重复观测：方向差上限
-RADIAL_RADII_PX = (12, 24, 48, 96, 192)  # 径向入射方向采样半径（px）
+RADIAL_RADII_PX = (12, 24, 48, 96, 192)  # 源图墨迹径向簇采样半径（px）
 WIDE_CONTEXT_UNITS = 180.0    # CG008 加宽窗口：焦点外扩/侧（图纸单位）
 
 
@@ -91,6 +92,43 @@ def sha256_file(path):
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+# ---------------- R6：冻结输入 manifest 门禁 ----------------
+INPUT_MANIFEST_REL = "qa/gpt_image_analysis_20261213/input_manifest_frozen.json"
+
+
+def verify_frozen_inputs(expected, root, relpaths):
+    """逐项比对冻结 manifest。expected={relpath:{bytes,sha256}}。
+    返回问题列表，每项 {path, class: 输入缺失|字节不符|哈希不符, ...}；
+    无问题返回 []。manifest 未登记的路径 class=未登记。"""
+    problems = []
+    for rel in relpaths:
+        exp = expected.get(rel)
+        if exp is None:
+            problems.append({"path": rel, "class": "未登记"})
+            continue
+        path = Path(root) / rel
+        if not path.exists():
+            problems.append({"path": rel, "class": "输入缺失"})
+            continue
+        size = path.stat().st_size
+        if size != exp["bytes"]:
+            problems.append({"path": rel, "class": "字节不符",
+                             "expected_bytes": exp["bytes"], "actual_bytes": size})
+            continue
+        digest = sha256_file(path)
+        if digest != exp["sha256"]:
+            problems.append({"path": rel, "class": "哈希不符",
+                             "expected_sha256": exp["sha256"],
+                             "actual_sha256": digest})
+    return problems
+
+
+def group_input_relpaths(gid):
+    return ["qa/stitch_pilot/conflict_evidence_cards_20261212/%s_evidence.png" % gid,
+            "qa/stitch_pilot/conflict_evidence_cards_20261212/%s_evidence.json" % gid,
+            "qa/stitch_pilot/conflict_evidence_cards_20261210/%s_evidence.json" % gid]
 
 
 FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
@@ -186,19 +224,84 @@ def angle_diff_deg(a, b):
     return float(min(d, 180.0 - d))
 
 
+def clip_polyline_to_window(pl, window):
+    """把折线逐段裁剪到窗口，返回窗口内片段列表（每片段为点数组）。
+    折线离开窗口再进入时断成多个片段，禁止跨窗口外路径直接连线（R4）。"""
+    if window is None:
+        return [np.asarray(pl, dtype=float)] if len(pl) else []
+    x1, y1, x2, y2 = window
+    frags, cur = [], []
+    for a, b in zip(pl[:-1], pl[1:]):
+        a = np.asarray(a, dtype=float)
+        b = np.asarray(b, dtype=float)
+        d = b - a
+        t0, t1 = 0.0, 1.0
+        ok = True
+        for p_, q_ in ((-d[0], a[0] - x1), (d[0], x2 - a[0]),
+                       (-d[1], a[1] - y1), (d[1], y2 - a[1])):
+            if abs(p_) < 1e-12:
+                if q_ < 0:
+                    ok = False
+                    break
+            else:
+                r = q_ / p_
+                if p_ < 0:
+                    t0 = max(t0, r)
+                else:
+                    t1 = min(t1, r)
+                if t0 > t1:
+                    ok = False
+                    break
+        if not ok:
+            if len(cur) >= 2:
+                frags.append(np.asarray(cur))
+            cur = []
+            continue
+        pa, pb = a + t0 * d, a + t1 * d
+        if not cur or np.linalg.norm(cur[-1] - pa) > 1e-9:
+            if len(cur) >= 2:
+                frags.append(np.asarray(cur))
+            cur = [pa]
+        cur.append(pb)
+        if t1 < 1.0:  # 本段在窗口边界结束，下一段另起片段
+            if len(cur) >= 2:
+                frags.append(np.asarray(cur))
+            cur = []
+    if len(cur) >= 2:
+        frags.append(np.asarray(cur))
+    return frags
+
+
+def resample_fragments(frags, step=0.05):
+    """把片段按弧长等距重采样，返回 (采样点数组, 总弧长)。"""
+    pts, total = [], 0.0
+    for frag in frags:
+        seg = np.linalg.norm(np.diff(frag, axis=0), axis=1)
+        total += float(seg.sum())
+        acc = 0.0
+        for i, L in enumerate(seg):
+            if L <= 0:
+                continue
+            ts = np.arange(0.0, L, step)
+            for t in ts:
+                pts.append(frag[i] + (frag[i + 1] - frag[i]) * (t / L))
+            acc += L
+        if len(frag):
+            pts.append(frag[-1])
+    return (np.asarray(pts) if pts else np.zeros((0, 2))), total
+
+
 def coverage_fraction(pl_short, pl_long, tol_units=0.5, window=None):
-    """折线采样点中有多大比例落在另一折线 tol 内；同时返回窗口内弧长。
-    返回 (覆盖率, 采样点数, 窗口内弧长_单位)。"""
-    pts = pl_short
-    if window is not None:
-        x1, y1, x2, y2 = window
-        m = (pts[:, 0] >= x1) & (pts[:, 0] <= x2) & (pts[:, 1] >= y1) & (pts[:, 1] <= y2)
-        pts = pts[m]
-    if len(pts) == 0:
+    """窗口内折线弧长中有多大比例落在另一折线 tol 内（R4：弧长口径）。
+    先逐段裁剪到窗口（保留断开片段），再等距重采样按弧长加权；
+    不再按原始采样点数计，避免采样密度偏差与跨窗口外连线。
+    返回 (覆盖率, 重采样点数, 窗口内弧长_单位)。"""
+    frags = clip_polyline_to_window(pl_short, window)
+    pts, length = resample_fragments(frags)
+    if length <= 0 or len(pts) == 0:
         return None, 0, 0.0
     ds = np.asarray([point_to_polyline_dist(p, pl_long)[0] for p in pts])
-    length = float(np.sum(np.linalg.norm(np.diff(pts, axis=0), axis=1))) if len(pts) > 1 else 0.0
-    return float(np.mean(ds <= tol_units)), int(len(pts)), length
+    return float(np.mean(ds <= tol_units)), int(len(pts)), float(length)
 
 
 def tangent_of_points(pts):
@@ -340,8 +443,8 @@ def stitch_window_canvas(tiles, tile_bbox, win):
     return canvas, (x1, y1, x2, y2)
 
 
-def radial_incident_directions(ink_dilated, cx, cy, radius_px):
-    """在 (cx, cy) 周围半径 radius_px 的圆上采样墨迹，返回入射方向簇。
+def source_ink_radial_clusters(ink_dilated, cx, cy, radius_px):
+    """在 (cx, cy) 周围半径 radius_px 的圆上采样墨迹，返回源图墨迹径向簇（非导线方向，R5）。
     每簇：{中心角（面板角，+x 为 0°、顺时针为正）, 宽度°， 采样点数}。
     面板角转图纸角 = 取相反数。"""
     n = 720
@@ -376,7 +479,9 @@ def radial_incident_directions(ink_dilated, cx, cy, radius_px):
 
 
 def measure_pixels(canvas, win, focus_pts):
-    """窗口画布上的像素测量：焦点最近墨迹、径向入射方向。"""
+    """窗口画布上的像素测量：焦点最近墨迹、源图墨迹径向簇。
+    墨迹 = 源图全部灰度<128 像素（含文字/连接器轮廓/标注/表格线），
+    径向簇数只是局部图像复杂度提示，不是导线入射方向数（R5）。"""
     x1, y1, x2, y2 = win
     ink = (canvas < 128).astype(np.uint8)
     ink_dil = cv2.dilate(ink, np.ones((5, 5), np.uint8))
@@ -400,13 +505,13 @@ def measure_pixels(canvas, win, focus_pts):
             nearest_px = None
         radial = {}
         for r in RADIAL_RADII_PX:
-            radial[str(r)] = radial_incident_directions(ink_dil, cx, cy, r)
+            radial[str(r)] = source_ink_radial_clusters(ink_dil, cx, cy, r)
         out["focus"].append({
             "point_drawing": [round(float(p[0]), 3), round(float(p[1]), 3)],
             "point_canvas_px": [round(float(cx), 1), round(float(cy), 1)],
             "nearest_ink_px": (round(nearest_px, 2) if nearest_px is not None else None),
             "nearest_ink_units": (round(nearest_px / PPU, 3) if nearest_px is not None else None),
-            "radial_clusters_by_radius_px": radial,
+            "source_ink_radial_clusters_by_radius_px": radial,
         })
     return out
 
@@ -714,11 +819,22 @@ def measure_label_occlusion(card_bgr, panel_origin, boxes, focus_pts, fwin, scal
 
 # ---------------- 逐组分析 ----------------
 
-def analyze_group(gid, ga_map, ce_map, tile_bbox, out_dir, group=None):
+def analyze_group(gid, ga_map, ce_map, tile_bbox, out_dir, group=None,
+                  expected_inputs=None):
     card_png = CARDS_DIR / ("%s_evidence.png" % gid)
     card_json_path = CARDS_DIR / ("%s_evidence.json" % gid)
     truth_json_path = TRUTH_DIR / ("%s_evidence.json" % gid)
     res = {"group": gid, "status": "完成", "fail_class": None, "fail_reason": None}
+    # ---- R6 输入哈希门禁（冻结 manifest 逐项比对，不符停本组） ----
+    if expected_inputs is not None:
+        problems = verify_frozen_inputs(expected_inputs, ROOT,
+                                        group_input_relpaths(gid))
+        res["input_hash_gate"] = {"problems": problems,
+                                  "passed": not problems}
+        if problems:
+            res.update(status="未跑成", fail_class="输入哈希门禁未过",
+                       fail_reason="冻结 manifest 比对不符：%s" % problems)
+            return res
     # ---- A. 输入完整性 ----
     integ = {}
     for label, path in (("png", card_png), ("json", card_json_path),
@@ -870,8 +986,8 @@ def analyze_group(gid, ga_map, ce_map, tile_bbox, out_dir, group=None):
             cx = (fc[0] - x1) * PPU
             cy = (y2 - fc[1]) * PPU
             for r in (320, 640):
-                wmeas["focus"][0]["radial_clusters_by_radius_px"][str(r)] = \
-                    radial_incident_directions(ink_dil, cx, cy, r)
+                wmeas["focus"][0]["source_ink_radial_clusters_by_radius_px"][str(r)] = \
+                    source_ink_radial_clusters(ink_dil, cx, cy, r)
             wmeas["window_drawing"] = [round(v, 3) for v in wide_win]
             res["pixel_wide_window_CG008"] = wmeas
         except Exception as e:  # noqa: BLE001
@@ -953,10 +1069,8 @@ def analyze_group(gid, ga_map, ce_map, tile_bbox, out_dir, group=None):
             else:
                 short_pl, long_pl, short_id, long_id = pl_y, pl_x, other_b, other_a
                 overlap_ratio, short_len = cov_yx, len_y
-            x1, y1, x2, y2 = win
-            msk = (short_pl[:, 0] >= x1) & (short_pl[:, 0] <= x2) & \
-                  (short_pl[:, 1] >= y1) & (short_pl[:, 1] <= y2)
-            pts_w = short_pl[msk]
+            pts_w, _lw = resample_fragments(
+                clip_polyline_to_window(short_pl, win))
             ds = np.asarray([point_to_polyline_dist(p, long_pl)[0] for p in pts_w]) if len(pts_w) else np.array([])
             ds_in = ds[ds <= 0.5] if len(ds) else np.array([])
             # 重叠段方向：短弧重叠段点集 vs 长弧上对应的最近点集
@@ -1008,11 +1122,11 @@ def _focus_ink_ok(res):
     return bool(vals) and min(vals) <= T_FOCUS_INK_UNITS, (min(vals) if vals else None)
 
 
-def _max_incident_at_radius(res, radius_px):
+def _max_source_ink_clusters_at_radius(res, radius_px):
     best = 0
     pw = res.get("pixel_window") or {}
     for f in pw.get("focus", []):
-        clusters = (f.get("radial_clusters_by_radius_px") or {}).get(str(radius_px), [])
+        clusters = (f.get("source_ink_radial_clusters_by_radius_px") or {}).get(str(radius_px), [])
         best = max(best, len(clusters))
     return best
 
@@ -1025,10 +1139,10 @@ def compare_verdict(card, res):
     out = {"manual_verdict": verdict, "winner_ce": winner, "conclusion": None,
            "reasons": [], "flags": {}}
     ink_ok, ink_min = _focus_ink_ok(res)
-    incident24 = _max_incident_at_radius(res, 24)
+    incident24 = _max_source_ink_clusters_at_radius(res, 24)
     out["flags"] = {"focus_nearest_ink_units_min": ink_min,
                     "focus_ink_within_2_units": ink_ok,
-                    "incident_directions_at_r24px": incident24}
+                    "source_ink_radial_clusters_at_r24px": incident24}
     # 候选边可区分性：两两比较决策相关指标（附着间距、局部弧切线差）。
     # 覆盖率不列入：它随弧长变化（两候选边重叠长度相同、弧长不同时覆盖率必不同），
     # 不能用来选边（CG008：重叠长度同为 176.4px，覆盖率 0.441 vs 0.248 只是弧长差）。
@@ -1060,7 +1174,7 @@ def compare_verdict(card, res):
     if verdict == "无法判断":
         if not distinguishable:
             out["conclusion"] = "一致（代码亦无法区分）"
-            out["reasons"].append("候选边在附着间距、局部弧切线差、接续共线性三项决策指标上均在区分阈值内，代码同样无法选边。")
+            out["reasons"].append("候选边在附着间距、局部弧切线差两项决策指标上均在区分阈值内，代码同样无法选边；接续共线性为参考量，不参与判定。")
             if missing_nongeometric:
                 out["reasons"].append("所缺证据是非几何的：%s；图像几何补不上，维持无法判断。" % "；".join(sorted(set(missing_nongeometric))))
         else:
@@ -1072,6 +1186,16 @@ def compare_verdict(card, res):
         if w is None:
             out["conclusion"] = "矛盾：胜者 CE 不在复算表中"
             return out
+        # R3：逐候选 pass/fail/unknown，胜者须唯一通过才判一致。
+        def _cand_state(c):
+            d = c.get("recomputed_dist_units")
+            t = c.get("recomputed_arc_tangent_diff_deg")
+            if d is None or t is None:
+                return "unknown"
+            return ("pass" if d <= T_DIST_SMALL_UNITS
+                    and t <= T_TANGENT_ALIGN_DEG else "fail")
+        states = {cid: _cand_state(c) for cid, c in ces.items()}
+        out["flags"]["candidate_states"] = states
         problems = []
         if w.get("recomputed_dist_units") is None or w["recomputed_dist_units"] > T_DIST_SMALL_UNITS:
             problems.append("胜者附着间距 %.4f 单位，超过贴合上限 %.2f" % (w.get("recomputed_dist_units") or -1, T_DIST_SMALL_UNITS))
@@ -1082,46 +1206,90 @@ def compare_verdict(card, res):
         if problems:
             out["conclusion"] = "矛盾"
             out["reasons"] = problems
+            return out
+        others_pass = sorted(cid for cid, st in states.items()
+                              if cid != winner and st == "pass")
+        others_unknown = sorted(cid for cid, st in states.items()
+                                 if cid != winner and st == "unknown")
+        if others_pass:
+            out["conclusion"] = "无法判断（多候选均满足胜者条件，无法区分）"
+            out["reasons"].append(
+                "胜者 %s 通过，但候选 %s 同样满足附着间距/弧切线差阈值，"
+                "唯一性不成立，代码无法区分。" % (winner, others_pass))
         else:
             out["conclusion"] = "一致"
-            out["reasons"].append("胜者附着间距、弧切线差、焦点墨迹三项均在阈值内。")
+            out["reasons"].append(
+                "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，"
+                "且为唯一通过候选（逐候选状态见 flags.candidate_states）。")
+            if others_unknown:
+                out["reasons"].append(
+                    "候选 %s 量测缺失（unknown），唯一性仅在已量测候选中成立。"
+                    % others_unknown)
         return out
     if verdict == "重复观测":
+        # R2：按 manual_truth.duplicate_ces 建预期关系图，逐边输出
+        # 通过/失败/无结论；全部预期边通过才判组级一致（环路一致性），
+        # 任一失败/无结论边降为无法判断，禁止传递连通洗白。
         tests = res.get("duplicate_tests") or []
-        if not tests:
-            out["conclusion"] = "无法判断（组内无共享全局弧的 CE 对可做重合检验）"
-            out["reasons"].append("本组 CE 之间无共享全局弧，无法用重合检验验证重复观测。")
-        elif any(t["supports_duplicate_observation"] for t in tests):
-            passing = [t for t in tests if t["supports_duplicate_observation"]]
-            out["conclusion"] = "一致"
-            out["reasons"].append("至少一对候选边通过重合检验（短弧覆盖率≥%.2f、重叠段平均垂距≤%.2f 单位、重叠段方向差≤%.0f°）：%s。" % (
-                T_DUP_OVERLAP, T_DUP_PERP_UNITS, T_DUP_DIR_DEG,
-                [{k: t[k] for k in ("ce_pair", "shorter_arc",
-                                    "overlap_ratio_shorter_covered_tol0p5",
-                                    "mean_perp_dist_units_on_overlap",
-                                    "direction_diff_deg_on_overlap")} for t in passing]))
-            failing = [t for t in tests if not t["supports_duplicate_observation"]]
-            if failing:
-                out["reasons"].append("其余 CE 对未通过重合检验（见 duplicate_tests），不影响已通过的对；"
-                                      "重复观测 verdict 只要求 duplicate_ces 所列边为重复观测，逐对结果见表。")
-        elif any(t.get("conclusive") for t in tests):
-            out["conclusion"] = "矛盾：重合检验不支持重复观测"
-            out["reasons"].append("有结论的 CE 对均未通过阈值：%s。" % [
-                {k: t[k] for k in ("ce_pair", "shorter_arc",
-                                   "overlap_ratio_shorter_covered_tol0p5",
-                                   "mean_perp_dist_units_on_overlap",
-                                   "direction_diff_deg_on_overlap")} for t in tests if t.get("conclusive")])
+        nodes = list(mt.get("duplicate_ces") or [])
+        by_pair = {tuple(sorted(t["ce_pair"])): t for t in tests}
+        edges = []
+        for i in range(len(nodes)):
+            for j in range(i + 1, len(nodes)):
+                pair = tuple(sorted((nodes[i], nodes[j])))
+                t = by_pair.get(pair)
+                if t is None:
+                    state = "无结论（无共享全局弧，未做重合检验）"
+                elif t["supports_duplicate_observation"]:
+                    state = "通过"
+                elif t.get("conclusive"):
+                    state = "失败"
+                else:
+                    state = "无结论（短弧窗口弧长不足 10 单位）"
+                edges.append({"ce_pair": list(pair), "state": state,
+                              "overlap_ratio": (t or {}).get(
+                                  "overlap_ratio_shorter_covered_tol0p5")})
+        out["flags"]["duplicate_expected_edges"] = edges
+        if len(nodes) < 2:
+            out["conclusion"] = "无法判断（duplicate_ces 少于 2 条，无预期关系可验）"
+            out["reasons"].append("manual_truth.duplicate_ces=%s。" % nodes)
+            return out
+        # R2 收紧（2026-12-14 Gimi 双查不通过后）：环路一致性校验。
+        # 任一预期边失败，组级不得判一致，禁止靠第三方节点传递连通
+        # 洗白失败边；无结论边同理保守处理，不得靠传递洗白。
+        # 全部预期边通过才判组级一致。
+        failed = [e for e in edges if e["state"] == "失败"]
+        inconclusive = [e for e in edges if e["state"].startswith("无结论")]
+        if failed:
+            names = "、".join("%s–%s" % tuple(e["ce_pair"]) for e in failed)
+            out["conclusion"] = "无法判断（预期边失败：%s）" % names
+            out["reasons"].append(
+                "duplicate_ces %s 的预期关系逐边见 flags.duplicate_expected_edges；"
+                "失败边 %s 未通过重合检验，环路一致性不成立，"
+                "不许经其余通过边传递连通洗白，组级降为无法判断。"
+                % (nodes, [e["ce_pair"] for e in failed]))
+        elif inconclusive:
+            names = "、".join("%s–%s" % tuple(e["ce_pair"])
+                              for e in inconclusive)
+            out["conclusion"] = "无法判断（预期边无结论：%s）" % names
+            out["reasons"].append(
+                "duplicate_ces %s 的预期关系逐边见 flags.duplicate_expected_edges；"
+                "无结论边 %s 证据不足，保守处理：不许靠传递连通洗白，"
+                "组级降为无法判断。"
+                % (nodes, [e["ce_pair"] for e in inconclusive]))
         else:
-            out["conclusion"] = "无法判断（重合检验无结论：短弧窗口弧长不足 10 单位）"
-            out["reasons"].append("各 CE 对的短弧窗口弧长均 <10 单位，重叠段太短，方向/垂距不可信。")
+            out["conclusion"] = "一致"
+            out["reasons"].append(
+                "duplicate_ces %s 的预期关系逐边见 flags.duplicate_expected_edges；"
+                "全部预期边通过重合检验，环路一致性成立，组级一致。" % nodes)
         return out
     if verdict == "同一多分支节点":
         if incident24 >= 3 and ink_ok:
             out["conclusion"] = "一致"
-            out["reasons"].append("焦点 24px 半径处实测 %d 个入射方向，且焦点有源墨迹经过。" % incident24)
+            out["reasons"].append("焦点 24px 半径处源图墨迹径向簇 %d 个（≥3，含非导线墨迹，仅作复杂度提示），且焦点有源墨迹经过。" % incident24)
         elif incident24 < 3:
-            out["conclusion"] = "矛盾：焦点处实测汇入方向数不足"
-            out["reasons"].append("24px 半径处仅 %d 个入射方向簇，少于多分支节点的 3 个。" % incident24)
+            out["conclusion"] = "矛盾：焦点处源图墨迹径向簇数不足"
+            out["reasons"].append("24px 半径处源图墨迹径向簇仅 %d 个，少于多分支节点预期的 3 个。" % incident24)
         else:
             out["conclusion"] = "无法判断（焦点墨迹证据不足）"
             out["reasons"].append("焦点最近源墨迹 %.3f 单位，超过有线上限。" % (ink_min if ink_min is not None else -1))
@@ -1218,6 +1386,10 @@ def main(argv=None):
                     help="输出目录（默认 <root>/qa/gpt_image_analysis_20261213）")
     ap.add_argument("--groups", nargs="*", default=None,
                     help="只跑指定组，如 CG008 CG021（默认全部 CG001-CG022）")
+    ap.add_argument("--input-manifest", default=None,
+                    help="冻结输入 manifest（默认 <root>/%s）" % INPUT_MANIFEST_REL)
+    ap.add_argument("--freeze-input-manifest", action="store_true",
+                    help="按当前输入文件生成冻结 manifest 后退出（显式动作）")
     args = ap.parse_args(argv)
     ROOT = Path(args.root)
     CARDS_DIR = ROOT / "qa/stitch_pilot/conflict_evidence_cards_20261212"
@@ -1235,11 +1407,81 @@ def main(argv=None):
            "pillow": Image.__version__ if hasattr(Image, "__version__") else "unknown",
            "started_at_local": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t0)),
            "root": str(ROOT), "out_dir": str(out_dir)}
-    print("== GPT 第十九轮图片代码分析（独立测量） ==", flush=True)
-    print("root=%s out=%s" % (ROOT, out_dir), flush=True)
+    log_lines = []
+
+    def log(msg=""):
+        log_lines.append(str(msg))
+        print(msg, flush=True)
+
+    log("== GPT 第十九轮图片代码分析（独立测量） ==")
+    log("root=%s out=%s" % (ROOT, out_dir))
+    log("command: %s" % run["command"])
+    log("python: %s opencv: %s numpy: %s pillow: %s"
+        % (run["python"], run["opencv"], run["numpy"], run["pillow"]))
+    log("started: %s" % run["started_at_local"])
+
+    manifest_path = Path(args.input_manifest) if args.input_manifest \
+        else ROOT / INPUT_MANIFEST_REL
+    all_groups_pre = sorted(p.stem.replace("_evidence", "")
+                            for p in CARDS_DIR.glob("CG*_evidence.json"))
+    if args.freeze_input_manifest:
+        files = {}
+        rels = ["qa/stitch_pilot/stitch_result_65tiles.json"]
+        for gid in all_groups_pre:
+            rels.extend(group_input_relpaths(gid))
+        tiles_used = set()
+        for gid in all_groups_pre:
+            card = json.loads((CARDS_DIR / ("%s_evidence.json" % gid))
+                              .read_text(encoding="utf-8"))
+            for t in card.get("tiles", []):
+                tiles_used.add(t["tile"])
+        for tile in sorted(tiles_used):
+            rels.append("qa/tiles/%s/%s_full_8px.png" % (tile, tile))
+        for rel in rels:
+            path = ROOT / rel
+            files[rel] = {"bytes": path.stat().st_size,
+                          "sha256": sha256_file(path)}
+        manifest = {
+            "frozen_at_local": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "note": "R6 冻结输入 manifest：运行前逐项比对字节与 SHA-256，"
+                    "不符停组（卡文件）或停全局（stitch/源渲染图）并分类报错。"
+                    "冻结锚点为冻结时本地输入；与 MANIFEST_20261214 输入表"
+                    "核对一致，唯 CG021 v1 真值 JSON 于 2026-12-13 "
+                    "hydrogen 确认后追加（verdict 未变），以本冻结值为准。",
+            "files": files}
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False,
+                                            indent=2), encoding="utf-8")
+        log("冻结 manifest 已写：%s（%d 个文件）" % (manifest_path, len(files)))
+        (out_dir / "run_log.txt").write_text("\n".join(log_lines) + "\n",
+                                            encoding="utf-8")
+        return 0
+    if not manifest_path.exists():
+        log("致命错误：缺冻结输入 manifest：%s（先 --freeze-input-manifest）"
+            % manifest_path)
+        (out_dir / "run_log.txt").write_text("\n".join(log_lines) + "\n",
+                                            encoding="utf-8")
+        return 1
+    expected_inputs = json.loads(
+        manifest_path.read_text(encoding="utf-8"))["files"]
+    run["input_manifest"] = str(manifest_path)
+    run["input_manifest_sha256"] = sha256_file(manifest_path)
+    global_rels = [r for r in expected_inputs
+                   if r.startswith("qa/stitch_pilot/stitch_result")
+                   or r.startswith("qa/tiles/")]
+    global_problems = verify_frozen_inputs(expected_inputs, ROOT, global_rels)
+    log("输入哈希门禁（全局 stitch+源渲染图 %d 项）：%s"
+        % (len(global_rels), "通过" if not global_problems else global_problems))
+    if global_problems:
+        log("致命错误：全局输入哈希门禁未过，停全局。")
+        (out_dir / "run_log.txt").write_text("\n".join(log_lines) + "\n",
+                                            encoding="utf-8")
+        return 1
 
     if not STITCH_PATH.exists():
-        print("致命错误：缺 stitch_result：%s" % STITCH_PATH, file=sys.stderr)
+        log("致命错误：缺 stitch_result：%s" % STITCH_PATH)
+        (out_dir / "run_log.txt").write_text("\n".join(log_lines) + "\n",
+                                            encoding="utf-8")
         return 1
     stitch = json.loads(STITCH_PATH.read_text(encoding="utf-8"))
     ga_map = {a["global_arc_id"]: a.get("points_drawing", [])
@@ -1253,27 +1495,34 @@ def main(argv=None):
     all_groups = sorted(p.stem.replace("_evidence", "")
                         for p in CARDS_DIR.glob("CG*_evidence.json"))
     groups = args.groups or all_groups
-    print("groups: %s" % " ".join(groups), flush=True)
+    log("groups: %s" % " ".join(groups))
 
     results = []
     for gid in groups:
-        print("--- %s ---" % gid, flush=True)
+        log("--- %s ---" % gid)
         try:
             res = analyze_group(gid, ga_map, None, tile_bbox, out_dir,
-                                group=group_map.get(gid))
+                                group=group_map.get(gid),
+                                expected_inputs=expected_inputs)
         except Exception as e:  # noqa: BLE001
+            log(traceback.format_exc())
             res = {"group": gid, "status": "未跑成", "fail_class": "算法未检出",
                    "fail_reason": "analyze_group 异常：%s" % e}
+        gate = res.get("input_hash_gate") or {}
+        log("  输入哈希门禁：%s" % ("通过" if gate.get("passed")
+                                    else gate.get("problems")))
         if res.get("status") == "完成":
             try:
                 res["overlay_path"] = make_overlay(gid, res, ga_map, tile_bbox, out_dir,
                                                    group=group_map.get(gid))
             except Exception as e:  # noqa: BLE001
+                log(traceback.format_exc())
                 res["overlay_path"] = None
                 res.setdefault("notes", []).append("叠加图未生成：%s" % e)
         results.append(res)
         vc = (res.get("verdict_comparison") or {}).get("conclusion")
-        print("  status=%s verdict_compare=%s" % (res.get("status"), vc), flush=True)
+        log("  status=%s verdict_compare=%s fail_class=%s"
+            % (res.get("status"), vc, res.get("fail_class")))
 
     # 汇总
     verdict_dist = {}
@@ -1330,7 +1579,7 @@ def main(argv=None):
             ink = "%.3f" % min(vals)
         incident = "-"
         if pw.get("focus"):
-            incident = str(max(len(f.get("radial_clusters_by_radius_px", {}).get("24", []))
+            incident = str(max(len(f.get("source_ink_radial_clusters_by_radius_px", {}).get("24", []))
                                for f in pw["focus"]))
         occ = "-"
         lo = r.get("label_occlusion_focus_panel") or {}
@@ -1344,16 +1593,22 @@ def main(argv=None):
             ("`%s`" % r.get("overlay_path")) if r.get("overlay_path") else "-"))
     lines.append("")
     (out_dir / "report_table.md").write_text("\n".join(lines), encoding="utf-8")
-    (out_dir / "run_log.txt").write_text(
-        "command: %s\npython: %s\nopencv: %s\nnumpy: %s\npillow: %s\n"
-        "started: %s\nfinished: %s\nelapsed_seconds: %.1f\n"
-        "groups: %d completed: %d\nexit_code: %d\n" % (
-            run["command"], run["python"], run["opencv"], run["numpy"], run["pillow"],
-            run["started_at_local"], run["finished_at_local"], dt,
-            len(results), n_done, exit_code), encoding="utf-8")
-    print("== 完成：%d/%d 组，退出码 %d，耗时 %.1fs ==" % (n_done, len(results), exit_code, dt), flush=True)
-    print("results: %s" % (out_dir / "results.json"), flush=True)
-    print("table: %s" % (out_dir / "report_table.md"), flush=True)
+    log("finished: %s" % run["finished_at_local"])
+    log("elapsed_seconds: %.1f" % dt)
+    log("groups: %d completed: %d" % (len(results), n_done))
+    log("verdict_distribution_manual_truth: %s" % verdict_dist)
+    log("verdict_comparison_distribution: %s" % compare_dist)
+    for r in results:
+        log("终态 %s status=%s conclusion=%s fail_class=%s" % (
+            r["group"], r.get("status"),
+            (r.get("verdict_comparison") or {}).get("conclusion"),
+            r.get("fail_class")))
+    log("exit_code: %d" % exit_code)
+    log("== 完成：%d/%d 组，退出码 %d，耗时 %.1fs ==" % (n_done, len(results), exit_code, dt))
+    log("results: %s" % (out_dir / "results.json"))
+    log("table: %s" % (out_dir / "report_table.md"))
+    (out_dir / "run_log.txt").write_text("\n".join(log_lines) + "\n",
+                                        encoding="utf-8")
     return exit_code
 
 
