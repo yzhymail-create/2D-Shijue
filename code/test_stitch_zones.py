@@ -225,8 +225,7 @@ for zid in ("CZ02", "CZ04"):
     check("T5 T_r02_c05/%s 有节点 → clip_zone" % zid, t == "clip_zone")
 
 # ---------- T6 CZ07 回归（真实结果） ----------
-res = json.loads((_PROJECT_ROOT / config.STITCH_RESULT_14TILES_BASELINE_REL)
-                 .read_text(encoding="utf-8"))
+res = config.load_stitch_14tiles_baseline(_PROJECT_ROOT)
 cz07 = [g for g in res["global_zones"]
         if any(m["tile"] == "tileA" and m["local_id"] == "CZ07"
                for m in g["members"])]

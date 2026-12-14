@@ -3,6 +3,8 @@
 
 所有阈值集中在此，试点期固定并写入来源链（R25）。
 """
+import gzip
+import json
 from pathlib import Path
 
 # ---- 路径（pathlib，Windows兼容）----
@@ -599,6 +601,26 @@ COMMIT_MAPPING_REL = "qa/stitch_pilot/commit_mapping.json"
 STITCH_RESULT_65_REL = "qa/stitch_pilot/stitch_result_65tiles.json"
 STITCH_RESULT_14TILES_BASELINE_REL = \
     "qa/stitch_pilot/stitch_result_14tiles_baseline.json"  # 历史基线（CZ07 回归用）
+
+
+def load_stitch_14tiles_baseline(project_root):
+    """读 14 块拼接基线 JSON（CI 数据策略 B，2026-12-14）。
+
+    优先读原始 .json（本地完整数据）；仓库里只存 gzip 压缩版
+    （同名 .json.gz，约 628KB，原始 10.3MB 不进仓库历史），
+    无原始文件时读压缩版，解压内容与原始逐字节一致（SHA-256
+    见 docs/CI真实数据清单_20261214.md）。两者都缺失直接抛错，
+    不合成、不冒充。
+    """
+    raw = Path(project_root) / STITCH_RESULT_14TILES_BASELINE_REL
+    if raw.exists():
+        return json.loads(raw.read_text(encoding="utf-8"))
+    gz = raw.parent / (raw.name + ".gz")
+    if gz.exists():
+        with gzip.open(gz, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
+    raise FileNotFoundError(
+        "14 块拼接基线缺失：%s 与 %s 都不存在" % (raw, gz))
 STITCH_REDRAW_14TILES_BASELINE_REL = \
     "qa/stitch_pilot/stitch_redraw_14tiles_baseline.png"  # 14 块基线回绘图
 # 远程映射未校验降级开关（GPT 第七轮复审 P2-10/P2-11，

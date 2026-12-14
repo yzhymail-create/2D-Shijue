@@ -20,6 +20,15 @@ sys.path.insert(0, str(_CODE_DIR))
 
 import make_evidence_manifest as mem
 
+# CI 数据策略 B（2026-12-14）：v1/v2 证据卡是真实数据（约 98MB），
+# 不进仓库；缺失时真实数据部分显式跳过并点名，合成部分照常跑，
+# 不合成占位图、不冒充通过。清单见 docs/CI真实数据清单_20261214.md。
+_REAL_OK = ((mem.V1_DIR / "CG001_evidence.png").exists()
+            and (mem.V2_DIR / "CG001_evidence.png").exists())
+if not _REAL_OK:
+    print("NOTE 真实证据数据不在仓库（v1/v2 目录缺失），"
+          "真实数据部分将显式跳过")
+
 PASS = []
 
 
@@ -120,13 +129,17 @@ check("7a v2 出现已标注组时报问题（v2 预期状态为未标注，不�
       any("CG001" in x and "v2" in x for x in p))
 
 # --- 8. 全量真实数据回归 ---
-v1 = mem.inventory_cards(mem.V1_DIR)
-v2 = mem.inventory_cards(mem.V2_DIR)
-p = mem.check_truth_gates(v1, v2)
-check("8a 全量真实数据：v1 11/10/1 + v2 22 未标注，真值门 0 问题",
-      p == [])
-for x in p[:10]:
-    print("  PROBLEM: " + x)
+if _REAL_OK:
+    v1 = mem.inventory_cards(mem.V1_DIR)
+    v2 = mem.inventory_cards(mem.V2_DIR)
+    p = mem.check_truth_gates(v1, v2)
+    check("8a 全量真实数据：v1 11/10/1 + v2 22 未标注，真值门 0 问题",
+          p == [])
+    for x in p[:10]:
+        print("  PROBLEM: " + x)
+else:
+    print("SKIP 8a 全量真实数据回归：v1/v2 证据目录不在仓库"
+          "（CI 数据策略 B，清单见 docs/CI真实数据清单_20261214.md）")
 
 # --- 9. 门新增漏检项（GPT 第十六轮双查 Y-1/Y-2/中-1/低-3）---
 v1 = valid_v1()
@@ -172,60 +185,63 @@ check("9g v2 verdict 仍为未标注但残留 winner/dups/per_ce 时报问题",
       any("CG001" in x and "v2" in x for x in p))
 
 # --- 10. main() 集成：退出码接线 + summary 字段 ---
-import shutil
-import subprocess
-import tempfile
+if _REAL_OK:
+    import shutil
+    import subprocess
+    import tempfile
 
 
-def _copy_cards(src_v1, src_v2, dst):
-    for src, name in ((src_v1, "v1"), (src_v2, "v2")):
-        d = Path(dst) / name
-        shutil.copytree(src, d)
-    return Path(dst) / "v1", Path(dst) / "v2"
+    def _copy_cards(src_v1, src_v2, dst):
+        for src, name in ((src_v1, "v1"), (src_v2, "v2")):
+            d = Path(dst) / name
+            shutil.copytree(src, d)
+        return Path(dst) / "v1", Path(dst) / "v2"
 
 
-tmp10 = Path(tempfile.mkdtemp(prefix="mem_main_"))
-try:
-    v1d, v2d = _copy_cards(mem.V1_DIR, mem.V2_DIR, tmp10)
-    inv = tmp10 / "remote_inventory.json"
-    inv.write_text(json.dumps(
-        {"baseline_remote_main": "test",
-         "source": "test", "verified_at": "2026-12-12",
-         "method": "test", "remote_b64_present": []},
-        ensure_ascii=False), encoding="utf-8")
-    code = (
-        "import sys\n"
-        "from pathlib import Path\n"
-        "sys.path.insert(0, %r)\n"
-        "import make_evidence_manifest as mem\n"
-        "mem.V1_DIR = Path(%r)\n"
-        "mem.V2_DIR = Path(%r)\n"
-        "sys.argv = ['make_evidence_manifest.py', '--remote-inventory', %r]\n"
-        "mem.main()\n"
-        % (str(_CODE_DIR), str(v1d), str(v2d), str(inv)))
-    driver = tmp10 / "driver_main.py"
-    driver.write_text(code, encoding="utf-8")
-    r = subprocess.run([sys.executable, str(driver)], capture_output=True,
-                       text=True, timeout=180)
-    m = json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
-    check("10a main() 正常数据：退出码 0、problems 为空",
-          r.returncode == 0 and m["problems"] == [])
-    check("10b main() 正常数据：summary 含分版本未标注字段、不含旧 combined 字段",
-          "manual_truth_all_unannotated_v1" in m["summary"]
-          and "manual_truth_all_unannotated_v2" in m["summary"]
-          and "manual_truth_all_unannotated" not in m["summary"])
-    # 损坏一处 v1 真值后重跑：退出码非零、problems 非空
-    bad = json.loads((v1d / "CG001_evidence.json").read_text(encoding="utf-8"))
-    bad["manual_truth"]["verdict"] = "未标注"
-    (v1d / "CG001_evidence.json").write_text(
-        json.dumps(bad, ensure_ascii=False, indent=1), encoding="utf-8")
-    r = subprocess.run([sys.executable, str(driver)], capture_output=True,
-                       text=True, timeout=180)
-    m = json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
-    check("10c main() v1 残留未标注：退出码非零、problems 非空",
-          r.returncode != 0 and len(m["problems"]) > 0)
-finally:
-    shutil.rmtree(tmp10, ignore_errors=True)
+    tmp10 = Path(tempfile.mkdtemp(prefix="mem_main_"))
+    try:
+        v1d, v2d = _copy_cards(mem.V1_DIR, mem.V2_DIR, tmp10)
+        inv = tmp10 / "remote_inventory.json"
+        inv.write_text(json.dumps(
+            {"baseline_remote_main": "test",
+             "source": "test", "verified_at": "2026-12-12",
+             "method": "test", "remote_b64_present": []},
+            ensure_ascii=False), encoding="utf-8")
+        code = (
+            "import sys\n"
+            "from pathlib import Path\n"
+            "sys.path.insert(0, %r)\n"
+            "import make_evidence_manifest as mem\n"
+            "mem.V1_DIR = Path(%r)\n"
+            "mem.V2_DIR = Path(%r)\n"
+            "sys.argv = ['make_evidence_manifest.py', '--remote-inventory', %r]\n"
+            "mem.main()\n"
+            % (str(_CODE_DIR), str(v1d), str(v2d), str(inv)))
+        driver = tmp10 / "driver_main.py"
+        driver.write_text(code, encoding="utf-8")
+        r = subprocess.run([sys.executable, str(driver)], capture_output=True,
+                           text=True, timeout=180)
+        m = json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+        check("10a main() 正常数据：退出码 0、problems 为空",
+              r.returncode == 0 and m["problems"] == [])
+        check("10b main() 正常数据：summary 含分版本未标注字段、不含旧 combined 字段",
+              "manual_truth_all_unannotated_v1" in m["summary"]
+              and "manual_truth_all_unannotated_v2" in m["summary"]
+              and "manual_truth_all_unannotated" not in m["summary"])
+        # 损坏一处 v1 真值后重跑：退出码非零、problems 非空
+        bad = json.loads((v1d / "CG001_evidence.json").read_text(encoding="utf-8"))
+        bad["manual_truth"]["verdict"] = "未标注"
+        (v1d / "CG001_evidence.json").write_text(
+            json.dumps(bad, ensure_ascii=False, indent=1), encoding="utf-8")
+        r = subprocess.run([sys.executable, str(driver)], capture_output=True,
+                           text=True, timeout=180)
+        m = json.loads((v2d / "manifest.json").read_text(encoding="utf-8"))
+        check("10c main() v1 残留未标注：退出码非零、problems 非空",
+              r.returncode != 0 and len(m["problems"]) > 0)
+    finally:
+        shutil.rmtree(tmp10, ignore_errors=True)
+else:
+    print("SKIP 第 10 节 main() 集成：真实证据数据不在仓库")
 
 # --- 11. 数据集成员集合门（GPT 第十七轮 F17-01）---
 v2 = valid_v2()
@@ -257,6 +273,17 @@ check("11d v1 增加一张卡（CG023）时报问题",
       any("CG023" in x and "多余" in x for x in p))
 check("11e 正常 22 组 v1/v2：成员集合门 0 问题",
       mem.check_truth_gates(valid_v1(), valid_v2()) == [])
+
+if not _REAL_OK:
+    print("SKIP 第 12 节起：真实证据数据不在仓库，main() 集成与"
+          "清点类检查显式跳过，不冒充通过。清单见 "
+          "docs/CI真实数据清单_20261214.md")
+    _fails = [n for n, ok in PASS if not ok]
+    print("\n%d/%d PASS（仅合成部分，真实部分显式跳过）"
+          % (len(PASS) - len(_fails), len(PASS)))
+    for _n in _fails:
+        print("FAILED: " + _n)
+    sys.exit(1 if _fails else 0)
 
 # --- 12. main() 集成：磁盘多卡/缺卡不再静默忽略或 KeyError ---
 tmp12 = Path(tempfile.mkdtemp(prefix="mem_main12_"))

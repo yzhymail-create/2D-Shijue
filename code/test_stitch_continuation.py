@@ -165,8 +165,7 @@ check("T4 接续边证据齐", all(
     and e["endpoint_a_to_bx_dist_units"] is not None for e in edges))
 
 # ---------- T5 CZ07 几何真值回归（结果 JSON，GPT a0cf9ff P0-1/P1-4）----------
-res = json.loads((_PROJECT_ROOT / config.STITCH_RESULT_14TILES_BASELINE_REL)
-                 .read_text(encoding="utf-8"))
+res = config.load_stitch_14tiles_baseline(_PROJECT_ROOT)
 cz_ids = set()
 cz_by_src = {}
 for ga in res["global_arcs"]:
