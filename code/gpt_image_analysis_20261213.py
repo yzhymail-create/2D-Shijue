@@ -131,6 +131,65 @@ def group_input_relpaths(gid):
             "qa/stitch_pilot/conflict_evidence_cards_20261210/%s_evidence.json" % gid]
 
 
+def parse_input_manifest_text(text):
+    """解析冻结 manifest JSON，检测重复键（json 默认会静默覆盖）。
+    返回 (manifest_dict_or_None, problems)。problems 每项 {path, class, ...}。"""
+    problems = []
+
+    def _hook(pairs):
+        obj = {}
+        for k, v in pairs:
+            if k in obj:
+                problems.append({"path": k, "class": "manifest重复键"})
+            obj[k] = v
+        return obj
+
+    try:
+        manifest = json.loads(text, object_pairs_hook=_hook)
+    except Exception as e:  # noqa: BLE001
+        return None, [{"path": INPUT_MANIFEST_REL, "class": "manifest损坏",
+                       "detail": str(e)}]
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("files"), dict):
+        problems.append({"path": INPUT_MANIFEST_REL,
+                         "class": "manifest字段缺失",
+                         "detail": "顶层须为对象且含 files 对象"})
+        return None, problems
+    return manifest, problems
+
+
+def validate_input_manifest(files, groups, tile_relpaths=()):
+    """校验冻结 manifest 必需路径集合完整性（R6 补强，2026-12-14 复审）：
+    必需 = stitch + 每组 v2 PNG/v2 JSON/v1 真值 JSON + 用到的源渲染图；
+    缺项、多余项、字段缺失/类型错误都报问题，防清单自身不完整被误判通过。"""
+    problems = []
+    if not isinstance(files, dict):
+        return [{"path": INPUT_MANIFEST_REL, "class": "manifest字段缺失",
+                 "detail": "files 不是对象"}]
+    required = {"qa/stitch_pilot/stitch_result_65tiles.json"}
+    for gid in groups:
+        required.update(group_input_relpaths(gid))
+    required.update(tile_relpaths)
+    for rel in sorted(required - set(files)):
+        problems.append({"path": rel, "class": "manifest缺必需项"})
+    for rel in sorted(set(files) - required):
+        problems.append({"path": rel, "class": "manifest多余项"})
+    for rel, exp in sorted(files.items()):
+        if not isinstance(exp, dict) or "bytes" not in exp or "sha256" not in exp:
+            problems.append({"path": rel, "class": "manifest字段缺失",
+                             "detail": "每项须含 bytes 与 sha256"})
+            continue
+        if not isinstance(exp["bytes"], int) or isinstance(exp["bytes"], bool) \
+                or exp["bytes"] < 0:
+            problems.append({"path": rel, "class": "manifest字段错误",
+                             "detail": "bytes 须为非负整数"})
+        sha = exp["sha256"]
+        if not isinstance(sha, str) or len(sha) != 64 or \
+                any(c not in "0123456789abcdef" for c in sha):
+            problems.append({"path": rel, "class": "manifest字段错误",
+                             "detail": "sha256 须为 64 位小写十六进制（与 sha256_file 输出一致）"})
+    return problems
+
+
 FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 
 
@@ -272,36 +331,75 @@ def clip_polyline_to_window(pl, window):
     return frags
 
 
-def resample_fragments(frags, step=0.05):
-    """把片段按弧长等距重采样，返回 (采样点数组, 总弧长)。"""
-    pts, total = [], 0.0
+def weighted_interval_samples(frags, step=0.05):
+    """把片段按弧长切成长度 <=step 的区间，返回 (区间中点, 区间弧长权重, 总弧长)。
+    每段等分 ceil(L/step) 个区间，权重之和严格等于总弧长；短片段与
+    不足步长的尾区间按其真实弧长加权，不与完整步长样本等权（R4 复审）。"""
+    pts, weights, total = [], [], 0.0
     for frag in frags:
         seg = np.linalg.norm(np.diff(frag, axis=0), axis=1)
-        total += float(seg.sum())
-        acc = 0.0
         for i, L in enumerate(seg):
             if L <= 0:
                 continue
-            ts = np.arange(0.0, L, step)
-            for t in ts:
-                pts.append(frag[i] + (frag[i + 1] - frag[i]) * (t / L))
-            acc += L
-        if len(frag):
-            pts.append(frag[-1])
-    return (np.asarray(pts) if pts else np.zeros((0, 2))), total
+            total += float(L)
+            n = max(1, int(math.ceil(L / step)))
+            w = L / n
+            for k in range(n):
+                t = (k + 0.5) / n
+                pts.append(frag[i] + (frag[i + 1] - frag[i]) * t)
+                weights.append(w)
+    return (np.asarray(pts) if pts else np.zeros((0, 2)),
+            np.asarray(weights, dtype=float), total)
+
+
+def resample_fragments(frags, step=0.05):
+    """兼容旧调用：返回 (区间中点数组, 总弧长)。加权口径见
+    weighted_interval_samples。"""
+    pts, _w, total = weighted_interval_samples(frags, step)
+    return pts, total
+
+
+def dist_to_fragments(p, frags):
+    """点到片段集合的最短距离（逐片段点到折线）；无片段返回 inf。
+    单点片段按点距计。"""
+    best = math.inf
+    for frag in frags:
+        if len(frag) == 1:
+            best = min(best, float(np.linalg.norm(np.asarray(p) - frag[0])))
+        elif len(frag) >= 2:
+            best = min(best, point_to_polyline_dist(p, frag)[0])
+    return best
+
+
+def weighted_percentile(values, weights, q):
+    """弧长加权分位数（q=0..100）：按值排序后取累计权重达 q% 的值。"""
+    values = np.asarray(values, dtype=float)
+    weights = np.asarray(weights, dtype=float)
+    if len(values) == 0 or weights.sum() <= 0:
+        return None
+    order = np.argsort(values)
+    v, w = values[order], weights[order]
+    cutoff = np.cumsum(w) - 0.5 * w
+    cutoff /= w.sum()
+    return float(np.interp(q / 100.0, cutoff, v))
 
 
 def coverage_fraction(pl_short, pl_long, tol_units=0.5, window=None):
     """窗口内折线弧长中有多大比例落在另一折线 tol 内（R4：弧长口径）。
-    先逐段裁剪到窗口（保留断开片段），再等距重采样按弧长加权；
-    不再按原始采样点数计，避免采样密度偏差与跨窗口外连线。
-    返回 (覆盖率, 重采样点数, 窗口内弧长_单位)。"""
+    两条弧都逐段裁剪到同一窗口（保留断开片段，窗口外线段不提供覆盖
+    证据），短弧按区间中点采样并以区间弧长加权；不再按原始采样点数计。
+    返回 (覆盖率, 区间数, 窗口内弧长_单位)。"""
     frags = clip_polyline_to_window(pl_short, window)
-    pts, length = resample_fragments(frags)
+    pts, weights, length = weighted_interval_samples(frags)
     if length <= 0 or len(pts) == 0:
         return None, 0, 0.0
-    ds = np.asarray([point_to_polyline_dist(p, pl_long)[0] for p in pts])
-    return float(np.mean(ds <= tol_units)), int(len(pts)), float(length)
+    # 长弧同步裁剪到同一窗口：窗口外线段不得提供覆盖证据（R4 复审）。
+    long_frags = clip_polyline_to_window(pl_long, window)
+    if not long_frags:
+        return 0.0, int(len(pts)), float(length)
+    ds = np.asarray([dist_to_fragments(p, long_frags) for p in pts])
+    covered = float(weights[ds <= tol_units].sum())
+    return covered / length, int(len(pts)), float(length)
 
 
 def tangent_of_points(pts):
@@ -1069,19 +1167,24 @@ def analyze_group(gid, ga_map, ce_map, tile_bbox, out_dir, group=None,
             else:
                 short_pl, long_pl, short_id, long_id = pl_y, pl_x, other_b, other_a
                 overlap_ratio, short_len = cov_yx, len_y
-            pts_w, _lw = resample_fragments(
+            pts_w, w_w, _lw = weighted_interval_samples(
                 clip_polyline_to_window(short_pl, win))
-            ds = np.asarray([point_to_polyline_dist(p, long_pl)[0] for p in pts_w]) if len(pts_w) else np.array([])
+            long_frags = clip_polyline_to_window(long_pl, win)
+            ds = np.asarray([dist_to_fragments(p, long_frags)
+                             for p in pts_w]) if len(pts_w) else np.array([])
             ds_in = ds[ds <= 0.5] if len(ds) else np.array([])
-            # 重叠段方向：短弧重叠段点集 vs 长弧上对应的最近点集
+            w_in = w_w[ds <= 0.5] if len(ds) else np.array([])
+            # 重叠段方向：短弧重叠段点集 vs 长弧（同窗口裁剪后）最近点集
             ta = tangent_of_points(pts_w[ds <= 0.5]) if len(ds_in) >= 2 else None
             tb = None
             if len(ds_in) >= 2:
                 near_long = []
                 for p in pts_w[ds <= 0.5]:
-                    _, _, cpt = point_to_polyline_dist(p, long_pl)
-                    near_long.append(cpt)
-                tb = tangent_of_points(np.asarray(near_long))
+                    cands = [point_to_polyline_dist(p, f)
+                             for f in long_frags if len(f) >= 2]
+                    if cands:
+                        near_long.append(min(cands, key=lambda c: c[0])[2])
+                tb = tangent_of_points(np.asarray(near_long)) if len(near_long) >= 2 else None
             dir_diff = angle_diff_deg(ta, tb)
             conclusive = short_len >= 10.0
             dup_tests.append({
@@ -1095,14 +1198,15 @@ def analyze_group(gid, ga_map, ce_map, tile_bbox, out_dir, group=None,
                 "overlap_ratio_shorter_covered_tol0p5": round(overlap_ratio, 3),
                 "cover_frac_x_on_y": round(cov_xy, 3),
                 "cover_frac_y_on_x": round(cov_yx, 3),
-                "mean_perp_dist_units_on_shorter": round(float(np.mean(ds)), 4) if len(ds) else None,
-                "mean_perp_dist_units_on_overlap": round(float(np.mean(ds_in)), 4) if len(ds_in) else None,
-                "p95_perp_dist_units_on_overlap": round(float(np.percentile(ds_in, 95)), 4) if len(ds_in) else None,
+                "mean_perp_dist_units_on_shorter": round(float(np.average(ds, weights=w_w)), 4) if len(ds) and w_w.sum() > 0 else None,
+                "mean_perp_dist_units_on_overlap": round(float(np.average(ds_in, weights=w_in)), 4) if len(ds_in) and w_in.sum() > 0 else None,
+                "p95_perp_dist_units_on_overlap": (round(weighted_percentile(ds_in, w_in, 95), 4) if len(ds_in) and w_in.sum() > 0 else None),
                 "direction_diff_deg_on_overlap": (round(dir_diff, 1) if dir_diff is not None else None),
                 "conclusive": bool(conclusive),
                 "supports_duplicate_observation": bool(
                     conclusive and overlap_ratio >= T_DUP_OVERLAP and
-                    len(ds_in) and float(np.mean(ds_in)) <= T_DUP_PERP_UNITS and
+                    len(ds_in) and w_in.sum() > 0 and
+                    float(np.average(ds_in, weights=w_in)) <= T_DUP_PERP_UNITS and
                     dir_diff is not None and dir_diff <= T_DUP_DIR_DEG),
             })
     res["duplicate_tests"] = dup_tests
@@ -1182,11 +1286,9 @@ def compare_verdict(card, res):
             out["reasons"].append("复算指标超出区分阈值：%s。" % diffs)
         return out
     if verdict == "合法连接":
-        w = ces.get(winner) if winner else None
-        if w is None:
-            out["conclusion"] = "矛盾：胜者 CE 不在复算表中"
-            return out
-        # R3：逐候选 pass/fail/unknown，胜者须唯一通过才判一致。
+        # R3（2026-12-14 第二轮复审收紧）：逐候选 pass/fail/unknown，
+        # unknown 不是 fail，不能排除竞争候选；候选集合须完整。
+        # 只有胜者 pass、其余候选全部 fail 且集合完整，才判一致。
         def _cand_state(c):
             d = c.get("recomputed_dist_units")
             t = c.get("recomputed_arc_tangent_diff_deg")
@@ -1194,37 +1296,74 @@ def compare_verdict(card, res):
                 return "unknown"
             return ("pass" if d <= T_DIST_SMALL_UNITS
                     and t <= T_TANGENT_ALIGN_DEG else "fail")
+        declared = {ce["continuation_id"]
+                    for ce in card.get("continuation_edges", [])
+                    if ce.get("continuation_id")}
+        declared |= set((mt.get("per_ce") or {}).keys())
+        if winner:
+            declared.add(winner)
+        missing = sorted(declared - set(ces)) if declared else []
+        unexpected = sorted(set(ces) - declared) if declared else []
         states = {cid: _cand_state(c) for cid, c in ces.items()}
+        for cid in missing:
+            states[cid] = "missing"
         out["flags"]["candidate_states"] = states
+        out["flags"]["candidate_set_declared"] = sorted(declared)
+        out["flags"]["candidate_set_missing"] = missing
+        out["flags"]["candidate_set_unexpected"] = unexpected
+        out["flags"]["candidate_set_complete"] = not missing
+        w = ces.get(winner) if winner else None
+        if w is None:
+            out["conclusion"] = "无法判断（胜者候选缺失）"
+            out["reasons"].append(
+                "胜者 %s 不在复算表中（声明候选 %s，缺失 %s），"
+                "唯一性无从证实。" % (winner, sorted(declared), missing))
+            return out
+        winner_state = states.get(winner)
+        if winner_state == "unknown":
+            out["conclusion"] = "无法判断（胜者量测缺失）"
+            out["reasons"].append(
+                "胜者 %s 附着间距/弧切线差量测缺失（unknown），"
+                "不能判一致。" % winner)
+            return out
         problems = []
-        if w.get("recomputed_dist_units") is None or w["recomputed_dist_units"] > T_DIST_SMALL_UNITS:
-            problems.append("胜者附着间距 %.4f 单位，超过贴合上限 %.2f" % (w.get("recomputed_dist_units") or -1, T_DIST_SMALL_UNITS))
-        if w.get("recomputed_arc_tangent_diff_deg") is None or w["recomputed_arc_tangent_diff_deg"] > T_TANGENT_ALIGN_DEG:
-            problems.append("胜者弧切线差 %s°，超过同向上限 %.0f°" % (w.get("recomputed_arc_tangent_diff_deg"), T_TANGENT_ALIGN_DEG))
+        if w["recomputed_dist_units"] > T_DIST_SMALL_UNITS:
+            problems.append("胜者附着间距 %.4f 单位，超过贴合上限 %.2f"
+                            % (w["recomputed_dist_units"], T_DIST_SMALL_UNITS))
+        if w["recomputed_arc_tangent_diff_deg"] > T_TANGENT_ALIGN_DEG:
+            problems.append("胜者弧切线差 %s°，超过同向上限 %.0f°"
+                            % (w["recomputed_arc_tangent_diff_deg"],
+                               T_TANGENT_ALIGN_DEG))
         if not ink_ok:
-            problems.append("焦点处最近源墨迹 %.3f 单位，超过有线上限 %.1f 单位" % (ink_min if ink_min is not None else -1, T_FOCUS_INK_UNITS))
+            problems.append("焦点处最近源墨迹 %.3f 单位，超过有线上限 %.1f 单位"
+                            % (ink_min if ink_min is not None else -1,
+                               T_FOCUS_INK_UNITS))
         if problems:
             out["conclusion"] = "矛盾"
             out["reasons"] = problems
             return out
         others_pass = sorted(cid for cid, st in states.items()
                               if cid != winner and st == "pass")
-        others_unknown = sorted(cid for cid, st in states.items()
-                                 if cid != winner and st == "unknown")
+        others_unexcluded = sorted(
+            cid for cid, st in states.items()
+            if cid != winner and st in ("unknown", "missing"))
         if others_pass:
             out["conclusion"] = "无法判断（多候选均满足胜者条件，无法区分）"
             out["reasons"].append(
                 "胜者 %s 通过，但候选 %s 同样满足附着间距/弧切线差阈值，"
                 "唯一性不成立，代码无法区分。" % (winner, others_pass))
+        elif others_unexcluded:
+            out["conclusion"] = "无法判断（存在未能排除的候选）"
+            out["reasons"].append(
+                "胜者 %s 通过，但候选 %s 为 unknown/missing：unknown 不是 "
+                "fail，不能作为排除竞争候选的证据，胜者唯一性未证实。"
+                % (winner, others_unexcluded))
         else:
             out["conclusion"] = "一致"
             out["reasons"].append(
                 "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，"
-                "且为唯一通过候选（逐候选状态见 flags.candidate_states）。")
-            if others_unknown:
-                out["reasons"].append(
-                    "候选 %s 量测缺失（unknown），唯一性仅在已量测候选中成立。"
-                    % others_unknown)
+                "其余候选全部 fail 且候选集合完整，胜者唯一通过"
+                "（逐候选状态见 flags.candidate_states）。")
         return out
     if verdict == "重复观测":
         # R2：按 manual_truth.duplicate_ces 建预期关系图，逐边输出
@@ -1284,15 +1423,14 @@ def compare_verdict(card, res):
                 "全部预期边通过重合检验，环路一致性成立，组级一致。" % nodes)
         return out
     if verdict == "同一多分支节点":
-        if incident24 >= 3 and ink_ok:
-            out["conclusion"] = "一致"
-            out["reasons"].append("焦点 24px 半径处源图墨迹径向簇 %d 个（≥3，含非导线墨迹，仅作复杂度提示），且焦点有源墨迹经过。" % incident24)
-        elif incident24 < 3:
-            out["conclusion"] = "矛盾：焦点处源图墨迹径向簇数不足"
-            out["reasons"].append("24px 半径处源图墨迹径向簇仅 %d 个，少于多分支节点预期的 3 个。" % incident24)
-        else:
-            out["conclusion"] = "无法判断（焦点墨迹证据不足）"
-            out["reasons"].append("焦点最近源墨迹 %.3f 单位，超过有线上限。" % (ink_min if ink_min is not None else -1))
+        # R5（2026-12-14 第二轮复审）：源图墨迹径向簇含文字、连接器轮廓、
+        # 标注与表格线，只作观察量，绝不参与一致/矛盾判定。缺少独立的
+        # 导线中心线/拓扑证据时一律无法判断，簇数多少都不改变结论。
+        out["conclusion"] = "无法判断（缺少独立导线拓扑证据）"
+        out["reasons"].append(
+            "源图墨迹径向簇（r=24px 处 %d 个）只作样本观察，不代表导线"
+            "入射方向，不参与判定；本脚本无独立导线中心线/拓扑证据"
+            "证实或证伪多分支节点，判无法判断。" % incident24)
         return out
     if verdict == "错误连接":
         bad = []
@@ -1311,6 +1449,53 @@ def compare_verdict(card, res):
         return out
     out["conclusion"] = "未对照（未知 verdict：%s）" % verdict
     return out
+
+
+def format_group_log_lines(res):
+    """逐组详细诊断日志行（R7）：候选量测/状态、重复观测逐边、结论与
+    原因、notes、fail_class/fail_reason、overlay 生成情况。纯函数可测。"""
+    lines = []
+    vc = res.get("verdict_comparison") or {}
+    flags = vc.get("flags") or {}
+    states = flags.get("candidate_states") or {}
+    ces = res.get("continuation_edges_measured") or []
+    lines.append("  候选量测 %d 条：" % len(ces))
+    for c in ces:
+        cid = c.get("continuation_id")
+        lines.append(
+            "    %s dist=%s tangent=%s collinearity=%s state=%s" % (
+                cid, c.get("recomputed_dist_units"),
+                c.get("recomputed_arc_tangent_diff_deg"),
+                c.get("continuation_collinearity_deg"),
+                states.get(cid, "-")))
+    if flags.get("candidate_set_missing"):
+        lines.append("  候选集合缺失：%s" % flags["candidate_set_missing"])
+    for e in flags.get("duplicate_expected_edges") or []:
+        lines.append("  重复观测预期边 %s：%s（overlap=%s）"
+                     % ("–".join(e["ce_pair"]), e["state"],
+                        e.get("overlap_ratio")))
+    for t in res.get("duplicate_tests") or []:
+        lines.append(
+            "  重复检验 %s overlap=%s shorter_len=%s mean_perp=%s "
+            "dir_diff=%s conclusive=%s supports=%s" % (
+                "–".join(t.get("ce_pair") or []),
+                t.get("overlap_ratio_shorter_covered_tol0p5"),
+                t.get("shorter_arc_window_length_units"),
+                t.get("mean_perp_dist_units_on_overlap"),
+                t.get("direction_diff_deg_on_overlap"),
+                t.get("conclusive"),
+                t.get("supports_duplicate_observation")))
+    lines.append("  status=%s conclusion=%s"
+                 % (res.get("status"), vc.get("conclusion")))
+    for r in vc.get("reasons") or []:
+        lines.append("  原因：%s" % r)
+    lines.append("  fail_class=%s fail_reason=%s"
+                 % (res.get("fail_class"), res.get("fail_reason")))
+    for n in res.get("notes") or []:
+        lines.append("  notes：%s" % n)
+    lines.append("  overlay=%s" % (res.get("overlay_path")
+                                   or "未生成（见 notes）"))
+    return lines
 
 
 # ---------------- 叠加图 ----------------
@@ -1462,8 +1647,34 @@ def main(argv=None):
         (out_dir / "run_log.txt").write_text("\n".join(log_lines) + "\n",
                                             encoding="utf-8")
         return 1
-    expected_inputs = json.loads(
-        manifest_path.read_text(encoding="utf-8"))["files"]
+    manifest_obj, manifest_problems = parse_input_manifest_text(
+        manifest_path.read_text(encoding="utf-8"))
+    if manifest_obj is not None:
+        tiles_used = set()
+        for gid in all_groups_pre:
+            try:
+                card_pre = json.loads(
+                    (CARDS_DIR / ("%s_evidence.json" % gid))
+                    .read_text(encoding="utf-8"))
+            except Exception as e:  # noqa: BLE001
+                manifest_problems.append(
+                    {"path": "qa/stitch_pilot/"
+                             "conflict_evidence_cards_20261212/"
+                             "%s_evidence.json" % gid,
+                     "class": "证据卡预读失败", "detail": str(e)})
+                continue
+            for t in card_pre.get("tiles", []):
+                tiles_used.add("qa/tiles/%s/%s_full_8px.png"
+                               % (t["tile"], t["tile"]))
+        manifest_problems += validate_input_manifest(
+            manifest_obj["files"], all_groups_pre, sorted(tiles_used))
+    if manifest_problems:
+        log("致命错误：冻结 manifest 结构/完整性校验未过：%s"
+            % manifest_problems)
+        (out_dir / "run_log.txt").write_text("\n".join(log_lines) + "\n",
+                                            encoding="utf-8")
+        return 1
+    expected_inputs = manifest_obj["files"]
     run["input_manifest"] = str(manifest_path)
     run["input_manifest_sha256"] = sha256_file(manifest_path)
     global_rels = [r for r in expected_inputs
@@ -1520,9 +1731,8 @@ def main(argv=None):
                 res["overlay_path"] = None
                 res.setdefault("notes", []).append("叠加图未生成：%s" % e)
         results.append(res)
-        vc = (res.get("verdict_comparison") or {}).get("conclusion")
-        log("  status=%s verdict_compare=%s fail_class=%s"
-            % (res.get("status"), vc, res.get("fail_class")))
+        for line in format_group_log_lines(res):
+            log(line)
 
     # 汇总
     verdict_dist = {}
@@ -1557,7 +1767,7 @@ def main(argv=None):
              "人工真值 verdict 分布：%s；代码对照结论分布：%s。" % (verdict_dist, compare_dist),
              "",
              "| 组 | 人工 verdict | 代码对照结论 | 胜者 CE | 附着间距复算（单位） | 弧切线差复算（°） | "
-             "接续共线性（°） | 焦点最近墨迹（单位） | r24 入射方向数 | 焦点标签遮挡（圆盘占比） | 叠加图 |",
+             "接续共线性（°） | 焦点最近墨迹（单位） | r24 源图墨迹径向簇数（观察量） | 焦点标签遮挡（圆盘占比） | 叠加图 |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in results:
         mt = (r.get("integrity") or {}).get("manual_truth") or {}

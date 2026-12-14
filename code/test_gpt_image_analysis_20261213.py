@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""CG 量测修正 R1–R7 单元测试（2026-12-14，PR #6 审查处置）。
+"""CG 量测修正 R1–R7 单元测试（2026-12-14，PR #6 审查处置；
+第二轮复审 PR #8 补 R3 unknown/缺失、R4 同窗口加权、R5 判定隔离、
+R6 manifest 完整性、R7 详细日志用例）。
 
 只测纯函数与口径：compare_verdict（R1/R2/R3/R5）、coverage_fraction
 弧长口径（R4）、verify_frozen_inputs（R6）、字段命名（R5/R7 日志结构
@@ -48,10 +50,12 @@ def _ce(cid, dist, tang):
             "recomputed_arc_tangent_diff_deg": tang}
 
 
-def _card(verdict, winner=None, dup=None):
+def _card(verdict, winner=None, dup=None, declared=None):
     return {"manual_truth": {"verdict": verdict, "winner_ce": winner,
-                             "duplicate_ces": dup},
-            "continuation_edges": []}
+                             "duplicate_ces": dup,
+                             "per_ce": {c: "候选" for c in (declared or [])}},
+            "continuation_edges": [{"continuation_id": c}
+                                   for c in (declared or [])]}
 
 
 # ---------- R1：共线性不是决策指标 ----------
@@ -79,10 +83,37 @@ ok(out["conclusion"].startswith("无法判断"), "R3 双候选同过标无法区
 out = g.compare_verdict(_card("合法连接", winner="CE1"),
                         _res([_ce("CE1", 1.0, 5.0), _ce("CE2", 2.0, 40.0)]))
 ok(out["conclusion"] == "矛盾", "R3 胜者不过判矛盾")
-out = g.compare_verdict(_card("合法连接", winner="CE1"),
+# 第二轮复审 P0-R3：unknown 不是 fail，不能排除竞争候选
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
                         _res([_ce("CE1", 0.1, 5.0), _ce("CE2", None, None)]))
-ok(out["conclusion"] == "一致" and "unknown" in " ".join(out["reasons"]),
-   "R3 他候选 unknown 时注明唯一性范围")
+ok(out["conclusion"] == "无法判断（存在未能排除的候选）",
+   "R3 胜者pass+他候选unknown判无法判断")
+# 候选缺失（声明了但没进测量表）不得静默删除
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.1, 5.0)]))
+ok(out["conclusion"] == "无法判断（存在未能排除的候选）"
+   and out["flags"]["candidate_set_missing"] == ["CE2"]
+   and out["flags"]["candidate_states"]["CE2"] == "missing",
+   "R3 胜者pass+他候选缺失判无法判断")
+# 胜者 unknown / 缺失不得判一致
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", None, None), _ce("CE2", 1.0, 40.0)]))
+ok(out["conclusion"].startswith("无法判断"), "R3 胜者unknown判无法判断")
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
+                        _res([_ce("CE2", 1.0, 40.0)]))
+ok(out["conclusion"].startswith("无法判断"), "R3 胜者缺失判无法判断")
+# 胜者 pass + 其余全部 fail + 集合完整 -> 一致（声明集合口径）
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2", "CE3"]),
+                        _res([_ce("CE1", 0.1, 5.0), _ce("CE2", 1.0, 40.0),
+                              _ce("CE3", 0.9, 3.0)]))
+ok(out["conclusion"] == "一致"
+   and out["flags"]["candidate_set_complete"],
+   "R3 胜者pass+其余全fail+集合完整判一致")
 
 # ---------- R2：重复观测预期关系图 ----------
 def _dup(pair, supports, conclusive=True, ratio=0.9):
@@ -167,17 +198,64 @@ frac, n, length = g.coverage_fraction(np.array([[100.0, 100.0], [110.0, 100.0]])
                                       long_pl, 0.5, window=win)
 ok(frac is None and length == 0.0, "R4 窗口外无弧长返回 None")
 
-# ---------- R5：字段命名 ----------
+# 长弧窗口外绕回不得提供覆盖证据（同窗口裁剪）
+short_in = np.array([[0.0, 0.0], [10.0, 0.0]])
+long_outside = np.array([[0.0, 100.0], [10.0, 100.0], [10.0, 0.0],
+                         [0.0, 0.0]])
+# 长弧在窗口 y<=5 内只有 x=10 竖段尾巴与 y=0 段？构造：窗口只含 y in [-5,5]，
+# 长弧 y=0 段在窗口内会覆盖；改窗口 x 上限使 y=0 段大部分在外：
+win2 = (-5.0, -5.0, 5.0, 5.0)
+frac, n, length = g.coverage_fraction(short_in, long_outside, 0.5, window=win2)
+# 短弧窗口内长 5（x 0..5）；长弧窗口内片段：x=10 竖段不在窗口，y=0 段 x 5..0
+# 与短弧重合 -> 覆盖率应为 1（共同窗口内确实重合）
+ok(abs(length - 5.0) < 1e-9 and abs(frac - 1.0) < 0.02,
+   "R4 同窗口内重合覆盖率1（len=%.2f frac=%.3f）" % (length, frac))
+# 长弧只在窗口外与短弧接近：窗口内无长弧 -> 覆盖率 0
+long_far = np.array([[0.0, 0.2], [10.0, 0.2]])
+win3 = (-5.0, -5.0, 15.0, -0.9)  # 短弧 y=-1 在窗口内，长弧 y=-0.8 在窗口外但距短弧 0.2<tol
+frac, n, length = g.coverage_fraction(np.array([[0.0, -1.0], [10.0, -1.0]]),
+                                      np.array([[0.0, -0.8], [10.0, -0.8]]),
+                                      0.5, window=win3)
+ok(frac == 0.0, "R4 长弧窗口外不提供覆盖（frac=%.3f）" % frac)
+# 极短片段按真实弧长加权：覆盖段 10 单位 + 未覆盖短段 0.01 单位
+short_mix = np.array([[0.0, 0.0], [10.0, 0.0], [10.0, 0.01]])
+# 第二段竖直 0.01，距长弧 <=0.01 仍在 tol 内，改走远处短段：
+short_mix = np.vstack([np.array([[0.0, 0.0], [10.0, 0.0]]),
+                       np.array([[10.0, 5.0], [10.01, 5.0]])])
+frac, n, length = g.coverage_fraction(short_mix, long_pl, 0.5)
+# 总长约 10+5+0.01，覆盖约 10+0.5 -> 约 0.70；短段权重仅 0.01 不虚增
+ok(abs(length - 15.01) < 0.01 and abs(frac - 10.5 / 15.01) < 0.02,
+   "R4 区间弧长加权（len=%.3f frac=%.3f）" % (length, frac))
+pts_w, w_w, tot_w = g.weighted_interval_samples(
+    [np.array([[0.0, 0.0], [0.03, 0.0]]), np.array([[0.0, 1.0], [10.0, 1.0]])])
+ok(abs(w_w.sum() - tot_w) < 1e-9 and abs(tot_w - 10.03) < 1e-9,
+   "R4 权重和严格等于总弧长")
+# 边界恰好相切：短弧贴窗口边界 y=5，长弧同线
+frac, n, length = g.coverage_fraction(
+    np.array([[0.0, 5.0], [10.0, 5.0]]),
+    np.array([[0.0, 5.0], [10.0, 5.0]]), 0.5, window=(-5.0, -5.0, 15.0, 5.0))
+ok(abs(frac - 1.0) < 1e-9 and abs(length - 10.0) < 1e-9,
+   "R4 边界相切不丢弧长")
+
+# ---------- R5：字段命名与判定隔离 ----------
 src = Path(g.__file__).read_text(encoding="utf-8")
 ok("source_ink_radial_clusters_by_radius_px" in src
    and '"radial_clusters_by_radius_px"' not in src,
    "R5 径向簇字段改名源图墨迹")
 ok("source_ink_radial_clusters_at_r24px" in src, "R5 flags 字段改名")
-out = g.compare_verdict(_card("同一多分支节点"),
-                        _res([], clusters24=5))
-ok(out["conclusion"] == "一致"
-   and "源图墨迹径向簇" in " ".join(out["reasons"]),
-   "R5 多分支理由用墨迹簇口径")
+# 第二轮复审 P0-R5：簇数不得参与判定，改变非导线墨迹不改变结论
+conclusions = set()
+for clusters in (0, 1, 2, 3, 5, 9):
+    for ink in (0.0, 5.0):
+        out = g.compare_verdict(_card("同一多分支节点"),
+                                _res([], clusters24=clusters, ink=ink))
+        conclusions.add(out["conclusion"])
+ok(conclusions == {"无法判断（缺少独立导线拓扑证据）"},
+   "R5 墨迹簇数/焦点墨迹变化不改变多分支结论")
+out = g.compare_verdict(_card("同一多分支节点"), _res([], clusters24=5))
+ok("只作样本观察" in " ".join(out["reasons"])
+   and "不参与判定" in " ".join(out["reasons"]),
+   "R5 理由声明墨迹簇仅观察量")
 
 # ---------- R6：冻结 manifest 门禁 ----------
 with tempfile.TemporaryDirectory() as td:
@@ -198,6 +276,72 @@ with tempfile.TemporaryDirectory() as td:
     exp["b.txt"] = {"bytes": 1, "sha256": "0" * 64}
     probs = g.verify_frozen_inputs(exp, root, ["b.txt"])
     ok(probs and probs[0]["class"] == "输入缺失", "R6 缺文件分类")
+
+# ---------- R6 补强：manifest 必需路径完整性 ----------
+import json as _json
+groups = ["CG001", "CG002"]
+files = {"qa/stitch_pilot/stitch_result_65tiles.json":
+         {"bytes": 1, "sha256": "a" * 64}}
+for gid in groups:
+    for rel in g.group_input_relpaths(gid):
+        files[rel] = {"bytes": 2, "sha256": "b" * 64}
+files["qa/tiles/T1/T1_full_8px.png"] = {"bytes": 3, "sha256": "c" * 64}
+ok(g.validate_input_manifest(files, groups,
+                             ["qa/tiles/T1/T1_full_8px.png"]) == [],
+   "R6 manifest完整通过")
+bad = dict(files); del bad["qa/stitch_pilot/stitch_result_65tiles.json"]
+probs = g.validate_input_manifest(bad, groups, ["qa/tiles/T1/T1_full_8px.png"])
+ok(any(p["class"] == "manifest缺必需项" for p in probs),
+   "R6 manifest缺stitch必需项")
+bad = dict(files); del bad[g.group_input_relpaths("CG002")[0]]
+probs = g.validate_input_manifest(bad, groups, ["qa/tiles/T1/T1_full_8px.png"])
+ok(any(p["class"] == "manifest缺必需项" for p in probs),
+   "R6 manifest缺某组输入项")
+bad = dict(files); bad["qa/extra.txt"] = {"bytes": 1, "sha256": "d" * 64}
+probs = g.validate_input_manifest(bad, groups, ["qa/tiles/T1/T1_full_8px.png"])
+ok(any(p["class"] == "manifest多余项" for p in probs),
+   "R6 manifest多余条目")
+bad = dict(files); bad["qa/stitch_pilot/stitch_result_65tiles.json"] = {"bytes": 1}
+probs = g.validate_input_manifest(bad, groups, ["qa/tiles/T1/T1_full_8px.png"])
+ok(any(p["class"] == "manifest字段缺失" for p in probs),
+   "R6 manifest字段缺失")
+bad = dict(files)
+bad["qa/stitch_pilot/stitch_result_65tiles.json"] = {"bytes": "x",
+                                                     "sha256": "zz"}
+probs = g.validate_input_manifest(bad, groups, ["qa/tiles/T1/T1_full_8px.png"])
+ok(sum(p["class"] == "manifest字段错误" for p in probs) == 2,
+   "R6 manifest字段类型错误")
+man, probs = g.parse_input_manifest_text(
+    '{"files": {"a": {"bytes": 1, "sha256": "' + "a" * 64 + '"},'
+    ' "a": {"bytes": 2, "sha256": "' + "b" * 64 + '"}}}')
+ok(any(p["class"] == "manifest重复键" for p in probs),
+   "R6 manifest重复键检出")
+man, probs = g.parse_input_manifest_text("{not json")
+ok(man is None and probs[0]["class"] == "manifest损坏",
+   "R6 manifest损坏检出")
+man, probs = g.parse_input_manifest_text('{"note": "no files"}')
+ok(man is None and probs, "R6 manifest缺files检出")
+
+# ---------- R7：逐组详细日志 ----------
+res_log = {
+    "group": "CG011", "status": "完成", "fail_class": None,
+    "fail_reason": None, "notes": ["示例note"],
+    "overlay_path": "overlays/CG011_overlay.png",
+    "continuation_edges_measured": [_ce("CE095", 0.0, 0.0)],
+    "duplicate_tests": [_dup(("CE095", "CE103"), False, ratio=0.711)],
+    "verdict_comparison": {
+        "conclusion": "无法判断（预期边失败：CE095–CE103）",
+        "reasons": ["失败边未通过"],
+        "flags": {"candidate_states": {"CE095": "pass"},
+                  "duplicate_expected_edges": [
+                      {"ce_pair": ["CE095", "CE103"], "state": "失败",
+                       "overlap_ratio": 0.711}]}}}
+log_text = "\n".join(g.format_group_log_lines(res_log))
+for needle in ("候选量测 1 条", "CE095", "state=pass", "重复观测预期边",
+               "重复检验", "conclusion=无法判断", "原因：失败边未通过",
+               "fail_class=None", "fail_reason=None", "notes：示例note",
+               "overlay=overlays/CG011_overlay.png"):
+    ok(needle in log_text, "R7 日志含 %s" % needle)
 
 print("\n%d PASS, %d FAIL" % (N_PASS, len(FAIL)))
 sys.exit(1 if FAIL else 0)
