@@ -10,7 +10,6 @@ winner/duplicate_ces/per_ce 基本不变式；v2 22 组均为预期状态“未�
 运行：~/workspace/.py312/python/bin/python3.12 code/test_evidence_manifest_truth_gate.py
 （系统 python3.12 stdlib 缺 json，别用它；PYTHONPATH=.pylibs 按需。）
 """
-import base64
 import json
 import sys
 from pathlib import Path
@@ -640,15 +639,6 @@ try:
 
     def _dirinv16(m, ver="v2"):
         return m.get("directory_inventory", {}).get(ver, {})
-
-    # 测试夹具：16a 需要一个与 CG001 JSON 同名的 PNG 作基准文件。
-    # 只测试目录清点/孤儿文件识别，不代表真实工程证据；使用 1x1 有效 PNG，
-    # 避免依赖 Dropbox 或仓库中未提交的 CG001 原图。
-    _seed_png = v2d / "CG001_evidence.png"
-    if not _seed_png.exists():
-        _seed_png.write_bytes(base64.b64decode(
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg=="
-        ))
     # 16e 先行：正常数据三类孤儿与异常命名均为 0
     r = _run16()
     m = _manifest16()
