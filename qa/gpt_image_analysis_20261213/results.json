@@ -5,15 +5,15 @@
     "opencv": "5.0.0",
     "numpy": "2.5.4",
     "pillow": "13.0.0",
-    "started_at_local": "2026-12-14 12:52:52",
+    "started_at_local": "2026-12-14 13:53:09",
     "root": "/home/hatch/workspace/harness_2d_reverse",
     "out_dir": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213",
     "input_manifest": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/input_manifest_frozen.json",
     "input_manifest_sha256": "dca7e706a4735944510ac7defe021559385fab7d5702f9e60812120e6456b326",
     "stitch_result_sha256": "2977f8745eb51174e2bb44a53ffa761770a26d6fc05215e7d1d84a2ecbbded0d",
     "n_global_arcs": 1005,
-    "finished_at_local": "2026-12-14 12:55:10",
-    "elapsed_seconds": 137.5,
+    "finished_at_local": "2026-12-14 13:55:33",
+    "elapsed_seconds": 143.8,
     "n_groups": 22,
     "n_completed": 22,
     "verdict_distribution_manual_truth": {
@@ -8186,7 +8186,7 @@
             "dist": 0.05,
             "tangent": 0.0
           },
-          "candidates_distinguishable_by_code": true,
+          "candidates_distinguishable_by_code": false,
           "missing_nongeometric_evidence": [
             "CE093 对侧无 BX 实体（只有虚拟投影点）",
             "CE097 对侧无 BX 实体（只有虚拟投影点）"
@@ -8717,7 +8717,7 @@
             "dist": 0.05,
             "tangent": 0.0
           },
-          "candidates_distinguishable_by_code": true,
+          "candidates_distinguishable_by_code": false,
           "missing_nongeometric_evidence": [
             "CE099 对侧无 BX 实体（只有虚拟投影点）",
             "CE103 对侧无 BX 实体（只有虚拟投影点）"
@@ -9259,7 +9259,7 @@
             "dist": 0.05,
             "tangent": 0.0
           },
-          "candidates_distinguishable_by_code": true,
+          "candidates_distinguishable_by_code": false,
           "missing_nongeometric_evidence": [
             "CE096 对侧无 BX 实体（只有虚拟投影点）",
             "CE100 对侧无 BX 实体（只有虚拟投影点）"
@@ -9785,7 +9785,7 @@
             "dist": 0.05,
             "tangent": 0.0
           },
-          "candidates_distinguishable_by_code": true,
+          "candidates_distinguishable_by_code": false,
           "missing_nongeometric_evidence": [
             "CE098 对侧无 BX 实体（只有虚拟投影点）",
             "CE102 对侧无 BX 实体（只有虚拟投影点）"

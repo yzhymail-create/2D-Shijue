@@ -67,12 +67,23 @@ ok("三项决策指标" not in " ".join(out["reasons"])
 out = g.compare_verdict(_card("无法判断"),
                         _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 0.10, 9.0)]))
 ok(out["conclusion"].startswith("矛盾"), "R1 切线差超区分阈值可区分")
+# GPT 自动复审 R1：不确定度感知阈值，误差界 0.25 单位（2 像素）内不可区分
+for _diff in (0.01, 0.02, 0.125, 0.2, 0.25):
+    out = g.compare_verdict(_card("无法判断"),
+                            _res([_ce("CE1", 0.10, 5.0),
+                                  _ce("CE2", 0.10 + _diff, 5.0)]))
+    ok(out["conclusion"] == "一致（代码亦无法区分）"
+       and not out["flags"]["candidates_distinguishable_by_code"],
+       "R1 间距差 %.3f 在误差界内不可区分" % _diff)
 out = g.compare_verdict(_card("无法判断"),
-                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 0.12, 5.0)]))
-ok(out["conclusion"].startswith("矛盾"), "R1 间距差超 0.01 可区分")
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 0.36, 5.0)]))
+ok(out["conclusion"].startswith("矛盾")
+   and out["flags"]["candidates_distinguishable_by_code"],
+   "R1 间距差 0.26 超误差界可区分")
 
 # ---------- R3：合法连接唯一性 ----------
-out = g.compare_verdict(_card("合法连接", winner="CE1"),
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
                         _res([_ce("CE1", 0.1, 5.0), _ce("CE2", 1.0, 40.0)]))
 ok(out["conclusion"] == "一致", "R3 唯一通过判一致")
 ok(out["flags"]["candidate_states"] == {"CE1": "pass", "CE2": "fail"},
@@ -114,6 +125,16 @@ out = g.compare_verdict(_card("合法连接", winner="CE1",
 ok(out["conclusion"] == "一致"
    and out["flags"]["candidate_set_complete"],
    "R3 胜者pass+其余全fail+集合完整判一致")
+
+# GPT 自动复审 R3：candidate_set_complete 同时查 missing 与 unexpected
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.1, 5.0), _ce("CE2", 1.0, 40.0),
+                              _ce("CE9", 1.0, 40.0)]))
+ok(out["conclusion"] == "无法判断（存在未声明候选）"
+   and out["flags"]["candidate_set_unexpected"] == ["CE9"]
+   and not out["flags"]["candidate_set_complete"],
+   "R3 未声明候选判无法判断且集合不完整")
 
 # ---------- R2：重复观测预期关系图 ----------
 def _dup(pair, supports, conclusive=True, ratio=0.9):

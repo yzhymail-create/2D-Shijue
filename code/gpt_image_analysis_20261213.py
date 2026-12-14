@@ -78,6 +78,12 @@ T_DIST_SMALL_UNITS = 0.25     # 附着点间距判“贴合”的上限（图纸
                               # 差 0.05~0.125 单位（1 像素内），故上限取 2 像素，见报告 §口径差异。
 T_TANGENT_ALIGN_DEG = 15.0    # 弧切线方向差判“同向”的上限
 T_TANGENT_SEPARATE_DEG = 3.0  # 两候选边切线差之差判“可区分”的下限
+T_DIST_SEPARATE_UNITS = 0.25  # 两候选边附着间距之差判“可区分”的误差界（图纸单位）：
+                              # 坐标精度 0.125 单位/像素，单个间距量化差约 ±0.125，
+                              # 两间距之差误差界取 0.25（2 像素，与贴合上限同口径）；
+                              # 差异须严格超过误差界才可区分，界内判无法区分。
+                              # （2026-12-14 GPT 自动复审 R1：旧 0.01 阈值远小于
+                              # 坐标精度，0.02 差异仅 0.16 像素，不能算可区分。）
 T_FOCUS_INK_UNITS = 2.0       # 焦点处最近墨迹距离判“有线经过”的上限
 T_DUP_OVERLAP = 0.80          # 重复观测：短弧被覆盖比例下限
 T_DUP_PERP_UNITS = 0.50       # 重复观测：平均垂距上限（图纸单位）
@@ -1261,7 +1267,8 @@ def compare_verdict(card, res):
             if a.get("recomputed_arc_tangent_diff_deg") is not None and b.get("recomputed_arc_tangent_diff_deg") is not None:
                 diffs["tangent"] = max(diffs["tangent"], abs(a["recomputed_arc_tangent_diff_deg"] - b["recomputed_arc_tangent_diff_deg"]))
     out["flags"]["candidate_separation"] = {k: round(v, 4) for k, v in diffs.items()}
-    distinguishable = (diffs["dist"] > 0.01 or diffs["tangent"] > T_TANGENT_SEPARATE_DEG)
+    distinguishable = (diffs["dist"] > T_DIST_SEPARATE_UNITS
+                       or diffs["tangent"] > T_TANGENT_SEPARATE_DEG)
     out["flags"]["candidates_distinguishable_by_code"] = bool(distinguishable)
     # 所缺的非几何证据：对侧 BX 实体缺失（bx_b 为空）是图像几何补不上的，
     # 即使几何支持直连也不能因此推翻“无法判断”。
@@ -1311,7 +1318,7 @@ def compare_verdict(card, res):
         out["flags"]["candidate_set_declared"] = sorted(declared)
         out["flags"]["candidate_set_missing"] = missing
         out["flags"]["candidate_set_unexpected"] = unexpected
-        out["flags"]["candidate_set_complete"] = not missing
+        out["flags"]["candidate_set_complete"] = not missing and not unexpected
         w = ces.get(winner) if winner else None
         if w is None:
             out["conclusion"] = "无法判断（胜者候选缺失）"
@@ -1352,6 +1359,12 @@ def compare_verdict(card, res):
             out["reasons"].append(
                 "胜者 %s 通过，但候选 %s 同样满足附着间距/弧切线差阈值，"
                 "唯一性不成立，代码无法区分。" % (winner, others_pass))
+        elif unexpected:
+            out["conclusion"] = "无法判断（存在未声明候选）"
+            out["reasons"].append(
+                "复算表含未声明候选 %s，候选集合不完整"
+                "（candidate_set_complete=False），胜者唯一性未证实。"
+                % unexpected)
         elif others_unexcluded:
             out["conclusion"] = "无法判断（存在未能排除的候选）"
             out["reasons"].append(
