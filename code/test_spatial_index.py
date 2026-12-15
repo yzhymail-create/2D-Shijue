@@ -7,6 +7,7 @@
 build_observations 登记的 nodes/junctions/arcs/zones 四类召回）。
 用法：python3 code/test_spatial_index.py（项目根目录运行）
 """
+import json
 import random
 import sys
 from pathlib import Path
@@ -70,6 +71,29 @@ ok(si.bbox_candidate_pairs(neg_bbs, 6.0)
 
 # ---------- 真实 14 块观测 ----------
 import stitch_pilot as sp
+
+# CI 数据策略 B（2026-12-14）：14 块 channel_fix JSON 与骨架图
+# 是真实数据，不进仓库；缺失时显式跳过真实部分（合成 oracle
+# 对照照常跑），不合成、不冒充通过。清单见
+# docs/CI真实数据清单_20261214.md。
+_missing = []
+for _tid, _rel in sp.TILES:
+    _jp = config.ROOT / _rel
+    if not _jp.exists():
+        _missing.append(_rel)
+        continue
+    _skel = json.loads(_jp.read_text(encoding="utf-8")).get(
+        "skeleton_final_png")
+    if _skel and not (_jp.parent / _skel).exists():
+        _missing.append(str(Path(_rel).parent / _skel))
+if _missing:
+    print("SKIP 真实 14 块观测：真实块数据不在仓库（缺 %d 个文件，"
+          "首个 %s）。完整数据在本地/Dropbox，清单见 "
+          "docs/CI真实数据清单_20261214.md"
+          % (len(_missing), _missing[0]))
+    print(f"ALL PASS {N_PASS}/{N_PASS}"
+          "（仅合成部分，真实部分显式跳过）")
+    sys.exit(0)
 
 all_obs = {"arcs": [], "junctions": [], "nodes": [], "zones": [], "bx": []}
 for tid, rel in sp.TILES:
