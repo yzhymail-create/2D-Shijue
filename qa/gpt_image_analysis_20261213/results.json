@@ -5,15 +5,15 @@
     "opencv": "5.0.0",
     "numpy": "2.5.4",
     "pillow": "13.0.0",
-    "started_at_local": "2026-12-14 23:35:41",
+    "started_at_local": "2026-12-15 09:05:22",
     "root": "/home/hatch/workspace/harness_2d_reverse",
     "out_dir": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213",
     "input_manifest": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/input_manifest_frozen.json",
     "input_manifest_sha256": "dca7e706a4735944510ac7defe021559385fab7d5702f9e60812120e6456b326",
     "stitch_result_sha256": "2977f8745eb51174e2bb44a53ffa761770a26d6fc05215e7d1d84a2ecbbded0d",
     "n_global_arcs": 1005,
-    "finished_at_local": "2026-12-14 23:38:01",
-    "elapsed_seconds": 140.9,
+    "finished_at_local": "2026-12-15 09:07:39",
+    "elapsed_seconds": 137.3,
     "n_groups": 22,
     "n_completed": 22,
     "verdict_distribution_manual_truth": {
@@ -79,6 +79,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE003",
+          "CE005"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -733,6 +737,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE003",
+            "CE005"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE003 对侧无 BX 实体（只有虚拟投影点）",
             "CE005 对侧无 BX 实体（只有虚拟投影点）"
@@ -792,6 +802,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE004",
+          "CE006"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -1453,6 +1467,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE004",
+            "CE006"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE004 对侧无 BX 实体（只有虚拟投影点）",
             "CE006 对侧无 BX 实体（只有虚拟投影点）"
@@ -1512,6 +1532,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE009",
+          "CE008"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -2324,6 +2348,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE008",
+            "CE009"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE008 对侧无 BX 实体（只有虚拟投影点）",
             "CE009 对侧无 BX 实体（只有虚拟投影点）"
@@ -2383,6 +2413,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE010",
+          "CE007"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -3211,6 +3245,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE007",
+            "CE010"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE007 对侧无 BX 实体（只有虚拟投影点）",
             "CE010 对侧无 BX 实体（只有虚拟投影点）"
@@ -3270,6 +3310,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE041",
+          "CE043"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -4238,6 +4282,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE041",
+            "CE043"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE041 对侧无 BX 实体（只有虚拟投影点）",
             "CE043 对侧无 BX 实体（只有虚拟投影点）"
@@ -4300,6 +4350,10 @@
           529.225
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE055",
+          "CE058"
+        ],
         "n_tiles": 4
       },
       "focus_centroid_drawing": [
@@ -4872,6 +4926,10 @@
           534.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE061",
+          "CE062"
+        ],
         "n_tiles": 4
       },
       "focus_centroid_drawing": [
@@ -5537,6 +5595,10 @@
           534.025
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE064",
+          "CE065"
+        ],
         "n_tiles": 4
       },
       "focus_centroid_drawing": [
@@ -6539,6 +6601,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE064",
+            "CE065"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE064 对侧无 BX 实体（只有虚拟投影点）",
             "CE065 对侧无 BX 实体（只有虚拟投影点）"
@@ -6599,6 +6667,11 @@
           774.625
         ],
         "n_continuation_edges": 3,
+        "upstream_continuation_ids": [
+          "CE085",
+          "CE083",
+          "CE084"
+        ],
         "n_tiles": 4
       },
       "focus_centroid_drawing": [
@@ -7692,6 +7765,13 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE083",
+            "CE084",
+            "CE085"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE083 对侧无 BX 实体（只有虚拟投影点）",
             "CE084 对侧无 BX 实体（只有虚拟投影点）",
@@ -7757,6 +7837,11 @@
           737.5
         ],
         "n_continuation_edges": 3,
+        "upstream_continuation_ids": [
+          "CE093",
+          "CE095",
+          "CE097"
+        ],
         "n_tiles": 4
       },
       "focus_centroid_drawing": [
@@ -8288,6 +8373,11 @@
           737.5
         ],
         "n_continuation_edges": 3,
+        "upstream_continuation_ids": [
+          "CE095",
+          "CE099",
+          "CE103"
+        ],
         "n_tiles": 4
       },
       "focus_centroid_drawing": [
@@ -8818,6 +8908,11 @@
           714.25
         ],
         "n_continuation_edges": 3,
+        "upstream_continuation_ids": [
+          "CE096",
+          "CE100",
+          "CE104"
+        ],
         "n_tiles": 4
       },
       "focus_centroid_drawing": [
@@ -9344,6 +9439,11 @@
           714.25
         ],
         "n_continuation_edges": 3,
+        "upstream_continuation_ids": [
+          "CE098",
+          "CE102",
+          "CE104"
+        ],
         "n_tiles": 4
       },
       "focus_centroid_drawing": [
@@ -9866,6 +9966,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE004",
+          "CE007"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -10689,6 +10793,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE004",
+            "CE007"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE004 对侧无 BX 实体（只有虚拟投影点）",
             "CE007 对侧无 BX 实体（只有虚拟投影点）"
@@ -10748,6 +10858,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE003",
+          "CE008"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -11557,6 +11671,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE003",
+            "CE008"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE003 对侧无 BX 实体（只有虚拟投影点）",
             "CE008 对侧无 BX 实体（只有虚拟投影点）"
@@ -11616,6 +11736,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE010",
+          "CE006"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -12615,6 +12739,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE006",
+            "CE010"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE006 对侧无 BX 实体（只有虚拟投影点）",
             "CE010 对侧无 BX 实体（只有虚拟投影点）"
@@ -12674,6 +12804,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE009",
+          "CE005"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -13655,6 +13789,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE005",
+            "CE009"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE005 对侧无 BX 实体（只有虚拟投影点）",
             "CE009 对侧无 BX 实体（只有虚拟投影点）"
@@ -13714,6 +13854,10 @@
           294.0
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE047",
+          "CE043"
+        ],
         "n_tiles": 2
       },
       "focus_centroid_drawing": [
@@ -14839,6 +14983,12 @@
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
           "candidate_set_complete": true,
+          "candidate_set_upstream": [
+            "CE043",
+            "CE047"
+          ],
+          "candidate_set_upstream_missing_from_declared": [],
+          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE043 对侧无 BX 实体（只有虚拟投影点）",
             "CE047 对侧无 BX 实体（只有虚拟投影点）"
@@ -14901,6 +15051,10 @@
           714.25
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE096",
+          "CE098"
+        ],
         "n_tiles": 3
       },
       "focus_centroid_drawing": [
@@ -15321,6 +15475,10 @@
           737.5
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE093",
+          "CE099"
+        ],
         "n_tiles": 3
       },
       "focus_centroid_drawing": [
@@ -15743,6 +15901,10 @@
           714.25
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE100",
+          "CE102"
+        ],
         "n_tiles": 3
       },
       "focus_centroid_drawing": [
@@ -16177,6 +16339,10 @@
           737.5
         ],
         "n_continuation_edges": 2,
+        "upstream_continuation_ids": [
+          "CE097",
+          "CE103"
+        ],
         "n_tiles": 3
       },
       "focus_centroid_drawing": [

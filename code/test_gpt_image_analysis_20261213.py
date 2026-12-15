@@ -2,7 +2,8 @@
 """CG 量测修正 R1–R7 单元测试（2026-12-14，PR #6 审查处置；
 第二轮复审 PR #8 补 R3 unknown/缺失、R4 同窗口加权、R5 判定隔离、
 R6 manifest 完整性、R7 详细日志用例；第三轮复审 2026-12-15 补
-P1 唯一可选/集合完整性与 P2 临界 unknown 带用例）。
+P1 唯一可选/集合完整性与 P2 临界 unknown 带用例；第四轮复审
+2026-12-15 补焦点墨迹与上游权威全集核对用例）。
 
 只测纯函数与口径：compare_verdict（R1/R2/R3/R5）、coverage_fraction
 弧长口径（R4）、verify_frozen_inputs（R6）、字段命名（R5/R7 日志结构
@@ -51,12 +52,17 @@ def _ce(cid, dist, tang):
             "recomputed_arc_tangent_diff_deg": tang}
 
 
-def _card(verdict, winner=None, dup=None, declared=None):
+def _card(verdict, winner=None, dup=None, declared=None, upstream=None):
+    # upstream 默认与 declared 一致（上游全集核对通过）；双边漏项等
+    # 用例显式传 upstream 构造与 declared 的差异。
     return {"manual_truth": {"verdict": verdict, "winner_ce": winner,
                              "duplicate_ces": dup,
                              "per_ce": {c: "候选" for c in (declared or [])}},
             "continuation_edges": [{"continuation_id": c}
-                                   for c in (declared or [])]}
+                                   for c in (declared or [])],
+            "upstream_continuation_ids": (list(declared or [])
+                                          if upstream is None
+                                          else list(upstream))}
 
 
 # ---------- R1/P1/P2：唯一可选才算可区分，临界带 unknown ----------
@@ -142,6 +148,69 @@ out = g.compare_verdict(_card("合法连接", winner="CE1",
                         _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 0.30, 5.0)]))
 ok(out["conclusion"] == "无法判断（存在未能排除的候选）",
    "P2 竞争候选临界带未能排除")
+
+# ---------- 第四轮 P1：焦点墨迹 + 上游权威全集 ----------
+# 唯一 pass/其余 fail 但焦点墨迹超阈值：不能判可区分/矛盾
+out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0)],
+                             ink=3.0))
+ok(out["conclusion"] == "无法判断（焦点墨迹证据不足）"
+   and not out["flags"]["candidates_distinguishable_by_code"],
+   "P1 焦点墨迹超阈值不判可区分")
+# 焦点墨迹量测缺失同理
+out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0)],
+                             ink=None))
+ok(out["conclusion"] == "无法判断（焦点墨迹证据不足）"
+   and not out["flags"]["candidates_distinguishable_by_code"],
+   "P1 焦点墨迹缺失不判可区分")
+# 双边同时漏项：card 与 per_ce 都只有 CE1/CE2，上游全集还有 CE3，
+# 量测也只有 CE1/CE2 -> 集合不完整，不得判一致/矛盾
+out = g.compare_verdict(
+    _card("无法判断", declared=["CE1", "CE2"],
+          upstream=["CE1", "CE2", "CE3"]),
+    _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0)]))
+ok(out["conclusion"] == "无法判断（候选集合不完整）"
+   and out["flags"]["candidate_set_upstream_missing_from_declared"] == ["CE3"]
+   and out["flags"]["candidate_set_missing"] == ["CE3"]
+   and not out["flags"]["candidate_set_complete"],
+   "P1 双边同时漏项上游核对检出")
+# 声明有而上游无的候选同样使集合不完整
+out = g.compare_verdict(
+    _card("无法判断", declared=["CE1", "CE2", "CE9"],
+          upstream=["CE1", "CE2"]),
+    _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0),
+          _ce("CE9", 1.0, 40.0)]))
+ok(out["conclusion"] == "无法判断（候选集合不完整）"
+   and out["flags"]["candidate_set_declared_not_in_upstream"] == ["CE9"],
+   "P1 声明多于上游全集检出")
+# 上游全集缺失/为空：fail-closed
+out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"],
+                              upstream=[]),
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0)]))
+ok(out["conclusion"] == "无法判断（候选集合不完整）",
+   "P1 上游全集为空 fail-closed")
+_card_no_up = _card("无法判断", declared=["CE1", "CE2"])
+del _card_no_up["upstream_continuation_ids"]
+out = g.compare_verdict(_card_no_up,
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0)]))
+ok(out["conclusion"] == "无法判断（候选集合不完整）",
+   "P1 无上游全集 fail-closed")
+# 合法连接双边漏项：胜者 pass 其余 fail，但上游还有 CE3 未量测
+out = g.compare_verdict(
+    _card("合法连接", winner="CE1", declared=["CE1", "CE2"],
+          upstream=["CE1", "CE2", "CE3"]),
+    _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0)]))
+ok(out["conclusion"].startswith("无法判断")
+   and out["flags"]["candidate_set_missing"] == ["CE3"],
+   "P1 合法连接双边漏项不判一致")
+# 上游全集一致时原有判定不受影响（唯一 pass+墨迹 ok 仍判矛盾）
+out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"],
+                              upstream=["CE2", "CE1"]),
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0)]))
+ok(out["conclusion"].startswith("矛盾")
+   and out["flags"]["candidate_set_complete"],
+   "P1 上游全集一致判定不变")
 
 # ---------- R3：合法连接唯一性 ----------
 out = g.compare_verdict(_card("合法连接", winner="CE1",

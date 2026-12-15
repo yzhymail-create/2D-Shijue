@@ -988,6 +988,9 @@ def analyze_group(gid, ga_map, ce_map, tile_bbox, out_dir, group=None,
     }
     integ["window_drawing"] = card.get("window_drawing")
     integ["n_continuation_edges"] = len(card.get("continuation_edges", []))
+    integ["upstream_continuation_ids"] = (
+        list(group.get("continuation_ids") or [])
+        if group is not None else None)
     integ["n_tiles"] = len(card.get("tiles", []))
     res["integrity"] = integ
 
@@ -1230,7 +1233,10 @@ def analyze_group(gid, ga_map, ce_map, tile_bbox, out_dir, group=None,
     res["duplicate_tests"] = dup_tests
 
     # ---- F. 与 manual_truth 对照（只按脚本量出的数，阈值见文件头） ----
-    res["verdict_comparison"] = compare_verdict(card, res)
+    upstream_ids = (list(group.get("continuation_ids") or [])
+                    if group is not None else None)
+    res["verdict_comparison"] = compare_verdict(card, res,
+                                                upstream_ids=upstream_ids)
     res["overlay_png"] = "overlays/%s_overlay.png" % gid
     return res
 
@@ -1272,14 +1278,21 @@ def _candidate_state(c):
     return "unknown"
 
 
-def _candidate_set(card, mt, winner, ces):
-    """候选集合完整性公共逻辑（P1：合法连接与无法判断两分支共用，
-    须在任一分支计算结论前执行）。
+def _candidate_set(card, mt, winner, ces, upstream_ids=None):
+    """候选集合完整性公共逻辑（合法连接与无法判断两分支共用，须在任一
+    分支计算结论前执行）。
 
-    declared = 卡面 continuation_edges ∪ manual_truth.per_ce ∪ {winner}；
-    missing = 声明了却没量测到；unexpected = 量测到却未声明（含完全
-    未声明时量测到的全部候选）。任一非空或 declared 为空，集合不完整，
-    唯一性/不可区分性均无从证实，禁止判一致或矛盾。
+    declared = 卡面 continuation_edges ∪ manual_truth.per_ce ∪ {winner}。
+    第四轮复审 P1（2026-12-15）：量测候选由 card.continuation_edges
+    生成、declared 也含同一份清单，只比这两份发现不了同一候选同时从
+    card 与 per_ce 漏掉。须再与上游权威候选全集 upstream_ids
+    （stitch continuation_conflict_groups[].continuation_ids，主入口
+    传入）独立核对：上游有而 declared 无（双边同时漏项）、declared 有
+    而上游无、上游全集缺失/为空，集合均不完整。
+    missing = (declared ∪ upstream) 中没量测到的；
+    unexpected = 量测到却不在 declared ∪ upstream 的。
+    任一差异非空或 declared/upstream 为空，唯一性/不可区分性均无从
+    证实，禁止判一致或矛盾（fail-closed）。
     """
     declared = {ce["continuation_id"]
                 for ce in card.get("continuation_edges", [])
@@ -1287,17 +1300,26 @@ def _candidate_set(card, mt, winner, ces):
     declared |= set((mt.get("per_ce") or {}).keys())
     if winner:
         declared.add(winner)
-    missing = sorted(declared - set(ces))
-    unexpected = sorted(set(ces) - declared)
+    upstream = (set(upstream_ids) if upstream_ids is not None
+                else set(card.get("upstream_continuation_ids") or []))
+    upstream_missing = sorted(upstream - declared)
+    declared_extra = sorted(declared - upstream)
+    missing = sorted((declared | upstream) - set(ces))
+    unexpected = sorted(set(ces) - declared - upstream)
     states = {cid: _candidate_state(c) for cid, c in ces.items()}
     for cid in missing:
         states[cid] = "missing"
-    return {"declared": declared, "missing": missing,
-            "unexpected": unexpected, "states": states,
-            "complete": bool(declared) and not missing and not unexpected}
+    return {"declared": declared, "upstream": upstream,
+            "upstream_missing_from_declared": upstream_missing,
+            "declared_not_in_upstream": declared_extra,
+            "missing": missing, "unexpected": unexpected,
+            "states": states,
+            "complete": bool(declared) and bool(upstream)
+            and not missing and not unexpected
+            and not upstream_missing and not declared_extra}
 
 
-def compare_verdict(card, res):
+def compare_verdict(card, res, upstream_ids=None):
     mt = card.get("manual_truth") or {}
     verdict = mt.get("verdict")
     winner = mt.get("winner_ce")
@@ -1325,13 +1347,17 @@ def compare_verdict(card, res):
             if a.get("recomputed_arc_tangent_diff_deg") is not None and b.get("recomputed_arc_tangent_diff_deg") is not None:
                 diffs["tangent"] = max(diffs["tangent"], abs(a["recomputed_arc_tangent_diff_deg"] - b["recomputed_arc_tangent_diff_deg"]))
     out["flags"]["candidate_separation"] = {k: round(v, 4) for k, v in diffs.items()}
-    cand = _candidate_set(card, mt, winner, ces)
+    cand = _candidate_set(card, mt, winner, ces, upstream_ids)
     declared, missing = cand["declared"], cand["missing"]
     unexpected, states = cand["unexpected"], cand["states"]
     pass_ids = sorted(cid for cid, st in states.items() if st == "pass")
-    distinguishable = (cand["complete"] and len(pass_ids) == 1
-                       and all(st == "fail" for cid, st in states.items()
-                               if cid != pass_ids[0]))
+    unique_pass = (cand["complete"] and len(pass_ids) == 1
+                   and all(st == "fail" for cid, st in states.items()
+                           if cid != pass_ids[0]))
+    # 第四轮复审 P1：可区分还须焦点有可靠源图墨迹（ink_ok）。焦点无墨迹
+    # 或超有线阈值时，即使唯一 pass/其余 fail，也不能判代码可区分/矛盾
+    # ——几何候选再唯一，没有源图墨迹证据支撑焦点处真有线经过。
+    distinguishable = bool(unique_pass and ink_ok)
     out["flags"]["candidates_distinguishable_by_code"] = bool(distinguishable)
     if verdict in ("无法判断", "合法连接"):
         out["flags"]["candidate_states"] = states
@@ -1339,6 +1365,11 @@ def compare_verdict(card, res):
         out["flags"]["candidate_set_missing"] = missing
         out["flags"]["candidate_set_unexpected"] = unexpected
         out["flags"]["candidate_set_complete"] = cand["complete"]
+        out["flags"]["candidate_set_upstream"] = sorted(cand["upstream"])
+        out["flags"]["candidate_set_upstream_missing_from_declared"] = \
+            cand["upstream_missing_from_declared"]
+        out["flags"]["candidate_set_declared_not_in_upstream"] = \
+            cand["declared_not_in_upstream"]
     # 所缺的非几何证据：对侧 BX 实体缺失（bx_b 为空）是图像几何补不上的。
     missing_nongeometric = []
     for ce in card.get("continuation_edges", []):
@@ -1356,13 +1387,25 @@ def compare_verdict(card, res):
             # （声明 CE1/CE2 只测到 CE1 时差值为 0 是缺测，不是不可区分）。
             out["conclusion"] = "无法判断（候选集合不完整）"
             out["reasons"].append(
-                "候选集合不完整（声明 %s，缺失 %s，未声明 %s），"
+                "候选集合不完整（声明 %s，上游全集 %s，上游有而声明无 %s，"
+                "声明有而上游无 %s，量测缺失 %s，未声明量测 %s），"
                 "代码是否可区分无从证实，维持无法判断。"
-                % (sorted(declared), missing, unexpected))
+                % (sorted(declared), sorted(cand["upstream"]),
+                   cand["upstream_missing_from_declared"],
+                   cand["declared_not_in_upstream"], missing, unexpected))
+        elif unique_pass and not ink_ok:
+            out["conclusion"] = "无法判断（焦点墨迹证据不足）"
+            out["reasons"].append(
+                "候选集合完整且唯一候选 %s 可靠 pass、其余全部可靠 fail，"
+                "但焦点最近源墨迹 %s 超过有线上限 %.1f 单位（或无墨迹量测），"
+                "源图墨迹证据不足，不能判代码可区分，维持无法判断。"
+                % (pass_ids[0],
+                   ("%.3f 单位" % ink_min) if ink_min is not None else "缺失",
+                   T_FOCUS_INK_UNITS))
         elif distinguishable:
             out["conclusion"] = "矛盾：代码可区分候选边，人工判无法判断"
             out["reasons"].append(
-                "候选集合完整，恰有唯一候选 %s 可靠 pass、其余全部可靠 "
+                "候选集合完整（含上游全集核对）、焦点墨迹在有线阈值内，恰有唯一候选 %s 可靠 pass、其余全部可靠 "
                 "fail（逐候选状态 %s），代码可唯一选边；两两差参考量 %s。"
                 % (pass_ids[0], states, diffs))
         else:
