@@ -2,7 +2,7 @@
 root=/home/hatch/workspace/harness_2d_reverse out=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213
 command: code/gpt_image_analysis_20261213.py
 python: 3.12.7 opencv: 5.0.0 numpy: 2.5.4 pillow: 13.0.0
-started: 2026-12-14 13:53:09
+started: 2026-12-14 23:35:41
 输入哈希门禁（全局 stitch+源渲染图 14 项）：通过
 groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 CG013 CG014 CG015 CG016 CG017 CG018 CG019 CG020 CG021 CG022
 --- CG001 ---
@@ -12,7 +12,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE005 dist=1.6298 tangent=0.0 collinearity=78.1 state=fail
   重复检验 CE003–CE005 overlap=0.0 shorter_len=135.2 mean_perp=None dir_diff=None conclusive=True supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG001_overlay.png
 --- CG002 ---
@@ -22,7 +22,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE006 dist=1.1319 tangent=0.0 collinearity=80.4 state=fail
   重复检验 CE004–CE006 overlap=0.0 shorter_len=135.2 mean_perp=None dir_diff=None conclusive=True supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG002_overlay.png
 --- CG003 ---
@@ -32,7 +32,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE008 dist=1.6298 tangent=0.0 collinearity=0.0 state=fail
   重复检验 CE009–CE008 overlap=0.0 shorter_len=135.2 mean_perp=None dir_diff=None conclusive=True supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG003_overlay.png
 --- CG004 ---
@@ -42,7 +42,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE007 dist=1.1319 tangent=0.0 collinearity=0.0 state=fail
   重复检验 CE010–CE007 overlap=0.0 shorter_len=135.2 mean_perp=None dir_diff=None conclusive=True supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG004_overlay.png
 --- CG005 ---
@@ -52,7 +52,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE043 dist=1.5052 tangent=17.287205234782476 collinearity=17.3 state=fail
   重复检验 CE041–CE043 overlap=0.0 shorter_len=44.9 mean_perp=None dir_diff=None conclusive=True supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG005_overlay.png
 --- CG006 ---
@@ -80,11 +80,11 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
 --- CG008 ---
   输入哈希门禁：通过
   候选量测 2 条：
-    CE064 dist=0.0354 tangent=0.14795301352015144 collinearity=0.0 state=-
-    CE065 dist=0.0354 tangent=0.14795301352015144 collinearity=0.1 state=-
+    CE064 dist=0.0354 tangent=0.14795301352015144 collinearity=0.0 state=pass
+    CE065 dist=0.0354 tangent=0.14795301352015144 collinearity=0.1 state=pass
   重复检验 CE064–CE065 overlap=1.0 shorter_len=50.0 mean_perp=0.0006 dir_diff=0.0 conclusive=True supports=True
   status=完成 conclusion=一致（代码亦无法区分）
-  原因：候选边在附着间距、局部弧切线差两项决策指标上均在区分阈值内，代码同样无法选边；接续共线性为参考量，不参与判定。
+  原因：候选集合完整，但无唯一可靠 pass 候选（逐候选状态 {'CE064': 'pass', 'CE065': 'pass'}：pass 须 d<=0.125、fail 须 d>0.375 或切线差>15°，其间为 unknown），代码同样无法选边；两两差与接续共线性为参考量，不参与判定。
   原因：所缺证据是非几何的：CE064 对侧无 BX 实体（只有虚拟投影点）；CE065 对侧无 BX 实体（只有虚拟投影点）；图像几何补不上，维持无法判断。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG008_overlay.png
@@ -98,7 +98,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
   重复检验 CE085–CE084 overlap=0.0 shorter_len=6.1 mean_perp=None dir_diff=None conclusive=False supports=False
   重复检验 CE083–CE084 overlap=0.0 shorter_len=6.1 mean_perp=None dir_diff=None conclusive=False supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG009_overlay.png
 --- CG010 ---
@@ -168,7 +168,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE007 dist=1.1319 tangent=0.0 collinearity=0.0 state=fail
   重复检验 CE004–CE007 overlap=0.0 shorter_len=73.4 mean_perp=None dir_diff=None conclusive=True supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG014_overlay.png
 --- CG015 ---
@@ -178,7 +178,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE008 dist=1.6298 tangent=0.0 collinearity=0.0 state=fail
   重复检验 CE003–CE008 overlap=0.0 shorter_len=73.4 mean_perp=None dir_diff=None conclusive=True supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG015_overlay.png
 --- CG016 ---
@@ -188,7 +188,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE006 dist=1.1319 tangent=0.0 collinearity=81.5 state=fail
   重复检验 CE010–CE006 overlap=0.0 shorter_len=73.4 mean_perp=None dir_diff=None conclusive=True supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG016_overlay.png
 --- CG017 ---
@@ -198,7 +198,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE005 dist=1.6298 tangent=0.0 collinearity=80.9 state=fail
   重复检验 CE009–CE005 overlap=0.0 shorter_len=73.4 mean_perp=None dir_diff=None conclusive=True supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG017_overlay.png
 --- CG018 ---
@@ -208,7 +208,7 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
     CE043 dist=1.5052 tangent=17.287205234782476 collinearity=17.3 state=fail
   重复检验 CE047–CE043 overlap=0.0 shorter_len=2.4 mean_perp=None dir_diff=None conclusive=False supports=False
   status=完成 conclusion=一致
-  原因：胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG018_overlay.png
 --- CG019 ---
@@ -255,8 +255,8 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
   原因：duplicate_ces ['CE097', 'CE103'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG022_overlay.png
-finished: 2026-12-14 13:55:33
-elapsed_seconds: 143.8
+finished: 2026-12-14 23:38:01
+elapsed_seconds: 140.9
 groups: 22 completed: 22
 verdict_distribution_manual_truth: {'合法连接': 11, '重复观测': 10, '无法判断': 1}
 verdict_comparison_distribution: {'一致': 20, '一致（代码亦无法区分）': 1, '无法判断（预期边失败：CE095–CE103）': 1}
@@ -283,6 +283,6 @@ verdict_comparison_distribution: {'一致': 20, '一致（代码亦无法区分�
 终态 CG021 status=完成 conclusion=一致 fail_class=None
 终态 CG022 status=完成 conclusion=一致 fail_class=None
 exit_code: 0
-== 完成：22/22 组，退出码 0，耗时 143.8s ==
+== 完成：22/22 组，退出码 0，耗时 140.9s ==
 results: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/results.json
 table: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/report_table.md

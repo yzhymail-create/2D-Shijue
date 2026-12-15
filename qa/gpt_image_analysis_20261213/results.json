@@ -5,15 +5,15 @@
     "opencv": "5.0.0",
     "numpy": "2.5.4",
     "pillow": "13.0.0",
-    "started_at_local": "2026-12-14 13:53:09",
+    "started_at_local": "2026-12-14 23:35:41",
     "root": "/home/hatch/workspace/harness_2d_reverse",
     "out_dir": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213",
     "input_manifest": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/input_manifest_frozen.json",
     "input_manifest_sha256": "dca7e706a4735944510ac7defe021559385fab7d5702f9e60812120e6456b326",
     "stitch_result_sha256": "2977f8745eb51174e2bb44a53ffa761770a26d6fc05215e7d1d84a2ecbbded0d",
     "n_global_arcs": 1005,
-    "finished_at_local": "2026-12-14 13:55:33",
-    "elapsed_seconds": 143.8,
+    "finished_at_local": "2026-12-14 23:38:01",
+    "elapsed_seconds": 140.9,
     "n_groups": 22,
     "n_completed": 22,
     "verdict_distribution_manual_truth": {
@@ -711,7 +711,7 @@
         "winner_ce": "CE003",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -722,10 +722,6 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE003 对侧无 BX 实体（只有虚拟投影点）",
-            "CE005 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE003": "pass",
             "CE005": "fail"
@@ -736,7 +732,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE003 对侧无 BX 实体（只有虚拟投影点）",
+            "CE005 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG001_overlay.png",
@@ -1431,7 +1431,7 @@
         "winner_ce": "CE004",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -1442,10 +1442,6 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE004 对侧无 BX 实体（只有虚拟投影点）",
-            "CE006 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE004": "pass",
             "CE006": "fail"
@@ -1456,7 +1452,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE004 对侧无 BX 实体（只有虚拟投影点）",
+            "CE006 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG002_overlay.png",
@@ -2302,7 +2302,7 @@
         "winner_ce": "CE009",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -2313,10 +2313,6 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE008 对侧无 BX 实体（只有虚拟投影点）",
-            "CE009 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE009": "pass",
             "CE008": "fail"
@@ -2327,7 +2323,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE008 对侧无 BX 实体（只有虚拟投影点）",
+            "CE009 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG003_overlay.png",
@@ -3189,7 +3189,7 @@
         "winner_ce": "CE010",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -3200,10 +3200,6 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE007 对侧无 BX 实体（只有虚拟投影点）",
-            "CE010 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE010": "pass",
             "CE007": "fail"
@@ -3214,7 +3210,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE007 对侧无 BX 实体（只有虚拟投影点）",
+            "CE010 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG004_overlay.png",
@@ -4216,7 +4216,7 @@
         "winner_ce": "CE041",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -4227,10 +4227,6 @@
             "tangent": 17.192
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE041 对侧无 BX 实体（只有虚拟投影点）",
-            "CE043 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE041": "pass",
             "CE043": "fail"
@@ -4241,7 +4237,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE041 对侧无 BX 实体（只有虚拟投影点）",
+            "CE043 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG005_overlay.png",
@@ -6516,7 +6516,7 @@
         "winner_ce": null,
         "conclusion": "一致（代码亦无法区分）",
         "reasons": [
-          "候选边在附着间距、局部弧切线差两项决策指标上均在区分阈值内，代码同样无法选边；接续共线性为参考量，不参与判定。",
+          "候选集合完整，但无唯一可靠 pass 候选（逐候选状态 {'CE064': 'pass', 'CE065': 'pass'}：pass 须 d<=0.125、fail 须 d>0.375 或切线差>15°，其间为 unknown），代码同样无法选边；两两差与接续共线性为参考量，不参与判定。",
           "所缺证据是非几何的：CE064 对侧无 BX 实体（只有虚拟投影点）；CE065 对侧无 BX 实体（只有虚拟投影点）；图像几何补不上，维持无法判断。"
         ],
         "flags": {
@@ -6528,6 +6528,17 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": false,
+          "candidate_states": {
+            "CE064": "pass",
+            "CE065": "pass"
+          },
+          "candidate_set_declared": [
+            "CE064",
+            "CE065"
+          ],
+          "candidate_set_missing": [],
+          "candidate_set_unexpected": [],
+          "candidate_set_complete": true,
           "missing_nongeometric_evidence": [
             "CE064 对侧无 BX 实体（只有虚拟投影点）",
             "CE065 对侧无 BX 实体（只有虚拟投影点）"
@@ -7657,7 +7668,7 @@
         "winner_ce": "CE085",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -7668,11 +7679,6 @@
             "tangent": 2.9986
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE083 对侧无 BX 实体（只有虚拟投影点）",
-            "CE084 对侧无 BX 实体（只有虚拟投影点）",
-            "CE085 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE085": "pass",
             "CE083": "fail",
@@ -7685,7 +7691,12 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE083 对侧无 BX 实体（只有虚拟投影点）",
+            "CE084 对侧无 BX 实体（只有虚拟投影点）",
+            "CE085 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG009_overlay.png",
@@ -10656,7 +10667,7 @@
         "winner_ce": "CE004",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -10667,10 +10678,6 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE004 对侧无 BX 实体（只有虚拟投影点）",
-            "CE007 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE004": "pass",
             "CE007": "fail"
@@ -10681,7 +10688,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE004 对侧无 BX 实体（只有虚拟投影点）",
+            "CE007 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG014_overlay.png",
@@ -11524,7 +11535,7 @@
         "winner_ce": "CE003",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -11535,10 +11546,6 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE003 对侧无 BX 实体（只有虚拟投影点）",
-            "CE008 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE003": "pass",
             "CE008": "fail"
@@ -11549,7 +11556,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE003 对侧无 BX 实体（只有虚拟投影点）",
+            "CE008 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG015_overlay.png",
@@ -12582,7 +12593,7 @@
         "winner_ce": "CE010",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -12593,10 +12604,6 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE006 对侧无 BX 实体（只有虚拟投影点）",
-            "CE010 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE010": "pass",
             "CE006": "fail"
@@ -12607,7 +12614,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE006 对侧无 BX 实体（只有虚拟投影点）",
+            "CE010 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG016_overlay.png",
@@ -13622,7 +13633,7 @@
         "winner_ce": "CE009",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -13633,10 +13644,6 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE005 对侧无 BX 实体（只有虚拟投影点）",
-            "CE009 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE009": "pass",
             "CE005": "fail"
@@ -13647,7 +13654,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE005 对侧无 BX 实体（只有虚拟投影点）",
+            "CE009 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG017_overlay.png",
@@ -14806,7 +14817,7 @@
         "winner_ce": "CE047",
         "conclusion": "一致",
         "reasons": [
-          "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，其余候选全部 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
+          "胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -14817,10 +14828,6 @@
             "tangent": 17.2872
           },
           "candidates_distinguishable_by_code": true,
-          "missing_nongeometric_evidence": [
-            "CE043 对侧无 BX 实体（只有虚拟投影点）",
-            "CE047 对侧无 BX 实体（只有虚拟投影点）"
-          ],
           "candidate_states": {
             "CE047": "pass",
             "CE043": "fail"
@@ -14831,7 +14838,11 @@
           ],
           "candidate_set_missing": [],
           "candidate_set_unexpected": [],
-          "candidate_set_complete": true
+          "candidate_set_complete": true,
+          "missing_nongeometric_evidence": [
+            "CE043 对侧无 BX 实体（只有虚拟投影点）",
+            "CE047 对侧无 BX 实体（只有虚拟投影点）"
+          ]
         }
       },
       "overlay_png": "overlays/CG018_overlay.png",

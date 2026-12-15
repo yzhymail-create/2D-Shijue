@@ -77,13 +77,25 @@ T_DIST_SMALL_UNITS = 0.25     # 附着点间距判“贴合”的上限（图纸
                               # 附着点坐标经像素取整（0.125 单位/像素），复算值与存值在小间距时
                               # 差 0.05~0.125 单位（1 像素内），故上限取 2 像素，见报告 §口径差异。
 T_TANGENT_ALIGN_DEG = 15.0    # 弧切线方向差判“同向”的上限
-T_TANGENT_SEPARATE_DEG = 3.0  # 两候选边切线差之差判“可区分”的下限
-T_DIST_SEPARATE_UNITS = 0.25  # 两候选边附着间距之差判“可区分”的误差界（图纸单位）：
+T_TANGENT_SEPARATE_DEG = 3.0  # 两候选边切线差之差参考界（2026-12-15 起只作参考量，
+                              # 不再单独判“可区分”，见 T_DIST_SEPARATE_UNITS 注）
+T_DIST_SEPARATE_UNITS = 0.25  # 两候选边附着间距之差的参考误差界（图纸单位）：
                               # 坐标精度 0.125 单位/像素，单个间距量化差约 ±0.125，
-                              # 两间距之差误差界取 0.25（2 像素，与贴合上限同口径）；
-                              # 差异须严格超过误差界才可区分，界内判无法区分。
-                              # （2026-12-14 GPT 自动复审 R1：旧 0.01 阈值远小于
-                              # 坐标精度，0.02 差异仅 0.16 像素，不能算可区分。）
+                              # 两间距之差误差界取 0.25（2 像素，与贴合上限同口径）。
+                              # 注意（2026-12-15 GPT 第三轮复审 P1）：间距差超此界
+                              # 本身不能证明存在唯一可选候选（反例：三候选距离
+                              # 0.60/1.00/1.05 全部不合法，最大差 0.45 却无一可选），
+                              # 故 candidate_separation 只作参考量；“代码可区分”
+                              # 须恰有一候选可靠 pass、其余全部可靠 fail 且候选
+                              # 集合完整（见 _candidate_state/_candidate_set）。
+# P2（2026-12-15 GPT 第三轮复审）：0.25 不是已吸收量化误差的工程容差，
+# 而是名义贴合阈值；单个间距量化不确定度 ±0.125 须显式建 unknown 带：
+#   d <= 0.25-0.125=0.125        可靠 pass（真值上界仍 <=0.25）
+#   0.125 < d <= 0.25+0.125=0.375 unknown（真值可能跨过 0.25，不硬切分）
+#   d > 0.375                     可靠 fail（真值下界仍 >0.25）
+T_DIST_QUANT_UNCERTAINTY_UNITS = 0.125
+T_DIST_PASS_MAX_UNITS = T_DIST_SMALL_UNITS - T_DIST_QUANT_UNCERTAINTY_UNITS
+T_DIST_FAIL_MIN_UNITS = T_DIST_SMALL_UNITS + T_DIST_QUANT_UNCERTAINTY_UNITS
 T_FOCUS_INK_UNITS = 2.0       # 焦点处最近墨迹距离判“有线经过”的上限
 T_DUP_OVERLAP = 0.80          # 重复观测：短弧被覆盖比例下限
 T_DUP_PERP_UNITS = 0.50       # 重复观测：平均垂距上限（图纸单位）
@@ -1241,6 +1253,50 @@ def _max_source_ink_clusters_at_radius(res, radius_px):
     return best
 
 
+def _candidate_state(c):
+    """逐候选 pass/fail/unknown（2026-12-15 GPT 第三轮复审 P1/P2）。
+
+    距离按名义阈值 0.25 ± 量化不确定度 0.125 建 unknown 带，不硬切分：
+    d<=0.125 可靠 pass；d>0.375 可靠 fail；其间 unknown（真值可能跨阈值）。
+    切线差无量化带口径，>15° 直接 fail；量测缺失为 unknown。
+    unknown 不是 fail，不能作为排除竞争候选的证据。
+    """
+    d = c.get("recomputed_dist_units")
+    t = c.get("recomputed_arc_tangent_diff_deg")
+    if d is None or t is None:
+        return "unknown"
+    if t > T_TANGENT_ALIGN_DEG or d > T_DIST_FAIL_MIN_UNITS:
+        return "fail"
+    if d <= T_DIST_PASS_MAX_UNITS:
+        return "pass"
+    return "unknown"
+
+
+def _candidate_set(card, mt, winner, ces):
+    """候选集合完整性公共逻辑（P1：合法连接与无法判断两分支共用，
+    须在任一分支计算结论前执行）。
+
+    declared = 卡面 continuation_edges ∪ manual_truth.per_ce ∪ {winner}；
+    missing = 声明了却没量测到；unexpected = 量测到却未声明（含完全
+    未声明时量测到的全部候选）。任一非空或 declared 为空，集合不完整，
+    唯一性/不可区分性均无从证实，禁止判一致或矛盾。
+    """
+    declared = {ce["continuation_id"]
+                for ce in card.get("continuation_edges", [])
+                if ce.get("continuation_id")}
+    declared |= set((mt.get("per_ce") or {}).keys())
+    if winner:
+        declared.add(winner)
+    missing = sorted(declared - set(ces))
+    unexpected = sorted(set(ces) - declared)
+    states = {cid: _candidate_state(c) for cid, c in ces.items()}
+    for cid in missing:
+        states[cid] = "missing"
+    return {"declared": declared, "missing": missing,
+            "unexpected": unexpected, "states": states,
+            "complete": bool(declared) and not missing and not unexpected}
+
+
 def compare_verdict(card, res):
     mt = card.get("manual_truth") or {}
     verdict = mt.get("verdict")
@@ -1253,10 +1309,12 @@ def compare_verdict(card, res):
     out["flags"] = {"focus_nearest_ink_units_min": ink_min,
                     "focus_ink_within_2_units": ink_ok,
                     "source_ink_radial_clusters_at_r24px": incident24}
-    # 候选边可区分性：两两比较决策相关指标（附着间距、局部弧切线差）。
-    # 覆盖率不列入：它随弧长变化（两候选边重叠长度相同、弧长不同时覆盖率必不同），
-    # 不能用来选边（CG008：重叠长度同为 176.4px，覆盖率 0.441 vs 0.248 只是弧长差）。
-    # 接续共线性也不列入：弧在焦点外 10 单位内拐弯时它不可信，只作参考量。
+    # 候选边间距/切线两两差只作参考量：覆盖率随弧长变化不能选边
+    # （CG008 重叠长度同为 176.4px，覆盖率 0.441 vs 0.248 只是弧长差），
+    # 接续共线性在焦点外拐弯时不可信，同样只作参考量。
+    # P1（2026-12-15）：最大两两差超阈值不能证明唯一可选（0.60/1.00/1.05
+    # 全部不合法时最大差 0.45 却无一可选）；“代码可区分”须候选集合完整、
+    # 恰有一候选可靠 pass 且其余全部可靠 fail。
     meas = list(ces.values())
     diffs = {"dist": 0.0, "tangent": 0.0}
     for i in range(len(meas)):
@@ -1267,11 +1325,21 @@ def compare_verdict(card, res):
             if a.get("recomputed_arc_tangent_diff_deg") is not None and b.get("recomputed_arc_tangent_diff_deg") is not None:
                 diffs["tangent"] = max(diffs["tangent"], abs(a["recomputed_arc_tangent_diff_deg"] - b["recomputed_arc_tangent_diff_deg"]))
     out["flags"]["candidate_separation"] = {k: round(v, 4) for k, v in diffs.items()}
-    distinguishable = (diffs["dist"] > T_DIST_SEPARATE_UNITS
-                       or diffs["tangent"] > T_TANGENT_SEPARATE_DEG)
+    cand = _candidate_set(card, mt, winner, ces)
+    declared, missing = cand["declared"], cand["missing"]
+    unexpected, states = cand["unexpected"], cand["states"]
+    pass_ids = sorted(cid for cid, st in states.items() if st == "pass")
+    distinguishable = (cand["complete"] and len(pass_ids) == 1
+                       and all(st == "fail" for cid, st in states.items()
+                               if cid != pass_ids[0]))
     out["flags"]["candidates_distinguishable_by_code"] = bool(distinguishable)
-    # 所缺的非几何证据：对侧 BX 实体缺失（bx_b 为空）是图像几何补不上的，
-    # 即使几何支持直连也不能因此推翻“无法判断”。
+    if verdict in ("无法判断", "合法连接"):
+        out["flags"]["candidate_states"] = states
+        out["flags"]["candidate_set_declared"] = sorted(declared)
+        out["flags"]["candidate_set_missing"] = missing
+        out["flags"]["candidate_set_unexpected"] = unexpected
+        out["flags"]["candidate_set_complete"] = cand["complete"]
+    # 所缺的非几何证据：对侧 BX 实体缺失（bx_b 为空）是图像几何补不上的。
     missing_nongeometric = []
     for ce in card.get("continuation_edges", []):
         if not ce.get("bx_b"):
@@ -1283,42 +1351,35 @@ def compare_verdict(card, res):
         out["reasons"].append("manual_truth.verdict 为未标注，无对照基准。")
         return out
     if verdict == "无法判断":
-        if not distinguishable:
+        if not cand["complete"]:
+            # P1：集合不完整时差值再小也不能判“代码亦无法区分”
+            # （声明 CE1/CE2 只测到 CE1 时差值为 0 是缺测，不是不可区分）。
+            out["conclusion"] = "无法判断（候选集合不完整）"
+            out["reasons"].append(
+                "候选集合不完整（声明 %s，缺失 %s，未声明 %s），"
+                "代码是否可区分无从证实，维持无法判断。"
+                % (sorted(declared), missing, unexpected))
+        elif distinguishable:
+            out["conclusion"] = "矛盾：代码可区分候选边，人工判无法判断"
+            out["reasons"].append(
+                "候选集合完整，恰有唯一候选 %s 可靠 pass、其余全部可靠 "
+                "fail（逐候选状态 %s），代码可唯一选边；两两差参考量 %s。"
+                % (pass_ids[0], states, diffs))
+        else:
             out["conclusion"] = "一致（代码亦无法区分）"
-            out["reasons"].append("候选边在附着间距、局部弧切线差两项决策指标上均在区分阈值内，代码同样无法选边；接续共线性为参考量，不参与判定。")
+            out["reasons"].append(
+                "候选集合完整，但无唯一可靠 pass 候选（逐候选状态 %s："
+                "pass 须 d<=%.3f、fail 须 d>%.3f 或切线差>%.0f°，其间为 "
+                "unknown），代码同样无法选边；两两差与接续共线性为参考量，"
+                "不参与判定。"
+                % (states, T_DIST_PASS_MAX_UNITS, T_DIST_FAIL_MIN_UNITS,
+                   T_TANGENT_ALIGN_DEG))
             if missing_nongeometric:
                 out["reasons"].append("所缺证据是非几何的：%s；图像几何补不上，维持无法判断。" % "；".join(sorted(set(missing_nongeometric))))
-        else:
-            out["conclusion"] = "矛盾：代码可区分候选边，人工判无法判断"
-            out["reasons"].append("复算指标超出区分阈值：%s。" % diffs)
         return out
     if verdict == "合法连接":
-        # R3（2026-12-14 第二轮复审收紧）：逐候选 pass/fail/unknown，
-        # unknown 不是 fail，不能排除竞争候选；候选集合须完整。
-        # 只有胜者 pass、其余候选全部 fail 且集合完整，才判一致。
-        def _cand_state(c):
-            d = c.get("recomputed_dist_units")
-            t = c.get("recomputed_arc_tangent_diff_deg")
-            if d is None or t is None:
-                return "unknown"
-            return ("pass" if d <= T_DIST_SMALL_UNITS
-                    and t <= T_TANGENT_ALIGN_DEG else "fail")
-        declared = {ce["continuation_id"]
-                    for ce in card.get("continuation_edges", [])
-                    if ce.get("continuation_id")}
-        declared |= set((mt.get("per_ce") or {}).keys())
-        if winner:
-            declared.add(winner)
-        missing = sorted(declared - set(ces)) if declared else []
-        unexpected = sorted(set(ces) - declared) if declared else []
-        states = {cid: _cand_state(c) for cid, c in ces.items()}
-        for cid in missing:
-            states[cid] = "missing"
-        out["flags"]["candidate_states"] = states
-        out["flags"]["candidate_set_declared"] = sorted(declared)
-        out["flags"]["candidate_set_missing"] = missing
-        out["flags"]["candidate_set_unexpected"] = unexpected
-        out["flags"]["candidate_set_complete"] = not missing and not unexpected
+        # R3 + P1/P2：只有胜者可靠 pass、其余候选全部可靠 fail 且集合
+        # 完整，才判一致；unknown（含临界量化带）不是 fail。
         w = ces.get(winner) if winner else None
         if w is None:
             out["conclusion"] = "无法判断（胜者候选缺失）"
@@ -1326,17 +1387,30 @@ def compare_verdict(card, res):
                 "胜者 %s 不在复算表中（声明候选 %s，缺失 %s），"
                 "唯一性无从证实。" % (winner, sorted(declared), missing))
             return out
-        winner_state = states.get(winner)
-        if winner_state == "unknown":
-            out["conclusion"] = "无法判断（胜者量测缺失）"
-            out["reasons"].append(
-                "胜者 %s 附着间距/弧切线差量测缺失（unknown），"
-                "不能判一致。" % winner)
+        if states.get(winner) == "unknown":
+            if (w.get("recomputed_dist_units") is None
+                    or w.get("recomputed_arc_tangent_diff_deg") is None):
+                out["conclusion"] = "无法判断（胜者量测缺失）"
+                out["reasons"].append(
+                    "胜者 %s 附着间距/弧切线差量测缺失（unknown），"
+                    "不能判一致。" % winner)
+            else:
+                out["conclusion"] = "无法判断（胜者处于临界 unknown 带）"
+                out["reasons"].append(
+                    "胜者 %s 附着间距 %.4f 单位落在名义阈值 %.2f±量化"
+                    "不确定度 %.3f 的 unknown 带（%.3f, %.3f] 内，真值可能"
+                    "跨过阈值，不能可靠判 pass。"
+                    % (winner, w["recomputed_dist_units"],
+                       T_DIST_SMALL_UNITS, T_DIST_QUANT_UNCERTAINTY_UNITS,
+                       T_DIST_PASS_MAX_UNITS, T_DIST_FAIL_MIN_UNITS))
             return out
         problems = []
-        if w["recomputed_dist_units"] > T_DIST_SMALL_UNITS:
-            problems.append("胜者附着间距 %.4f 单位，超过贴合上限 %.2f"
-                            % (w["recomputed_dist_units"], T_DIST_SMALL_UNITS))
+        if w["recomputed_dist_units"] > T_DIST_FAIL_MIN_UNITS:
+            problems.append(
+                "胜者附着间距 %.4f 单位，超过可靠 fail 下限 %.3f"
+                "（名义阈值 %.2f+量化不确定度 %.3f）"
+                % (w["recomputed_dist_units"], T_DIST_FAIL_MIN_UNITS,
+                   T_DIST_SMALL_UNITS, T_DIST_QUANT_UNCERTAINTY_UNITS))
         if w["recomputed_arc_tangent_diff_deg"] > T_TANGENT_ALIGN_DEG:
             problems.append("胜者弧切线差 %s°，超过同向上限 %.0f°"
                             % (w["recomputed_arc_tangent_diff_deg"],
@@ -1357,7 +1431,7 @@ def compare_verdict(card, res):
         if others_pass:
             out["conclusion"] = "无法判断（多候选均满足胜者条件，无法区分）"
             out["reasons"].append(
-                "胜者 %s 通过，但候选 %s 同样满足附着间距/弧切线差阈值，"
+                "胜者 %s 通过，但候选 %s 同样可靠 pass，"
                 "唯一性不成立，代码无法区分。" % (winner, others_pass))
         elif unexpected:
             out["conclusion"] = "无法判断（存在未声明候选）"
@@ -1374,9 +1448,10 @@ def compare_verdict(card, res):
         else:
             out["conclusion"] = "一致"
             out["reasons"].append(
-                "胜者附着间距、弧切线差、焦点墨迹三项均在阈值内，"
-                "其余候选全部 fail 且候选集合完整，胜者唯一通过"
-                "（逐候选状态见 flags.candidate_states）。")
+                "胜者可靠 pass（附着间距<=%.3f、弧切线差<=%.0f°）、焦点墨迹"
+                "在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一"
+                "通过（逐候选状态见 flags.candidate_states）。"
+                % (T_DIST_PASS_MAX_UNITS, T_TANGENT_ALIGN_DEG))
         return out
     if verdict == "重复观测":
         # R2：按 manual_truth.duplicate_ces 建预期关系图，逐边输出

@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """CG 量测修正 R1–R7 单元测试（2026-12-14，PR #6 审查处置；
 第二轮复审 PR #8 补 R3 unknown/缺失、R4 同窗口加权、R5 判定隔离、
-R6 manifest 完整性、R7 详细日志用例）。
+R6 manifest 完整性、R7 详细日志用例；第三轮复审 2026-12-15 补
+P1 唯一可选/集合完整性与 P2 临界 unknown 带用例）。
 
 只测纯函数与口径：compare_verdict（R1/R2/R3/R5）、coverage_fraction
 弧长口径（R4）、verify_frozen_inputs（R6）、字段命名（R5/R7 日志结构
@@ -58,28 +59,89 @@ def _card(verdict, winner=None, dup=None, declared=None):
                                    for c in (declared or [])]}
 
 
-# ---------- R1：共线性不是决策指标 ----------
-out = g.compare_verdict(_card("无法判断"),
+# ---------- R1/P1/P2：唯一可选才算可区分，临界带 unknown ----------
+# CG008 型：两候选均可靠 pass，无唯一可选 -> 代码亦无法区分
+out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"]),
                         _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 0.105, 6.0)]))
 ok(out["conclusion"] == "一致（代码亦无法区分）", "R1 CG008 型维持无法区分")
-ok("三项决策指标" not in " ".join(out["reasons"])
-   and "参考量" in " ".join(out["reasons"]), "R1 原因文本不称共线性为决策指标")
-out = g.compare_verdict(_card("无法判断"),
+ok("参考量" in " ".join(out["reasons"]), "R1 原因文本称两两差/共线性为参考量")
+# 切线差之差超旧参考界也不能选边：两候选均 pass（切线差均 <=15°）
+out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"]),
                         _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 0.10, 9.0)]))
-ok(out["conclusion"].startswith("矛盾"), "R1 切线差超区分阈值可区分")
-# GPT 自动复审 R1：不确定度感知阈值，误差界 0.25 单位（2 像素）内不可区分
-for _diff in (0.01, 0.02, 0.125, 0.2, 0.25):
-    out = g.compare_verdict(_card("无法判断"),
+ok(out["conclusion"] == "一致（代码亦无法区分）"
+   and not out["flags"]["candidates_distinguishable_by_code"],
+   "P1 切线差之差超参考界但双 pass 不可区分")
+# 间距差在误差界内/外均不单独决定：CE2 落 unknown 带时不可排除
+for _diff in (0.01, 0.02, 0.125, 0.2, 0.25, 0.26):
+    out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"]),
                             _res([_ce("CE1", 0.10, 5.0),
                                   _ce("CE2", 0.10 + _diff, 5.0)]))
     ok(out["conclusion"] == "一致（代码亦无法区分）"
        and not out["flags"]["candidates_distinguishable_by_code"],
-       "R1 间距差 %.3f 在误差界内不可区分" % _diff)
-out = g.compare_verdict(_card("无法判断"),
-                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 0.36, 5.0)]))
+       "P1/P2 间距差 %.3f 时 CE2 未可靠排除不可区分" % _diff)
+# 唯一可靠 pass + 其余可靠 fail + 集合完整 -> 矛盾（代码可区分）
+out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 0.51, 5.0)]))
 ok(out["conclusion"].startswith("矛盾")
    and out["flags"]["candidates_distinguishable_by_code"],
-   "R1 间距差 0.26 超误差界可区分")
+   "P1 唯一 pass 其余 fail 可区分")
+# GPT 第三轮反例：三候选 0.60/1.00/1.05、切线差均 25°，最大差 0.45
+# 全部不合法，无唯一可选，不得把人工无法判断改成矛盾
+out = g.compare_verdict(
+    _card("无法判断", declared=["CE1", "CE2", "CE3"]),
+    _res([_ce("CE1", 0.60, 25.0), _ce("CE2", 1.00, 25.0),
+          _ce("CE3", 1.05, 25.0)]))
+ok(out["conclusion"] == "一致（代码亦无法区分）"
+   and not out["flags"]["candidates_distinguishable_by_code"]
+   and out["flags"]["candidate_separation"]["dist"] == 0.45,
+   "P1 GPT 反例三候选全 fail 不判矛盾")
+# P1 集合完整性：声明 CE1/CE2 只测到 CE1，差值 0 是缺测不是不可区分
+out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.10, 5.0)]))
+ok(out["conclusion"] == "无法判断（候选集合不完整）"
+   and out["flags"]["candidate_set_missing"] == ["CE2"]
+   and out["flags"]["candidate_states"]["CE2"] == "missing"
+   and not out["flags"]["candidate_set_complete"],
+   "P1 无法判断分支查 missing")
+# 未声明候选同样使集合不完整，即使量测内已有唯一 pass
+out = g.compare_verdict(_card("无法判断", declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0),
+                              _ce("CE9", 1.0, 40.0)]))
+ok(out["conclusion"] == "无法判断（候选集合不完整）"
+   and out["flags"]["candidate_set_unexpected"] == ["CE9"],
+   "P1 无法判断分支查 unexpected")
+# 完全未声明候选集合：fail-closed，不判一致/矛盾
+out = g.compare_verdict(_card("无法判断"),
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 1.0, 40.0)]))
+ok(out["conclusion"] == "无法判断（候选集合不完整）",
+   "P1 未声明候选集合 fail-closed")
+# P2 unknown 带边界：0.125 可靠 pass、(0.125,0.375] unknown、>0.375 fail
+for _d, _st in ((0.0, "pass"), (0.125, "pass"), (0.126, "unknown"),
+                (0.25, "unknown"), (0.375, "unknown"), (0.376, "fail")):
+    ok(g._candidate_state(_ce("CE1", _d, 5.0)) == _st,
+       "P2 距离 %.3f 状态 %s" % (_d, _st))
+ok(g._candidate_state(_ce("CE1", 0.10, 15.0)) == "pass"
+   and g._candidate_state(_ce("CE1", 0.10, 15.1)) == "fail"
+   and g._candidate_state(_ce("CE1", None, 5.0)) == "unknown",
+   "P2 切线边界与量测缺失状态")
+# 合法连接胜者落 unknown 带（0.2/0.3）判无法判断，不判一致也不判矛盾；
+# 胜者可靠 fail（0.376）才判矛盾
+for _d in (0.2, 0.3, 0.375):
+    out = g.compare_verdict(_card("合法连接", winner="CE1",
+                                  declared=["CE1", "CE2"]),
+                            _res([_ce("CE1", _d, 5.0), _ce("CE2", 1.0, 40.0)]))
+    ok(out["conclusion"] == "无法判断（胜者处于临界 unknown 带）",
+       "P2 胜者距离 %.3f 临界带判无法判断" % _d)
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.376, 5.0), _ce("CE2", 1.0, 40.0)]))
+ok(out["conclusion"] == "矛盾", "P2 胜者距离 0.376 可靠 fail 判矛盾")
+# 竞争候选落 unknown 带不能被排除
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.10, 5.0), _ce("CE2", 0.30, 5.0)]))
+ok(out["conclusion"] == "无法判断（存在未能排除的候选）",
+   "P2 竞争候选临界带未能排除")
 
 # ---------- R3：合法连接唯一性 ----------
 out = g.compare_verdict(_card("合法连接", winner="CE1",
