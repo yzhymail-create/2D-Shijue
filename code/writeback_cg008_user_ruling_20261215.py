@@ -61,10 +61,11 @@ def main():
     new = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
     if entry != new:
         man["files"][CARD_REL] = new
-        man["note"] = man.get("note", "") + (
-            " CG008 v1 真值 JSON 于 2026-12-16 按用户 2026-12-15 拍板"
-            "写回（无法判断→重复观测，旧值保留审计字段），"
-            "冻结值同步更新。")
+        _sentence = (" CG008 v1 真值 JSON 于 2026-12-16 按用户 2026-12-15 拍板"
+                     "写回（无法判断→重复观测，旧值保留审计字段），"
+                     "冻结值同步更新。")
+        if _sentence.strip() not in man.get("note", ""):
+            man["note"] = man.get("note", "") + _sentence
         man_path.write_text(
             json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
         print("manifest updated", new)
