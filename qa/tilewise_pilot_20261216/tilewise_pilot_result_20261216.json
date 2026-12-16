@@ -1,0 +1,3380 @@
+{
+ "overlap_identity": {
+  "A-B": {
+   "overlap_bbox": [
+    25890,
+    850,
+    25950,
+    1150
+   ],
+   "shape": [
+    2400,
+    480
+   ],
+   "diff_px": 0,
+   "ink_px": 42129
+  },
+  "A-C": {
+   "overlap_bbox": [
+    25550,
+    850,
+    25950,
+    954
+   ],
+   "shape": [
+    832,
+    3200
+   ],
+   "diff_px": 0,
+   "ink_px": 15407
+  },
+  "B-D": {
+   "overlap_bbox": [
+    25890,
+    850,
+    26290,
+    954
+   ],
+   "shape": [
+    832,
+    3200
+   ],
+   "diff_px": 1,
+   "ink_px": 148381
+  },
+  "C-D": {
+   "overlap_bbox": [
+    25890,
+    654,
+    25950,
+    954
+   ],
+   "shape": [
+    2400,
+    480
+   ],
+   "diff_px": 1,
+   "ink_px": 57810
+  }
+ },
+ "boundaries": {
+  "A-B": {
+   "from": "A",
+   "to": "B",
+   "from_crossings_n": 11,
+   "to_crossings_n": 11,
+   "connections": [
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 1139.125,
+      "tangent_deg": 0.0,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 1139.125,
+      "tangent_deg": 0.0,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 1129.125,
+      "tangent_deg": 0.0,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 1129.125,
+      "tangent_deg": 0.0,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 1026.513,
+      "tangent_deg": 170.4,
+      "span_px": 69
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 1026.513,
+      "tangent_deg": 170.4,
+      "span_px": 69
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 1019.125,
+      "tangent_deg": 27.4,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 1019.125,
+      "tangent_deg": 27.4,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 1014.875,
+      "tangent_deg": 0.0,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 1014.875,
+      "tangent_deg": 0.0,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 1010.625,
+      "tangent_deg": 39.6,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 1010.625,
+      "tangent_deg": 39.6,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 1004.305,
+      "tangent_deg": 177.1,
+      "span_px": 35
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 1004.305,
+      "tangent_deg": 177.1,
+      "span_px": 35
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 997.875,
+      "tangent_deg": 55.2,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 997.875,
+      "tangent_deg": 55.2,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 983.058,
+      "tangent_deg": 165.7,
+      "span_px": 171
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 983.058,
+      "tangent_deg": 165.7,
+      "span_px": 171
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 966.055,
+      "tangent_deg": 5.3,
+      "span_px": 35
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 966.055,
+      "tangent_deg": 5.3,
+      "span_px": 35
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25920.0,
+      "y": 852.25,
+      "tangent_deg": 3.9,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "B",
+      "x": 25920.0,
+      "y": 852.25,
+      "tangent_deg": 3.9,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    }
+   ],
+   "missing": [],
+   "unexpected": [],
+   "contention": []
+  },
+  "A-C": {
+   "from": "A",
+   "to": "C",
+   "from_crossings_n": 2,
+   "to_crossings_n": 2,
+   "connections": [
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25559.0,
+      "y": 902.0,
+      "tangent_deg": 90.0,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "C",
+      "x": 25559.0,
+      "y": 902.0,
+      "tangent_deg": 90.0,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "A",
+      "x": 25569.0,
+      "y": 902.0,
+      "tangent_deg": 90.0,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "C",
+      "x": 25569.0,
+      "y": 902.0,
+      "tangent_deg": 90.0,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    }
+   ],
+   "missing": [],
+   "unexpected": [],
+   "contention": []
+  },
+  "B-D": {
+   "from": "B",
+   "to": "D",
+   "from_crossings_n": 25,
+   "to_crossings_n": 25,
+   "connections": [
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26017.125,
+      "y": 902.0,
+      "tangent_deg": 93.7,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26017.125,
+      "y": 902.0,
+      "tangent_deg": 93.7,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26021.875,
+      "y": 902.0,
+      "tangent_deg": 136.5,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26021.875,
+      "y": 902.0,
+      "tangent_deg": 136.5,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26032.625,
+      "y": 902.0,
+      "tangent_deg": 19.0,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26032.625,
+      "y": 902.0,
+      "tangent_deg": 19.0,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26043.5,
+      "y": 902.0,
+      "tangent_deg": 166.7,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26043.5,
+      "y": 902.0,
+      "tangent_deg": 166.7,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26051.5,
+      "y": 902.0,
+      "tangent_deg": 156.2,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26051.5,
+      "y": 902.0,
+      "tangent_deg": 156.2,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26061.625,
+      "y": 902.0,
+      "tangent_deg": 1.5,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26061.625,
+      "y": 902.0,
+      "tangent_deg": 1.5,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26085.0,
+      "y": 902.0,
+      "tangent_deg": 170.0,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26085.0,
+      "y": 902.0,
+      "tangent_deg": 170.0,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26099.0,
+      "y": 902.0,
+      "tangent_deg": 37.7,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26099.0,
+      "y": 902.0,
+      "tangent_deg": 37.7,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26103.75,
+      "y": 902.0,
+      "tangent_deg": 147.2,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26103.75,
+      "y": 902.0,
+      "tangent_deg": 147.2,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26113.125,
+      "y": 902.0,
+      "tangent_deg": 44.5,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26113.125,
+      "y": 902.0,
+      "tangent_deg": 44.5,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26117.75,
+      "y": 902.0,
+      "tangent_deg": 135.5,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26117.75,
+      "y": 902.0,
+      "tangent_deg": 135.5,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26128.5,
+      "y": 902.0,
+      "tangent_deg": 23.9,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26128.5,
+      "y": 902.0,
+      "tangent_deg": 23.9,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26139.375,
+      "y": 902.0,
+      "tangent_deg": 150.1,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26139.375,
+      "y": 902.0,
+      "tangent_deg": 150.1,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26147.375,
+      "y": 902.0,
+      "tangent_deg": 160.4,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26147.375,
+      "y": 902.0,
+      "tangent_deg": 160.4,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26157.5,
+      "y": 902.0,
+      "tangent_deg": 9.9,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26157.5,
+      "y": 902.0,
+      "tangent_deg": 9.9,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26180.875,
+      "y": 902.0,
+      "tangent_deg": 164.6,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26180.875,
+      "y": 902.0,
+      "tangent_deg": 164.6,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26195.0,
+      "y": 902.0,
+      "tangent_deg": 38.3,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26195.0,
+      "y": 902.0,
+      "tangent_deg": 38.3,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26199.625,
+      "y": 902.0,
+      "tangent_deg": 143.4,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26199.625,
+      "y": 902.0,
+      "tangent_deg": 143.4,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26209.0,
+      "y": 902.0,
+      "tangent_deg": 77.5,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26209.0,
+      "y": 902.0,
+      "tangent_deg": 77.5,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26234.409,
+      "y": 902.0,
+      "tangent_deg": 152.6,
+      "span_px": 124
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26234.409,
+      "y": 902.0,
+      "tangent_deg": 152.6,
+      "span_px": 124
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26257.013,
+      "y": 902.0,
+      "tangent_deg": 6.4,
+      "span_px": 194
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26257.013,
+      "y": 902.0,
+      "tangent_deg": 6.4,
+      "span_px": 194
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26273.562,
+      "y": 902.0,
+      "tangent_deg": 98.6,
+      "span_px": 32
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26273.562,
+      "y": 902.0,
+      "tangent_deg": 98.6,
+      "span_px": 32
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26280.375,
+      "y": 902.0,
+      "tangent_deg": 3.8,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26280.375,
+      "y": 902.0,
+      "tangent_deg": 3.8,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26285.0,
+      "y": 902.0,
+      "tangent_deg": 179.7,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26285.0,
+      "y": 902.0,
+      "tangent_deg": 179.7,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "B",
+      "x": 26289.75,
+      "y": 902.0,
+      "tangent_deg": 90.1,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 26289.75,
+      "y": 902.0,
+      "tangent_deg": 90.1,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    }
+   ],
+   "missing": [],
+   "unexpected": [],
+   "contention": []
+  },
+  "C-D": {
+   "from": "C",
+   "to": "D",
+   "from_crossings_n": 19,
+   "to_crossings_n": 19,
+   "connections": [
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 852.25,
+      "tangent_deg": 162.1,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 852.25,
+      "tangent_deg": 162.1,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 848.0,
+      "tangent_deg": 155.2,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 848.0,
+      "tangent_deg": 155.2,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 843.75,
+      "tangent_deg": 175.4,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 843.75,
+      "tangent_deg": 175.4,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 812.75,
+      "tangent_deg": 134.6,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 812.75,
+      "tangent_deg": 134.6,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 801.875,
+      "tangent_deg": 0.8,
+      "span_px": 35
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 801.875,
+      "tangent_deg": 0.8,
+      "span_px": 35
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 795.625,
+      "tangent_deg": 113.6,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 795.625,
+      "tangent_deg": 113.6,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 791.375,
+      "tangent_deg": 0.0,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 791.375,
+      "tangent_deg": 0.0,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 787.125,
+      "tangent_deg": 3.6,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 787.125,
+      "tangent_deg": 3.6,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 782.875,
+      "tangent_deg": 23.8,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 782.875,
+      "tangent_deg": 23.8,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 775.958,
+      "tangent_deg": 143.8,
+      "span_px": 32
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 775.958,
+      "tangent_deg": 143.8,
+      "span_px": 32
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 769.375,
+      "tangent_deg": 171.3,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 769.375,
+      "tangent_deg": 171.3,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 753.031,
+      "tangent_deg": 166.9,
+      "span_px": 23
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 753.031,
+      "tangent_deg": 166.9,
+      "span_px": 23
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 722.625,
+      "tangent_deg": 27.0,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 722.625,
+      "tangent_deg": 27.0,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 713.25,
+      "tangent_deg": 174.9,
+      "span_px": 11
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 713.25,
+      "tangent_deg": 174.9,
+      "span_px": 11
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 700.615,
+      "tangent_deg": 161.0,
+      "span_px": 69
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 700.615,
+      "tangent_deg": 161.0,
+      "span_px": 69
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 693.188,
+      "tangent_deg": 87.0,
+      "span_px": 10
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 693.188,
+      "tangent_deg": 87.0,
+      "span_px": 10
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 686.597,
+      "tangent_deg": 109.5,
+      "span_px": 35
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 686.597,
+      "tangent_deg": 109.5,
+      "span_px": 35
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 680.438,
+      "tangent_deg": 87.4,
+      "span_px": 10
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 680.438,
+      "tangent_deg": 87.4,
+      "span_px": 10
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 675.625,
+      "tangent_deg": 134.8,
+      "span_px": 1
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 675.625,
+      "tangent_deg": 134.8,
+      "span_px": 1
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 0.0,
+       "verdict": "pass"
+      },
+      "3_ink_continuity": {
+       "verdict": "pass",
+       "evidence": "共同边界线两侧骨架同点跨越（重叠区像素一致已验）"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层"
+      },
+      "5_uniqueness": {
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "verdict": "pass",
+       "in_table_mask": false
+      }
+     },
+     "overall": "unknown",
+     "geometry_overall": "pass"
+    }
+   ],
+   "missing": [],
+   "unexpected": [],
+   "contention": []
+  }
+ },
+ "order1": {
+  "order": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "locked": [
+   {
+    "tile": "A",
+    "via": "起点",
+    "version": 1
+   },
+   {
+    "tile": "B",
+    "via": [
+     "A"
+    ],
+    "version": 2
+   },
+   {
+    "tile": "C",
+    "via": [
+     "A"
+    ],
+    "version": 3
+   },
+   {
+    "tile": "D",
+    "via": [
+     "B",
+     "C"
+    ],
+    "version": 4
+   }
+  ],
+  "blocked": [],
+  "connection_set": [
+   [
+    "A-B",
+    25920.0,
+    852.2
+   ],
+   [
+    "A-B",
+    25920.0,
+    966.1
+   ],
+   [
+    "A-B",
+    25920.0,
+    983.1
+   ],
+   [
+    "A-B",
+    25920.0,
+    997.9
+   ],
+   [
+    "A-B",
+    25920.0,
+    1004.3
+   ],
+   [
+    "A-B",
+    25920.0,
+    1010.6
+   ],
+   [
+    "A-B",
+    25920.0,
+    1014.9
+   ],
+   [
+    "A-B",
+    25920.0,
+    1019.1
+   ],
+   [
+    "A-B",
+    25920.0,
+    1026.5
+   ],
+   [
+    "A-B",
+    25920.0,
+    1129.1
+   ],
+   [
+    "A-B",
+    25920.0,
+    1139.1
+   ],
+   [
+    "A-C",
+    25559.0,
+    902.0
+   ],
+   [
+    "A-C",
+    25569.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26017.1,
+    902.0
+   ],
+   [
+    "B-D",
+    26021.9,
+    902.0
+   ],
+   [
+    "B-D",
+    26032.6,
+    902.0
+   ],
+   [
+    "B-D",
+    26043.5,
+    902.0
+   ],
+   [
+    "B-D",
+    26051.5,
+    902.0
+   ],
+   [
+    "B-D",
+    26061.6,
+    902.0
+   ],
+   [
+    "B-D",
+    26085.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26099.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26103.8,
+    902.0
+   ],
+   [
+    "B-D",
+    26113.1,
+    902.0
+   ],
+   [
+    "B-D",
+    26117.8,
+    902.0
+   ],
+   [
+    "B-D",
+    26128.5,
+    902.0
+   ],
+   [
+    "B-D",
+    26139.4,
+    902.0
+   ],
+   [
+    "B-D",
+    26147.4,
+    902.0
+   ],
+   [
+    "B-D",
+    26157.5,
+    902.0
+   ],
+   [
+    "B-D",
+    26180.9,
+    902.0
+   ],
+   [
+    "B-D",
+    26195.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26199.6,
+    902.0
+   ],
+   [
+    "B-D",
+    26209.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26234.4,
+    902.0
+   ],
+   [
+    "B-D",
+    26257.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26273.6,
+    902.0
+   ],
+   [
+    "B-D",
+    26280.4,
+    902.0
+   ],
+   [
+    "B-D",
+    26285.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26289.8,
+    902.0
+   ],
+   [
+    "C-D",
+    25920.0,
+    675.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    680.4
+   ],
+   [
+    "C-D",
+    25920.0,
+    686.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    693.2
+   ],
+   [
+    "C-D",
+    25920.0,
+    700.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    713.2
+   ],
+   [
+    "C-D",
+    25920.0,
+    722.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    753.0
+   ],
+   [
+    "C-D",
+    25920.0,
+    769.4
+   ],
+   [
+    "C-D",
+    25920.0,
+    776.0
+   ],
+   [
+    "C-D",
+    25920.0,
+    782.9
+   ],
+   [
+    "C-D",
+    25920.0,
+    787.1
+   ],
+   [
+    "C-D",
+    25920.0,
+    791.4
+   ],
+   [
+    "C-D",
+    25920.0,
+    795.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    801.9
+   ],
+   [
+    "C-D",
+    25920.0,
+    812.8
+   ],
+   [
+    "C-D",
+    25920.0,
+    843.8
+   ],
+   [
+    "C-D",
+    25920.0,
+    848.0
+   ],
+   [
+    "C-D",
+    25920.0,
+    852.2
+   ]
+  ]
+ },
+ "order2": {
+  "order": [
+   "A",
+   "C",
+   "B",
+   "D"
+  ],
+  "locked": [
+   {
+    "tile": "A",
+    "via": "起点",
+    "version": 1
+   },
+   {
+    "tile": "C",
+    "via": [
+     "A"
+    ],
+    "version": 2
+   },
+   {
+    "tile": "B",
+    "via": [
+     "A"
+    ],
+    "version": 3
+   },
+   {
+    "tile": "D",
+    "via": [
+     "C",
+     "B"
+    ],
+    "version": 4
+   }
+  ],
+  "blocked": [],
+  "connection_set": [
+   [
+    "A-B",
+    25920.0,
+    852.2
+   ],
+   [
+    "A-B",
+    25920.0,
+    966.1
+   ],
+   [
+    "A-B",
+    25920.0,
+    983.1
+   ],
+   [
+    "A-B",
+    25920.0,
+    997.9
+   ],
+   [
+    "A-B",
+    25920.0,
+    1004.3
+   ],
+   [
+    "A-B",
+    25920.0,
+    1010.6
+   ],
+   [
+    "A-B",
+    25920.0,
+    1014.9
+   ],
+   [
+    "A-B",
+    25920.0,
+    1019.1
+   ],
+   [
+    "A-B",
+    25920.0,
+    1026.5
+   ],
+   [
+    "A-B",
+    25920.0,
+    1129.1
+   ],
+   [
+    "A-B",
+    25920.0,
+    1139.1
+   ],
+   [
+    "A-C",
+    25559.0,
+    902.0
+   ],
+   [
+    "A-C",
+    25569.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26017.1,
+    902.0
+   ],
+   [
+    "B-D",
+    26021.9,
+    902.0
+   ],
+   [
+    "B-D",
+    26032.6,
+    902.0
+   ],
+   [
+    "B-D",
+    26043.5,
+    902.0
+   ],
+   [
+    "B-D",
+    26051.5,
+    902.0
+   ],
+   [
+    "B-D",
+    26061.6,
+    902.0
+   ],
+   [
+    "B-D",
+    26085.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26099.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26103.8,
+    902.0
+   ],
+   [
+    "B-D",
+    26113.1,
+    902.0
+   ],
+   [
+    "B-D",
+    26117.8,
+    902.0
+   ],
+   [
+    "B-D",
+    26128.5,
+    902.0
+   ],
+   [
+    "B-D",
+    26139.4,
+    902.0
+   ],
+   [
+    "B-D",
+    26147.4,
+    902.0
+   ],
+   [
+    "B-D",
+    26157.5,
+    902.0
+   ],
+   [
+    "B-D",
+    26180.9,
+    902.0
+   ],
+   [
+    "B-D",
+    26195.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26199.6,
+    902.0
+   ],
+   [
+    "B-D",
+    26209.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26234.4,
+    902.0
+   ],
+   [
+    "B-D",
+    26257.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26273.6,
+    902.0
+   ],
+   [
+    "B-D",
+    26280.4,
+    902.0
+   ],
+   [
+    "B-D",
+    26285.0,
+    902.0
+   ],
+   [
+    "B-D",
+    26289.8,
+    902.0
+   ],
+   [
+    "C-D",
+    25920.0,
+    675.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    680.4
+   ],
+   [
+    "C-D",
+    25920.0,
+    686.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    693.2
+   ],
+   [
+    "C-D",
+    25920.0,
+    700.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    713.2
+   ],
+   [
+    "C-D",
+    25920.0,
+    722.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    753.0
+   ],
+   [
+    "C-D",
+    25920.0,
+    769.4
+   ],
+   [
+    "C-D",
+    25920.0,
+    776.0
+   ],
+   [
+    "C-D",
+    25920.0,
+    782.9
+   ],
+   [
+    "C-D",
+    25920.0,
+    787.1
+   ],
+   [
+    "C-D",
+    25920.0,
+    791.4
+   ],
+   [
+    "C-D",
+    25920.0,
+    795.6
+   ],
+   [
+    "C-D",
+    25920.0,
+    801.9
+   ],
+   [
+    "C-D",
+    25920.0,
+    812.8
+   ],
+   [
+    "C-D",
+    25920.0,
+    843.8
+   ],
+   [
+    "C-D",
+    25920.0,
+    848.0
+   ],
+   [
+    "C-D",
+    25920.0,
+    852.2
+   ]
+  ]
+ },
+ "orders_consistent": true,
+ "old_pipeline_crossings": {}
+}
