@@ -157,10 +157,10 @@ check("4c CG011 CE095：在 duplicate_ces 里、per_ce 记“非胜者”（两�
       "CE095" in mt11["duplicate_ces"]
       and mt11["per_ce"]["CE095"] == "非胜者")
 mt08 = data["CG008"]["manual_truth"]
-check("4d CG008 当前（用户裁定覆盖层）：重复观测、winner 为 null、duplicate_ces CE064/CE065、per_ce 两条全“重复观测”、confidence 高、annotator 用户拍板",
+check("4d CG008 当前（用户裁定覆盖层）：重复观测、winner 为 null、duplicate_ces CE064/CE065、per_ce 两条全“无法判断”（三值契约，无法二选一）、confidence 高、annotator 用户拍板",
       mt08["verdict"] == "重复观测" and mt08["winner_ce"] is None
       and mt08["duplicate_ces"] == ["CE064", "CE065"]
-      and mt08["per_ce"] == {"CE064": "重复观测", "CE065": "重复观测"}
+      and mt08["per_ce"] == {"CE064": "无法判断", "CE065": "无法判断"}
       and mt08["confidence"] == "高"
       and mt08["annotator"] == "用户拍板（2026-12-15）")
 check("4e CG008 当前 note 写明用户裁定（一条线 N15→IP81、长度 100）",
@@ -173,6 +173,15 @@ check("4h CG008 历史原值审计字段保留（verdict_revoked 无法判断、
       and "更大范围" in mt08.get("note_revoked", "")
       and "走向" in mt08.get("note_revoked", "")
       and WB["CG008"][0] == "无法判断")
+try:
+    wb.effective_truth("CG008", overlay={"CG008": {
+        "verdict": "重复观测", "winner_ce": None,
+        "duplicate_ces": ["CE064", "CE065"], "confidence": "高",
+        "per_ce": {"CE064": "重复观测", "CE065": "重复观测"},
+        "annotator": "x", "annotated_at": "2026-12-15", "note": "x"}})
+    check("4i overlay per_ce 值域外（重复观测）时 effective_truth 必须失败", False)
+except ValueError:
+    check("4i overlay per_ce 值域外（重复观测）时 effective_truth 必须失败", True)
 mt21 = data["CG021"]["manual_truth"]
 check("4f CG021：重复观测、confidence 高、review_model 为 hydrogen（2026-12-13 最终确认）",
       mt21["verdict"] == "重复观测" and mt21["confidence"] == "高"

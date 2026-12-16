@@ -22,8 +22,18 @@ def main():
     card_path = ROOT / CARD_REL
     card = json.loads(card_path.read_text(encoding="utf-8"))
     mt = card["manual_truth"]
-    if mt.get("verdict") == "重复观测" and mt.get("duplicate_ces") == ["CE064", "CE065"]:
+    if (mt.get("verdict") == "重复观测"
+            and mt.get("duplicate_ces") == ["CE064", "CE065"]
+            and mt.get("per_ce") == {"CE064": "无法判断",
+                                     "CE065": "无法判断"}):
         print("already written back, skip card")
+    elif mt.get("verdict") == "重复观测":
+        # per_ce 三值契约修正（2026-12-16）：旧写回 per_ce=重复观测
+        # 属未定义枚举，改回无法判断（无法二选一），其余字段不动。
+        mt["per_ce"] = {"CE064": "无法判断", "CE065": "无法判断"}
+        card_path.write_text(
+            json.dumps(card, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("card per_ce normalized to three-value contract")
     else:
         assert mt.get("verdict") == "无法判断", mt.get("verdict")
         mt["verdict_revoked"] = mt["verdict"]
@@ -32,7 +42,7 @@ def main():
         mt["per_ce_revoked"] = mt.get("per_ce")
         mt["verdict"] = "重复观测"
         mt["duplicate_ces"] = ["CE064", "CE065"]
-        mt["per_ce"] = {"CE064": "重复观测", "CE065": "重复观测"}
+        mt["per_ce"] = {"CE064": "无法判断", "CE065": "无法判断"}
         mt["annotator"] = "用户拍板（2026-12-15）"
         mt["annotated_at"] = "2026-12-15"
         mt["confidence"] = "高"

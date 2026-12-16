@@ -371,7 +371,7 @@ def check_truth_gates(v1, v2):
                    for k, v in per_ce.items()):
             problems.append("%s v1 per_ce 键/值应为字符串" % gid)
             continue
-        if set(per_ce.values()) - {"胜者", "非胜者", "无法判断", "重复观测"}:
+        if set(per_ce.values()) - {"胜者", "非胜者", "无法判断"}:
             problems.append("%s v1 per_ce 含值域外取值" % gid)
         if not isinstance(dups, list):
             problems.append("%s v1 duplicate_ces 应为列表" % gid)

@@ -2,7 +2,7 @@
 root=/home/hatch/workspace/harness_2d_reverse out=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213
 command: code/gpt_image_analysis_20261213.py
 python: 3.12.7 opencv: 5.0.0 numpy: 2.5.4 pillow: 13.0.0
-started: 2026-12-16 10:13:42
+started: 2026-12-16 13:03:41
 输入哈希门禁（全局 stitch+源渲染图 14 项）：通过
 groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 CG013 CG014 CG015 CG016 CG017 CG018 CG019 CG020 CG021 CG022
 --- CG001 ---
@@ -255,8 +255,8 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
   原因：duplicate_ces ['CE097', 'CE103'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG022_overlay.png
-finished: 2026-12-16 10:17:41
-elapsed_seconds: 239.3
+finished: 2026-12-16 13:05:59
+elapsed_seconds: 138.1
 groups: 22 completed: 22
 verdict_distribution_manual_truth: {'合法连接': 11, '重复观测': 11}
 verdict_comparison_distribution: {'一致': 21, '无法判断（预期边失败：CE095–CE103）': 1}
@@ -283,6 +283,6 @@ verdict_comparison_distribution: {'一致': 21, '无法判断（预期边失败�
 终态 CG021 status=完成 conclusion=一致 fail_class=None
 终态 CG022 status=完成 conclusion=一致 fail_class=None
 exit_code: 0
-== 完成：22/22 组，退出码 0，耗时 239.3s ==
+== 完成：22/22 组，退出码 0，耗时 138.1s ==
 results: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/results.json
 table: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/report_table.md

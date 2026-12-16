@@ -5,15 +5,15 @@
     "opencv": "5.0.0",
     "numpy": "2.5.4",
     "pillow": "13.0.0",
-    "started_at_local": "2026-12-16 10:13:42",
+    "started_at_local": "2026-12-16 13:03:41",
     "root": "/home/hatch/workspace/harness_2d_reverse",
     "out_dir": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213",
     "input_manifest": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/input_manifest_frozen.json",
-    "input_manifest_sha256": "09afd9cc17f05e6cb3d015fd14c69db0cdeb5d944a00a62aaaa934f75b8fdbcb",
+    "input_manifest_sha256": "1ebdf7935d8fbb8b2e9a88095dc5003177def60b6edf6174bef5ca11e4614ea0",
     "stitch_result_sha256": "2977f8745eb51174e2bb44a53ffa761770a26d6fc05215e7d1d84a2ecbbded0d",
     "n_global_arcs": 1005,
-    "finished_at_local": "2026-12-16 10:17:41",
-    "elapsed_seconds": 239.3,
+    "finished_at_local": "2026-12-16 13:05:59",
+    "elapsed_seconds": 138.1,
     "n_groups": 22,
     "n_completed": 22,
     "verdict_distribution_manual_truth": {
@@ -5569,7 +5569,7 @@
         },
         "truth_json": {
           "bytes": 14798,
-          "sha256": "70a1e145c523d2d07877235232441171927e819a336f621efa3f68242e0857d9"
+          "sha256": "a0ded154418c77add7bb44e6ad79d595104a926f194fdf8c0bea343a34b0d71e"
         },
         "manual_truth_source": "v1 truth_json",
         "v2_own_manual_truth_verdict": "未标注",
@@ -5581,8 +5581,8 @@
             "CE065"
           ],
           "per_ce": {
-            "CE064": "重复观测",
-            "CE065": "重复观测"
+            "CE064": "无法判断",
+            "CE065": "无法判断"
           },
           "confidence": "高",
           "review_model": "gemini-flash-lite-latest",

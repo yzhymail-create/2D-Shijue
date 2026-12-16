@@ -211,7 +211,7 @@ USER_RULING_OVERLAY = {
         "winner_ce": None,
         "duplicate_ces": ["CE064", "CE065"],
         "confidence": "高",
-        "per_ce": {"CE064": "重复观测", "CE065": "重复观测"},
+        "per_ce": {"CE064": "无法判断", "CE065": "无法判断"},  # 三值契约：无法二选一，组级 verdict/duplicate_ces 表达重复观测
         "annotator": "用户拍板（2026-12-15）",
         "annotated_at": "2026-12-15",
         "note": ("用户裁定一条线 N15→IP81（超声波雷达），长度 100，"
@@ -241,6 +241,19 @@ def effective_truth(gid, writeback=None, overlay=None):
         eff.update(ov)
         eff["duplicate_ces"] = list(ov["duplicate_ces"])
         eff["per_ce"] = dict(ov["per_ce"])
+    # 覆盖层输出统一结构校验（2026-12-16 GPT 抽查）：per_ce 保持既有
+    # 三值契约（胜者/非胜者/无法判断），overlay 出现值域外值必须失败，
+    # 不得靠 CI 通过掩盖未定义枚举。
+    if eff["verdict"] not in ("合法连接", "重复观测", "无法判断"):
+        raise ValueError("%s effective verdict %r 不在允许值内"
+                         % (gid, eff["verdict"]))
+    if eff["confidence"] not in ("高", "中", "低"):
+        raise ValueError("%s effective confidence %r 不在允许值内"
+                         % (gid, eff["confidence"]))
+    bad = set(eff["per_ce"].values()) - {"胜者", "非胜者", "无法判断"}
+    if bad:
+        raise ValueError("%s effective per_ce 含值域外取值：%s"
+                         % (gid, sorted(bad)))
     return eff
 
 
