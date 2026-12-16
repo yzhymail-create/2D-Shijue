@@ -1458,13 +1458,22 @@ def compare_verdict(card, res, upstream_ids=None):
             problems.append("胜者弧切线差 %s°，超过同向上限 %.0f°"
                             % (w["recomputed_arc_tangent_diff_deg"],
                                T_TANGENT_ALIGN_DEG))
-        if not ink_ok:
+        # 第五轮复审 P1-2：墨迹量测缺失（ink_min=None）不等于测得无
+        # 墨迹，不得进 problems 判矛盾（旧逻辑显示 -1.000 单位）；
+        # 只有实测超阈值才算矛盾证据，缺失改判无法判断（见下）。
+        if ink_min is not None and ink_min > T_FOCUS_INK_UNITS:
             problems.append("焦点处最近源墨迹 %.3f 单位，超过有线上限 %.1f 单位"
-                            % (ink_min if ink_min is not None else -1,
-                               T_FOCUS_INK_UNITS))
+                            % (ink_min, T_FOCUS_INK_UNITS))
         if problems:
             out["conclusion"] = "矛盾"
             out["reasons"] = problems
+            return out
+        if ink_min is None:
+            out["conclusion"] = "无法判断（焦点墨迹量测缺失）"
+            out["reasons"].append(
+                "胜者几何通过，但焦点墨迹无有效量测（nearest_ink_units "
+                "缺失/空 focus），缺失量测不等于测得无墨迹，"
+                "不能判一致也不能判矛盾，维持无法判断。")
             return out
         others_pass = sorted(cid for cid, st in states.items()
                               if cid != winner and st == "pass")
@@ -1488,6 +1497,21 @@ def compare_verdict(card, res, upstream_ids=None):
                 "胜者 %s 通过，但候选 %s 为 unknown/missing：unknown 不是 "
                 "fail，不能作为排除竞争候选的证据，胜者唯一性未证实。"
                 % (winner, others_unexcluded))
+        elif not cand["complete"]:
+            # 第五轮复审 P1-1：合法连接结论前统一 fail-closed 检查候选
+            # 集合完整性。声明集合比上游权威全集多出 CE 且该 CE 可靠
+            # fail 时，complete=False 旧逻辑仍可判一致（第四轮测试只
+            # 覆盖无法判断分支）；集合不完整禁止判一致。
+            out["conclusion"] = "无法判断（候选集合不完整）"
+            out["reasons"].append(
+                "胜者 %s 通过、其余量测候选全部可靠 fail，但候选集合"
+                "不完整（声明 %s，上游全集 %s，上游有而声明无 %s，"
+                "声明有而上游无 %s，量测缺失 %s，未声明量测 %s，"
+                "candidate_set_complete=False），胜者唯一性未证实，"
+                "禁止判一致。"
+                % (winner, sorted(declared), sorted(cand["upstream"]),
+                   cand["upstream_missing_from_declared"],
+                   cand["declared_not_in_upstream"], missing, unexpected))
         else:
             out["conclusion"] = "一致"
             out["reasons"].append(

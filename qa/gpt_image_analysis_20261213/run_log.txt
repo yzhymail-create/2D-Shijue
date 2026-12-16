@@ -2,7 +2,7 @@
 root=/home/hatch/workspace/harness_2d_reverse out=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213
 command: code/gpt_image_analysis_20261213.py
 python: 3.12.7 opencv: 5.0.0 numpy: 2.5.4 pillow: 13.0.0
-started: 2026-12-15 09:05:22
+started: 2026-12-16 10:13:42
 输入哈希门禁（全局 stitch+源渲染图 14 项）：通过
 groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 CG013 CG014 CG015 CG016 CG017 CG018 CG019 CG020 CG021 CG022
 --- CG001 ---
@@ -80,12 +80,12 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
 --- CG008 ---
   输入哈希门禁：通过
   候选量测 2 条：
-    CE064 dist=0.0354 tangent=0.14795301352015144 collinearity=0.0 state=pass
-    CE065 dist=0.0354 tangent=0.14795301352015144 collinearity=0.1 state=pass
+    CE064 dist=0.0354 tangent=0.14795301352015144 collinearity=0.0 state=-
+    CE065 dist=0.0354 tangent=0.14795301352015144 collinearity=0.1 state=-
+  重复观测预期边 CE064–CE065：通过（overlap=1.0）
   重复检验 CE064–CE065 overlap=1.0 shorter_len=50.0 mean_perp=0.0006 dir_diff=0.0 conclusive=True supports=True
-  status=完成 conclusion=一致（代码亦无法区分）
-  原因：候选集合完整，但无唯一可靠 pass 候选（逐候选状态 {'CE064': 'pass', 'CE065': 'pass'}：pass 须 d<=0.125、fail 须 d>0.375 或切线差>15°，其间为 unknown），代码同样无法选边；两两差与接续共线性为参考量，不参与判定。
-  原因：所缺证据是非几何的：CE064 对侧无 BX 实体（只有虚拟投影点）；CE065 对侧无 BX 实体（只有虚拟投影点）；图像几何补不上，维持无法判断。
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE064', 'CE065'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG008_overlay.png
 --- CG009 ---
@@ -255,11 +255,11 @@ groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 
   原因：duplicate_ces ['CE097', 'CE103'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
   fail_class=None fail_reason=None
   overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG022_overlay.png
-finished: 2026-12-15 09:07:39
-elapsed_seconds: 137.3
+finished: 2026-12-16 10:17:41
+elapsed_seconds: 239.3
 groups: 22 completed: 22
-verdict_distribution_manual_truth: {'合法连接': 11, '重复观测': 10, '无法判断': 1}
-verdict_comparison_distribution: {'一致': 20, '一致（代码亦无法区分）': 1, '无法判断（预期边失败：CE095–CE103）': 1}
+verdict_distribution_manual_truth: {'合法连接': 11, '重复观测': 11}
+verdict_comparison_distribution: {'一致': 21, '无法判断（预期边失败：CE095–CE103）': 1}
 终态 CG001 status=完成 conclusion=一致 fail_class=None
 终态 CG002 status=完成 conclusion=一致 fail_class=None
 终态 CG003 status=完成 conclusion=一致 fail_class=None
@@ -267,7 +267,7 @@ verdict_comparison_distribution: {'一致': 20, '一致（代码亦无法区分�
 终态 CG005 status=完成 conclusion=一致 fail_class=None
 终态 CG006 status=完成 conclusion=一致 fail_class=None
 终态 CG007 status=完成 conclusion=一致 fail_class=None
-终态 CG008 status=完成 conclusion=一致（代码亦无法区分） fail_class=None
+终态 CG008 status=完成 conclusion=一致 fail_class=None
 终态 CG009 status=完成 conclusion=一致 fail_class=None
 终态 CG010 status=完成 conclusion=一致 fail_class=None
 终态 CG011 status=完成 conclusion=无法判断（预期边失败：CE095–CE103） fail_class=None
@@ -283,6 +283,6 @@ verdict_comparison_distribution: {'一致': 20, '一致（代码亦无法区分�
 终态 CG021 status=完成 conclusion=一致 fail_class=None
 终态 CG022 status=完成 conclusion=一致 fail_class=None
 exit_code: 0
-== 完成：22/22 组，退出码 0，耗时 137.3s ==
+== 完成：22/22 组，退出码 0，耗时 239.3s ==
 results: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/results.json
 table: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/report_table.md

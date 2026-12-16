@@ -1,7 +1,7 @@
 # 逐组数值表（由 code/gpt_image_analysis_20261213.py 输出）
 
-运行：`code/gpt_image_analysis_20261213.py`；退出码 0；耗时 137.3 s；Python 3.12.7；OpenCV 5.0.0；numpy 2.5.4。
-人工真值 verdict 分布：{'合法连接': 11, '重复观测': 10, '无法判断': 1}；代码对照结论分布：{'一致': 20, '一致（代码亦无法区分）': 1, '无法判断（预期边失败：CE095–CE103）': 1}。
+运行：`code/gpt_image_analysis_20261213.py`；退出码 0；耗时 239.3 s；Python 3.12.7；OpenCV 5.0.0；numpy 2.5.4。
+人工真值 verdict 分布：{'合法连接': 11, '重复观测': 11}；代码对照结论分布：{'一致': 21, '无法判断（预期边失败：CE095–CE103）': 1}。
 
 | 组 | 人工 verdict | 代码对照结论 | 胜者 CE | 附着间距复算（单位） | 弧切线差复算（°） | 接续共线性（°） | 焦点最近墨迹（单位） | r24 源图墨迹径向簇数（观察量） | 焦点标签遮挡（圆盘占比） | 叠加图 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@
 | CG005 | 合法连接 | 一致 | CE041 | CE041=0.1250; CE043=1.5052 | CE041=0.1; CE043=17.3 | CE041=0.0; CE043=17.3 | 0.000 | 4 | 0.826; 1.000; 1.000; 1.000 | `/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG005_overlay.png` |
 | CG006 | 重复观测 | 一致 | None | CE055=0.1414; CE058=0.1414 | CE055=0.9; CE058=0.9 | CE055=0.1; CE058=0.1 | 0.000 | 2 | 0.826; 0.514; 0.489 | `/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG006_overlay.png` |
 | CG007 | 重复观测 | 一致 | None | CE061=0.1584; CE062=0.1584 | CE061=0.6; CE062=0.6 | CE061=0.4; CE062=0.4 | 0.000 | 2 | 0.230; 0.773; 0.713 | `/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG007_overlay.png` |
-| CG008 | 无法判断 | 一致（代码亦无法区分） | None | CE064=0.0354; CE065=0.0354 | CE064=0.1; CE065=0.1 | CE064=0.0; CE065=0.1 | 0.000 | 2 | 0.826; 0.880; 0.968 | `/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG008_overlay.png` |
+| CG008 | 重复观测 | 一致 | None | CE064=0.0354; CE065=0.0354 | CE064=0.1; CE065=0.1 | CE064=0.0; CE065=0.1 | 0.000 | 2 | 0.826; 0.880; 0.968 | `/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG008_overlay.png` |
 | CG009 | 合法连接 | 一致 | CE085 | CE085=0.1250; CE083=1.7545; CE084=1.9039 | CE085=0.1; CE083=3.0; CE084=0.0 | CE085=89.6; CE084=90.0 | 0.000 | 7 | 0.826; 1.000; 1.000; 1.000 | `/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG009_overlay.png` |
 | CG010 | 重复观测 | 一致 | None | CE093=0.0500; CE095=0.0000; CE097=0.0500 | CE093=0.0; CE095=0.0; CE097=0.0 | CE093=0.0; CE097=0.0 | 0.000 | 2 | 1.000; 1.000 | `/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG010_overlay.png` |
 | CG011 | 重复观测 | 无法判断（预期边失败：CE095–CE103） | None | CE095=0.0000; CE099=0.0500; CE103=0.0500 | CE095=0.0; CE099=0.0; CE103=0.0 | CE099=0.0; CE103=0.0 | 0.000 | 2 | 1.000; 1.000 | `/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG011_overlay.png` |

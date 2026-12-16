@@ -267,6 +267,40 @@ ok(out["conclusion"] == "无法判断（存在未声明候选）"
    and not out["flags"]["candidate_set_complete"],
    "R3 未声明候选判无法判断且集合不完整")
 
+# ---------- 第五轮 P1：合法连接 complete 强制 + 墨迹缺失 ----------
+# P1-1 反例：声明比上游多 CE3 且 CE3 可靠 fail，complete=False 不得判一致
+out = g.compare_verdict(
+    _card("合法连接", winner="CE1", declared=["CE1", "CE2", "CE3"],
+          upstream=["CE1", "CE2"]),
+    _res([_ce("CE1", 0.1, 5.0), _ce("CE2", 1.0, 40.0),
+          _ce("CE3", 1.0, 40.0)]))
+ok(out["conclusion"] == "无法判断（候选集合不完整）"
+   and not out["flags"]["candidate_set_complete"]
+   and out["flags"]["candidate_set_declared_not_in_upstream"] == ["CE3"],
+   "P1-1 合法连接声明多于上游不判一致")
+# P1-2：合法连接 winner pass + 竞争 fail + ink=None 判无法判断不判矛盾
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.1, 5.0), _ce("CE2", 1.0, 40.0)],
+                             ink=None))
+ok(out["conclusion"] == "无法判断（焦点墨迹量测缺失）"
+   and out["flags"]["focus_nearest_ink_units_min"] is None,
+   "P1-2 合法连接墨迹缺失判无法判断")
+# 空 focus 同理
+_res_empty_focus = _res([_ce("CE1", 0.1, 5.0), _ce("CE2", 1.0, 40.0)])
+_res_empty_focus["pixel_window"]["focus"] = []
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
+                        _res_empty_focus)
+ok(out["conclusion"] == "无法判断（焦点墨迹量测缺失）",
+   "P1-2 合法连接空focus判无法判断")
+# 实测墨迹超阈值仍判矛盾（缺失与实测无墨迹分开）
+out = g.compare_verdict(_card("合法连接", winner="CE1",
+                              declared=["CE1", "CE2"]),
+                        _res([_ce("CE1", 0.1, 5.0), _ce("CE2", 1.0, 40.0)],
+                             ink=3.0))
+ok(out["conclusion"] == "矛盾", "P1-2 合法连接墨迹实测超阈值仍判矛盾")
+
 # ---------- R2：重复观测预期关系图 ----------
 def _dup(pair, supports, conclusive=True, ratio=0.9):
     return {"ce_pair": list(pair), "supports_duplicate_observation": supports,

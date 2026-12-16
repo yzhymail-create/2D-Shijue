@@ -5,25 +5,23 @@
     "opencv": "5.0.0",
     "numpy": "2.5.4",
     "pillow": "13.0.0",
-    "started_at_local": "2026-12-15 09:05:22",
+    "started_at_local": "2026-12-16 10:13:42",
     "root": "/home/hatch/workspace/harness_2d_reverse",
     "out_dir": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213",
     "input_manifest": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/input_manifest_frozen.json",
-    "input_manifest_sha256": "dca7e706a4735944510ac7defe021559385fab7d5702f9e60812120e6456b326",
+    "input_manifest_sha256": "09afd9cc17f05e6cb3d015fd14c69db0cdeb5d944a00a62aaaa934f75b8fdbcb",
     "stitch_result_sha256": "2977f8745eb51174e2bb44a53ffa761770a26d6fc05215e7d1d84a2ecbbded0d",
     "n_global_arcs": 1005,
-    "finished_at_local": "2026-12-15 09:07:39",
-    "elapsed_seconds": 137.3,
+    "finished_at_local": "2026-12-16 10:17:41",
+    "elapsed_seconds": 239.3,
     "n_groups": 22,
     "n_completed": 22,
     "verdict_distribution_manual_truth": {
       "合法连接": 11,
-      "重复观测": 10,
-      "无法判断": 1
+      "重复观测": 11
     },
     "verdict_comparison_distribution": {
-      "一致": 20,
-      "一致（代码亦无法区分）": 1,
+      "一致": 21,
       "无法判断（预期边失败：CE095–CE103）": 1
     },
     "exit_code": 0
@@ -5570,23 +5568,26 @@
           "sha256": "c1e14e3e41f09d3098033025d2078e9cab6bb3fd554073260f9570f4199f1e9c"
         },
         "truth_json": {
-          "bytes": 14300,
-          "sha256": "4c0e94dc22a185546c32069c4b1a045e9f6a26a1f8904907b013d443dc0f285e"
+          "bytes": 14798,
+          "sha256": "70a1e145c523d2d07877235232441171927e819a336f621efa3f68242e0857d9"
         },
         "manual_truth_source": "v1 truth_json",
         "v2_own_manual_truth_verdict": "未标注",
         "manual_truth": {
-          "verdict": "无法判断",
+          "verdict": "重复观测",
           "winner_ce": null,
-          "duplicate_ces": [],
+          "duplicate_ces": [
+            "CE064",
+            "CE065"
+          ],
           "per_ce": {
-            "CE064": "无法判断",
-            "CE065": "无法判断"
+            "CE064": "重复观测",
+            "CE065": "重复观测"
           },
-          "confidence": "低",
+          "confidence": "高",
           "review_model": "gemini-flash-lite-latest",
           "review_round": "第一轮（hydrogen 503 后 fallback 一次）；第二轮 v2 卡复核双模型 503 未完成",
-          "annotator": "Gimi（Gemini）"
+          "annotator": "用户拍板（2026-12-15）"
         },
         "window_drawing": [
           26892.75,
@@ -6574,12 +6575,11 @@
         }
       ],
       "verdict_comparison": {
-        "manual_verdict": "无法判断",
+        "manual_verdict": "重复观测",
         "winner_ce": null,
-        "conclusion": "一致（代码亦无法区分）",
+        "conclusion": "一致",
         "reasons": [
-          "候选集合完整，但无唯一可靠 pass 候选（逐候选状态 {'CE064': 'pass', 'CE065': 'pass'}：pass 须 d<=0.125、fail 须 d>0.375 或切线差>15°，其间为 unknown），代码同样无法选边；两两差与接续共线性为参考量，不参与判定。",
-          "所缺证据是非几何的：CE064 对侧无 BX 实体（只有虚拟投影点）；CE065 对侧无 BX 实体（只有虚拟投影点）；图像几何补不上，维持无法判断。"
+          "duplicate_ces ['CE064', 'CE065'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。"
         ],
         "flags": {
           "focus_nearest_ink_units_min": 0.0,
@@ -6590,26 +6590,19 @@
             "tangent": 0.0
           },
           "candidates_distinguishable_by_code": false,
-          "candidate_states": {
-            "CE064": "pass",
-            "CE065": "pass"
-          },
-          "candidate_set_declared": [
-            "CE064",
-            "CE065"
-          ],
-          "candidate_set_missing": [],
-          "candidate_set_unexpected": [],
-          "candidate_set_complete": true,
-          "candidate_set_upstream": [
-            "CE064",
-            "CE065"
-          ],
-          "candidate_set_upstream_missing_from_declared": [],
-          "candidate_set_declared_not_in_upstream": [],
           "missing_nongeometric_evidence": [
             "CE064 对侧无 BX 实体（只有虚拟投影点）",
             "CE065 对侧无 BX 实体（只有虚拟投影点）"
+          ],
+          "duplicate_expected_edges": [
+            {
+              "ce_pair": [
+                "CE064",
+                "CE065"
+              ],
+              "state": "通过",
+              "overlap_ratio": 1.0
+            }
           ]
         }
       },
