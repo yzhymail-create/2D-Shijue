@@ -4,7 +4,7 @@
 每块独立提取内边界跨界点；重叠带骨架连通性作匹配证据；
 边界检查 7 项；A->B->C->D 与 A->C->B->D 两顺序对照；锁定/歧义清单。
 """
-import json, math
+import hashlib, json, math
 from pathlib import Path
 import numpy as np
 # PIL / scikit-image / scipy 只在 init_data()/main() 内导入：
@@ -57,22 +57,43 @@ def _run_len(line, idx):
 def classify_crossing(code, x, y, tangent_deg=None, ink=None, labels=None, comp=None):
     """跨界点分类（纯像素，坐标统一图纸单位 PX=8）：
     text_stroke 小连通域；axis_aligned_straight 切线近水平/竖直且直行程长
-    （表格线与轴向线束不可分，不冒充线束确认）；wire_candidate 其余（多为斜线）。"""
+    （表格线与轴向线束不可分，不冒充线束确认）；wire_candidate 其余（多为斜线）。
+
+    连通域绑定（2026-12-16 GPT 第二轮 P1-2）：只认包含跨界骨架种子的
+    墨迹连通域——取离种子最近的墨迹点所属连通域，绝不按面积选最大域
+    （邻近表格线/文字的大域不能冒充当前跨界点）。两个连通域离种子
+    近乎等距（差 <=1px）无法唯一绑定时判 unknown，不猜。"""
     x0, y0, x1, y1 = BBOX[code]
     col, row = int(round((x - x0) * PX)), int(round((y1 - y) * PX))
     lab = LABELS[code] if labels is None else labels; H, W = lab.shape
+    ink = INK[code] if ink is None else ink
     r0, r1 = max(0, row - 16), min(H, row + 17)
     c0, c1 = max(0, col - 16), min(W, col + 17)
-    ids = [i for i in np.unique(lab[r0:r1, c0:c1]) if i]
-    if not ids:
-        return {"class": "unknown", "reason": "邻域无墨迹连通域"}
+    sub_lab = lab[r0:r1, c0:c1]
+    ys, xs = np.where(sub_lab > 0)
+    if len(xs) == 0:
+        return {"class": "unknown", "reason": "邻域无墨迹连通域",
+                "binding": "no_ink"}
+    # 每连通域离种子的最近墨迹距离（种子=跨界骨架点 col,row）
+    dist2 = (xs + c0 - col) ** 2 + (ys + r0 - row) ** 2
+    best = {}
+    for k in range(len(xs)):
+        cid_k = int(sub_lab[ys[k], xs[k]])
+        if cid_k not in best or dist2[k] < best[cid_k][0]:
+            best[cid_k] = (int(dist2[k]), int(xs[k] + c0), int(ys[k] + r0))
+    ranked = sorted(best.items(), key=lambda kv: kv[1][0])
+    cid, (d2, ncol, nrow) = ranked[0]
+    seed_dist = math.sqrt(d2)
+    if len(ranked) > 1 and math.sqrt(ranked[1][1][0]) <= seed_dist + 1.0:
+        return {"class": "unknown", "binding": "ambiguous",
+                "reason": "两个墨迹连通域离跨界种子近乎等距，无法唯一绑定",
+                "seed_dist_px": round(seed_dist, 1),
+                "rival_dist_px": round(math.sqrt(ranked[1][1][0]), 1)}
     comp = COMP[code] if comp is None else comp
-    cid = max(ids, key=lambda i: comp[i][0])
     area, w, h = comp[cid]
-    ink = INK[code] if ink is None else ink
-    # 骨架点可能不在墨迹上，取邻域最近墨迹行列算行程
-    run_h = _run_len(ink[row], col) if ink[row, col] else 0
-    run_v = _run_len(ink[:, col], row) if ink[row, col] else 0
+    # 直行程在绑定连通域的最近墨迹点上量（种子可能不在墨迹上）
+    run_h = _run_len(ink[nrow], ncol)
+    run_v = _run_len(ink[:, ncol], nrow)
     if w <= 128 and h <= 128:
         cls = "text_stroke"
     elif tangent_deg is not None and (min(tangent_deg % 180, 180 - tangent_deg % 180) <= 6
@@ -83,7 +104,9 @@ def classify_crossing(code, x, y, tangent_deg=None, ink=None, labels=None, comp=
         cls = "axis_aligned_straight"
     else:
         cls = "wire_candidate"
-    return {"class": cls, "comp_area_px": area, "comp_w_px": w, "comp_h_px": h,
+    return {"class": cls, "binding": "seed_component", "comp_id": cid,
+            "seed_dist_px": round(seed_dist, 1),
+            "comp_area_px": area, "comp_w_px": w, "comp_h_px": h,
             "run_h_px": run_h, "run_v_px": run_v}
 
 # ---------- 重叠区像素一致性（坐标对齐证据） ----------
@@ -146,7 +169,8 @@ def mask_side_pixels(sub, axis, side, boundary_idx):
     return out
 
 def tangent_deg_from_mask(sub, c0=0, r0=0):
-    """骨架像素掩膜的切线角（图纸坐标，0-180 度）；像素 <8 返回 None。"""
+    """骨架像素掩膜的切线角（图纸坐标，0-180 度）；像素 <8 返回 None。
+    仅供夹具对照；跨界切线一律用 branch_tangent 沿支路追踪（见下）。"""
     ys, xs = np.where(sub)
     if len(xs) < 8:
         return None
@@ -154,6 +178,92 @@ def tangent_deg_from_mask(sub, c0=0, r0=0):
     pts -= pts.mean(axis=0)
     _, _, vt = np.linalg.svd(pts, full_matrices=False)
     return math.degrees(math.atan2(-vt[0][1], vt[0][0])) % 180
+
+def branch_tangent(sub, seed_rc, into_rc, seed_cluster_rc=(), max_steps=80):
+    """沿当前跨界点在本侧的骨架支路追踪有序路径并拟合切线。
+
+    2026-12-16 GPT 第二轮 P1-1：旧法对 96x96 窗口内全部骨架像素做
+    PCA，邻近表格线/文字/更长的邻线会主导主成分。改法：从跨界种子
+    出发，只沿与种子连通的支路走；每步在未访邻居中按与当前走向的
+    夹角选延续方向。交叉处直行延续唯一最优时继续；两条延续近乎
+    等优（夹角差 <15 度）或无合理延续时判 ambiguous，不猜方向。
+    与种子不连通的邻线无论多长都不进入路径。
+
+    sub: 本侧掩膜后的骨架窗口；seed_rc: 种子 (row, col)（窗口坐标）；
+    into_rc: 指向本侧内部的单位向量 (drow, dcol)；
+    seed_cluster_rc: 同一跨界簇在边界线上的骨架点（预访，避免串股）。
+    返回 (deg|None, status, path_px)。"""
+    H, W = sub.shape
+    sr, sc = int(round(seed_rc[0])), int(round(seed_rc[1]))
+    if not (0 <= sr < H and 0 <= sc < W) or not sub[sr, sc]:
+        # 种子落在簇中心可能无骨架像素：找 3px 内最近骨架点
+        cand = [(abs(r - sr) + abs(c - sc), r, c)
+                for r in range(max(0, sr - 3), min(H, sr + 4))
+                for c in range(max(0, sc - 3), min(W, sc + 4)) if sub[r, c]]
+        if not cand:
+            return None, "no_seed_skeleton", 0
+        _, sr, sc = min(cand)
+    visited = {(int(r), int(c)) for r, c in seed_cluster_rc}
+    visited.add((sr, sc))
+    path = [(sr, sc)]
+    heading = None
+    branch_after = False
+    cur = (sr, sc)
+    for _ in range(max_steps):
+        nbrs = [(cur[0] + dr, cur[1] + dc)
+                for dr in (-1, 0, 1) for dc in (-1, 0, 1)
+                if (dr or dc) and 0 <= cur[0] + dr < H and 0 <= cur[1] + dc < W
+                and sub[cur[0] + dr, cur[1] + dc]
+                and (cur[0] + dr, cur[1] + dc) not in visited]
+        if not nbrs:
+            break
+        steps = []
+        for r, c in nbrs:
+            dr, dc = r - cur[0], c - cur[1]
+            n = math.hypot(dr, dc)
+            steps.append(((r, c), dr / n, dc / n))
+        if heading is None:
+            # 首步：选最深入本侧的邻居；等深且方向不同 = 无法唯一选支路
+            scored = sorted(steps, key=lambda s: -(s[1] * into_rc[0] + s[2] * into_rc[1]))
+            top = scored[0][1] * into_rc[0] + scored[0][2] * into_rc[1]
+            rivals = [s for s in scored[1:]
+                      if s[1] * into_rc[0] + s[2] * into_rc[1] >= top - 0.1
+                      and abs(s[1] * scored[0][2] - s[2] * scored[0][1]) > 0.5]
+            if rivals:
+                return None, "ambiguous_branch", len(path)
+            nxt = scored[0]
+        else:
+            def ang(s):
+                cosv = max(-1.0, min(1.0, s[1] * heading[0] + s[2] * heading[1]))
+                return math.degrees(math.acos(cosv))
+            scored = sorted(steps, key=ang)
+            if ang(scored[0]) > 75 or (len(scored) > 1 and ang(scored[1]) <= 60
+                    and ang(scored[1]) - ang(scored[0]) < 15):
+                # 已追踪 >=20px 有序路径后才遇分叉：局部切线已由该段
+                # 路径确定，记录 ok_branch_after；更早遇分叉判 unknown
+                if len(path) >= 20:
+                    branch_after = True
+                    break
+                return None, "ambiguous_branch", len(path)
+            nxt = scored[0]
+        step = (nxt[1], nxt[2])
+        if heading is None:
+            heading = step
+        else:
+            hr = 0.7 * heading[0] + 0.3 * step[0]
+            hc = 0.7 * heading[1] + 0.3 * step[1]
+            n = math.hypot(hr, hc)
+            heading = (hr / n, hc / n)
+        cur = nxt[0]
+        visited.add(cur)
+        path.append(cur)
+    if len(path) < 8:
+        return None, "insufficient_path", len(path)
+    pts = np.array([(c, r) for r, c in path], float)
+    pts -= pts.mean(axis=0)
+    _, _, vt = np.linalg.svd(pts, full_matrices=False)
+    deg = math.degrees(math.atan2(-vt[0][1], vt[0][0])) % 180
+    return deg, ("ok_branch_after" if branch_after else "ok"), len(path)
 
 def line_crossings(code, axis, value, lo, hi, side=None, skel=None, ink=None):
     """块骨架在共同边界线上的跨界点。axis='x' 竖线 x=value, y in [lo,hi]；
@@ -179,7 +289,7 @@ def line_crossings(code, axis, value, lo, hi, side=None, skel=None, ink=None):
         c_lo, c_hi = int((lo - x0) * PX), int((hi - x0) * PX)
         idx = np.where(sk[row, c_lo:c_hi])[0] + c_lo
     out = []
-    for center, clo, chi in clusters_1d(idx):
+    for pi, (center, clo, chi) in enumerate(clusters_1d(idx)):
         col, row = (int(round((value - x0) * PX)), center) if axis == "x" else \
                    (center, int(round((y1 - value) * PX)))
         r0, r1 = int(max(0, row - 48)), int(min(H, row + 49))
@@ -192,12 +302,33 @@ def line_crossings(code, axis, value, lo, hi, side=None, skel=None, ink=None):
         elif side and axis == "y":
             sub = mask_side_pixels(sub, axis, side,
                                    int(round((y1 - value) * PX)) - r0)
-        ang = tangent_deg_from_mask(sub, c0, r0)
+        # 切线：从跨界种子沿本侧支路追踪（P1-1），不用窗口全像素 PCA
+        if axis == "x":
+            into = (0.0, -1.0) if side == "neg" else (0.0, 1.0)
+            cluster_rc = [(int(i) - r0, int(round(col)) - c0)
+                          for i in idx if clo <= i <= chi]
+        else:
+            into = (-1.0, 0.0) if side == "pos" else (1.0, 0.0)
+            cluster_rc = [(int(round(row)) - r0, int(i) - c0)
+                          for i in idx if clo <= i <= chi]
+        seed_idx = min((i for i in idx if clo <= i <= chi),
+                       key=lambda i: abs(i - center))
+        seed_col, seed_row = (col, seed_idx) if axis == "x" else (seed_idx, row)
+        ang, tstatus, path_px = branch_tangent(
+            sub, (seed_row - r0, seed_col - c0), into,
+            seed_cluster_rc=cluster_rc)
         dx, dy = to_drawing(code, col, row)
-        out.append({"tile": code, "x": round(dx, 3), "y": round(dy, 3),
-                    "tangent_deg": None if ang is None else round(ang, 1),
-                    "span_px": chi - clo + 1,
-                    "classification": classify_crossing(code, dx, dy, None if ang is None else round(ang,1), ink=ink, labels=labels, comp=comp)})
+        sx, sy = to_drawing(code, seed_col, seed_row)
+        rec = {"tile": code, "port_id": f"{code}:{axis}{value}:{pi}",
+               "x": round(dx, 3), "y": round(dy, 3),
+               "tangent_deg": None if ang is None else round(ang, 1),
+               "tangent_status": tstatus, "tangent_path_px": path_px,
+               "span_px": chi - clo + 1,
+               "classification": classify_crossing(code, sx, sy, None if ang is None else round(ang,1), ink=ink, labels=labels, comp=comp)}
+        rec["evidence_sha256"] = hashlib.sha256(
+            json.dumps(rec, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        ).hexdigest()
+        out.append(rec)
     return out
 
 def in_table(code, x, y):
@@ -213,19 +344,86 @@ SIDES = {("A", "B"): ("neg", "pos"), ("A", "C"): ("pos", "neg"),
          ("B", "D"): ("pos", "neg"), ("C", "D"): ("neg", "pos")}
 
 def match_pts(from_pts, to_pts, axis):
+    """二部图全局一对一匹配（2026-12-16 GPT 第二轮 P1-3）。
+
+    旧法逐点贪心：有两个候选的点先被标 contention，会阻断另一个
+    只有一个候选的点，即使存在唯一全局匹配。改法：候选边
+    （沿线位置差 <=2 单位）构成二部图，按连通分量枚举全部最大
+    匹配——唯一最大匹配才接受为连接；多解分量整体报 contention
+    （含候选边与解数），不接受其中任何一对；在所有最大匹配中都
+    未匹配的点报 missing/unexpected。结果与输入顺序无关。"""
     pos = (lambda p: p["y"]) if axis == "x" else (lambda p: p["x"])
-    conns, contention, missing, used = [], [], [], set()
-    for fp in from_pts:
-        cands = [tp for tp in to_pts if abs(pos(tp) - pos(fp)) <= 2.0]
-        if not cands:
-            missing.append(fp)
-        elif len(cands) == 1 and id(cands[0]) not in used:
-            conns.append((fp, cands[0])); used.add(id(cands[0]))
+    adj = {i: [j for j, tp in enumerate(to_pts)
+               if abs(pos(tp) - pos(fp)) <= 2.0]
+           for i, fp in enumerate(from_pts)}
+    radj = {j: [i for i in adj if j in adj[i]] for j in range(len(to_pts))}
+    conns, contention, missing, unexpected = [], [], [], []
+    seen_f, seen_t = set(), set()
+    for i0 in range(len(from_pts)):
+        if i0 in seen_f:
+            continue
+        if not adj[i0]:
+            seen_f.add(i0); missing.append(from_pts[i0]); continue
+        # 收集二部连通分量
+        comp_f, comp_t, stack = [], [], [("f", i0)]
+        seen_f.add(i0)
+        while stack:
+            kind, k = stack.pop()
+            if kind == "f":
+                comp_f.append(k)
+                for j in adj[k]:
+                    if j not in seen_t:
+                        seen_t.add(j); stack.append(("t", j))
+            else:
+                comp_t.append(k)
+                for i in radj[k]:
+                    if i not in seen_f:
+                        seen_f.add(i); stack.append(("f", i))
+        # 枚举该分量全部最大匹配（分量小；按 from 顺序回溯）
+        order = sorted(comp_f, key=lambda i: len(adj[i]))
+        solutions, best = [], [-1]
+        def rec(k, used_t, chosen):
+            if k == len(order):
+                if len(chosen) > best[0]:
+                    best[0] = len(chosen); solutions.clear()
+                    solutions.append(list(chosen))
+                elif len(chosen) == best[0]:
+                    solutions.append(list(chosen))
+                return
+            # 剪枝：即使剩余全匹配也达不到当前最优
+            if len(chosen) + (len(order) - k) < best[0]:
+                return
+            i = order[k]
+            for j in adj[i]:
+                if j not in used_t:
+                    used_t.add(j); chosen.append((i, j))
+                    rec(k + 1, used_t, chosen)
+                    chosen.pop(); used_t.discard(j)
+            rec(k + 1, used_t, chosen)  # i 不匹配
+        rec(0, set(), [])
+        matched_f = [set(i for i, _ in s) for s in solutions]
+        matched_t = [set(j for _, j in s) for s in solutions]
+        for i in comp_f:
+            if all(i not in mf for mf in matched_f):
+                missing.append(from_pts[i])
+        for j in comp_t:
+            if all(j not in mt for mt in matched_t):
+                unexpected.append(to_pts[j])
+        if len(solutions) == 1:
+            for i, j in sorted(solutions[0]):
+                conns.append((from_pts[i], to_pts[j]))
         else:
-            contention.append({"from": [fp], "to": cands})
-            for t in cands:
-                used.add(id(t))
-    unexpected = [tp for tp in to_pts if id(tp) not in used]
+            amb_f = [i for i in comp_f if any(i in mf for mf in matched_f)]
+            amb_t = [j for j in comp_t if any(j in mt for mt in matched_t)]
+            contention.append({
+                "from": [from_pts[i] for i in amb_f],
+                "to": [to_pts[j] for j in amb_t],
+                "candidate_edges": [[from_pts[i], to_pts[j]]
+                                    for i in amb_f for j in adj[i]],
+                "solutions_n": len(solutions)})
+    for j, tp in enumerate(to_pts):
+        if j not in seen_t:
+            unexpected.append(tp)
     return conns, contention, missing, unexpected
 
 def match_boundary(c_from, c_to, axis, value, lo, hi):
@@ -347,37 +545,113 @@ def _shift_ink(ink, axis, units=5.0):
 
 def pixel_negative_control(bound):
     """对侧真实像素错位/擦除 -> 重新骨架化 -> 独立提取 -> 匹配。
-    不扰动坐标清单（2026-12-16 GPT P1-3）。"""
+    不扰动坐标清单（2026-12-16 GPT 第一轮 P1-3）。
+
+    擦除目标（第二轮 P1-4）：必须是两侧分类均为 wire_candidate 的
+    真实线束候选连接的对侧跨界点，不再擦 base_to[0] 冒充。记录
+    目标点原图证据（坐标/分类/切线/证据哈希）、预期与实际状态。
+    本边界无此类连接时如实报 not_applicable，不构造假负例；
+    断线/邻线诱导/表格线假接续的成套正负例在回归测试中以合成
+    像素夹具覆盖（人工确认真值不由算法自证，见报告说明）。"""
     from skimage.morphology import skeletonize
     cf, ct, axis, value, lo, hi = bound
     sf, st = SIDES[(cf, ct)]
     from_pts = line_crossings(cf, axis, value, lo, hi, side=sf)
     base_to = line_crossings(ct, axis, value, lo, hi, side=st)
+    base_conns, _, _, _ = match_pts(from_pts, base_to, axis)
+    wire_pairs = [(f, t) for f, t in base_conns
+                  if f["classification"]["class"] == "wire_candidate"
+                  and t["classification"]["class"] == "wire_candidate"]
     shifted_ink = _shift_ink(INK[ct], axis, 5.0)
     shifted_pts = line_crossings(ct, axis, value, lo, hi, side=st,
                                  skel=skeletonize(shifted_ink), ink=shifted_ink)
     c1 = match_pts(from_pts, shifted_pts, axis)
-    erased_ink = INK[ct].copy()
-    if base_to:
-        x0, y0, x1, y1 = BBOX[ct]
-        col = int(round((base_to[0]["x"] - x0) * PX))
-        row = int(round((y1 - base_to[0]["y"]) * PX))
-        erased_ink[max(0, row - 48):row + 49, max(0, col - 48):col + 49] = False
-    erased_pts = line_crossings(ct, axis, value, lo, hi, side=st,
-                                skel=skeletonize(erased_ink), ink=erased_ink)
-    c2 = match_pts(from_pts, erased_pts, axis)
-    return {
+    out = {
         "pixel_shift_5units": {"connections": len(c1[0]), "missing": len(c1[2]),
                                "unexpected": len(c1[3]),
                                "to_crossings_n": len(shifted_pts),
-                               "detected": len(c1[2]) + len(c1[3]) > 0},
-        "pixel_erase_one": {"connections": len(c2[0]), "missing": len(c2[2]),
-                            "unexpected": len(c2[3]),
-                            "to_crossings_n": len(erased_pts),
-                            "detected": len(c2[2]) >= 1}}
+                               "detected": len(c1[2]) + len(c1[3]) > 0}}
+    if not wire_pairs:
+        out["pixel_erase_wire"] = {
+            "status": "not_applicable",
+            "reason": "本边界无两侧均为 wire_candidate 的连接，"
+                      "无真实线束候选点可擦，不以普通跨界点冒充",
+            "detected": None}
+        return out
+    target_from, target_to = wire_pairs[0]
+    erased_ink = INK[ct].copy()
+    x0, y0, x1, y1 = BBOX[ct]
+    col = int(round((target_to["x"] - x0) * PX))
+    row = int(round((y1 - target_to["y"]) * PX))
+    erased_ink[max(0, row - 48):row + 49, max(0, col - 48):col + 49] = False
+    erased_pts = line_crossings(ct, axis, value, lo, hi, side=st,
+                                skel=skeletonize(erased_ink), ink=erased_ink)
+    c2 = match_pts(from_pts, erased_pts, axis)
+    pos = (lambda p: p["y"]) if axis == "x" else (lambda p: p["x"])
+    target_missing = any(abs(pos(p) - pos(target_from)) <= 0.01 for p in c2[2])
+    out["pixel_erase_wire"] = {
+        "status": "done",
+        "target_from_port": target_from["port_id"],
+        "target_to_port": target_to["port_id"],
+        "target_to_xy": [target_to["x"], target_to["y"]],
+        "target_class_from": target_from["classification"]["class"],
+        "target_class_to": target_to["classification"]["class"],
+        "target_tangent_from": target_from["tangent_deg"],
+        "target_tangent_to": target_to["tangent_deg"],
+        "target_evidence_sha256": target_to["evidence_sha256"],
+        "expected": "擦除后该线束连接消失、from 点报 missing、边界不得锁定",
+        "connections": len(c2[0]), "missing": len(c2[2]),
+        "unexpected": len(c2[3]), "to_crossings_n": len(erased_pts),
+        "target_reported_missing": target_missing,
+        "detected": target_missing}
+    return out
 
 def negative_controls():
     return {f"{b[0]}-{b[1]}": pixel_negative_control(b) for b in BOUNDS}
+
+# ---------- 切割前冻结规则 manifest（GPT 第二轮 §四） ----------
+def build_manifest(results_map, overlap):
+    """版本化冻结 manifest：全局原点/仿射、固定网格、core ownership、
+    seam 全局坐标、渲染参数、重叠一致性门禁、真实邻接表、端口证据。
+    禁止逐块单独缩放、复制对侧像素；候选全集为两侧独立提取清单，
+    不以算法自身清单自证完整（完整性仍待独立候选全集）。"""
+    tiles = {}
+    for code, t in TILES.items():
+        x0, y0, x1, y1 = BBOX[code]
+        png = ROOT / f"qa/tiles/{t}/{t}_full_8px.png"
+        tiles[code] = {
+            "tile_id": t, "bbox_drawing": [x0, y0, x1, y1],
+            "core_ownership_drawing": [
+                x0 if code in "AC" else 25920,
+                902 if code in "AB" else y0,
+                25920 if code in "AC" else x1,
+                y1 if code in "AB" else 902],
+            "overlap_role": "context_only",
+            "affine_px_to_drawing": {"x": f"{x0} + col/{PX}",
+                                     "y": f"{y1} - row/{PX}"},
+            "render": {"px_per_unit": PX, "rotation_deg": 0,
+                       "crop_offset_px": [0, 0],
+                       "size_px": [int((x1 - x0) * PX), int((y1 - y0) * PX)]},
+            "input_png_sha256": hashlib.sha256(png.read_bytes()).hexdigest()
+            if png.exists() else None}
+    return {
+        "manifest_version": "tilewise-pilot-20261216-r2",
+        "global_origin_drawing": [25550, 654],
+        "grid": {"tile_units": [400, 300], "overlap_units": 60,
+                 "step_units": [340, 240], "seam": "overlap_midline"},
+        "tiles": tiles,
+        "adjacency": [{"boundary": f"{a}-{b}", "axis": ax, "seam_value": v,
+                       "range": [lo, hi]} for a, b, ax, v, lo, hi in BOUNDS],
+        "overlap_consistency_gate": {
+            "rule": "重叠区逐像素差记录在案；diff_px>0 须在报告说明，"
+                    "不自动判 pass",
+            "actual": overlap},
+        "ports": {k: {"from": m["from_crossings"], "to": m["to_crossings"]}
+                  for k, m in results_map.items()},
+        "candidate_universe_note": "端口清单为两侧独立提取结果；"
+        "完整性不由本清单自证，独立候选全集待语义层试点补齐。",
+        "forbidden": ["逐块单独缩放", "复制/镜像对侧像素",
+                      "用算法自身候选清单自证完整"]}
 
 def slim(m):
     return {"from": m["from"], "to": m["to"],
@@ -471,6 +745,10 @@ def main():
     }
     (OUT / "tilewise_pilot_result_20261216.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    manifest = build_manifest(results, summary["overlap_identity"])
+    (OUT / "tilewise_manifest_20261216.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("manifest:", OUT / "tilewise_manifest_20261216.json")
 
     for k, m in results.items():
         print(k, "from", len(m["from_crossings"]), "to", len(m["to_crossings"]),

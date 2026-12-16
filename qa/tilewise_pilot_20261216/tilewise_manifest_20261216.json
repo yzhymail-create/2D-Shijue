@@ -1,0 +1,2792 @@
+{
+ "manifest_version": "tilewise-pilot-20261216-r2",
+ "global_origin_drawing": [
+  25550,
+  654
+ ],
+ "grid": {
+  "tile_units": [
+   400,
+   300
+  ],
+  "overlap_units": 60,
+  "step_units": [
+   340,
+   240
+  ],
+  "seam": "overlap_midline"
+ },
+ "tiles": {
+  "A": {
+   "tile_id": "T_r00_c00",
+   "bbox_drawing": [
+    25550,
+    850,
+    25950,
+    1150
+   ],
+   "core_ownership_drawing": [
+    25550,
+    902,
+    25920,
+    1150
+   ],
+   "overlap_role": "context_only",
+   "affine_px_to_drawing": {
+    "x": "25550 + col/8.0",
+    "y": "1150 - row/8.0"
+   },
+   "render": {
+    "px_per_unit": 8.0,
+    "rotation_deg": 0,
+    "crop_offset_px": [
+     0,
+     0
+    ],
+    "size_px": [
+     3200,
+     2400
+    ]
+   },
+   "input_png_sha256": "00ea497378d4e037bb1dc0494e20c396f858812b01505f0e4060c9bd07e4d809"
+  },
+  "B": {
+   "tile_id": "T_r00_c01",
+   "bbox_drawing": [
+    25890,
+    850,
+    26290,
+    1150
+   ],
+   "core_ownership_drawing": [
+    25920,
+    902,
+    26290,
+    1150
+   ],
+   "overlap_role": "context_only",
+   "affine_px_to_drawing": {
+    "x": "25890 + col/8.0",
+    "y": "1150 - row/8.0"
+   },
+   "render": {
+    "px_per_unit": 8.0,
+    "rotation_deg": 0,
+    "crop_offset_px": [
+     0,
+     0
+    ],
+    "size_px": [
+     3200,
+     2400
+    ]
+   },
+   "input_png_sha256": "08025be065c766d218438b97295056ead243545114466afbfb75aed4327c4319"
+  },
+  "C": {
+   "tile_id": "T_r01_c00",
+   "bbox_drawing": [
+    25550,
+    654,
+    25950,
+    954
+   ],
+   "core_ownership_drawing": [
+    25550,
+    654,
+    25920,
+    902
+   ],
+   "overlap_role": "context_only",
+   "affine_px_to_drawing": {
+    "x": "25550 + col/8.0",
+    "y": "954 - row/8.0"
+   },
+   "render": {
+    "px_per_unit": 8.0,
+    "rotation_deg": 0,
+    "crop_offset_px": [
+     0,
+     0
+    ],
+    "size_px": [
+     3200,
+     2400
+    ]
+   },
+   "input_png_sha256": "e630eb8c5db89c31ad48d7819b956140fb5e897e4951e5c068360f9efb45e3db"
+  },
+  "D": {
+   "tile_id": "T_r01_c01",
+   "bbox_drawing": [
+    25890,
+    654,
+    26290,
+    954
+   ],
+   "core_ownership_drawing": [
+    25920,
+    654,
+    26290,
+    902
+   ],
+   "overlap_role": "context_only",
+   "affine_px_to_drawing": {
+    "x": "25890 + col/8.0",
+    "y": "954 - row/8.0"
+   },
+   "render": {
+    "px_per_unit": 8.0,
+    "rotation_deg": 0,
+    "crop_offset_px": [
+     0,
+     0
+    ],
+    "size_px": [
+     3200,
+     2400
+    ]
+   },
+   "input_png_sha256": "1826d62b669db47a9e3336ea5e0403166c9854d2b20e553862886d0a1674881b"
+  }
+ },
+ "adjacency": [
+  {
+   "boundary": "A-B",
+   "axis": "x",
+   "seam_value": 25920,
+   "range": [
+    850,
+    1150
+   ]
+  },
+  {
+   "boundary": "A-C",
+   "axis": "y",
+   "seam_value": 902,
+   "range": [
+    25550,
+    25950
+   ]
+  },
+  {
+   "boundary": "B-D",
+   "axis": "y",
+   "seam_value": 902,
+   "range": [
+    25890,
+    26290
+   ]
+  },
+  {
+   "boundary": "C-D",
+   "axis": "x",
+   "seam_value": 25920,
+   "range": [
+    654,
+    954
+   ]
+  }
+ ],
+ "overlap_consistency_gate": {
+  "rule": "重叠区逐像素差记录在案；diff_px>0 须在报告说明，不自动判 pass",
+  "actual": {
+   "A-B": {
+    "overlap_bbox": [
+     25890,
+     850,
+     25950,
+     1150
+    ],
+    "shape": [
+     2400,
+     480
+    ],
+    "diff_px": 0,
+    "ink_px": 42129
+   },
+   "A-C": {
+    "overlap_bbox": [
+     25550,
+     850,
+     25950,
+     954
+    ],
+    "shape": [
+     832,
+     3200
+    ],
+    "diff_px": 0,
+    "ink_px": 15407
+   },
+   "B-D": {
+    "overlap_bbox": [
+     25890,
+     850,
+     26290,
+     954
+    ],
+    "shape": [
+     832,
+     3200
+    ],
+    "diff_px": 1,
+    "ink_px": 148381
+   },
+   "C-D": {
+    "overlap_bbox": [
+     25890,
+     654,
+     25950,
+     954
+    ],
+    "shape": [
+     2400,
+     480
+    ],
+    "diff_px": 1,
+    "ink_px": 57810
+   }
+  }
+ },
+ "ports": {
+  "A-B": {
+   "from": [
+    {
+     "tile": "A",
+     "port_id": "A:x25920:0",
+     "x": 25920.0,
+     "y": 1139.125,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 11863,
+      "comp_w_px": 3128,
+      "comp_h_px": 2313,
+      "run_h_px": 3128,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "d8deb9b80e4434eafdfb290ca4895067eea51df1ffb17115e6a6383f719763bb"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:1",
+     "x": 25920.0,
+     "y": 1129.125,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 11863,
+      "comp_w_px": 3128,
+      "comp_h_px": 2313,
+      "run_h_px": 3048,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "9a435d9afa1cd5578b826963bfa2ef421c1134e05c6efce27d37d637319170e0"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:2",
+     "x": 25920.0,
+     "y": 1026.513,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 6,
+     "span_px": 69,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 53,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 3,
+      "run_v_px": 18
+     },
+     "evidence_sha256": "266743baca63c0e4b15a1ba9abed01016517c1fd85956ef39fe0f3b2e63d9f68"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:3",
+     "x": 25920.0,
+     "y": 1019.125,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 12,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 11225,
+      "comp_w_px": 449,
+      "comp_h_px": 545,
+      "run_h_px": 449,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "c641a29f4b95ad72b485e7c61be7e3e7a968d92bfb0cbc681c6816335fae7656"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:4",
+     "x": 25920.0,
+     "y": 1014.875,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 12,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 11225,
+      "comp_w_px": 449,
+      "comp_h_px": 545,
+      "run_h_px": 449,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "954ad8a233cd9f2e2be9bed1f51c38a655f1153c7bf023ea0749101fb4b0143e"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:5",
+     "x": 25920.0,
+     "y": 1010.625,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 12,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 11225,
+      "comp_w_px": 449,
+      "comp_h_px": 545,
+      "run_h_px": 449,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "3707a2c431ed9b328cde797eddc73fa46c9bcb5f9672afad445a76d3e5223a17"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:6",
+     "x": 25920.0,
+     "y": 1004.305,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 1,
+     "span_px": 35,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 81,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 18
+     },
+     "evidence_sha256": "611a42e92a389390a07d45520f17f6f9299befd589a82bbaaa01090f249b67b1"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:7",
+     "x": 25920.0,
+     "y": 997.875,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 12,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 11225,
+      "comp_w_px": 449,
+      "comp_h_px": 545,
+      "run_h_px": 449,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "88f16777a7968eaefbed57ca1a1f6898884c7b71fc879d7a076832019585a468"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:8",
+     "x": 25920.0,
+     "y": 983.058,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 1,
+     "span_px": 171,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 152,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 18
+     },
+     "evidence_sha256": "17969c71d69ae25a11f7158d756d4ef9d5c76563270dbd27113991fcd5d3f2be"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:9",
+     "x": 25920.0,
+     "y": 966.055,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 1,
+     "span_px": 35,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 235,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 18
+     },
+     "evidence_sha256": "116287925f77b459be077bd9a4e057c42266559c12413e4fc916bf1bb742029d"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:x25920:10",
+     "x": 25920.0,
+     "y": 852.25,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 405,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 696,
+      "comp_w_px": 526,
+      "comp_h_px": 18,
+      "run_h_px": 526,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "57cfdddacb61f2978147435d5ff96f53dde71144f63b5d9ff8102124ed30d27b"
+    }
+   ],
+   "to": [
+    {
+     "tile": "B",
+     "port_id": "B:x25920:0",
+     "x": 25920.0,
+     "y": 1139.125,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6795,
+      "comp_w_px": 3200,
+      "comp_h_px": 81,
+      "run_h_px": 3200,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "b7e31b6863d95f5aa335307156276ebdbf7fafe7974a94e696cfcb4164314268"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:1",
+     "x": 25920.0,
+     "y": 1129.125,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6795,
+      "comp_w_px": 3200,
+      "comp_h_px": 81,
+      "run_h_px": 3200,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "0666a7e27be686ce8a53c03da8315f7edcefc779fa8e4639f4a9c7d2f67702c0"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:2",
+     "x": 25920.0,
+     "y": 1026.513,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 1,
+     "span_px": 69,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 280,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 3,
+      "run_v_px": 18
+     },
+     "evidence_sha256": "6fa6346d6db0cb9efe1e34ad8eb3d6c9306656658ab8a44ffbbd040d874d0401"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:3",
+     "x": 25920.0,
+     "y": 1019.125,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok_branch_after",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 21,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 74540,
+      "comp_w_px": 3169,
+      "comp_h_px": 545,
+      "run_h_px": 3169,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "701a51faee498334287bab0a6580d53c896a97ed3c5f3776ce24f10a145ba5ba"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:4",
+     "x": 25920.0,
+     "y": 1014.875,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok_branch_after",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 21,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 74540,
+      "comp_w_px": 3169,
+      "comp_h_px": 545,
+      "run_h_px": 3169,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "e42e6381633c71068c328f4a7b8117517c6ce28c3979d0bd7d442dc43f15d793"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:5",
+     "x": 25920.0,
+     "y": 1010.625,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok_branch_after",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 21,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 74540,
+      "comp_w_px": 3169,
+      "comp_h_px": 545,
+      "run_h_px": 3169,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "d6cea66c77597b7e265ede9f583a47916aa799c85ead0914ee6ca8b53f675242"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:6",
+     "x": 25920.0,
+     "y": 1004.305,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 1,
+     "span_px": 35,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 556,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 18
+     },
+     "evidence_sha256": "ee3052e472722cb95762fb891d91ac578a5d35c8687352553f3f1b56822346be"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:7",
+     "x": 25920.0,
+     "y": 997.875,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok_branch_after",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 21,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 74540,
+      "comp_w_px": 3169,
+      "comp_h_px": 545,
+      "run_h_px": 3169,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "83b5d6625ad6ab694246ad974b61d1cbc2cf730d358b39eb27f4803739f2b8d2"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:8",
+     "x": 25920.0,
+     "y": 983.058,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 1,
+     "span_px": 171,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 1025,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 18
+     },
+     "evidence_sha256": "7f456a9ef29536399aebf7ea5c41f919d80c23ea50e622e7dc8070a881af6ddb"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:9",
+     "x": 25920.0,
+     "y": 966.055,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 1,
+     "span_px": 35,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 1400,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 18
+     },
+     "evidence_sha256": "5dc7a90f320302c7e6efbd139489898265c20514272feb7658c500cfaa0827f0"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:x25920:10",
+     "x": 25920.0,
+     "y": 852.25,
+     "tangent_deg": 91.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 18,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 2969,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 310,
+      "comp_w_px": 242,
+      "comp_h_px": 18,
+      "run_h_px": 242,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "4176f2fecfc714e6dc77472ac09d11497850705647c1cd6a387a0340208dfc1a"
+    }
+   ]
+  },
+  "A-C": {
+   "from": [
+    {
+     "tile": "A",
+     "port_id": "A:y902:0",
+     "x": 25559.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 11863,
+      "comp_w_px": 3128,
+      "comp_h_px": 2313,
+      "run_h_px": 1,
+      "run_v_px": 2313
+     },
+     "evidence_sha256": "114159fdb9acb9949e9b8ee8f5e4a8e5af820d67b1b45e43ac154d5ec356561f"
+    },
+    {
+     "tile": "A",
+     "port_id": "A:y902:1",
+     "x": 25569.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 11863,
+      "comp_w_px": 3128,
+      "comp_h_px": 2313,
+      "run_h_px": 1,
+      "run_v_px": 2233
+     },
+     "evidence_sha256": "0ece88c4ca7eda6b0c7f651df9b3d0b85fba7edef78b5d242bd565c24e16220d"
+    }
+   ],
+   "to": [
+    {
+     "tile": "C",
+     "port_id": "C:y902:0",
+     "x": 25559.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 5116,
+      "comp_w_px": 81,
+      "comp_h_px": 2400,
+      "run_h_px": 1,
+      "run_v_px": 2400
+     },
+     "evidence_sha256": "fe236f495749ea212c265b4e5792fa1306fcb178f0f08591ac6cbd304933e243"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:y902:1",
+     "x": 25569.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 5116,
+      "comp_w_px": 81,
+      "comp_h_px": 2400,
+      "run_h_px": 1,
+      "run_v_px": 2400
+     },
+     "evidence_sha256": "d9adb08005e6e5e440d6d8df8676c53a5c06519ea6019a1f0474ff865ede8540"
+    }
+   ]
+  },
+  "B-D": {
+   "from": [
+    {
+     "tile": "B",
+     "port_id": "B:y902:0",
+     "x": 26017.125,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "75d27932e33129891534db846a889d1ec104dabf9afe741c0c2998781a1b6a83"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:1",
+     "x": 26021.875,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "25c0b8980a4f7ba80e13636fc460c4a495b51262eb6ed853b24bdf80331d403c"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:2",
+     "x": 26032.625,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "82485fff953133283cd50018af1b5c34d37e1508a386a0076c4f2a62c0804301"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:3",
+     "x": 26043.5,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "cba6107cb8fe2d8cd94afaf17d5355597f7277d555be558e2f808d36e623487d"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:4",
+     "x": 26051.5,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "85468a18ba6c0ef47a98ab59098f1222b9f8d0492c1929228a64bc84e1ef87da"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:5",
+     "x": 26061.625,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "e46d1974a65369c2009fa15cef2398455b98d5cd1bbd455c2530d528bfe4f716"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:6",
+     "x": 26085.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "1e474d5122eb793c909670b94400075d00f99be3763d2b81d3152d3a4099b210"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:7",
+     "x": 26099.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "d4b358ae2445ca8119f5851f2c9e17348b121bbb0b0d2afd49b9569d309b2c72"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:8",
+     "x": 26103.75,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "0b0aa078e4a3f18a3c25533f9f8c17478a1d5af4ddaaec3721369b327529a223"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:9",
+     "x": 26113.125,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "efb98f0fa3df3ff28805de752f837d031eeb8a42714705c3f992722cb14a048b"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:10",
+     "x": 26117.75,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "3e54ee34501bb2678a68099560bc9ea62c5a213970e591d71057a5d0f2c04b54"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:11",
+     "x": 26128.5,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "933d0143ee9959d8f57d61aed18153678ebc45f221891898bb3be3ca602b6348"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:12",
+     "x": 26139.375,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "db0c5ec44be654dd80ee968f938b81c2513c2696cf304a2f4cd0cd8b7d14b56c"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:13",
+     "x": 26147.375,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "3317846befef0bc32a2a6f04392f5b3db99a55be420f1e35607947aa7d0b0c09"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:14",
+     "x": 26157.5,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "95eab3ddd7653631e8ae945ff03a9a6441d65d2bceb5633936faa2c7ad99dc3c"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:15",
+     "x": 26180.875,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "28d03ecfc0a6fe2f4ee6e88da59f4fa8bcc7aae6336e2ad4f4dc2f0e18c42088"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:16",
+     "x": 26195.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "4521b070c082953dac0e464b0616aa23f219597af0e572d1c5b4b551b548cefa"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:17",
+     "x": 26199.625,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "7f718dc51ea506f3810641d91b9c902f191b34653a3b5080c097b0c9d0f2edd7"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:18",
+     "x": 26209.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1550,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "583376336bab98c900d30c6fc6421f9915b193095ff7644f5a643cef0c950fd6"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:19",
+     "x": 26234.409,
+     "y": 902.0,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 5,
+     "span_px": 124,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 1761,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 81,
+      "comp_w_px": 10,
+      "comp_h_px": 21,
+      "run_h_px": 3,
+      "run_v_px": 3
+     },
+     "evidence_sha256": "0f9f3f6c7f632e417fddfb3049b25704b7873135682a23aa5ed101c995f90caa"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:20",
+     "x": 26257.013,
+     "y": 902.0,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 13,
+     "span_px": 194,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 1767,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 14
+     },
+     "evidence_sha256": "7f7ed3d2ff208206529dff9a004470630f81666893bf7943edfa82bf351895e7"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:21",
+     "x": 26273.562,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 12,
+     "span_px": 32,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 1774,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 89,
+      "comp_w_px": 12,
+      "comp_h_px": 21,
+      "run_h_px": 3,
+      "run_v_px": 21
+     },
+     "evidence_sha256": "e76107b0101705c3ccb917c950d6c39911ef67cf48a2675b12dfc2b6b4d5758b"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:22",
+     "x": 26280.375,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1609,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6178,
+      "comp_w_px": 516,
+      "comp_h_px": 205,
+      "run_h_px": 1,
+      "run_v_px": 205
+     },
+     "evidence_sha256": "abd7308b87f8ee19428883dbcd8dc416a0ce35e3d33de74a21176d53fb9ffb82"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:23",
+     "x": 26285.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1609,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6178,
+      "comp_w_px": 516,
+      "comp_h_px": 205,
+      "run_h_px": 1,
+      "run_v_px": 205
+     },
+     "evidence_sha256": "451556776507d9a91b33f8e887f6626f374b45132523eae5cd733d7be1fc1eae"
+    },
+    {
+     "tile": "B",
+     "port_id": "B:y902:24",
+     "x": 26289.75,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1609,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6178,
+      "comp_w_px": 516,
+      "comp_h_px": 205,
+      "run_h_px": 1,
+      "run_v_px": 205
+     },
+     "evidence_sha256": "4c8af91f8e4f164334aeb03bebdc9aaa901c24f07a87e0ebc52c7fe0b9e2afa1"
+    }
+   ],
+   "to": [
+    {
+     "tile": "D",
+     "port_id": "D:y902:0",
+     "x": 26017.125,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "c9df9a0cb23a17d23edeaa84c065c09b0ff86b83b8ac76d9db4faa8d01be6c1f"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:1",
+     "x": 26021.875,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "f3b0ce384607342f2318626a34e6a2eeccbfdc8f0125b0069a5d3f599baf4535"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:2",
+     "x": 26032.625,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "40d5ae8dfd1059ae02352bc3cc8a76e88da62048df8c8bae2c582ab1a4029a0c"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:3",
+     "x": 26043.5,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "ebac084979e8886f200fdffbef14da582e77310bd20482b16d7b174862270c18"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:4",
+     "x": 26051.5,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "b5cca7289bad0399bc2c717340baba0bd97990e847a8b2645a355551923677d2"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:5",
+     "x": 26061.625,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "eb9e783af6c733408548954ca37bf99a603e6b6c925d25809f08b6192e5ab6b6"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:6",
+     "x": 26085.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "d153477e6ca6173576ae6f470f15bfcf2a074cf1af688c41b787e5fec26b7ea1"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:7",
+     "x": 26099.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "2fcfeb208947fb28cd3c5b086d710d6f1ed837b0b55fb5691682300260fd863b"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:8",
+     "x": 26103.75,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "3b683272d73d01c8885c00b059e6d72309b6cbd712bab99729900284d3c89a8f"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:9",
+     "x": 26113.125,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "5d530eed05f91d7a4c71e567467a75a987e1604a690c102f653b990652fb5a2e"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:10",
+     "x": 26117.75,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "38d5385241b2d973c82dff75d5f821821efe41504ee96320ca9573ef8152ab58"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:11",
+     "x": 26128.5,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "8f802693ca4d4ee6a5b3e6118c6e1f02425fe22ec0c03e1fdbd3bd1366917aa2"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:12",
+     "x": 26139.375,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "3d5e5edb1f725b97914a84f19314bc4f8cb295a96157de874db40c84bc7b9c70"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:13",
+     "x": 26147.375,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "4ac126cee2d19c1189372e2848fd41d82df4b00f978c267f6aca969d47a23edd"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:14",
+     "x": 26157.5,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "e948e1c39cb89dae3bcda51a61a6517a6546a898b67f49dbde9434cff6257d15"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:15",
+     "x": 26180.875,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "b9d7bc3e9d3adce152f1831197dce788ef1e763ee962bc685c5344c9d285a703"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:16",
+     "x": 26195.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "c62f17221871dea9439322571be45b520d65b90ce1c054cc1981f7f451819d35"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:17",
+     "x": 26199.625,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "89092c81ce2e3b21d7c01a093f67ec00c774f40b0d5dada46d1246fd55976d5c"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:18",
+     "x": 26209.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 49,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 21650,
+      "comp_w_px": 1536,
+      "comp_h_px": 307,
+      "run_h_px": 1,
+      "run_v_px": 307
+     },
+     "evidence_sha256": "a6f7360d14d2bcfc16a11d1b7c7f1cac52ab24360226a223428304ab95109a48"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:19",
+     "x": 26234.409,
+     "y": 902.0,
+     "tangent_deg": 42.6,
+     "tangent_status": "ok",
+     "tangent_path_px": 15,
+     "span_px": 124,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 260,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 81,
+      "comp_w_px": 10,
+      "comp_h_px": 21,
+      "run_h_px": 3,
+      "run_v_px": 3
+     },
+     "evidence_sha256": "75fec8b749a360d908cebd828df272c35d8101997307153cced7ad6cf5a5387a"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:20",
+     "x": 26257.013,
+     "y": 902.0,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 13,
+     "span_px": 194,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 266,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 99,
+      "comp_w_px": 11,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 14
+     },
+     "evidence_sha256": "0328fb6003e403b474e91c6347813cd8ff56838c94e045c6de640278e2a6fbae"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:21",
+     "x": 26273.562,
+     "y": 902.0,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 9,
+     "span_px": 32,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 273,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 89,
+      "comp_w_px": 12,
+      "comp_h_px": 21,
+      "run_h_px": 3,
+      "run_v_px": 21
+     },
+     "evidence_sha256": "01a18dd99298c23b5e1ecfbb3aae869cbc18a36fe8eec4580a123e2b56daebc1"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:22",
+     "x": 26280.375,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 108,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6178,
+      "comp_w_px": 516,
+      "comp_h_px": 205,
+      "run_h_px": 1,
+      "run_v_px": 205
+     },
+     "evidence_sha256": "88a751369515cbff663d650d1fc5fa99d43a20b797bb0d51a25ae019dec34a06"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:23",
+     "x": 26285.0,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 108,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6178,
+      "comp_w_px": 516,
+      "comp_h_px": 205,
+      "run_h_px": 1,
+      "run_v_px": 205
+     },
+     "evidence_sha256": "8c9905f0192582fbae93d51b37d0e63dd5d52d2a2bfb08a6689bb956d3cca6e2"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:y902:24",
+     "x": 26289.75,
+     "y": 902.0,
+     "tangent_deg": 90.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 108,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6178,
+      "comp_w_px": 516,
+      "comp_h_px": 205,
+      "run_h_px": 1,
+      "run_v_px": 205
+     },
+     "evidence_sha256": "89ab65429d1afaf8c1a5dc1b433d265361d2c3d99590c30cc8e8c8cf7eafca95"
+    }
+   ]
+  },
+  "C-D": {
+   "from": [
+    {
+     "tile": "C",
+     "port_id": "C:x25920:0",
+     "x": 25920.0,
+     "y": 852.25,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 158,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 2238,
+      "comp_w_px": 526,
+      "comp_h_px": 69,
+      "run_h_px": 526,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "947ae5020eefed80d64b63c711bd94fbade3d4b53e27af7a3adbafab0d817a54"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:1",
+     "x": 25920.0,
+     "y": 848.0,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 158,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 2238,
+      "comp_w_px": 526,
+      "comp_h_px": 69,
+      "run_h_px": 526,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "06000a7a404a8c796f644313be5bd19196dbc6ec6f4493f01a8c5a5713211f6a"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:2",
+     "x": 25920.0,
+     "y": 843.75,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 158,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 2238,
+      "comp_w_px": 526,
+      "comp_h_px": 69,
+      "run_h_px": 526,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "bf6e668704fc7575172b03c6c4ec697926e6be3c7a8ac9042c9a24170d545bab"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:3",
+     "x": 25920.0,
+     "y": 812.75,
+     "tangent_deg": 135.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "wire_candidate",
+      "binding": "seed_component",
+      "comp_id": 378,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 711,
+      "comp_w_px": 369,
+      "comp_h_px": 374,
+      "run_h_px": 2,
+      "run_v_px": 2
+     },
+     "evidence_sha256": "fb436269699874a7279a18acfbc79de1b33fcf0fd329bd68ed81e003dec657a3"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:4",
+     "x": 25920.0,
+     "y": 801.875,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 3,
+     "span_px": 35,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 488,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 30,
+      "comp_w_px": 5,
+      "comp_h_px": 16,
+      "run_h_px": 4,
+      "run_v_px": 2
+     },
+     "evidence_sha256": "b54f097309a0497dc8031cb16fc846ecb4db48fbeac80161b918d80237e32c43"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:5",
+     "x": 25920.0,
+     "y": 795.625,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 429,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 5496,
+      "comp_w_px": 617,
+      "comp_h_px": 171,
+      "run_h_px": 617,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "7cfa9e92e290f3e4a42994e4415062c4ded6674d50c4d87272501666246a719a"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:6",
+     "x": 25920.0,
+     "y": 791.375,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 429,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 5496,
+      "comp_w_px": 617,
+      "comp_h_px": 171,
+      "run_h_px": 617,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "ef867911f959f6ba27bb1616b58ac9111a21024c13302acf488a0b091a37dad3"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:7",
+     "x": 25920.0,
+     "y": 787.125,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 429,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 5496,
+      "comp_w_px": 617,
+      "comp_h_px": 171,
+      "run_h_px": 617,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "d5046fa77a5f183b2e6fc3dd35c7f683902c2f5ff3840cba7b965f3fcfebdc42"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:8",
+     "x": 25920.0,
+     "y": 782.875,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 429,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 5496,
+      "comp_w_px": 617,
+      "comp_h_px": 171,
+      "run_h_px": 617,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "2cc3fe53671f7ee4b8d3a35146b2836c5faa245992977c0c18531f31f2c5e337"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:9",
+     "x": 25920.0,
+     "y": 775.958,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 6,
+     "span_px": 32,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 665,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 270,
+      "comp_w_px": 20,
+      "comp_h_px": 35,
+      "run_h_px": 14,
+      "run_v_px": 3
+     },
+     "evidence_sha256": "e9a047f45581007961396c91d91f3f5f7d198149e1e86973a7e2f39d66da665a"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:10",
+     "x": 25920.0,
+     "y": 769.375,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 673,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 713,
+      "comp_w_px": 615,
+      "comp_h_px": 36,
+      "run_h_px": 581,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "99dacad12339cc064085c0868bbdfa1d483700e40425bfa280278799fd1bc906"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:11",
+     "x": 25920.0,
+     "y": 753.031,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 1,
+     "span_px": 23,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 802,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 96,
+      "comp_w_px": 10,
+      "comp_h_px": 25,
+      "run_h_px": 2,
+      "run_v_px": 5
+     },
+     "evidence_sha256": "b0ed8bac3569def364d2cc9c46ce23b941ae2d679d5a87dc2e9eb486244c1886"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:12",
+     "x": 25920.0,
+     "y": 722.625,
+     "tangent_deg": 25.1,
+     "tangent_status": "ok_branch_after",
+     "tangent_path_px": 51,
+     "span_px": 1,
+     "classification": {
+      "class": "wire_candidate",
+      "binding": "seed_component",
+      "comp_id": 856,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 516,
+      "comp_w_px": 321,
+      "comp_h_px": 157,
+      "run_h_px": 3,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "676c9e43d5e0f2e44c833a6d32dfb33a802b9ad72d7611582a588bae0ed0ab67"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:13",
+     "x": 25920.0,
+     "y": 713.25,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 7,
+     "span_px": 11,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 892,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 95,
+      "comp_w_px": 12,
+      "comp_h_px": 20,
+      "run_h_px": 9,
+      "run_v_px": 2
+     },
+     "evidence_sha256": "4a8ef802d9a88e5ebaced08ecf647925e978733e318267d8fd3237776a35ac9b"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:14",
+     "x": 25920.0,
+     "y": 700.615,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 69,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 913,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6240,
+      "comp_w_px": 506,
+      "comp_h_px": 239,
+      "run_h_px": 506,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "9d81003f25b094e003a86d693d423cd875ce562129d93233fc475f5f045cf8a3"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:15",
+     "x": 25920.0,
+     "y": 693.188,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 2,
+     "span_px": 10,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 1036,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 78,
+      "comp_w_px": 12,
+      "comp_h_px": 21,
+      "run_h_px": 9,
+      "run_v_px": 3
+     },
+     "evidence_sha256": "d7442ea7c50fa560c41a5b2109ab819f787940237480b6571fecc25f3b0062e1"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:16",
+     "x": 25920.0,
+     "y": 686.597,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 12,
+     "span_px": 35,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 1089,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 53,
+      "comp_w_px": 7,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 9
+     },
+     "evidence_sha256": "c7c1727fe1f0de1de5df0f89c8feee8a497dc895da203e779464d6f689d14dc1"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:17",
+     "x": 25920.0,
+     "y": 680.438,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 2,
+     "span_px": 10,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 1148,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 78,
+      "comp_w_px": 12,
+      "comp_h_px": 21,
+      "run_h_px": 9,
+      "run_v_px": 3
+     },
+     "evidence_sha256": "cd923a2fb91d6629b12d6782280d57308efcc3a39336e3b44305afecd28ac588"
+    },
+    {
+     "tile": "C",
+     "port_id": "C:x25920:18",
+     "x": 25920.0,
+     "y": 675.625,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 913,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6240,
+      "comp_w_px": 506,
+      "comp_h_px": 239,
+      "run_h_px": 506,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "9ee1a0e67aa133fd3198dc962666e9f3e7abe0d95f1f7df2779e1e1daa45aed7"
+    }
+   ],
+   "to": [
+    {
+     "tile": "D",
+     "port_id": "D:x25920:0",
+     "x": 25920.0,
+     "y": 852.25,
+     "tangent_deg": 90.1,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1468,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 990,
+      "comp_w_px": 242,
+      "comp_h_px": 69,
+      "run_h_px": 242,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "28557a71893ebdfb5afafd33ee8da28b210c7e5253c56ef010849e6909c21943"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:1",
+     "x": 25920.0,
+     "y": 848.0,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 2,
+     "span_px": 1,
+     "classification": {
+      "class": "wire_candidate",
+      "binding": "seed_component",
+      "comp_id": 1468,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 990,
+      "comp_w_px": 242,
+      "comp_h_px": 69,
+      "run_h_px": 242,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "a14a1aa8f2439270db2834c46440a35a1730b4530614c4db2712879cf0a203e0"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:2",
+     "x": 25920.0,
+     "y": 843.75,
+     "tangent_deg": 89.9,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1468,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 990,
+      "comp_w_px": 242,
+      "comp_h_px": 69,
+      "run_h_px": 242,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "b8bff562fcff29514e5871e0b35480a863aff584260ba7bb521444fb213121cf"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:3",
+     "x": 25920.0,
+     "y": 812.75,
+     "tangent_deg": 134.1,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "wire_candidate",
+      "binding": "seed_component",
+      "comp_id": 1826,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 13519,
+      "comp_w_px": 3200,
+      "comp_h_px": 1017,
+      "run_h_px": 2,
+      "run_v_px": 2
+     },
+     "evidence_sha256": "309dd754b7951a51484f872f59a3495d25731d095fdfc1f36965ca6cb533d10f"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:4",
+     "x": 25920.0,
+     "y": 801.875,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 2,
+     "span_px": 35,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 2288,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 30,
+      "comp_w_px": 5,
+      "comp_h_px": 16,
+      "run_h_px": 4,
+      "run_v_px": 2
+     },
+     "evidence_sha256": "9105af9fbaa87bda6246df234229fe43cb0ae0ae76481130a78813be4d1c8629"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:5",
+     "x": 25920.0,
+     "y": 795.625,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok_branch_after",
+     "tangent_path_px": 44,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 2240,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 2364,
+      "comp_w_px": 284,
+      "comp_h_px": 171,
+      "run_h_px": 284,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "b0a51c068c1a31f99288b16d2c138bdcec80e4989f77ffb44d1c49758a5f4555"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:6",
+     "x": 25920.0,
+     "y": 791.375,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok_branch_after",
+     "tangent_path_px": 44,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 2240,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 2364,
+      "comp_w_px": 284,
+      "comp_h_px": 171,
+      "run_h_px": 284,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "27d0d8a9f007a3584332060caa6907b0300da69ec3948f73121815b439b1ffb4"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:7",
+     "x": 25920.0,
+     "y": 787.125,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok_branch_after",
+     "tangent_path_px": 44,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 2240,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 2364,
+      "comp_w_px": 284,
+      "comp_h_px": 171,
+      "run_h_px": 284,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "23747810e5970edbeb37d5dff20bbcf79bc452bd8b722865489392fcfa5d08e1"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:8",
+     "x": 25920.0,
+     "y": 782.875,
+     "tangent_deg": 0.2,
+     "tangent_status": "ok_branch_after",
+     "tangent_path_px": 44,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 2240,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 2364,
+      "comp_w_px": 284,
+      "comp_h_px": 171,
+      "run_h_px": 284,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "1dfc3648ab3abe4ddeae04808e02321f601dd508fb45b0a0790e026c38f489a4"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:9",
+     "x": 25920.0,
+     "y": 775.958,
+     "tangent_deg": 93.2,
+     "tangent_status": "ok",
+     "tangent_path_px": 27,
+     "span_px": 32,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 2535,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 270,
+      "comp_w_px": 20,
+      "comp_h_px": 35,
+      "run_h_px": 14,
+      "run_v_px": 3
+     },
+     "evidence_sha256": "a61927c820da067af03319c3ff3f96cc34d763f934635090df68bb3ba0be08c6"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:10",
+     "x": 25920.0,
+     "y": 769.375,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 1826,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 13519,
+      "comp_w_px": 3200,
+      "comp_h_px": 1017,
+      "run_h_px": 566,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "e78da9db912ad5798210c74e988c27aaf50bdca5b657a51cab4c26020dc92c42"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:11",
+     "x": 25920.0,
+     "y": 753.031,
+     "tangent_deg": 85.4,
+     "tangent_status": "ok",
+     "tangent_path_px": 14,
+     "span_px": 23,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 2644,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 96,
+      "comp_w_px": 10,
+      "comp_h_px": 25,
+      "run_h_px": 2,
+      "run_v_px": 5
+     },
+     "evidence_sha256": "2a56b724295a39fdfdc4829c3764cf0634fd34090ae67f51ca59fadf3369eccc"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:12",
+     "x": 25920.0,
+     "y": 722.625,
+     "tangent_deg": 24.7,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "wire_candidate",
+      "binding": "seed_component",
+      "comp_id": 1826,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 13519,
+      "comp_w_px": 3200,
+      "comp_h_px": 1017,
+      "run_h_px": 3,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "7626f9e9b79d6107c196652073c29d4316949a61810961fcdf63e9e966224c06"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:13",
+     "x": 25920.0,
+     "y": 713.25,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 12,
+     "span_px": 11,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 3078,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 95,
+      "comp_w_px": 12,
+      "comp_h_px": 20,
+      "run_h_px": 9,
+      "run_v_px": 2
+     },
+     "evidence_sha256": "d878dd4a6b19f1c2b24795d8e6e0432961a7a6c221fee0727b8171b2a6a6cd64"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:14",
+     "x": 25920.0,
+     "y": 700.615,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 69,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 3180,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6416,
+      "comp_w_px": 528,
+      "comp_h_px": 239,
+      "run_h_px": 528,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "8b1f6c138ebc77a74f33d3e908f0df560c3f8b9dc5bb55bb0b1b8fee8ce95ddf"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:15",
+     "x": 25920.0,
+     "y": 693.188,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 7,
+     "span_px": 10,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 3459,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 78,
+      "comp_w_px": 12,
+      "comp_h_px": 21,
+      "run_h_px": 9,
+      "run_v_px": 3
+     },
+     "evidence_sha256": "c1bca86a9d9df87e2ce499ee49617d3e5b732b6c6d3d7b864761b14abeda0483"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:16",
+     "x": 25920.0,
+     "y": 686.597,
+     "tangent_deg": null,
+     "tangent_status": "insufficient_path",
+     "tangent_path_px": 1,
+     "span_px": 35,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 3626,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 53,
+      "comp_w_px": 7,
+      "comp_h_px": 21,
+      "run_h_px": 2,
+      "run_v_px": 9
+     },
+     "evidence_sha256": "ffd8c3bf613843850eeb53e5643f347abcdc831fd2ba7ac66295c56616491495"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:17",
+     "x": 25920.0,
+     "y": 680.438,
+     "tangent_deg": null,
+     "tangent_status": "ambiguous_branch",
+     "tangent_path_px": 7,
+     "span_px": 10,
+     "classification": {
+      "class": "text_stroke",
+      "binding": "seed_component",
+      "comp_id": 3720,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 78,
+      "comp_w_px": 12,
+      "comp_h_px": 21,
+      "run_h_px": 9,
+      "run_v_px": 3
+     },
+     "evidence_sha256": "604a67660decd64830e960c658e30c4200b1d43030656ff1d7b91187fda08e60"
+    },
+    {
+     "tile": "D",
+     "port_id": "D:x25920:18",
+     "x": 25920.0,
+     "y": 675.625,
+     "tangent_deg": 0.0,
+     "tangent_status": "ok",
+     "tangent_path_px": 49,
+     "span_px": 1,
+     "classification": {
+      "class": "axis_aligned_straight",
+      "binding": "seed_component",
+      "comp_id": 3180,
+      "seed_dist_px": 0.0,
+      "comp_area_px": 6416,
+      "comp_w_px": 528,
+      "comp_h_px": 239,
+      "run_h_px": 528,
+      "run_v_px": 1
+     },
+     "evidence_sha256": "77b1963db3181d93e2ee5ff2bccd6325865efd88c38a6efb58cfa0d125f62e87"
+    }
+   ]
+  }
+ },
+ "candidate_universe_note": "端口清单为两侧独立提取结果；完整性不由本清单自证，独立候选全集待语义层试点补齐。",
+ "forbidden": [
+  "逐块单独缩放",
+  "复制/镜像对侧像素",
+  "用算法自身候选清单自证完整"
+ ]
+}

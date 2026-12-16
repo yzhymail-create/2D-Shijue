@@ -94,6 +94,7 @@ skel_b[1200, 240:301] = True                         # B 正侧水平
 for i in range(49):
     skel_b[1200 - i, 240 - i] = True                 # B 负侧斜线
 tw.SKEL.update({"A": skel_a, "B": skel_b})
+_orig_classify = tw.classify_crossing
 tw.classify_crossing = lambda code, x, y, t=None, **kw: {"class": "wire_candidate"}
 
 neg_a = tw.line_crossings("A", "x", 25920, 850, 1150, side="neg")
@@ -108,6 +109,7 @@ f_pt, t_pt = m["connections"][0]
 assert min(f_pt["tangent_deg"], 180 - f_pt["tangent_deg"]) < 6, f_pt   # A 负侧水平
 assert min(t_pt["tangent_deg"], 180 - t_pt["tangent_deg"]) < 6, t_pt   # B 正侧水平
 tw.SKEL.clear()
+tw.classify_crossing = _orig_classify
 
 # ---------- 1d. run_order 直测（合成边界结果） ----------
 def _bound(checked, missing=()):
@@ -133,6 +135,133 @@ assert sh[10, 50] and sh.sum() == 1
 sh2 = tw._shift_ink(ink0, "y", 5.0)  # x+5 单位 = 列右移 40px
 assert sh2[50, 90] and sh2.sum() == 1
 
+
+# ---------- 1e. branch_tangent 支路隔离（第二轮 P1-1） ----------
+# 目标斜线（种子 48,48 向西北，135 度）+ 不连通邻线；邻线长度变化
+# 不得改变目标切线（旧窗口 PCA 会被长邻线主导）。
+for neigh_len in (10, 47):
+    sub_b = np.zeros((97, 97), bool)
+    for i in range(41):
+        sub_b[48 - i, 48 - i] = True            # 目标支路
+    sub_b[20, 48 - neigh_len:48] = True         # 邻近水平线（不连通）
+    deg, status, path_px = tw.branch_tangent(sub_b, (48, 48), (0.0, -1.0))
+    assert status == "ok" and abs(deg - 135) < 6, (neigh_len, deg, status)
+# 对称 Y 分叉：两条延续等优 -> ambiguous，不猜
+sub_y = np.zeros((97, 97), bool)
+for i in range(31):
+    sub_y[48 - i, 48 - i] = True
+    sub_y[48 + i, 48 - i] = True
+deg, status, _ = tw.branch_tangent(sub_y, (48, 48), (0.0, -1.0))
+assert deg is None and status == "ambiguous_branch", (deg, status)
+# 十字交叉：直行延续唯一最优 -> 继续追踪，切线水平
+sub_x = np.zeros((97, 97), bool)
+sub_x[48, 8:49] = True
+sub_x[8:89, 28] = True
+deg, status, _ = tw.branch_tangent(sub_x, (48, 48), (0.0, -1.0))
+assert status.startswith("ok") and min(deg, 180 - deg) < 6, (deg, status)
+
+# ---------- 1f. classify_crossing 种子绑定（第二轮 P1-2） ----------
+# A 块种子 (col400,row400) <=> x=25600, y=1100
+def _classify_fixture(paint, comp):
+    lab = np.zeros((2400, 3200), int)
+    for cid, pts in paint.items():
+        for r, c in pts:
+            lab[r, c] = cid
+    return tw.classify_crossing("A", 25600.0, 1100.0, 135.0,
+                                ink=lab > 0, labels=lab, comp=comp)
+diag = [(400 + i - 100, 400 + i - 100) for i in range(201)]  # 过种子斜线
+table = [(390, c) for c in range(0, 801)]                    # 邻近大表格线
+res = _classify_fixture({1: diag, 2: table},
+                        {1: (201, 201, 201), 2: (801, 801, 1)})
+assert res["class"] == "wire_candidate" and res["comp_id"] == 1, res
+assert res["binding"] == "seed_component" and res["seed_dist_px"] == 0.0, res
+# 文字贴近线束：小文字域在 5px 外，仍绑定种子所在线束域
+text = [(395, 405), (396, 405), (397, 405)]
+res = _classify_fixture({1: diag, 2: text},
+                        {1: (201, 201, 201), 2: (3, 1, 3)})
+assert res["class"] == "wire_candidate" and res["comp_id"] == 1, res
+# 弧线样本：大包围盒 + 斜切线 -> wire_candidate
+arc = [(400 + int(100 * np.sin(i / 30.0)), 300 + i) for i in range(201)]
+arc.append((400, 400))
+res = _classify_fixture({1: arc}, {1: (202, 201, 101)})
+assert res["class"] == "wire_candidate", res
+# 两域离种子等距 -> unknown，不按面积猜
+res = _classify_fixture({1: [(400, 398)], 2: [(400, 402)]},
+                        {1: (1, 1, 1), 2: (9999, 800, 10)})
+assert res["class"] == "unknown" and res["binding"] == "ambiguous", res
+# 短线束样本：小连通域判 text_stroke（已知局限，如实记录不冒充线束）
+short = [(400 + i - 20, 400 + i - 20) for i in range(41)]
+res = _classify_fixture({1: short}, {1: (41, 41, 41)})
+assert res["class"] == "text_stroke", res
+
+# ---------- 1g. match_pts 二部图全局匹配（第二轮 P1-3） ----------
+# 贪心陷阱：fp1 有两候选、fp2 只有一个，存在唯一全局匹配
+fp = [{"x": 0.0, "y": 10.0}, {"x": 0.0, "y": 12.5}]
+tp = [{"x": 0.0, "y": 10.4}, {"x": 0.0, "y": 11.8}]
+conns, contention, missing, unexpected = tw.match_pts(fp, tp, "x")
+assert len(conns) == 2 and not contention and not missing and not unexpected, conns
+assert {(a["y"], b["y"]) for a, b in conns} == {(10.0, 10.4), (12.5, 11.8)}
+# 输入顺序不变性
+conns2, contention2, _, _ = tw.match_pts(fp[::-1], tp[::-1], "x")
+assert {(a["y"], b["y"]) for a, b in conns2} == {(10.0, 10.4), (12.5, 11.8)}
+assert not contention2
+# 多解：一个 from 两个等价 to -> contention，解数 2，不接受任何一对
+conns, contention, missing, unexpected = tw.match_pts(
+    [{"x": 0.0, "y": 10.0}],
+    [{"x": 0.0, "y": 9.5}, {"x": 0.0, "y": 10.5}], "x")
+assert not conns and len(contention) == 1, (conns, contention)
+assert contention[0]["solutions_n"] == 2
+assert len(contention[0]["candidate_edges"]) == 2
+assert not missing and not unexpected
+# 零解：无候选 -> missing/unexpected
+conns, contention, missing, unexpected = tw.match_pts(
+    [{"x": 0.0, "y": 0.0}], [{"x": 0.0, "y": 50.0}], "x")
+assert not conns and not contention
+assert [p["y"] for p in missing] == [0.0]
+assert [p["y"] for p in unexpected] == [50.0]
+
+# ---------- 1h. 线束接续成套正负例（第二轮 P1-4，合成像素） ----------
+def _synth_pair(b_paint):
+    """A 负侧斜线束跨 x=25920（行1200）；B 正侧按 b_paint 绘制。"""
+    ink_a = np.zeros((H, W), bool)
+    for i in range(201):
+        ink_a[1000 + i, 2760 + i] = True        # A 斜线，种子 (1200,2960)
+    ink_b = np.zeros((H, W), bool)
+    b_paint(ink_b)
+    fa = tw.line_crossings("A", "x", 25920, 850, 1150, side="neg",
+                           skel=ink_a, ink=ink_a)
+    fb = tw.line_crossings("B", "x", 25920, 850, 1150, side="pos",
+                           skel=ink_b, ink=ink_b)
+    return fa, fb
+# 阳性：B 斜线接续 -> 两侧 wire_candidate 且唯一匹配
+fa, fb = _synth_pair(lambda b: [b.__setitem__((1200 + i, 240 + i), True)
+                                for i in range(201)])
+conns, contention, missing, unexpected = tw.match_pts(fa, fb, "x")
+assert len(conns) == 1 and not contention and not missing, (fa, fb)
+assert conns[0][0]["classification"]["class"] == "wire_candidate", conns
+assert conns[0][1]["classification"]["class"] == "wire_candidate", conns
+# 负例-断线：B 无像素 -> missing，不连接
+fa, fb = _synth_pair(lambda b: None)
+conns, contention, missing, unexpected = tw.match_pts(fa, fb, "x")
+assert not conns and len(missing) == 1 and not fb, (conns, missing)
+# 负例-邻线诱导：B 只有邻近水平表格线（差 1.25 单位在匹配容差内）
+# 几何上成候选，但分类非线束 -> 不计线束连接
+fa, fb = _synth_pair(lambda b: b.__setitem__((1190, slice(240, 1041)), True))
+conns, contention, missing, unexpected = tw.match_pts(fa, fb, "x")
+assert len(conns) == 1, (fa, fb)
+assert conns[0][1]["classification"]["class"] == "axis_aligned_straight", conns
+# 负例-表格线假接续：两侧水平长线 -> 均 axis_aligned，不冒充线束
+ink_a = np.zeros((H, W), bool); ink_a[1200, 2160:2961] = True
+ink_b = np.zeros((H, W), bool); ink_b[1200, 240:1041] = True
+fa = tw.line_crossings("A", "x", 25920, 850, 1150, side="neg",
+                       skel=ink_a, ink=ink_a)
+fb = tw.line_crossings("B", "x", 25920, 850, 1150, side="pos",
+                       skel=ink_b, ink=ink_b)
+conns, contention, missing, unexpected = tw.match_pts(fa, fb, "x")
+assert len(conns) == 1, (fa, fb)
+assert all(p["classification"]["class"] == "axis_aligned_straight"
+           for p in conns[0]), conns
+
 # ---------- 2. 结果 JSON 回归（P1-1 修正后重生成的计数） ----------
 r = json.loads((ROOT / "qa/tilewise_pilot_20261216/tilewise_pilot_result_20261216.json")
                .read_text(encoding="utf-8"))
@@ -147,16 +276,35 @@ for k, n in expect.items():
         assert "ink_px_from" in c["checks"]["3_ink_continuity"], k
         assert "contention_n" in c["checks"]["5_uniqueness"], k
         assert "missing_n" in c["checks"]["6_completeness"], k
-# 正侧像素不再复制后：线束连接分布与锁定结论如实变化（旧 5/0/3/10、全锁定作废）
-assert r["wire_connections"] == {"A-B": 4, "A-C": 0, "B-D": 3, "C-D": 11}, r["wire_connections"]
-assert sum(r["classification_counts"][k]["axis_aligned_straight"] for k in expect) == 33
-assert sum(r["classification_counts"][k]["text_stroke"] for k in expect) == 3
+# 第二轮四 P1 修正后：旧线束连接 4/0/3/11 多为窗口 PCA 切线 +
+# 最大连通域分类造成的表格/文字误判，作废；真线束候选只剩 C-D 2 条
+assert r["wire_connections"] == {"A-B": 0, "A-C": 0, "B-D": 0, "C-D": 2}, r["wire_connections"]
+assert sum(r["classification_counts"][k]["axis_aligned_straight"] for k in expect) == 41
+assert sum(r["classification_counts"][k]["text_stroke"] for k in expect) == 14
+assert sum(r["classification_counts"][k]["wire_candidate"] for k in expect) == 2
 for k in expect:
     assert r["negative_controls"][k]["pixel_shift_5units"]["detected"] is True, k
-    assert r["negative_controls"][k]["pixel_erase_one"]["detected"] is True, k
+    for c in r["boundaries"][k]["connections"]:
+        for p in (c["from_pt"], c["to_pt"]):
+            assert p["port_id"] and len(p["evidence_sha256"]) == 64, p
+            assert p["tangent_status"], p
+            assert p["classification"]["binding"] == "seed_component", p
+# 擦除负例只对真实线束候选连接做（C-D）；其余边界如实 not_applicable
+assert r["negative_controls"]["C-D"]["pixel_erase_wire"]["detected"] is True
+assert r["negative_controls"]["C-D"]["pixel_erase_wire"]["target_class_to"] == "wire_candidate"
+for k in ("A-B", "A-C", "B-D"):
+    assert r["negative_controls"][k]["pixel_erase_wire"]["status"] == "not_applicable", k
 assert r["overlap_identity"]["A-B"]["diff_px"] == 0
-# D 在两顺序均被 C-D 线束连接几何 fail/unknown 阻断，不再全锁定
-assert [l["tile"] for l in r["order1"]["locked"]] == ["A", "B", "C"], r["order1"]
-assert [l["tile"] for l in r["order2"]["locked"]] == ["A", "C", "B"], r["order2"]
-assert r["order1"]["blocked"][0]["tile"] == "D" and r["order2"]["blocked"][0]["tile"] == "D"
+# C-D 两条线束连接几何均 pass 后，D 按现行线束判据两顺序锁定；
+# 完整性/语义未证，锁定口径请 GPT 复审裁定（见报告）
+assert [l["tile"] for l in r["order1"]["locked"]] == ["A", "B", "C", "D"], r["order1"]
+assert [l["tile"] for l in r["order2"]["locked"]] == ["A", "C", "B", "D"], r["order2"]
+assert not r["order1"]["blocked"] and not r["order2"]["blocked"]
+# 冻结 manifest 在仓：网格/seam/core ownership/端口证据齐全
+mf = json.loads((ROOT / "qa/tilewise_pilot_20261216/tilewise_manifest_20261216.json")
+                .read_text(encoding="utf-8"))
+assert mf["grid"] == {"tile_units": [400, 300], "overlap_units": 60,
+                      "step_units": [340, 240], "seam": "overlap_midline"}
+assert mf["tiles"]["A"]["core_ownership_drawing"] == [25550, 902, 25920, 1150]
+assert len(mf["adjacency"]) == 4 and set(mf["ports"]) == set(expect)
 print("PASS tilewise pilot: direct function tests (asymmetric fixture) + result regression")
