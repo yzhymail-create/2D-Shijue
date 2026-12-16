@@ -9,7 +9,7 @@
     "root": "/home/hatch/workspace/harness_2d_reverse",
     "out_dir": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213",
     "input_manifest": "/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/input_manifest_frozen.json",
-    "input_manifest_sha256": "1ebdf7935d8fbb8b2e9a88095dc5003177def60b6edf6174bef5ca11e4614ea0",
+    "input_manifest_sha256": "19d67db81b66a3a3b868407167a040bed7c60b987635516d0748064a76cdbb11",
     "stitch_result_sha256": "2977f8745eb51174e2bb44a53ffa761770a26d6fc05215e7d1d84a2ecbbded0d",
     "n_global_arcs": 1005,
     "finished_at_local": "2026-12-16 13:05:59",
