@@ -3,7 +3,14 @@
 
 依据：qa/stitch_pilot/conflict_evidence_cards_20261210/Gimi人工真值标注_20261212.md
 （含 §6 CG010/CG021 hydrogen 复核结论，2026-12-12）。
-最终裁定：合法连接 11 组、重复观测 10 组、多分支节点 0 组、无法判断 1 组（CG008）。
+历史 Gimi 裁定（WRITEBACK 基线映射，2026-12-12）：合法连接 11 组、
+重复观测 10 组、多分支节点 0 组、无法判断 1 组（CG008）。
+当前状态（用户后续裁定覆盖层 USER_RULING_OVERLAY，2026-12-15 拍板、
+2026-12-16 写回）：CG008 改判重复观测（一条线 N15→IP81，长度 100，
+CE064/CE065 同一分支重复观测），当前分布合法连接 11 / 重复观测 11 /
+无法判断 0。历史映射不改写，覆盖层单独登记，旧值保留 *_revoked
+审计字段；当前状态核对以 effective_truth() 为准（GPT 第五轮更正
+2026-12-16：区分历史基线与用户裁定覆盖层，不得回退用户裁定）。
 
 写回规则：
 - 只改每个 JSON 的 manual_truth 字段，其余字段逐字节不动（dump 用 indent=1、
@@ -194,6 +201,49 @@ def _require(cond, msg):
         raise ValueError(msg)
 
 
+# 用户后续裁定覆盖层（2026-12-15 用户拍板，2026-12-16 写回；
+# code/writeback_cg008_user_ruling_20261215.py 执行写回）。
+# 与历史 Gimi 基线 WRITEBACK 分开登记：基线保持 2026-12-12 原样，
+# 当前真值 = 基线 + 本覆盖层；被覆盖的旧值在证据卡 *_revoked 字段审计。
+USER_RULING_OVERLAY = {
+    "CG008": {
+        "verdict": "重复观测",
+        "winner_ce": None,
+        "duplicate_ces": ["CE064", "CE065"],
+        "confidence": "高",
+        "per_ce": {"CE064": "重复观测", "CE065": "重复观测"},
+        "annotator": "用户拍板（2026-12-15）",
+        "annotated_at": "2026-12-15",
+        "note": ("用户裁定一条线 N15→IP81（超声波雷达），长度 100，"
+                 "旁有覆盖物符号（圈 C 非卡扣），邻线 55 归 IP100；"
+                 "CE064 为图块边缘截断残段、CE065 完整观测，"
+                 "同一分支重复观测。GPT 盲审一致。"
+                 "证据 qa/cg008_evidence_20261214/。"),
+    },
+}
+
+
+def effective_truth(gid, writeback=None, overlay=None):
+    """当前真值期望字段：历史基线 WRITEBACK[gid] 叠加用户裁定覆盖层。
+
+    review_model/review_round 沿用历史基线（覆盖层未改）；其余字段
+    以覆盖层为准。返回 dict，键与证据卡 manual_truth 对应字段同名。
+    """
+    verdict, winner, dups, conf, model, rnd, per_ce, note = \
+        (writeback or WRITEBACK)[gid]
+    eff = {"verdict": verdict, "winner_ce": winner,
+           "duplicate_ces": list(dups), "confidence": conf,
+           "review_model": model, "review_round": rnd,
+           "per_ce": dict(per_ce), "note": note,
+           "annotator": ANNOTATOR, "annotated_at": ANNOTATED_AT}
+    ov = (USER_RULING_OVERLAY if overlay is None else overlay).get(gid)
+    if ov:
+        eff.update(ov)
+        eff["duplicate_ces"] = list(ov["duplicate_ces"])
+        eff["per_ce"] = dict(ov["per_ce"])
+    return eff
+
+
 # 写回允许的 verdict（GPT 第十六轮双查 Y-3/中-2）：只认三态，不认 options
 # 里其余值（“同一多分支节点”“错误连接”也在 v2 JSON 的 options 内，必须另拦）。
 ALLOWED_WRITEBACK_VERDICTS = {"合法连接", "重复观测", "无法判断"}
@@ -201,7 +251,7 @@ ALLOWED_CONFIDENCE = {"高", "中", "低"}
 ALLOWED_PER_CE = {"胜者", "非胜者", "无法判断"}
 
 
-def build_writeback(v1_dir, writeback):
+def build_writeback(v1_dir, writeback, overlay=None):
     """第一阶段：全量预检 + 内存生成目标内容，不写任何文件。
 
     返回 (built, skipped)：built 为 {gid: (path, new_text)}（仅需改动的组），
@@ -288,6 +338,19 @@ def build_writeback(v1_dir, writeback):
         if old == new_truth:
             skipped.append(gid)
             continue
+        # 用户裁定覆盖层：当前真值与 effective 期望一致（含 *_revoked
+        # 审计字段在位）时跳过，不把合法覆盖当非默认真值拒绝；
+        # 审计字段缺失或字段不符仍走下面拒绝覆盖路径。
+        ov = (USER_RULING_OVERLAY if overlay is None else overlay).get(gid)
+        if ov:
+            eff = effective_truth(gid, writeback, overlay)
+            if (all(old.get(k) == v for k, v in eff.items())
+                    and old.get("verdict_revoked") == verdict
+                    and old.get("per_ce_revoked") == dict(per_ce)
+                    and old.get("annotator_revoked") == ANNOTATOR
+                    and old.get("note_revoked") == note):
+                skipped.append(gid)
+                continue
         if old.get("verdict") not in (None, "未标注"):
             raise SystemExit("%s 已有非默认值真值，拒绝覆盖：%s" % (gid, old))
         data["manual_truth"] = new_truth
@@ -357,7 +420,8 @@ def main():
     print("跳过（已一致）：%d 组（%s）" % (len(skipped), "、".join(skipped) if skipped else "无"))
     by_verdict = {}
     for gid in sorted(WRITEBACK):
-        by_verdict.setdefault(WRITEBACK[gid][0], []).append(gid)
+        by_verdict.setdefault(effective_truth(gid)["verdict"],
+                              []).append(gid)
     for v, gs in by_verdict.items():
         print("  %s：%d 组（%s）" % (v, len(gs), "、".join(gs)))
 

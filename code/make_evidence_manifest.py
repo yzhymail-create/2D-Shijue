@@ -43,7 +43,9 @@ VISUAL_DIRS = [
 # v1 本轮已标注，预期分布由显式配置锁定；未来允许新分布时改此处预期值，
 # 不要静默放行。v2 仍为未标注预期状态，不与 v1 混算。
 ALLOWED_VERDICTS = {"合法连接", "重复观测", "无法判断", "未标注"}
-EXPECTED_V1_DISTRIBUTION = {"合法连接": 11, "重复观测": 10, "无法判断": 1}
+# 2026-12-15 用户拍板 CG008 无法判断→重复观测（2026-12-16 写回），
+# 当前分布 11/11/0；历史 Gimi 基线 11/10/1 见 writeback 模块 WRITEBACK。
+EXPECTED_V1_DISTRIBUTION = {"合法连接": 11, "重复观测": 11}
 EXPECTED_V2_VERDICT = "未标注"
 
 # 数据集成员集合（GPT 第十七轮 F17-01，2026-12-12）：冻结的 22 个 CG ID。
@@ -369,7 +371,7 @@ def check_truth_gates(v1, v2):
                    for k, v in per_ce.items()):
             problems.append("%s v1 per_ce 键/值应为字符串" % gid)
             continue
-        if set(per_ce.values()) - {"胜者", "非胜者", "无法判断"}:
+        if set(per_ce.values()) - {"胜者", "非胜者", "无法判断", "重复观测"}:
             problems.append("%s v1 per_ce 含值域外取值" % gid)
         if not isinstance(dups, list):
             problems.append("%s v1 duplicate_ces 应为列表" % gid)

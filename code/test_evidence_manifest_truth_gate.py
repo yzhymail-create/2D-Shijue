@@ -2,7 +2,7 @@
 """manifest 真值质量门测试（GPT 第十六轮 F16-02，2026-12-12）。
 
 测 `make_evidence_manifest.check_truth_gates`：v1 强制 22/22 有 manual_truth、
-verdict 在允许值内且不得残留“未标注”、组级分类总数与 11/10/1 预期一致、
+verdict 在允许值内且不得残留“未标注”、组级分类总数与当前 11/11 预期一致（CG008 用户裁定后）、
 winner/duplicate_ces/per_ce 基本不变式；v2 22 组均为预期状态“未标注”。
 
 另含全量真实数据回归：读 v1/v2 全部 22 组 JSON，清点后真值门 0 问题。
@@ -49,12 +49,10 @@ def valid_v1():
     for i in range(1, 12):
         v1["CG%03d" % i] = entry("合法连接", ["CE001", "CE002"], "CE001", [],
                                  {"CE001": "胜者", "CE002": "非胜者"})
-    for i in range(12, 22):
+    for i in range(12, 23):
         v1["CG%03d" % i] = entry("重复观测", ["CE001", "CE002"], None,
                                  ["CE001", "CE002"],
                                  {"CE001": "无法判断", "CE002": "无法判断"})
-    v1["CG022"] = entry("无法判断", ["CE001", "CE002"], None, [],
-                        {"CE001": "无法判断", "CE002": "无法判断"})
     return v1
 
 
@@ -64,7 +62,7 @@ def valid_v2():
 
 
 # --- 1. 有效数据 0 问题 ---
-check("1a 有效 v1（11/10/1）+ 有效 v2（22 未标注）：真值门 0 问题",
+check("1a 有效 v1（当前 11/11）+ 有效 v2（22 未标注）：真值门 0 问题",
       mem.check_truth_gates(valid_v1(), valid_v2()) == [])
 
 # --- 2. v1 缺 manual_truth ---
@@ -93,7 +91,7 @@ v1["CG004"]["manual_truth_duplicate_ces"] = ["CE001", "CE002"]
 v1["CG004"]["manual_truth_per_ce"] = {"CE001": "无法判断",
                                        "CE002": "无法判断"}
 p = mem.check_truth_gates(v1, valid_v2())
-check("5a v1 分类总数 10/11/1 与预期 11/10/1 不一致时报问题",
+check("5a v1 分类总数 10/12 与预期 11/11 不一致时报问题",
       any("分类总数" in x for x in p))
 
 # --- 6. winner/duplicate_ces/per_ce 不变式 ---
@@ -112,7 +110,8 @@ p = mem.check_truth_gates(v1, valid_v2())
 check("6c 重复观测组 duplicate_ces 为空时报问题",
       any("CG013" in x for x in p))
 v1 = valid_v1()
-v1["CG022"]["manual_truth_winner_ce"] = "CE001"
+v1["CG022"] = entry("无法判断", ["CE001", "CE002"], "CE001", [],
+                    {"CE001": "无法判断", "CE002": "无法判断"})
 p = mem.check_truth_gates(v1, valid_v2())
 check("6d 无法判断组出现 winner 时报问题", any("CG022" in x for x in p))
 v1 = valid_v1()
@@ -133,7 +132,7 @@ if _REAL_OK:
     v1 = mem.inventory_cards(mem.V1_DIR)
     v2 = mem.inventory_cards(mem.V2_DIR)
     p = mem.check_truth_gates(v1, v2)
-    check("8a 全量真实数据：v1 11/10/1 + v2 22 未标注，真值门 0 问题",
+    check("8a 全量真实数据：v1 当前 11/11 + v2 22 未标注，真值门 0 问题",
           p == [])
     for x in p[:10]:
         print("  PROBLEM: " + x)
@@ -147,7 +146,8 @@ v1["CG012"]["manual_truth_per_ce"] = {"CE001": "胜者", "CE002": "无法判断"
 p = mem.check_truth_gates(v1, valid_v2())
 check("9a 重复观测组 per_ce 含胜者时报问题", any("CG012" in x for x in p))
 v1 = valid_v1()
-v1["CG022"]["manual_truth_per_ce"] = {"CE001": "胜者", "CE002": "无法判断"}
+v1["CG022"] = entry("无法判断", ["CE001", "CE002"], None, [],
+                    {"CE001": "胜者", "CE002": "无法判断"})
 p = mem.check_truth_gates(v1, valid_v2())
 check("9b 无法判断组 per_ce 含胜者时报问题", any("CG022" in x for x in p))
 v1 = valid_v1()
