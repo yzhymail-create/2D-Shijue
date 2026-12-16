@@ -230,7 +230,7 @@
       "tile": "B",
       "x": 25920.0,
       "y": 1026.513,
-      "tangent_deg": 94.9,
+      "tangent_deg": 98.7,
       "span_px": 69,
       "classification": {
        "class": "wire_candidate",
@@ -247,7 +247,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 2.8,
+       "diff_deg": 1.0,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -303,7 +303,7 @@
       "tile": "B",
       "x": 25920.0,
       "y": 1019.125,
-      "tangent_deg": 90.1,
+      "tangent_deg": 95.7,
       "span_px": 1,
       "classification": {
        "class": "axis_aligned_straight",
@@ -320,7 +320,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 2.6,
+       "diff_deg": 8.2,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -449,10 +449,10 @@
       "tile": "B",
       "x": 25920.0,
       "y": 1010.625,
-      "tangent_deg": 83.4,
+      "tangent_deg": 84.0,
       "span_px": 1,
       "classification": {
-       "class": "wire_candidate",
+       "class": "axis_aligned_straight",
        "comp_area_px": 74540,
        "comp_w_px": 3169,
        "comp_h_px": 545,
@@ -466,7 +466,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 1.7,
+       "diff_deg": 1.1,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -493,7 +493,7 @@
       "7_table_symbol": {
        "in_table_mask": false,
        "class_from": "axis_aligned_straight",
-       "class_to": "wire_candidate",
+       "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
        "verdict": "unknown",
        "reason": "跨界点分类非线束候选，不计入线束连接"
@@ -522,7 +522,7 @@
       "tile": "B",
       "x": 25920.0,
       "y": 1004.305,
-      "tangent_deg": 96.0,
+      "tangent_deg": 87.9,
       "span_px": 35,
       "classification": {
        "class": "wire_candidate",
@@ -539,7 +539,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 1.0,
+       "diff_deg": 9.1,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -595,10 +595,10 @@
       "tile": "B",
       "x": 25920.0,
       "y": 997.875,
-      "tangent_deg": 83.5,
+      "tangent_deg": 89.7,
       "span_px": 1,
       "classification": {
-       "class": "wire_candidate",
+       "class": "axis_aligned_straight",
        "comp_area_px": 74540,
        "comp_w_px": 3169,
        "comp_h_px": 545,
@@ -612,7 +612,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.3,
+       "diff_deg": 6.5,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -639,14 +639,14 @@
       "7_table_symbol": {
        "in_table_mask": false,
        "class_from": "wire_candidate",
-       "class_to": "wire_candidate",
-       "is_wire_connection": true,
-       "verdict": "pass",
-       "reason": null
+       "class_to": "axis_aligned_straight",
+       "is_wire_connection": false,
+       "verdict": "unknown",
+       "reason": "跨界点分类非线束候选，不计入线束连接"
       }
      },
      "overall": "unknown",
-     "geometry_overall": "pass"
+     "geometry_overall": "unknown"
     },
     {
      "from_pt": {
@@ -668,7 +668,7 @@
       "tile": "B",
       "x": 25920.0,
       "y": 983.058,
-      "tangent_deg": 92.9,
+      "tangent_deg": 89.6,
       "span_px": 171,
       "classification": {
        "class": "wire_candidate",
@@ -685,7 +685,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 1.2,
+       "diff_deg": 4.5,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -741,7 +741,7 @@
       "tile": "B",
       "x": 25920.0,
       "y": 966.055,
-      "tangent_deg": 58.5,
+      "tangent_deg": 48.4,
       "span_px": 35,
       "classification": {
        "class": "wire_candidate",
@@ -758,7 +758,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 7.5,
+       "diff_deg": 17.6,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -814,7 +814,7 @@
       "tile": "B",
       "x": 25920.0,
       "y": 852.25,
-      "tangent_deg": 5.9,
+      "tangent_deg": 91.0,
       "span_px": 1,
       "classification": {
        "class": "axis_aligned_straight",
@@ -831,8 +831,8 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 1.0,
-       "verdict": "pass"
+       "diff_deg": 84.1,
+       "verdict": "fail"
       },
       "3_ink_continuity": {
        "ink_px_from": 96,
@@ -864,8 +864,8 @@
        "reason": "跨界点分类非线束候选，不计入线束连接"
       }
      },
-     "overall": "unknown",
-     "geometry_overall": "unknown"
+     "overall": "fail",
+     "geometry_overall": "fail"
     }
    ],
    "missing": [],
@@ -2891,10 +2891,10 @@
       "tile": "D",
       "x": 25920.0,
       "y": 852.25,
-      "tangent_deg": 1.2,
+      "tangent_deg": 149.9,
       "span_px": 1,
       "classification": {
-       "class": "axis_aligned_straight",
+       "class": "wire_candidate",
        "comp_area_px": 990,
        "comp_w_px": 242,
        "comp_h_px": 69,
@@ -2908,8 +2908,8 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.1,
-       "verdict": "pass"
+       "diff_deg": 31.2,
+       "verdict": "unknown"
       },
       "3_ink_continuity": {
        "ink_px_from": 133,
@@ -2935,7 +2935,7 @@
       "7_table_symbol": {
        "in_table_mask": false,
        "class_from": "axis_aligned_straight",
-       "class_to": "axis_aligned_straight",
+       "class_to": "wire_candidate",
        "is_wire_connection": false,
        "verdict": "unknown",
        "reason": "跨界点分类非线束候选，不计入线束连接"
@@ -2964,10 +2964,10 @@
       "tile": "D",
       "x": 25920.0,
       "y": 848.0,
-      "tangent_deg": 95.3,
+      "tangent_deg": 151.3,
       "span_px": 1,
       "classification": {
-       "class": "axis_aligned_straight",
+       "class": "wire_candidate",
        "comp_area_px": 990,
        "comp_w_px": 242,
        "comp_h_px": 69,
@@ -2981,8 +2981,8 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 1.1,
-       "verdict": "pass"
+       "diff_deg": 54.9,
+       "verdict": "fail"
       },
       "3_ink_continuity": {
        "ink_px_from": 193,
@@ -3008,14 +3008,14 @@
       "7_table_symbol": {
        "in_table_mask": false,
        "class_from": "wire_candidate",
-       "class_to": "axis_aligned_straight",
-       "is_wire_connection": false,
-       "verdict": "unknown",
-       "reason": "跨界点分类非线束候选，不计入线束连接"
+       "class_to": "wire_candidate",
+       "is_wire_connection": true,
+       "verdict": "pass",
+       "reason": null
       }
      },
-     "overall": "unknown",
-     "geometry_overall": "unknown"
+     "overall": "fail",
+     "geometry_overall": "fail"
     },
     {
      "from_pt": {
@@ -3037,7 +3037,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 843.75,
-      "tangent_deg": 102.5,
+      "tangent_deg": 8.2,
       "span_px": 1,
       "classification": {
        "class": "wire_candidate",
@@ -3054,8 +3054,8 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 2.0,
-       "verdict": "pass"
+       "diff_deg": 83.7,
+       "verdict": "fail"
       },
       "3_ink_continuity": {
        "ink_px_from": 63,
@@ -3087,8 +3087,8 @@
        "reason": null
       }
      },
-     "overall": "unknown",
-     "geometry_overall": "pass"
+     "overall": "fail",
+     "geometry_overall": "fail"
     },
     {
      "from_pt": {
@@ -3110,7 +3110,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 812.75,
-      "tangent_deg": 135.0,
+      "tangent_deg": 134.1,
       "span_px": 1,
       "classification": {
        "class": "wire_candidate",
@@ -3127,7 +3127,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.0,
+       "diff_deg": 0.9,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -3183,7 +3183,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 801.875,
-      "tangent_deg": 65.6,
+      "tangent_deg": 107.5,
       "span_px": 35,
       "classification": {
        "class": "wire_candidate",
@@ -3200,8 +3200,8 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.2,
-       "verdict": "pass"
+       "diff_deg": 42.1,
+       "verdict": "fail"
       },
       "3_ink_continuity": {
        "ink_px_from": 437,
@@ -3233,8 +3233,8 @@
        "reason": null
       }
      },
-     "overall": "unknown",
-     "geometry_overall": "pass"
+     "overall": "fail",
+     "geometry_overall": "fail"
     },
     {
      "from_pt": {
@@ -3256,10 +3256,10 @@
       "tile": "D",
       "x": 25920.0,
       "y": 795.625,
-      "tangent_deg": 84.6,
+      "tangent_deg": 97.6,
       "span_px": 1,
       "classification": {
-       "class": "axis_aligned_straight",
+       "class": "wire_candidate",
        "comp_area_px": 2364,
        "comp_w_px": 284,
        "comp_h_px": 171,
@@ -3273,7 +3273,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.0,
+       "diff_deg": 13.0,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -3300,7 +3300,7 @@
       "7_table_symbol": {
        "in_table_mask": false,
        "class_from": "axis_aligned_straight",
-       "class_to": "axis_aligned_straight",
+       "class_to": "wire_candidate",
        "is_wire_connection": false,
        "verdict": "unknown",
        "reason": "跨界点分类非线束候选，不计入线束连接"
@@ -3402,7 +3402,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 787.125,
-      "tangent_deg": 91.2,
+      "tangent_deg": 85.5,
       "span_px": 1,
       "classification": {
        "class": "axis_aligned_straight",
@@ -3419,7 +3419,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.1,
+       "diff_deg": 5.8,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -3475,7 +3475,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 782.875,
-      "tangent_deg": 99.9,
+      "tangent_deg": 66.2,
       "span_px": 1,
       "classification": {
        "class": "wire_candidate",
@@ -3492,8 +3492,8 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.6,
-       "verdict": "pass"
+       "diff_deg": 34.3,
+       "verdict": "unknown"
       },
       "3_ink_continuity": {
        "ink_px_from": 49,
@@ -3526,7 +3526,7 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "pass"
+     "geometry_overall": "unknown"
     },
     {
      "from_pt": {
@@ -3548,7 +3548,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 775.958,
-      "tangent_deg": 44.3,
+      "tangent_deg": 94.3,
       "span_px": 32,
       "classification": {
        "class": "text_stroke",
@@ -3565,160 +3565,14 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 52.8,
-       "verdict": "fail"
+       "diff_deg": 2.8,
+       "verdict": "pass"
       },
       "3_ink_continuity": {
        "ink_px_from": 437,
        "ink_px_to": 437,
        "span_px_from": 32,
        "span_px_to": 32,
-       "verdict": "pass"
-      },
-      "4_line_number": {
-       "verdict": "unknown",
-       "reason": "几何层不判线号，待第三层",
-       "layer": "deferred_layer3"
-      },
-      "5_uniqueness": {
-       "contention_n": 0,
-       "verdict": "pass"
-      },
-      "6_completeness": {
-       "missing_n": 0,
-       "unexpected_n": 0,
-       "verdict": "pass"
-      },
-      "7_table_symbol": {
-       "in_table_mask": false,
-       "class_from": "text_stroke",
-       "class_to": "text_stroke",
-       "is_wire_connection": false,
-       "verdict": "unknown",
-       "reason": "跨界点分类非线束候选，不计入线束连接"
-      }
-     },
-     "overall": "fail",
-     "geometry_overall": "fail"
-    },
-    {
-     "from_pt": {
-      "tile": "C",
-      "x": 25920.0,
-      "y": 769.375,
-      "tangent_deg": 70.4,
-      "span_px": 1,
-      "classification": {
-       "class": "wire_candidate",
-       "comp_area_px": 713,
-       "comp_w_px": 615,
-       "comp_h_px": 36,
-       "run_h_px": 581,
-       "run_v_px": 1
-      }
-     },
-     "to_pt": {
-      "tile": "D",
-      "x": 25920.0,
-      "y": 769.375,
-      "tangent_deg": 72.0,
-      "span_px": 1,
-      "classification": {
-       "class": "wire_candidate",
-       "comp_area_px": 13519,
-       "comp_w_px": 3200,
-       "comp_h_px": 1017,
-       "run_h_px": 566,
-       "run_v_px": 1
-      }
-     },
-     "checks": {
-      "1_position": {
-       "dist_units": 0.0,
-       "verdict": "pass"
-      },
-      "2_direction": {
-       "diff_deg": 1.6,
-       "verdict": "pass"
-      },
-      "3_ink_continuity": {
-       "ink_px_from": 49,
-       "ink_px_to": 49,
-       "span_px_from": 1,
-       "span_px_to": 1,
-       "verdict": "pass"
-      },
-      "4_line_number": {
-       "verdict": "unknown",
-       "reason": "几何层不判线号，待第三层",
-       "layer": "deferred_layer3"
-      },
-      "5_uniqueness": {
-       "contention_n": 0,
-       "verdict": "pass"
-      },
-      "6_completeness": {
-       "missing_n": 0,
-       "unexpected_n": 0,
-       "verdict": "pass"
-      },
-      "7_table_symbol": {
-       "in_table_mask": false,
-       "class_from": "wire_candidate",
-       "class_to": "wire_candidate",
-       "is_wire_connection": true,
-       "verdict": "pass",
-       "reason": null
-      }
-     },
-     "overall": "unknown",
-     "geometry_overall": "pass"
-    },
-    {
-     "from_pt": {
-      "tile": "C",
-      "x": 25920.0,
-      "y": 753.031,
-      "tangent_deg": 113.9,
-      "span_px": 23,
-      "classification": {
-       "class": "text_stroke",
-       "comp_area_px": 121,
-       "comp_w_px": 11,
-       "comp_h_px": 24,
-       "run_h_px": 3,
-       "run_v_px": 5
-      }
-     },
-     "to_pt": {
-      "tile": "D",
-      "x": 25920.0,
-      "y": 753.031,
-      "tangent_deg": 111.9,
-      "span_px": 23,
-      "classification": {
-       "class": "text_stroke",
-       "comp_area_px": 121,
-       "comp_w_px": 11,
-       "comp_h_px": 24,
-       "run_h_px": 3,
-       "run_v_px": 5
-      }
-     },
-     "checks": {
-      "1_position": {
-       "dist_units": 0.0,
-       "verdict": "pass"
-      },
-      "2_direction": {
-       "diff_deg": 2.0,
-       "verdict": "pass"
-      },
-      "3_ink_continuity": {
-       "ink_px_from": 312,
-       "ink_px_to": 312,
-       "span_px_from": 23,
-       "span_px_to": 23,
        "verdict": "pass"
       },
       "4_line_number": {
@@ -3751,6 +3605,152 @@
      "from_pt": {
       "tile": "C",
       "x": 25920.0,
+      "y": 769.375,
+      "tangent_deg": 70.4,
+      "span_px": 1,
+      "classification": {
+       "class": "wire_candidate",
+       "comp_area_px": 713,
+       "comp_w_px": 615,
+       "comp_h_px": 36,
+       "run_h_px": 581,
+       "run_v_px": 1
+      }
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 769.375,
+      "tangent_deg": 124.0,
+      "span_px": 1,
+      "classification": {
+       "class": "wire_candidate",
+       "comp_area_px": 13519,
+       "comp_w_px": 3200,
+       "comp_h_px": 1017,
+       "run_h_px": 566,
+       "run_v_px": 1
+      }
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 53.6,
+       "verdict": "fail"
+      },
+      "3_ink_continuity": {
+       "ink_px_from": 49,
+       "ink_px_to": 49,
+       "span_px_from": 1,
+       "span_px_to": 1,
+       "verdict": "pass"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层",
+       "layer": "deferred_layer3"
+      },
+      "5_uniqueness": {
+       "contention_n": 0,
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "missing_n": 0,
+       "unexpected_n": 0,
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "in_table_mask": false,
+       "class_from": "wire_candidate",
+       "class_to": "wire_candidate",
+       "is_wire_connection": true,
+       "verdict": "pass",
+       "reason": null
+      }
+     },
+     "overall": "fail",
+     "geometry_overall": "fail"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
+      "y": 753.031,
+      "tangent_deg": 113.9,
+      "span_px": 23,
+      "classification": {
+       "class": "text_stroke",
+       "comp_area_px": 121,
+       "comp_w_px": 11,
+       "comp_h_px": 24,
+       "run_h_px": 3,
+       "run_v_px": 5
+      }
+     },
+     "to_pt": {
+      "tile": "D",
+      "x": 25920.0,
+      "y": 753.031,
+      "tangent_deg": 179.7,
+      "span_px": 23,
+      "classification": {
+       "class": "text_stroke",
+       "comp_area_px": 121,
+       "comp_w_px": 11,
+       "comp_h_px": 24,
+       "run_h_px": 3,
+       "run_v_px": 5
+      }
+     },
+     "checks": {
+      "1_position": {
+       "dist_units": 0.0,
+       "verdict": "pass"
+      },
+      "2_direction": {
+       "diff_deg": 65.8,
+       "verdict": "fail"
+      },
+      "3_ink_continuity": {
+       "ink_px_from": 312,
+       "ink_px_to": 312,
+       "span_px_from": 23,
+       "span_px_to": 23,
+       "verdict": "pass"
+      },
+      "4_line_number": {
+       "verdict": "unknown",
+       "reason": "几何层不判线号，待第三层",
+       "layer": "deferred_layer3"
+      },
+      "5_uniqueness": {
+       "contention_n": 0,
+       "verdict": "pass"
+      },
+      "6_completeness": {
+       "missing_n": 0,
+       "unexpected_n": 0,
+       "verdict": "pass"
+      },
+      "7_table_symbol": {
+       "in_table_mask": false,
+       "class_from": "text_stroke",
+       "class_to": "text_stroke",
+       "is_wire_connection": false,
+       "verdict": "unknown",
+       "reason": "跨界点分类非线束候选，不计入线束连接"
+      }
+     },
+     "overall": "fail",
+     "geometry_overall": "fail"
+    },
+    {
+     "from_pt": {
+      "tile": "C",
+      "x": 25920.0,
       "y": 722.625,
       "tangent_deg": 31.2,
       "span_px": 1,
@@ -3767,7 +3767,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 722.625,
-      "tangent_deg": 30.9,
+      "tangent_deg": 24.7,
       "span_px": 1,
       "classification": {
        "class": "wire_candidate",
@@ -3784,7 +3784,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.3,
+       "diff_deg": 6.5,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -3840,7 +3840,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 713.25,
-      "tangent_deg": 92.7,
+      "tangent_deg": 111.8,
       "span_px": 11,
       "classification": {
        "class": "text_stroke",
@@ -3857,8 +3857,8 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 2.7,
-       "verdict": "pass"
+       "diff_deg": 21.8,
+       "verdict": "unknown"
       },
       "3_ink_continuity": {
        "ink_px_from": 244,
@@ -3913,7 +3913,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 700.615,
-      "tangent_deg": 95.4,
+      "tangent_deg": 89.0,
       "span_px": 69,
       "classification": {
        "class": "wire_candidate",
@@ -3930,7 +3930,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.3,
+       "diff_deg": 6.1,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -3986,7 +3986,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 693.188,
-      "tangent_deg": 89.8,
+      "tangent_deg": 90.6,
       "span_px": 10,
       "classification": {
        "class": "wire_candidate",
@@ -4003,7 +4003,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.1,
+       "diff_deg": 0.7,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -4059,7 +4059,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 686.597,
-      "tangent_deg": 87.9,
+      "tangent_deg": 88.7,
       "span_px": 35,
       "classification": {
        "class": "wire_candidate",
@@ -4076,7 +4076,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.9,
+       "diff_deg": 0.1,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -4132,7 +4132,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 680.438,
-      "tangent_deg": 89.7,
+      "tangent_deg": 90.5,
       "span_px": 10,
       "classification": {
        "class": "wire_candidate",
@@ -4149,7 +4149,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 0.1,
+       "diff_deg": 0.9,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -4205,7 +4205,7 @@
       "tile": "D",
       "x": 25920.0,
       "y": 675.625,
-      "tangent_deg": 95.2,
+      "tangent_deg": 91.5,
       "span_px": 1,
       "classification": {
        "class": "axis_aligned_straight",
@@ -4222,7 +4222,7 @@
        "verdict": "pass"
       },
       "2_direction": {
-       "diff_deg": 1.0,
+       "diff_deg": 2.7,
        "verdict": "pass"
       },
       "3_ink_continuity": {
@@ -4290,17 +4290,19 @@
      "A"
     ],
     "version": 3
-   },
-   {
-    "tile": "D",
-    "via": [
-     "B",
-     "C"
-    ],
-    "version": 4
    }
   ],
-  "blocked": [],
+  "blocked": [
+   {
+    "tile": "D",
+    "reason": [
+     {
+      "boundary": "C-D",
+      "ambiguity_count": 5
+     }
+    ]
+   }
+  ],
   "connection_set": [
    [
     "A-B",
@@ -4315,82 +4317,12 @@
    [
     "A-B",
     25920.0,
-    997.9
-   ],
-   [
-    "A-B",
-    25920.0,
     1004.3
    ],
    [
     "A-B",
     25920.0,
     1026.5
-   ],
-   [
-    "B-D",
-    26234.4,
-    902.0
-   ],
-   [
-    "B-D",
-    26257.0,
-    902.0
-   ],
-   [
-    "B-D",
-    26273.6,
-    902.0
-   ],
-   [
-    "C-D",
-    25920.0,
-    680.4
-   ],
-   [
-    "C-D",
-    25920.0,
-    686.6
-   ],
-   [
-    "C-D",
-    25920.0,
-    693.2
-   ],
-   [
-    "C-D",
-    25920.0,
-    700.6
-   ],
-   [
-    "C-D",
-    25920.0,
-    722.6
-   ],
-   [
-    "C-D",
-    25920.0,
-    769.4
-   ],
-   [
-    "C-D",
-    25920.0,
-    782.9
-   ],
-   [
-    "C-D",
-    25920.0,
-    801.9
-   ],
-   [
-    "C-D",
-    25920.0,
-    812.8
-   ],
-   [
-    "C-D",
-    25920.0,
-    843.8
    ]
   ]
  },
@@ -4420,17 +4352,19 @@
      "A"
     ],
     "version": 3
-   },
-   {
-    "tile": "D",
-    "via": [
-     "C",
-     "B"
-    ],
-    "version": 4
    }
   ],
-  "blocked": [],
+  "blocked": [
+   {
+    "tile": "D",
+    "reason": [
+     {
+      "boundary": "C-D",
+      "ambiguity_count": 5
+     }
+    ]
+   }
+  ],
   "connection_set": [
    [
     "A-B",
@@ -4445,145 +4379,87 @@
    [
     "A-B",
     25920.0,
-    997.9
-   ],
-   [
-    "A-B",
-    25920.0,
     1004.3
    ],
    [
     "A-B",
     25920.0,
     1026.5
-   ],
-   [
-    "B-D",
-    26234.4,
-    902.0
-   ],
-   [
-    "B-D",
-    26257.0,
-    902.0
-   ],
-   [
-    "B-D",
-    26273.6,
-    902.0
-   ],
-   [
-    "C-D",
-    25920.0,
-    680.4
-   ],
-   [
-    "C-D",
-    25920.0,
-    686.6
-   ],
-   [
-    "C-D",
-    25920.0,
-    693.2
-   ],
-   [
-    "C-D",
-    25920.0,
-    700.6
-   ],
-   [
-    "C-D",
-    25920.0,
-    722.6
-   ],
-   [
-    "C-D",
-    25920.0,
-    769.4
-   ],
-   [
-    "C-D",
-    25920.0,
-    782.9
-   ],
-   [
-    "C-D",
-    25920.0,
-    801.9
-   ],
-   [
-    "C-D",
-    25920.0,
-    812.8
-   ],
-   [
-    "C-D",
-    25920.0,
-    843.8
    ]
   ]
  },
  "orders_consistent": true,
  "negative_controls": {
   "A-B": {
-   "shift_5units": {
+   "pixel_shift_5units": {
     "connections": 4,
     "missing": 7,
     "unexpected": 7,
+    "to_crossings_n": 11,
     "detected": true
    },
-   "delete_one": {
+   "pixel_erase_one": {
     "connections": 10,
     "missing": 1,
+    "unexpected": 0,
+    "to_crossings_n": 10,
     "detected": true
    }
   },
   "A-C": {
-   "shift_5units": {
+   "pixel_shift_5units": {
     "connections": 0,
     "missing": 2,
     "unexpected": 2,
+    "to_crossings_n": 2,
     "detected": true
    },
-   "delete_one": {
+   "pixel_erase_one": {
     "connections": 1,
     "missing": 1,
+    "unexpected": 0,
+    "to_crossings_n": 1,
     "detected": true
    }
   },
   "B-D": {
-   "shift_5units": {
-    "connections": 7,
-    "missing": 18,
-    "unexpected": 18,
+   "pixel_shift_5units": {
+    "connections": 6,
+    "missing": 19,
+    "unexpected": 17,
+    "to_crossings_n": 23,
     "detected": true
    },
-   "delete_one": {
-    "connections": 24,
-    "missing": 1,
+   "pixel_erase_one": {
+    "connections": 23,
+    "missing": 2,
+    "unexpected": 0,
+    "to_crossings_n": 23,
     "detected": true
    }
   },
   "C-D": {
-   "shift_5units": {
+   "pixel_shift_5units": {
     "connections": 11,
     "missing": 8,
     "unexpected": 8,
+    "to_crossings_n": 19,
     "detected": true
    },
-   "delete_one": {
-    "connections": 18,
-    "missing": 1,
+   "pixel_erase_one": {
+    "connections": 17,
+    "missing": 2,
+    "unexpected": 0,
+    "to_crossings_n": 17,
     "detected": true
    }
   }
  },
  "wire_connections": {
-  "A-B": 5,
+  "A-B": 4,
   "A-C": 0,
   "B-D": 3,
-  "C-D": 10
+  "C-D": 11
  },
  "classification_counts": {
   "A-B": {
