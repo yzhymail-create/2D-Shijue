@@ -141,6 +141,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -149,7 +151,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -228,6 +232,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -236,7 +242,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -315,6 +323,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -323,7 +333,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -402,6 +414,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -410,7 +424,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -489,6 +505,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -497,7 +515,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -576,6 +596,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -584,7 +606,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -663,6 +687,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -671,7 +697,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -750,6 +778,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -758,7 +788,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -837,6 +869,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -845,7 +879,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -924,6 +960,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -932,7 +970,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -1011,6 +1051,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1019,7 +1061,9 @@
       }
      },
      "overall": "fail",
-     "geometry_overall": "fail"
+     "geometry_overall": "fail",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据；几何 fail"
     }
    ],
    "missing": [],
@@ -1109,6 +1153,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1117,7 +1163,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -1196,6 +1244,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1204,7 +1254,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     }
    ],
    "missing": [],
@@ -1294,6 +1346,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1302,7 +1356,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -1381,6 +1437,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1389,7 +1447,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -1468,6 +1528,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1476,7 +1538,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -1555,6 +1619,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1563,7 +1629,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -1642,6 +1710,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1650,7 +1720,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -1729,6 +1801,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1737,7 +1811,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -1816,6 +1892,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1824,7 +1902,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -1903,6 +1983,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1911,7 +1993,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -1990,6 +2074,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -1998,7 +2084,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2077,6 +2165,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2085,7 +2175,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2164,6 +2256,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2172,7 +2266,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2251,6 +2347,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2259,7 +2357,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2338,6 +2438,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2346,7 +2448,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2425,6 +2529,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2433,7 +2539,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2512,6 +2620,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2520,7 +2630,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2599,6 +2711,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2607,7 +2721,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2686,6 +2802,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2694,7 +2812,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2773,6 +2893,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2781,7 +2903,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2860,6 +2984,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -2868,7 +2994,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -2947,6 +3075,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -2955,7 +3085,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -3034,6 +3166,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -3042,7 +3176,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -3121,6 +3257,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -3129,7 +3267,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -3208,6 +3348,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -3216,7 +3358,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -3295,6 +3439,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -3303,7 +3449,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -3382,6 +3530,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -3390,7 +3540,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     }
    ],
    "missing": [],
@@ -3480,6 +3632,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -3488,7 +3642,9 @@
       }
      },
      "overall": "fail",
-     "geometry_overall": "fail"
+     "geometry_overall": "fail",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据；几何 fail"
     },
     {
      "from_pt": {
@@ -3567,6 +3723,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "wire_candidate",
        "is_wire_connection": false,
@@ -3575,7 +3733,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "两侧分类不一致（axis_aligned_straight/wire_candidate），无正面证据确认；几何 unknown"
     },
     {
      "from_pt": {
@@ -3654,6 +3814,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -3662,7 +3824,9 @@
       }
      },
      "overall": "fail",
-     "geometry_overall": "fail"
+     "geometry_overall": "fail",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据；几何 fail"
     },
     {
      "from_pt": {
@@ -3741,6 +3905,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "wire_candidate",
        "class_to": "wire_candidate",
        "is_wire_connection": true,
@@ -3749,7 +3915,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "pass"
+     "geometry_overall": "pass",
+     "state": "confirmed_wire",
+     "state_reason": "两侧 wire_candidate 且几何全 pass"
     },
     {
      "from_pt": {
@@ -3828,6 +3996,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -3836,7 +4006,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -3915,6 +4087,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -3923,7 +4097,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -4002,6 +4178,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -4010,7 +4188,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -4089,6 +4269,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -4097,7 +4279,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -4176,6 +4360,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -4184,7 +4370,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -4263,6 +4451,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -4271,7 +4461,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -4350,6 +4542,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -4358,7 +4552,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -4437,6 +4633,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -4445,7 +4643,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -4524,6 +4724,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "wire_candidate",
        "class_to": "wire_candidate",
        "is_wire_connection": true,
@@ -4532,7 +4734,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "pass"
+     "geometry_overall": "pass",
+     "state": "confirmed_wire",
+     "state_reason": "两侧 wire_candidate 且几何全 pass"
     },
     {
      "from_pt": {
@@ -4611,6 +4815,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -4619,7 +4825,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -4698,6 +4906,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -4706,7 +4916,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     },
     {
      "from_pt": {
@@ -4785,6 +4997,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -4793,7 +5007,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -4872,6 +5088,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -4880,7 +5098,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -4959,6 +5179,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "text_stroke",
        "class_to": "text_stroke",
        "is_wire_connection": false,
@@ -4967,7 +5189,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "unknown",
+     "state": "undetermined",
+     "state_reason": "小连通域：文字笔画与短线束段不可分，无正面非线束证据；几何 unknown"
     },
     {
      "from_pt": {
@@ -5046,6 +5270,8 @@
       },
       "7_table_symbol": {
        "in_table_mask": false,
+       "in_table_from": false,
+       "in_table_to": false,
        "class_from": "axis_aligned_straight",
        "class_to": "axis_aligned_straight",
        "is_wire_connection": false,
@@ -5054,7 +5280,9 @@
       }
      },
      "overall": "unknown",
-     "geometry_overall": "unknown"
+     "geometry_overall": "pass",
+     "state": "undetermined",
+     "state_reason": "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
     }
    ],
    "missing": [],
@@ -5073,21 +5301,41 @@
    {
     "tile": "A",
     "via": "起点",
-    "version": 1
+    "version": 1,
+    "lock_status": "geometry_provisional",
+    "lock_reason": "起点块无边界证据，不给正式锁定"
    },
    {
     "tile": "B",
     "via": [
      "A"
     ],
-    "version": 2
+    "version": 2,
+    "lock_status": "geometry_provisional",
+    "lock_reason": "存在 11 条 undetermined 连接，阻断正式锁定，只给 geometry_provisional",
+    "state_counts": {
+     "A-B": {
+      "confirmed_wire": 0,
+      "confirmed_non_wire": 0,
+      "undetermined": 11
+     }
+    }
    },
    {
     "tile": "C",
     "via": [
      "A"
     ],
-    "version": 3
+    "version": 3,
+    "lock_status": "geometry_provisional",
+    "lock_reason": "存在 2 条 undetermined 连接，阻断正式锁定，只给 geometry_provisional",
+    "state_counts": {
+     "A-C": {
+      "confirmed_wire": 0,
+      "confirmed_non_wire": 0,
+      "undetermined": 2
+     }
+    }
    },
    {
     "tile": "D",
@@ -5095,7 +5343,21 @@
      "B",
      "C"
     ],
-    "version": 4
+    "version": 4,
+    "lock_status": "geometry_provisional",
+    "lock_reason": "存在 42 条 undetermined 连接，阻断正式锁定，只给 geometry_provisional",
+    "state_counts": {
+     "B-D": {
+      "confirmed_wire": 0,
+      "confirmed_non_wire": 0,
+      "undetermined": 25
+     },
+     "C-D": {
+      "confirmed_wire": 2,
+      "confirmed_non_wire": 0,
+      "undetermined": 17
+     }
+    }
    }
   ],
   "blocked": [],
@@ -5123,21 +5385,41 @@
    {
     "tile": "A",
     "via": "起点",
-    "version": 1
+    "version": 1,
+    "lock_status": "geometry_provisional",
+    "lock_reason": "起点块无边界证据，不给正式锁定"
    },
    {
     "tile": "C",
     "via": [
      "A"
     ],
-    "version": 2
+    "version": 2,
+    "lock_status": "geometry_provisional",
+    "lock_reason": "存在 2 条 undetermined 连接，阻断正式锁定，只给 geometry_provisional",
+    "state_counts": {
+     "A-C": {
+      "confirmed_wire": 0,
+      "confirmed_non_wire": 0,
+      "undetermined": 2
+     }
+    }
    },
    {
     "tile": "B",
     "via": [
      "A"
     ],
-    "version": 3
+    "version": 3,
+    "lock_status": "geometry_provisional",
+    "lock_reason": "存在 11 条 undetermined 连接，阻断正式锁定，只给 geometry_provisional",
+    "state_counts": {
+     "A-B": {
+      "confirmed_wire": 0,
+      "confirmed_non_wire": 0,
+      "undetermined": 11
+     }
+    }
    },
    {
     "tile": "D",
@@ -5145,7 +5427,21 @@
      "C",
      "B"
     ],
-    "version": 4
+    "version": 4,
+    "lock_status": "geometry_provisional",
+    "lock_reason": "存在 42 条 undetermined 连接，阻断正式锁定，只给 geometry_provisional",
+    "state_counts": {
+     "C-D": {
+      "confirmed_wire": 2,
+      "confirmed_non_wire": 0,
+      "undetermined": 17
+     },
+     "B-D": {
+      "confirmed_wire": 0,
+      "confirmed_non_wire": 0,
+      "undetermined": 25
+     }
+    }
    }
   ],
   "blocked": [],
@@ -5242,6 +5538,28 @@
   "A-C": 0,
   "B-D": 0,
   "C-D": 2
+ },
+ "state_counts": {
+  "A-B": {
+   "confirmed_wire": 0,
+   "confirmed_non_wire": 0,
+   "undetermined": 11
+  },
+  "A-C": {
+   "confirmed_wire": 0,
+   "confirmed_non_wire": 0,
+   "undetermined": 2
+  },
+  "B-D": {
+   "confirmed_wire": 0,
+   "confirmed_non_wire": 0,
+   "undetermined": 25
+  },
+  "C-D": {
+   "confirmed_wire": 2,
+   "confirmed_non_wire": 0,
+   "undetermined": 17
+  }
  },
  "classification_counts": {
   "A-B": {

@@ -118,7 +118,13 @@ def _bound(checked, missing=()):
 
 def _wire(x, y, geom="pass"):
     return {"from_pt": {"x": x, "y": y}, "geometry_overall": geom,
+            "state": "confirmed_wire" if geom == "pass" else "undetermined",
             "checks": {"7_table_symbol": {"is_wire_connection": True}}}
+
+def _conn(x, y, state, geom="pass"):
+    return {"from_pt": {"x": x, "y": y}, "geometry_overall": geom,
+            "state": state,
+            "checks": {"7_table_symbol": {"is_wire_connection": False}}}
 
 synth = {"A-B": _bound([_wire(1.0, 2.0)]), "A-C": _bound([]),
          "B-D": _bound([]), "C-D": _bound([_wire(3.0, 4.0, geom="fail")])}
@@ -128,6 +134,30 @@ assert o1["blocked"] and o1["blocked"][0]["tile"] == "D", o1  # fail 阻断锁�
 synth["C-D"] = _bound([_wire(3.0, 4.0)])
 o2 = tw.run_order(["A", "C", "B", "D"], synth)
 assert [l["tile"] for l in o2["locked"]] == ["A", "C", "B", "D"], o2
+# 三态锁定（2026-12-17）：起点无边界证据只给 provisional；
+# 连接全部确认的块 formal；undetermined 阻断正式锁定只给 provisional；
+# confirmed_non_wire 不阻断 formal
+assert o2["locked"][0]["lock_status"] == "geometry_provisional", o2
+assert all(l["lock_status"] == "formal" for l in o2["locked"][1:]), o2
+synth2 = {"A-B": _bound([_conn(1.0, 2.0, "undetermined", geom="unknown")]),
+          "A-C": _bound([_conn(1.0, 3.0, "confirmed_non_wire")]),
+          "B-D": _bound([]), "C-D": _bound([_wire(3.0, 4.0)])}
+o3 = tw.run_order(["A", "B", "C", "D"], synth2)
+st3 = {l["tile"]: l["lock_status"] for l in o3["locked"]}
+assert st3 == {"A": "geometry_provisional", "B": "geometry_provisional",
+               "C": "formal", "D": "formal"}, o3
+assert not o3["blocked"], o3  # undetermined 不硬阻断，只降 provisional
+# connection_state 直测
+assert tw.connection_state("wire_candidate", "wire_candidate", False, False, "pass")[0] == "confirmed_wire"
+assert tw.connection_state("wire_candidate", "wire_candidate", False, False, "fail")[0] == "undetermined"
+assert tw.connection_state("axis_aligned_straight", "axis_aligned_straight", True, True, "pass")[0] == "confirmed_non_wire"
+# 轴向/文字无正面非线束证据（不在表格掩膜内）不得确认非线束
+assert tw.connection_state("axis_aligned_straight", "axis_aligned_straight", False, False, "pass")[0] == "undetermined"
+assert tw.connection_state("text_stroke", "text_stroke", False, False, "unknown")[0] == "undetermined"
+assert tw.connection_state("axis_aligned_straight", "wire_candidate", False, False, "unknown")[0] == "undetermined"
+assert tw.connection_state("axis_aligned_straight", "axis_aligned_straight", True, True, "fail")[0] == "undetermined"
+# 表格内文字切线缺失致几何 unknown，不挡 confirmed_non_wire（Gimi 双查）
+assert tw.connection_state("text_stroke", "text_stroke", True, True, "unknown")[0] == "confirmed_non_wire"
 # 像素级扰动直测（P1-3）：错位真实墨迹数组，卷绕带清零
 ink0 = np.zeros((100, 100), bool); ink0[50, 50] = True
 sh = tw._shift_ink(ink0, "x", 5.0)   # y+5 单位 = 行上移 40px
@@ -295,16 +325,35 @@ assert r["negative_controls"]["C-D"]["pixel_erase_wire"]["target_class_to"] == "
 for k in ("A-B", "A-C", "B-D"):
     assert r["negative_controls"][k]["pixel_erase_wire"]["status"] == "not_applicable", k
 assert r["overlap_identity"]["A-B"]["diff_px"] == 0
-# C-D 两条线束连接几何均 pass 后，D 按现行线束判据两顺序锁定；
-# 完整性/语义未证，锁定口径请 GPT 复审裁定（见报告）
-assert [l["tile"] for l in r["order1"]["locked"]] == ["A", "B", "C", "D"], r["order1"]
-assert [l["tile"] for l in r["order2"]["locked"]] == ["A", "C", "B", "D"], r["order2"]
-assert not r["order1"]["blocked"] and not r["order2"]["blocked"]
+# 三态判据（2026-12-17 GPT 裁定）：confirmed_wire 只剩 C-D 2 条；
+# 无正面非线束证据，confirmed_non_wire=0，其余 55 条 undetermined；
+# 无法判断阻断正式锁定，四块两顺序均只给 geometry_provisional，
+# D 保持 provisional 如实标注；无硬阻断
+assert r["state_counts"] == {
+    "A-B": {"confirmed_wire": 0, "confirmed_non_wire": 0, "undetermined": 11},
+    "A-C": {"confirmed_wire": 0, "confirmed_non_wire": 0, "undetermined": 2},
+    "B-D": {"confirmed_wire": 0, "confirmed_non_wire": 0, "undetermined": 25},
+    "C-D": {"confirmed_wire": 2, "confirmed_non_wire": 0, "undetermined": 17}}, r["state_counts"]
+for o in (r["order1"], r["order2"]):
+    assert [l["tile"] for l in o["locked"]] in (["A", "B", "C", "D"], ["A", "C", "B", "D"]), o
+    assert all(l["lock_status"] == "geometry_provisional" for l in o["locked"]), o
+    assert not o["blocked"], o
+for k in expect:
+    for c in r["boundaries"][k]["connections"]:
+        assert c["state"] in ("confirmed_wire", "confirmed_non_wire", "undetermined"), c
+        assert c["state_reason"], c
 # 冻结 manifest 在仓：网格/seam/core ownership/端口证据齐全
 mf = json.loads((ROOT / "qa/tilewise_pilot_20261216/tilewise_manifest_20261216.json")
                 .read_text(encoding="utf-8"))
 assert mf["grid"] == {"tile_units": [400, 300], "overlap_units": 60,
                       "step_units": [340, 240], "seam": "overlap_midline"}
 assert mf["tiles"]["A"]["core_ownership_drawing"] == [25550, 902, 25920, 1150]
+# 切割前冻结规则入 manifest：三态/锁定判据/容差标定
+assert mf["manifest_version"].endswith("r3-tristate"), mf["manifest_version"]
+pcr = mf["pre_cut_rules"]
+assert set(pcr["connection_states"]) == {"confirmed_wire", "confirmed_non_wire", "undetermined"}
+assert set(pcr["lock_criteria"]) == {"blocked", "formal", "geometry_provisional"}
+assert pcr["tolerance_calibration"]["direction_pass_deg"]["value"] == 6.0
+assert pcr["tolerance_calibration"]["direction_fail_deg"]["value"] == 45.0
 assert len(mf["adjacency"]) == 4 and set(mf["ports"]) == set(expect)
 print("PASS tilewise pilot: direct function tests (asymmetric fixture) + result regression")

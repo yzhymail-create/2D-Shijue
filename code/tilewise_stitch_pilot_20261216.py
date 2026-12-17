@@ -17,6 +17,38 @@ BBOX = {"A": (25550, 850, 25950, 1150), "B": (25890, 850, 26290, 1150),
         "C": (25550, 654, 25950, 954), "D": (25890, 654, 26290, 954)}
 OUT = ROOT / "qa" / "tilewise_pilot_20261216"
 
+# ---------- 容差标定（2026-12-17 GPT 锁定判据裁定：重新标定，依据入 manifest） ----------
+# 不拍脑袋：每项给出几何/量测依据与本试点实测分布，结论对阈值在
+# 实测间隔内的取值不敏感（方向差实测只有 <=0.9 度与 >=89 度两簇）。
+MATCH_WINDOW_UNITS = 2.0     # 候选沿线位置差上限；< 本试点跨界点最小间距
+                             # 4.25 单位之半（2.125），防邻点串配；负例错位
+                             # 5 单位 > 窗口，故能检出
+POS_PASS_UNITS = 0.25        # 2px：两侧簇中心各 +-1px 量化（PX=8，1px=0.125）
+POS_UNKNOWN_UNITS = 2.0      # 与候选窗口同界，超界即 fail
+DIR_PASS_DEG = 6.0           # 支路路径 >=20px、端点抖动 ~1px 时单侧角噪声
+                             # <=atan(1/20)=2.9 度，两侧差 <=~5.7 度；实测
+                             # 线束连接方向差 0.4/0.9 度（旧阈值 20 度过宽，收紧）
+DIR_FAIL_DEG = 45.0          # 0 度（同向）与 90 度（垂直）几何中点：超此更接近
+                             # 垂直而非接续；6-45 度可能是 seam 处弯折，判 unknown
+INK_MIN_PX = 20              # 49x49 邻域内一根线穿过约 >=35px；实测最小 49px，
+                             # 20 低于真线量、高于孤立噪点
+TOLERANCE_CALIBRATION = {
+    "match_window_units": {"value": MATCH_WINDOW_UNITS,
+        "basis": "小于跨界点最小间距 4.25 单位之半，防邻点串配；"
+                 "负例错位 5 单位大于窗口可检出"},
+    "position_pass_units": {"value": POS_PASS_UNITS,
+        "basis": "2px，两侧簇中心各 +-1px 量化（1px=0.125 单位）；"
+                 "实测连接位置差全为 0（同 seam 同像素，不作独立标定样本）"},
+    "direction_pass_deg": {"value": DIR_PASS_DEG,
+        "basis": "支路路径>=20px、端点抖动~1px，单侧角噪声<=2.9 度、"
+                 "两侧差<=~5.7 度；实测线束方向差 0.4/0.9 度；旧值 20 度过宽收紧"},
+    "direction_fail_deg": {"value": DIR_FAIL_DEG,
+        "basis": "同向 0 度与垂直 90 度几何中点；实测 fail 簇 >=89 度，"
+                 "pass 簇 <=0.9 度，阈值在间隔内任意取值结论不变"},
+    "ink_min_px": {"value": INK_MIN_PX,
+        "basis": "49x49 邻域真线穿过约>=35px，实测最小 49px"},
+}
+
 def load_ink(code):
     from PIL import Image
     t = TILES[code]
@@ -354,7 +386,7 @@ def match_pts(from_pts, to_pts, axis):
     未匹配的点报 missing/unexpected。结果与输入顺序无关。"""
     pos = (lambda p: p["y"]) if axis == "x" else (lambda p: p["x"])
     adj = {i: [j for j, tp in enumerate(to_pts)
-               if abs(pos(tp) - pos(fp)) <= 2.0]
+               if abs(pos(tp) - pos(fp)) <= MATCH_WINDOW_UNITS]
            for i, fp in enumerate(from_pts)}
     radj = {j: [i for i in adj if j in adj[i]] for j in range(len(to_pts))}
     conns, contention, missing, unexpected = [], [], [], []
@@ -444,14 +476,14 @@ def check_connection(fp, tp, boundary=None):
     # 位置：两跨界点在重叠带两端，间距应≈重叠宽60（斜线更长）；查横向偏移
     checks = {}
     checks["1_position"] = {"dist_units": round(dist, 2),
-                            "verdict": "pass" if dist <= 0.25 else ("unknown" if dist <= 2.0 else "fail")}
+                            "verdict": "pass" if dist <= POS_PASS_UNITS else ("unknown" if dist <= POS_UNKNOWN_UNITS else "fail")}
     if fp["tangent_deg"] is None or tp["tangent_deg"] is None:
         checks["2_direction"] = {"verdict": "unknown", "reason": "切线量测缺失"}
     else:
         d = abs(fp["tangent_deg"] - tp["tangent_deg"]) % 180
         d = min(d, 180 - d)
         checks["2_direction"] = {"diff_deg": round(d, 1),
-                                 "verdict": "pass" if d <= 20 else ("unknown" if d <= 40 else "fail")}
+                                 "verdict": "pass" if d <= DIR_PASS_DEG else ("unknown" if d <= DIR_FAIL_DEG else "fail")}
     # 3 墨迹连续：两块各自邻域墨迹量 + 骨架跨界 span 实测
     def ink_disc(pt):
         x0, y0, x1, y1 = BBOX[pt["tile"]]
@@ -462,7 +494,7 @@ def check_connection(fp, tp, boundary=None):
     checks["3_ink_continuity"] = {
         "ink_px_from": ink_f, "ink_px_to": ink_t,
         "span_px_from": fp["span_px"], "span_px_to": tp["span_px"],
-        "verdict": "pass" if ink_f >= 20 and ink_t >= 20 else "fail"}
+        "verdict": "pass" if ink_f >= INK_MIN_PX and ink_t >= INK_MIN_PX else "fail"}
     checks["4_line_number"] = {"verdict": "unknown", "reason": "几何层不判线号，待第三层",
                                "layer": "deferred_layer3"}
     if boundary is None:
@@ -476,20 +508,62 @@ def check_connection(fp, tp, boundary=None):
             "missing_n": len(boundary["missing"]),
             "unexpected_n": len(boundary["unexpected"]),
             "verdict": "pass" if not boundary["missing"] and not boundary["unexpected"] else "fail"}
-    tbl = in_table(fp["tile"], fp["x"], fp["y"]) or in_table(tp["tile"], tp["x"], tp["y"])
+    tbl_f = in_table(fp["tile"], fp["x"], fp["y"])
+    tbl_t = in_table(tp["tile"], tp["x"], tp["y"])
     cls_f = fp["classification"]["class"]; cls_t = tp["classification"]["class"]
     wire = cls_f == "wire_candidate" and cls_t == "wire_candidate"
     checks["7_table_symbol"] = {
-        "in_table_mask": tbl, "class_from": cls_f, "class_to": cls_t,
+        "in_table_mask": tbl_f or tbl_t,
+        "in_table_from": tbl_f, "in_table_to": tbl_t,
+        "class_from": cls_f, "class_to": cls_t,
         "is_wire_connection": wire,
         "verdict": "pass" if wire else "unknown",
         "reason": None if wire else "跨界点分类非线束候选，不计入线束连接"}
     verdicts = [v["verdict"] for v in checks.values()]
     overall = "fail" if "fail" in verdicts else ("unknown" if "unknown" in verdicts else "pass")
-    geom = [v["verdict"] for k, v in checks.items() if not k.startswith("4_")]
+    # 几何总评只计几何检查 1/2/3/5/6；线号（4）deferred、分类三态（7）
+    # 单独裁定，不混入几何 pass/fail（2026-12-17 三态判据）
+    geom = [checks[k]["verdict"] for k in
+            ("1_position", "2_direction", "3_ink_continuity",
+             "5_uniqueness", "6_completeness")]
     geom_overall = "fail" if "fail" in geom else ("unknown" if "unknown" in geom else "pass")
+    state, state_reason = connection_state(cls_f, cls_t, tbl_f, tbl_t, geom_overall)
     return {"from_pt": fp, "to_pt": tp, "checks": checks, "overall": overall,
-            "geometry_overall": geom_overall}
+            "geometry_overall": geom_overall,
+            "state": state, "state_reason": state_reason}
+
+def connection_state(cls_f, cls_t, in_table_from, in_table_to, geometry_overall):
+    """连接三态（2026-12-17 GPT 锁定判据裁定）：
+    - confirmed_wire：两侧均 wire_candidate 且几何检查全 pass
+      （几何层确认；语义/线号层仍 deferred，故块锁定至多
+      geometry_provisional，不冒充正式语义锁定）；
+    - confirmed_non_wire：两侧均有正面非线束证据（均落在表格掩膜内、
+      分类非线束）且几何非 fail——只有此类才不阻断正式锁定。
+      几何 unknown 不挡（表格内文字笔画切线常缺失，方向检查对
+      非线束不适用；Gimi 双查提醒），几何 fail 挡（证据自相矛盾）；
+    - undetermined：其余一切。axis_aligned_straight 是表格线与轴向
+      线束不可分、text_stroke 可能是短线束段、分类不一致/unknown、
+      几何 unknown/fail，都没有正面证据确认非线束，判无法判断，
+      阻断正式锁定（旧判据把非线束 fail 直接放行，作废）。"""
+    if cls_f == "wire_candidate" and cls_t == "wire_candidate":
+        if geometry_overall == "pass":
+            return "confirmed_wire", "两侧 wire_candidate 且几何全 pass"
+        return "undetermined", f"两侧 wire_candidate 但几何 {geometry_overall}"
+    if in_table_from and in_table_to and geometry_overall != "fail" \
+            and cls_f != "wire_candidate" and cls_t != "wire_candidate" \
+            and cls_f != "unknown" and cls_t != "unknown":
+        return "confirmed_non_wire", "两侧均在表格掩膜内、分类非线束且几何非 fail"
+    if cls_f != cls_t:
+        reason = f"两侧分类不一致（{cls_f}/{cls_t}），无正面证据确认"
+    elif cls_f == "axis_aligned_straight":
+        reason = "轴向直行：表格线与轴向线束不可分，无正面非线束证据"
+    elif cls_f == "text_stroke":
+        reason = "小连通域：文字笔画与短线束段不可分，无正面非线束证据"
+    else:
+        reason = f"分类 {cls_f} 无正面确认证据"
+    if geometry_overall != "pass":
+        reason += f"；几何 {geometry_overall}"
+    return "undetermined", reason
 
 # 四条内边界
 BOUNDS = [("A", "B", "x", 25920, 850, 1150), ("A", "C", "y", 902, 25550, 25950),
@@ -498,37 +572,59 @@ results = {}
 
 # ---------- 顺序拼接控制层 ----------
 def run_order(order, results_map=None):
-    """order 如 ['A','B','C','D']。返回锁定记录与最终连接集合。
-    results_map 缺省用模块级 results（main 填充）；测试可注入合成结果。"""
+    """order 如 ['A','B','C','D']。三态锁定判据（2026-12-17 GPT 裁定）：
+    - 硬阻断 blocked：missing/unexpected/contention，或两侧
+      wire_candidate 连接几何非 pass（真线束接续没证实）；
+    - 正式锁定 formal：与已确认区每条边界的连接全部 confirmed_wire
+      或 confirmed_non_wire（无法判断为 0）；
+    - geometry_provisional：无硬阻断但存在 undetermined 连接——
+      无法判断阻断正式锁定，只给几何层临时锁定；确认非线束才不阻断。
+      起点块无边界证据，同样只给 geometry_provisional。
+    返回锁定记录（含 lock_status 与三态计数）与确认线束连接集合。"""
     confirmed, locked, blocked, conn_set = [], [], [], set()
     edge_map = {("A", "B"): "A-B", ("A", "C"): "A-C", ("B", "D"): "B-D", ("C", "D"): "C-D"}
     for code in order:
         if not confirmed:
-            confirmed.append(code); locked.append({"tile": code, "via": "起点", "version": 1})
+            confirmed.append(code)
+            locked.append({"tile": code, "via": "起点", "version": 1,
+                           "lock_status": "geometry_provisional",
+                           "lock_reason": "起点块无边界证据，不给正式锁定"})
             continue
         neigh = [c for c in confirmed if tuple(sorted((c, code))) in
                  [tuple(sorted(k)) for k in edge_map]]
-        amb = []
+        amb, state_counts = [], {}
         for nb in neigh:
             key = edge_map[tuple(sorted((nb, code)))]
             m = (results if results_map is None else results_map)[key]
-            # unknown 阻断几何锁定（线号为第三层 deferred，不在此层判）；
-            # 非线束分类连接不计入线束锁定判据，单独记录
-            n_amb = len(m["missing"]) + len(m["unexpected"]) + len(m["contention"]) + \
+            counts = {"confirmed_wire": 0, "confirmed_non_wire": 0,
+                      "undetermined": 0}
+            for c in m["checked"]:
+                counts[c["state"]] += 1
+            state_counts[key] = counts
+            n_hard = len(m["missing"]) + len(m["unexpected"]) + len(m["contention"]) + \
                 sum(1 for c in m["checked"]
                     if c["checks"]["7_table_symbol"]["is_wire_connection"]
                     and c["geometry_overall"] != "pass")
-            if n_amb:
-                amb.append({"boundary": key, "ambiguity_count": n_amb})
+            if n_hard:
+                amb.append({"boundary": key, "ambiguity_count": n_hard,
+                            "state_counts": counts})
         if amb:
             blocked.append({"tile": code, "reason": amb})
         else:
+            undet = sum(v["undetermined"] for v in state_counts.values())
+            status = "formal" if undet == 0 else "geometry_provisional"
             confirmed.append(code)
-            locked.append({"tile": code, "via": neigh, "version": len(locked) + 1})
+            locked.append({"tile": code, "via": neigh,
+                           "version": len(locked) + 1,
+                           "lock_status": status,
+                           "lock_reason": "连接全部确认（线束/非线束）" if undet == 0
+                           else f"存在 {undet} 条 undetermined 连接，"
+                                "阻断正式锁定，只给 geometry_provisional",
+                           "state_counts": state_counts})
             for nb in neigh:
                 key = edge_map[tuple(sorted((nb, code)))]
                 for c in (results if results_map is None else results_map)[key]["checked"]:
-                    if c["checks"]["7_table_symbol"]["is_wire_connection"]:
+                    if c["state"] == "confirmed_wire":
                         conn_set.add((key, round(c["from_pt"]["x"], 1), round(c["from_pt"]["y"], 1)))
     return {"order": order, "locked": locked, "blocked": blocked,
             "connection_set": sorted(conn_set)}
@@ -635,7 +731,7 @@ def build_manifest(results_map, overlap):
             "input_png_sha256": hashlib.sha256(png.read_bytes()).hexdigest()
             if png.exists() else None}
     return {
-        "manifest_version": "tilewise-pilot-20261216-r2",
+        "manifest_version": "tilewise-pilot-20261216-r3-tristate",
         "global_origin_drawing": [25550, 654],
         "grid": {"tile_units": [400, 300], "overlap_units": 60,
                  "step_units": [340, 240], "seam": "overlap_midline"},
@@ -648,6 +744,23 @@ def build_manifest(results_map, overlap):
             "actual": overlap},
         "ports": {k: {"from": m["from_crossings"], "to": m["to_crossings"]}
                   for k, m in results_map.items()},
+        "pre_cut_rules": {
+            "frozen_before_cutting": "网格/seam/core ownership/仿射/邻接/"
+                "三态判据/锁定判据/容差在切割前冻结（本清单），"
+                "逐块拼接只按冻结规则对齐，不逐块改规则迁就结果",
+            "connection_states": {
+                "confirmed_wire": "两侧 wire_candidate 且几何全 pass（几何层确认）",
+                "confirmed_non_wire": "两侧均在表格掩膜内、分类非线束且几何非 fail；"
+                    "只有此类不阻断正式锁定",
+                "undetermined": "其余一切（轴向不可分/小连通域/分类不一致/"
+                    "几何 unknown/fail）；阻断正式锁定"},
+            "lock_criteria": {
+                "blocked": "missing/unexpected/contention 或线束连接几何非 pass",
+                "formal": "与已确认区全部连接均为 confirmed_wire/confirmed_non_wire",
+                "geometry_provisional": "无硬阻断但存在 undetermined；"
+                    "起点块无边界证据亦为此态。几何层至多 provisional，"
+                    "语义/线号层未过不冒充正式锁定"},
+            "tolerance_calibration": TOLERANCE_CALIBRATION},
         "candidate_universe_note": "端口清单为两侧独立提取结果；"
         "完整性不由本清单自证，独立候选全集待语义层试点补齐。",
         "forbidden": ["逐块单独缩放", "复制/镜像对侧像素",
@@ -712,7 +825,10 @@ def main():
         dr.ellipse([cx - r, cy - r, cx + r, cy + r], outline=color, width=3)
     for key, m in results.items():
         for c in m["checked"]:
-            col = {"pass": "green", "unknown": "blue", "fail": "red"}[c["overall"]]
+            col = {"confirmed_wire": "green", "confirmed_non_wire": "gray",
+                   "undetermined": "blue"}[c["state"]]
+            if c["geometry_overall"] == "fail":
+                col = "red"
             mark(c["from_pt"]["x"], c["from_pt"]["y"], col)
             mark(c["to_pt"]["x"], c["to_pt"]["y"], col)
             dr.line([((c["from_pt"]["x"] - 25550) * scale, (1150 - c["from_pt"]["y"]) * scale),
@@ -731,11 +847,19 @@ def main():
                              for a, b in [("A", "B"), ("A", "C"), ("B", "D"), ("C", "D")]},
         "boundaries": {k: slim(m) for k, m in results.items()},
         "order1": order1, "order2": order2,
-        "orders_consistent": order1["connection_set"] == order2["connection_set"],
+        "orders_consistent": order1["connection_set"] == order2["connection_set"]
+            and {l["tile"]: l["lock_status"] for l in order1["locked"]}
+            == {l["tile"]: l["lock_status"] for l in order2["locked"]}
+            and [b["tile"] for b in order1["blocked"]]
+            == [b["tile"] for b in order2["blocked"]],
         "negative_controls": NEG,
         "wire_connections": {k: sum(1 for c in m["checked"]
                                      if c["checks"]["7_table_symbol"]["is_wire_connection"])
                              for k, m in results.items()},
+        "state_counts": {k: {st: sum(1 for c in m["checked"] if c["state"] == st)
+                              for st in ("confirmed_wire", "confirmed_non_wire",
+                                         "undetermined")}
+                          for k, m in results.items()},
         "classification_counts": {k: {cls: sum(1 for p in m["from_crossings"]
                                                 if p["classification"]["class"] == cls)
                                       for cls in ("axis_aligned_straight", "text_stroke",
@@ -759,8 +883,9 @@ def main():
               "missing", len(m["missing"]), "unexpected", len(m["unexpected"]),
               "contention", len(m["contention"]))
     print("overlap diff:", {k: v["diff_px"] for k, v in summary["overlap_identity"].items()})
-    print("order1 locked", [l["tile"] for l in order1["locked"]], "blocked", order1["blocked"])
-    print("order2 locked", [l["tile"] for l in order2["locked"]], "blocked", order2["blocked"])
+    print("order1 locked", [(l["tile"], l["lock_status"]) for l in order1["locked"]], "blocked", order1["blocked"])
+    print("order2 locked", [(l["tile"], l["lock_status"]) for l in order2["locked"]], "blocked", order2["blocked"])
+    print("state counts:", summary["state_counts"])
     print("orders consistent:", summary["orders_consistent"], "old:", old)
     print("wire connections:", summary["wire_connections"])
     print("classification:", summary["classification_counts"])

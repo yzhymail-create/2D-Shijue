@@ -1,5 +1,5 @@
 {
- "manifest_version": "tilewise-pilot-20261216-r2",
+ "manifest_version": "tilewise-pilot-20261216-r3-tristate",
  "global_origin_drawing": [
   25550,
   654
@@ -2781,6 +2781,41 @@
      "evidence_sha256": "77b1963db3181d93e2ee5ff2bccd6325865efd88c38a6efb58cfa0d125f62e87"
     }
    ]
+  }
+ },
+ "pre_cut_rules": {
+  "frozen_before_cutting": "网格/seam/core ownership/仿射/邻接/三态判据/锁定判据/容差在切割前冻结（本清单），逐块拼接只按冻结规则对齐，不逐块改规则迁就结果",
+  "connection_states": {
+   "confirmed_wire": "两侧 wire_candidate 且几何全 pass（几何层确认）",
+   "confirmed_non_wire": "两侧均在表格掩膜内、分类非线束且几何非 fail；只有此类不阻断正式锁定",
+   "undetermined": "其余一切（轴向不可分/小连通域/分类不一致/几何 unknown/fail）；阻断正式锁定"
+  },
+  "lock_criteria": {
+   "blocked": "missing/unexpected/contention 或线束连接几何非 pass",
+   "formal": "与已确认区全部连接均为 confirmed_wire/confirmed_non_wire",
+   "geometry_provisional": "无硬阻断但存在 undetermined；起点块无边界证据亦为此态。几何层至多 provisional，语义/线号层未过不冒充正式锁定"
+  },
+  "tolerance_calibration": {
+   "match_window_units": {
+    "value": 2.0,
+    "basis": "小于跨界点最小间距 4.25 单位之半，防邻点串配；负例错位 5 单位大于窗口可检出"
+   },
+   "position_pass_units": {
+    "value": 0.25,
+    "basis": "2px，两侧簇中心各 +-1px 量化（1px=0.125 单位）；实测连接位置差全为 0（同 seam 同像素，不作独立标定样本）"
+   },
+   "direction_pass_deg": {
+    "value": 6.0,
+    "basis": "支路路径>=20px、端点抖动~1px，单侧角噪声<=2.9 度、两侧差<=~5.7 度；实测线束方向差 0.4/0.9 度；旧值 20 度过宽收紧"
+   },
+   "direction_fail_deg": {
+    "value": 45.0,
+    "basis": "同向 0 度与垂直 90 度几何中点；实测 fail 簇 >=89 度，pass 簇 <=0.9 度，阈值在间隔内任意取值结论不变"
+   },
+   "ink_min_px": {
+    "value": 20,
+    "basis": "49x49 邻域真线穿过约>=35px，实测最小 49px"
+   }
   }
  },
  "candidate_universe_note": "端口清单为两侧独立提取结果；完整性不由本清单自证，独立候选全集待语义层试点补齐。",
