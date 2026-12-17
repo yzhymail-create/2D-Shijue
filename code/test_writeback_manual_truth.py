@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """人工真值写回回归测试（GPT 第十六轮 F16-01 + F16-03，2026-12-12）。
 
-直接只读导入写回模块的 WRITEBACK 映射，逐组核对 v1 证据 JSON 的
-manual_truth 实际值：22 组 ID、组级 verdict 计数（合法连接 11 /
-重复观测 10 / 无法判断 1）、winner、duplicate_ces、per_ce、
-confidence、review_model、review_round。
+直接只读导入写回模块，区分历史 Gimi 基线 WRITEBACK（11/10/1）与
+用户后续裁定覆盖层 USER_RULING_OVERLAY（CG008 2026-12-15 拍板
+改判重复观测），逐组以 effective_truth() 核对 v1 证据 JSON 当前
+manual_truth：22 组 ID、当前计数（合法连接 11 / 重复观测 11）、
+winner、duplicate_ces、per_ce、confidence、review_model、
+review_round，并核对 CG008 *_revoked 审计字段保留历史原值。
 
 另含 F16-03 故障注入：对临时副本目录做 build_writeback，中途任一组
 校验失败时不写任何文件（对比注入前后全部文件哈希），且正常两阶段
@@ -71,16 +73,23 @@ counts = {}
 for gid, j in data.items():
     counts[j["manual_truth"]["verdict"]] = \
         counts.get(j["manual_truth"]["verdict"], 0) + 1
-check("1b 组级 verdict 计数 11/10/1（合法连接/重复观测/无法判断）",
-      counts == {"合法连接": 11, "重复观测": 10, "无法判断": 1})
-check("1c 映射 verdict 计数与 JSON 一致",
+check("1b 当前组级 verdict 计数 11/11（合法连接/重复观测，CG008 用户裁定后无无法判断）",
+      counts == {"合法连接": 11, "重复观测": 11})
+check("1c 历史基线计数 11/10/1 且 effective 计数与 JSON 一致",
       {v: sum(1 for t in WB.values() if t[0] == v) for v in ALLOWED_VERDICTS}
-      == counts)
+      == {"合法连接": 11, "重复观测": 10, "无法判断": 1}
+      and {v: sum(1 for g in WB
+                  if wb.effective_truth(g)["verdict"] == v)
+           for v in ("合法连接", "重复观测")} == counts)
 
 # --- 2. 逐组全字段核对：winner / duplicate_ces / per_ce / confidence / review_model / review_round ---
 bad = []
 for gid in sorted(WB):
-    verdict, winner, dups, conf, model, rnd, per_ce, note = WB[gid]
+    _eff = wb.effective_truth(gid)
+    verdict, winner, dups, conf, model, rnd, per_ce, note = (
+        _eff["verdict"], _eff["winner_ce"], _eff["duplicate_ces"],
+        _eff["confidence"], _eff["review_model"], _eff["review_round"],
+        _eff["per_ce"], _eff["note"])
     mt = data[gid]["manual_truth"]
     if mt.get("verdict") != verdict:
         bad.append("%s verdict %r != %r" % (gid, mt.get("verdict"), verdict))
@@ -99,7 +108,7 @@ for gid in sorted(WB):
         bad.append("%s review_round %r != %r" % (gid, mt.get("review_round"), rnd))
     if not isinstance(mt.get("note"), str) or not mt["note"]:
         bad.append("%s note 缺失" % gid)
-check("2a 22 组逐组全字段与 WRITEBACK 映射一致（verdict/winner/dups/per_ce/conf/model/round/note）",
+check("2a 22 组逐组全字段与 effective（基线+覆盖层）一致（verdict/winner/dups/per_ce/conf/model/round/note）",
       not bad)
 for b in bad[:10]:
     print("  BAD: " + b)
@@ -107,7 +116,9 @@ for b in bad[:10]:
 # --- 3. 每组结构不变式 ---
 bad = []
 for gid in sorted(WB):
-    verdict, winner, dups, conf, model, rnd, per_ce, note = WB[gid]
+    _eff = wb.effective_truth(gid)
+    verdict, winner, dups, per_ce = (_eff["verdict"], _eff["winner_ce"],
+                                     _eff["duplicate_ces"], _eff["per_ce"])
     ce_ids = [c["continuation_id"] for c in data[gid]["continuation_edges"]]
     if set(per_ce) != set(ce_ids):
         bad.append("%s per_ce 键集合与 CE 清单不一致" % gid)
@@ -146,13 +157,31 @@ check("4c CG011 CE095：在 duplicate_ces 里、per_ce 记“非胜者”（两�
       "CE095" in mt11["duplicate_ces"]
       and mt11["per_ce"]["CE095"] == "非胜者")
 mt08 = data["CG008"]["manual_truth"]
-check("4d CG008：无法判断、winner 为 null、duplicate_ces 为空、per_ce 两条全“无法判断”、confidence 低",
-      mt08["verdict"] == "无法判断" and mt08["winner_ce"] is None
-      and mt08["duplicate_ces"] == []
+check("4d CG008 当前（用户裁定覆盖层）：重复观测、winner 为 null、duplicate_ces CE064/CE065、per_ce 两条全“无法判断”（三值契约，无法二选一）、confidence 高、annotator 用户拍板",
+      mt08["verdict"] == "重复观测" and mt08["winner_ce"] is None
+      and mt08["duplicate_ces"] == ["CE064", "CE065"]
       and mt08["per_ce"] == {"CE064": "无法判断", "CE065": "无法判断"}
-      and mt08["confidence"] == "低")
-check("4e CG008：note 写明缺的证据（对侧更大范围裁剪 + 局部走向依据）",
-      "更大范围" in mt08["note"] and "走向" in mt08["note"])
+      and mt08["confidence"] == "高"
+      and mt08["annotator"] == "用户拍板（2026-12-15）")
+check("4e CG008 当前 note 写明用户裁定（一条线 N15→IP81、长度 100）",
+      "N15→IP81" in mt08["note"] and "长度 100" in mt08["note"])
+check("4h CG008 历史原值审计字段保留（verdict_revoked 无法判断、per_ce_revoked 全无法判断、annotator_revoked Gimi、note_revoked 写明缺的证据）",
+      mt08.get("verdict_revoked") == "无法判断"
+      and mt08.get("per_ce_revoked") == {"CE064": "无法判断",
+                                         "CE065": "无法判断"}
+      and mt08.get("annotator_revoked") == "Gimi（Gemini）"
+      and "更大范围" in mt08.get("note_revoked", "")
+      and "走向" in mt08.get("note_revoked", "")
+      and WB["CG008"][0] == "无法判断")
+try:
+    wb.effective_truth("CG008", overlay={"CG008": {
+        "verdict": "重复观测", "winner_ce": None,
+        "duplicate_ces": ["CE064", "CE065"], "confidence": "高",
+        "per_ce": {"CE064": "重复观测", "CE065": "重复观测"},
+        "annotator": "x", "annotated_at": "2026-12-15", "note": "x"}})
+    check("4i overlay per_ce 值域外（重复观测）时 effective_truth 必须失败", False)
+except ValueError:
+    check("4i overlay per_ce 值域外（重复观测）时 effective_truth 必须失败", True)
 mt21 = data["CG021"]["manual_truth"]
 check("4f CG021：重复观测、confidence 高、review_model 为 hydrogen（2026-12-13 最终确认）",
       mt21["verdict"] == "重复观测" and mt21["confidence"] == "高"

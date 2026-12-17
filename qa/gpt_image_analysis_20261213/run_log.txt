@@ -1,0 +1,288 @@
+== GPT 第十九轮图片代码分析（独立测量） ==
+root=/home/hatch/workspace/harness_2d_reverse out=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213
+command: code/gpt_image_analysis_20261213.py
+python: 3.12.7 opencv: 5.0.0 numpy: 2.5.4 pillow: 13.0.0
+started: 2026-12-16 13:44:27
+输入哈希门禁（全局 stitch+源渲染图 14 项）：通过
+groups: CG001 CG002 CG003 CG004 CG005 CG006 CG007 CG008 CG009 CG010 CG011 CG012 CG013 CG014 CG015 CG016 CG017 CG018 CG019 CG020 CG021 CG022
+--- CG001 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE003 dist=0.125 tangent=0.0 collinearity=0.0 state=pass
+    CE005 dist=1.6298 tangent=0.0 collinearity=78.1 state=fail
+  重复检验 CE003–CE005 overlap=0.0 shorter_len=135.2 mean_perp=None dir_diff=None conclusive=True supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG001_overlay.png
+--- CG002 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE004 dist=0.125 tangent=0.0 collinearity=0.0 state=pass
+    CE006 dist=1.1319 tangent=0.0 collinearity=80.4 state=fail
+  重复检验 CE004–CE006 overlap=0.0 shorter_len=135.2 mean_perp=None dir_diff=None conclusive=True supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG002_overlay.png
+--- CG003 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE009 dist=0.125 tangent=0.0 collinearity=80.9 state=pass
+    CE008 dist=1.6298 tangent=0.0 collinearity=0.0 state=fail
+  重复检验 CE009–CE008 overlap=0.0 shorter_len=135.2 mean_perp=None dir_diff=None conclusive=True supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG003_overlay.png
+--- CG004 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE010 dist=0.125 tangent=0.0 collinearity=81.5 state=pass
+    CE007 dist=1.1319 tangent=0.0 collinearity=0.0 state=fail
+  重复检验 CE010–CE007 overlap=0.0 shorter_len=135.2 mean_perp=None dir_diff=None conclusive=True supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG004_overlay.png
+--- CG005 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE041 dist=0.125 tangent=0.09525162599021542 collinearity=0.0 state=pass
+    CE043 dist=1.5052 tangent=17.287205234782476 collinearity=17.3 state=fail
+  重复检验 CE041–CE043 overlap=0.0 shorter_len=44.9 mean_perp=None dir_diff=None conclusive=True supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG005_overlay.png
+--- CG006 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE055 dist=0.1414 tangent=0.8999998456175149 collinearity=0.1 state=-
+    CE058 dist=0.1414 tangent=0.8999998456175149 collinearity=0.1 state=-
+  重复观测预期边 CE055–CE058：通过（overlap=1.0）
+  重复检验 CE055–CE058 overlap=1.0 shorter_len=42.5 mean_perp=0.0007 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE055', 'CE058'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG006_overlay.png
+--- CG007 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE061 dist=0.1584 tangent=0.5756680229316231 collinearity=0.4 state=-
+    CE062 dist=0.1584 tangent=0.5756680229316231 collinearity=0.4 state=-
+  重复观测预期边 CE061–CE062：通过（overlap=1.0）
+  重复检验 CE061–CE062 overlap=1.0 shorter_len=88.6 mean_perp=0.0005 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE061', 'CE062'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG007_overlay.png
+--- CG008 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE064 dist=0.0354 tangent=0.14795301352015144 collinearity=0.0 state=-
+    CE065 dist=0.0354 tangent=0.14795301352015144 collinearity=0.1 state=-
+  重复观测预期边 CE064–CE065：通过（overlap=1.0）
+  重复检验 CE064–CE065 overlap=1.0 shorter_len=50.0 mean_perp=0.0006 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE064', 'CE065'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG008_overlay.png
+--- CG009 ---
+  输入哈希门禁：通过
+  候选量测 3 条：
+    CE085 dist=0.125 tangent=0.14617697186290002 collinearity=89.6 state=pass
+    CE083 dist=1.7545 tangent=2.9986049001438175 collinearity=None state=fail
+    CE084 dist=1.9039 tangent=0.0 collinearity=90.0 state=fail
+  重复检验 CE085–CE083 overlap=0.0 shorter_len=11.2 mean_perp=None dir_diff=None conclusive=True supports=False
+  重复检验 CE085–CE084 overlap=0.0 shorter_len=6.1 mean_perp=None dir_diff=None conclusive=False supports=False
+  重复检验 CE083–CE084 overlap=0.0 shorter_len=6.1 mean_perp=None dir_diff=None conclusive=False supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG009_overlay.png
+--- CG010 ---
+  输入哈希门禁：通过
+  候选量测 3 条：
+    CE093 dist=0.05 tangent=0.0 collinearity=0.0 state=-
+    CE095 dist=0.0 tangent=0.0 collinearity=None state=-
+    CE097 dist=0.05 tangent=0.0 collinearity=0.0 state=-
+  重复观测预期边 CE093–CE095：通过（overlap=1.0）
+  重复观测预期边 CE093–CE097：通过（overlap=1.0）
+  重复观测预期边 CE095–CE097：通过（overlap=1.0）
+  重复检验 CE093–CE095 overlap=1.0 shorter_len=29.4 mean_perp=0.0008 dir_diff=0.0 conclusive=True supports=True
+  重复检验 CE093–CE097 overlap=1.0 shorter_len=73.1 mean_perp=0.0003 dir_diff=0.0 conclusive=True supports=True
+  重复检验 CE095–CE097 overlap=1.0 shorter_len=29.4 mean_perp=0.0 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE093', 'CE095', 'CE097'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG010_overlay.png
+--- CG011 ---
+  输入哈希门禁：通过
+  候选量测 3 条：
+    CE095 dist=0.0 tangent=0.0 collinearity=None state=-
+    CE099 dist=0.05 tangent=0.0 collinearity=0.0 state=-
+    CE103 dist=0.05 tangent=0.0 collinearity=0.0 state=-
+  重复观测预期边 CE095–CE099：通过（overlap=1.0）
+  重复观测预期边 CE095–CE103：失败（overlap=0.711）
+  重复观测预期边 CE099–CE103：通过（overlap=1.0）
+  重复检验 CE095–CE099 overlap=1.0 shorter_len=42.1 mean_perp=0.0005 dir_diff=0.0 conclusive=True supports=True
+  重复检验 CE095–CE103 overlap=0.711 shorter_len=42.1 mean_perp=0.0042 dir_diff=0.0 conclusive=True supports=False
+  重复检验 CE099–CE103 overlap=1.0 shorter_len=73.1 mean_perp=0.0003 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=无法判断（预期边失败：CE095–CE103）
+  原因：duplicate_ces ['CE095', 'CE099', 'CE103'] 的预期关系逐边见 flags.duplicate_expected_edges；失败边 [['CE095', 'CE103']] 未通过重合检验，环路一致性不成立，不许经其余通过边传递连通洗白，组级降为无法判断。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG011_overlay.png
+--- CG012 ---
+  输入哈希门禁：通过
+  候选量测 3 条：
+    CE096 dist=0.05 tangent=0.0 collinearity=85.1 state=-
+    CE100 dist=0.05 tangent=0.0 collinearity=86.3 state=-
+    CE104 dist=0.0 tangent=0.0 collinearity=None state=-
+  重复观测预期边 CE096–CE100：通过（overlap=1.0）
+  重复检验 CE096–CE100 overlap=1.0 shorter_len=42.1 mean_perp=0.0005 dir_diff=0.0 conclusive=True supports=True
+  重复检验 CE096–CE104 overlap=0.711 shorter_len=42.1 mean_perp=0.0042 dir_diff=0.0 conclusive=True supports=False
+  重复检验 CE100–CE104 overlap=1.0 shorter_len=73.1 mean_perp=0.0003 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE096', 'CE100'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG012_overlay.png
+--- CG013 ---
+  输入哈希门禁：通过
+  候选量测 3 条：
+    CE098 dist=0.05 tangent=0.0 collinearity=85.1 state=-
+    CE102 dist=0.05 tangent=0.0 collinearity=86.3 state=-
+    CE104 dist=0.0 tangent=0.0 collinearity=None state=-
+  重复观测预期边 CE098–CE102：通过（overlap=1.0）
+  重复检验 CE098–CE102 overlap=1.0 shorter_len=42.1 mean_perp=0.0005 dir_diff=0.0 conclusive=True supports=True
+  重复检验 CE098–CE104 overlap=1.0 shorter_len=29.4 mean_perp=0.0 dir_diff=0.0 conclusive=True supports=True
+  重复检验 CE102–CE104 overlap=1.0 shorter_len=29.4 mean_perp=0.0008 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE098', 'CE102'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG013_overlay.png
+--- CG014 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE004 dist=0.125 tangent=0.0 collinearity=0.0 state=pass
+    CE007 dist=1.1319 tangent=0.0 collinearity=0.0 state=fail
+  重复检验 CE004–CE007 overlap=0.0 shorter_len=73.4 mean_perp=None dir_diff=None conclusive=True supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG014_overlay.png
+--- CG015 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE003 dist=0.125 tangent=0.0 collinearity=0.0 state=pass
+    CE008 dist=1.6298 tangent=0.0 collinearity=0.0 state=fail
+  重复检验 CE003–CE008 overlap=0.0 shorter_len=73.4 mean_perp=None dir_diff=None conclusive=True supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG015_overlay.png
+--- CG016 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE010 dist=0.125 tangent=0.0 collinearity=81.5 state=pass
+    CE006 dist=1.1319 tangent=0.0 collinearity=81.5 state=fail
+  重复检验 CE010–CE006 overlap=0.0 shorter_len=73.4 mean_perp=None dir_diff=None conclusive=True supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG016_overlay.png
+--- CG017 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE009 dist=0.125 tangent=0.0 collinearity=80.9 state=pass
+    CE005 dist=1.6298 tangent=0.0 collinearity=80.9 state=fail
+  重复检验 CE009–CE005 overlap=0.0 shorter_len=73.4 mean_perp=None dir_diff=None conclusive=True supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG017_overlay.png
+--- CG018 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE047 dist=0.125 tangent=0.0 collinearity=0.0 state=pass
+    CE043 dist=1.5052 tangent=17.287205234782476 collinearity=17.3 state=fail
+  重复检验 CE047–CE043 overlap=0.0 shorter_len=2.4 mean_perp=None dir_diff=None conclusive=False supports=False
+  status=完成 conclusion=一致
+  原因：胜者可靠 pass（附着间距<=0.125、弧切线差<=15°）、焦点墨迹在阈值内，其余候选全部可靠 fail 且候选集合完整，胜者唯一通过（逐候选状态见 flags.candidate_states）。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG018_overlay.png
+--- CG019 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE096 dist=0.05 tangent=0.0 collinearity=85.1 state=-
+    CE098 dist=0.05 tangent=0.0 collinearity=85.1 state=-
+  重复观测预期边 CE096–CE098：通过（overlap=1.0）
+  重复检验 CE096–CE098 overlap=1.0 shorter_len=29.4 mean_perp=0.0 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE096', 'CE098'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG019_overlay.png
+--- CG020 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE093 dist=0.05 tangent=0.0 collinearity=0.0 state=-
+    CE099 dist=0.05 tangent=0.0 collinearity=0.0 state=-
+  重复观测预期边 CE093–CE099：通过（overlap=1.0）
+  重复检验 CE093–CE099 overlap=1.0 shorter_len=29.4 mean_perp=0.0 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE093', 'CE099'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG020_overlay.png
+--- CG021 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE100 dist=0.05 tangent=0.0 collinearity=86.4 state=-
+    CE102 dist=0.05 tangent=0.0 collinearity=86.4 state=-
+  重复观测预期边 CE100–CE102：通过（overlap=1.0）
+  重复检验 CE100–CE102 overlap=1.0 shorter_len=29.4 mean_perp=0.0 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE100', 'CE102'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG021_overlay.png
+--- CG022 ---
+  输入哈希门禁：通过
+  候选量测 2 条：
+    CE097 dist=0.05 tangent=0.0 collinearity=0.0 state=-
+    CE103 dist=0.05 tangent=0.0 collinearity=0.0 state=-
+  重复观测预期边 CE097–CE103：通过（overlap=1.0）
+  重复检验 CE097–CE103 overlap=1.0 shorter_len=29.4 mean_perp=0.0 dir_diff=0.0 conclusive=True supports=True
+  status=完成 conclusion=一致
+  原因：duplicate_ces ['CE097', 'CE103'] 的预期关系逐边见 flags.duplicate_expected_edges；全部预期边通过重合检验，环路一致性成立，组级一致。
+  fail_class=None fail_reason=None
+  overlay=/home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/overlays/CG022_overlay.png
+finished: 2026-12-16 13:47:29
+elapsed_seconds: 182.3
+groups: 22 completed: 22
+verdict_distribution_manual_truth: {'合法连接': 11, '重复观测': 11}
+verdict_comparison_distribution: {'一致': 21, '无法判断（预期边失败：CE095–CE103）': 1}
+终态 CG001 status=完成 conclusion=一致 fail_class=None
+终态 CG002 status=完成 conclusion=一致 fail_class=None
+终态 CG003 status=完成 conclusion=一致 fail_class=None
+终态 CG004 status=完成 conclusion=一致 fail_class=None
+终态 CG005 status=完成 conclusion=一致 fail_class=None
+终态 CG006 status=完成 conclusion=一致 fail_class=None
+终态 CG007 status=完成 conclusion=一致 fail_class=None
+终态 CG008 status=完成 conclusion=一致 fail_class=None
+终态 CG009 status=完成 conclusion=一致 fail_class=None
+终态 CG010 status=完成 conclusion=一致 fail_class=None
+终态 CG011 status=完成 conclusion=无法判断（预期边失败：CE095–CE103） fail_class=None
+终态 CG012 status=完成 conclusion=一致 fail_class=None
+终态 CG013 status=完成 conclusion=一致 fail_class=None
+终态 CG014 status=完成 conclusion=一致 fail_class=None
+终态 CG015 status=完成 conclusion=一致 fail_class=None
+终态 CG016 status=完成 conclusion=一致 fail_class=None
+终态 CG017 status=完成 conclusion=一致 fail_class=None
+终态 CG018 status=完成 conclusion=一致 fail_class=None
+终态 CG019 status=完成 conclusion=一致 fail_class=None
+终态 CG020 status=完成 conclusion=一致 fail_class=None
+终态 CG021 status=完成 conclusion=一致 fail_class=None
+终态 CG022 status=完成 conclusion=一致 fail_class=None
+exit_code: 0
+== 完成：22/22 组，退出码 0，耗时 182.3s ==
+results: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/results.json
+table: /home/hatch/workspace/harness_2d_reverse/qa/gpt_image_analysis_20261213/report_table.md

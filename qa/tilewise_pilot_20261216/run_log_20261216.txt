@@ -1,0 +1,25 @@
+# 逐块拼接试点重生成日志（2026-12-16 GPT P1-1/P1-2 修正后，含像素级负例）
+# 命令（冻结输入 qa/tiles/T_r00_c00|T_r00_c01|T_r01_c00|T_r01_c01 渲染 PNG + params.json）:
+PYTHONPATH=~/workspace/.pylibs ~/workspace/.py312/python/bin/python3.12 code/tilewise_stitch_pilot_20261216.py
+# 测试命令:
+PYTHONPATH=~/workspace/.pylibs ~/workspace/.py312/python/bin/python3.12 code/test_tilewise_stitch_pilot_20261216.py
+
+A-B from 11 to 11 conn 11 pass 0 unknown 10 fail 1 missing 0 unexpected 0 contention 0
+A-C from 2 to 2 conn 2 pass 0 unknown 2 fail 0 missing 0 unexpected 0 contention 0
+B-D from 25 to 25 conn 25 pass 0 unknown 25 fail 0 missing 0 unexpected 0 contention 0
+C-D from 19 to 19 conn 19 pass 0 unknown 14 fail 5 missing 0 unexpected 0 contention 0
+overlap diff: {'A-B': 0, 'A-C': 0, 'B-D': 1, 'C-D': 1}
+order1 locked ['A', 'B', 'C'] blocked [{'tile': 'D', 'reason': [{'boundary': 'C-D', 'ambiguity_count': 5}]}]
+order2 locked ['A', 'C', 'B'] blocked [{'tile': 'D', 'reason': [{'boundary': 'C-D', 'ambiguity_count': 5}]}]
+orders consistent: True old: {}
+wire connections: {'A-B': 4, 'A-C': 0, 'B-D': 3, 'C-D': 11}
+classification: {'A-B': {'axis_aligned_straight': 6, 'text_stroke': 0, 'wire_candidate': 5, 'unknown': 0}, 'A-C': {'axis_aligned_straight': 2, 'text_stroke': 0, 'wire_candidate': 0, 'unknown': 0}, 'B-D': {'axis_aligned_straight': 20, 'text_stroke': 0, 'wire_candidate': 5, 'unknown': 0}, 'C-D': {'axis_aligned_straight': 5, 'text_stroke': 3, 'wire_candidate': 11, 'unknown': 0}}
+negative: {"A-B": {"pixel_shift_5units": {"connections": 4, "missing": 7, "unexpected": 7, "to_crossings_n": 11, "detected": true}, "pixel_erase_one": {"connections": 10, "missing": 1, "unexpected": 0, "to_crossings_n": 10, "detected": true}}, "A-C": {"pixel_shift_5units": {"connections": 0, "missing": 2, "unexpected": 2, "to_crossings_n": 2, "detected": true}, "pixel_erase_one": {"connections": 1, "missing": 1, "unexpected": 0, "to_crossings_n": 1, "detected": true}}, "B-D": {"pixel_shift_5units": {"connections": 6, "missing": 19, "unexpected": 17, "to_crossings_n": 23, "detected": true}, "pixel_erase_one": {"connections": 23, "missing": 2, "unexpected": 0, "to_crossings_n": 23, "detected": true}}, "C-D": {"pixel_shift_5units": {"connections": 11, "missing": 8, "unexpected": 8, "to_crossings_n": 19, "detected": true}, "pixel_erase_one": {"connections": 17, "missing": 2, "unexpected": 0, "to_crossings_n": 17, "detected": true}}}
+overlay: /home/hatch/workspace/harness_2d_reverse/qa/tilewise_pilot_20261216/tilewise_pilot_overlay_20261216.png
+
+PASS tilewise pilot: direct function tests (asymmetric fixture) + result regression
+
+a8f0e6b40767e636677259744d358aa358dd0d3a1d63aa1831410fee62fddf7a  code/tilewise_stitch_pilot_20261216.py
+d0e92bd6730436527467b0ac62c95567cdb946eff434197ff3bd2acbe21451ae  code/test_tilewise_stitch_pilot_20261216.py
+0d8d9279c2a2e322d6b2960120278cad1e79eec43f734a26536a4108bac82b81  qa/tilewise_pilot_20261216/tilewise_pilot_result_20261216.json
+f2cfbc7feb6956b151ce6dc725d6f8994cdf2162284964a3c6c6a4fd934ecb86  qa/tilewise_pilot_20261216/tilewise_pilot_overlay_20261216.png
